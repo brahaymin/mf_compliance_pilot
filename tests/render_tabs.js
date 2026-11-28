@@ -202,7 +202,8 @@ async function runTab(tab) {
       if (!m) return;
       const key = m[1] + " " + href.split("#")[1];
       const lineEl = a.closest("tr") && a.closest("tr").querySelector(".fee-total-line");
-      const line = (lineEl && lineEl.textContent || "").trim();
+      // Sisters share the highlight; each shows only its own figure under the same filing label.
+      const line = (lineEl && lineEl.textContent || "").trim().replace(/\s*[\d.]+%$/, "");
       (fragLines[key] || (fragLines[key] = [])).push(line);
     });
     Object.keys(fragLines).forEach(function (key) {
@@ -210,6 +211,29 @@ async function runTab(tab) {
         errors.push(new Error("etf shared fragment has different filing lines: " + key));
       }
     });
+    // Source lines show only the class's own figure (one % figure per line).
+    window.document.querySelectorAll("#etf .fee-line").forEach(function (n) {
+      const figs = n.textContent.match(/\d+(?:\.\d+)?%/g) || [];
+      if (figs.length !== 1) errors.push(new Error("etf source line is not a single figure: " + n.textContent));
+    });
+    // Every card's prospectus link is a filing its fees were read from (one source of truth).
+    let linkChecked = 0, mixedNotes = 0;
+    window.document.querySelectorAll("#etf .fund-card").forEach(function (card) {
+      const feeAccs = new Set();
+      card.querySelectorAll("a.fee-filing").forEach(function (a) {
+        const m = (a.getAttribute("href") || "").match(/\/(\d{18})\//);
+        if (m) feeAccs.add(m[1]);
+      });
+      const pl = card.querySelector("p.filing a");
+      const note = card.querySelector(".filing-note");
+      if (note) mixedNotes++;
+      if (!feeAccs.size) return;
+      const m = pl && (pl.getAttribute("href") || "").match(/\/(\d{18})\//);
+      if (!m || !feeAccs.has(m[1])) errors.push(new Error("etf prospectus link is not a fee-source accession: " + card.querySelector("h2").textContent));
+      if (!!note !== (feeAccs.size > 1)) errors.push(new Error("etf mixed-filing note mismatch: " + card.querySelector("h2").textContent));
+      linkChecked++;
+    });
+    if (linkChecked !== 94 || mixedNotes !== 89) errors.push(new Error("etf expected 94 linked cards / 89 mixed notes, got " + linkChecked + "/" + mixedNotes));
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
     if (fimuRow && fimuRow.querySelector("a.fee-filing")) {

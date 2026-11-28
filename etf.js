@@ -55,8 +55,10 @@
     addMeta("Series", m.active_series + " active, " + m.closed_series + " closed, " + m.series + " total. " + m.status_rule);
     addMeta("Coverage", m.series + " fund series, " + m.etf_classes + " ETF classes, " + m.other_classes +
       " mutual fund classes, " + m.registrants + " registrants (SEC class list " + m.source_year + ")");
-    addMeta("Prospectus links", m.links_from_db + " from the v1 DB (series_primary_document); " + m.links_none +
-      " with no filing in the DB");
+    addMeta("Prospectus links", (m.links_from_fee != null
+      ? m.links_from_fee + " cards link the filing their fees were read from (most recent one when classes differ; " +
+        (m.links_mixed || 0) + " cards say so); " + (m.links_from_db || 0) + " from the v1 DB document map (series_primary_document); "
+      : m.links_from_db + " from the v1 DB (series_primary_document); ") + m.links_none + " with no filing");
     if (m.fees_published != null) {
       var activeFees = m.fees_published_active, activeBlank = m.fees_blank_active;
       var line = m.fees_published + " with Total and Net; " + (m.fees_blank || 0) +
@@ -81,7 +83,9 @@
         el("th", { text: "Ticker" }), el("th", { cls: "num", text: "Total" }), el("th", { cls: "num", text: "Net" }),
         el("th", { text: "Fee filing" })])]), el("tbody", {}, body)]);
       var f = r.filing, fl = f ? el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }),
-        el("a", { text: f.form + " " + f.accession, href: f.url }), " · filed " + f.date + " · source: v1 MF DB"])
+        el("a", { text: f.form + " " + f.accession, href: f.url }),
+        " · filed " + f.date + " · source: " + (r.link_status === "fee" ? "the filing the fees were read from" : "v1 MF DB")]
+        .concat(r.filing_note ? [el("span", { cls: "filing-note", text: " · " + r.filing_note })] : []))
         : el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }), "not found in v1 data"]);
       var card = el("article", { cls: "fund-card" }, [el("h2", {}, [r.fund_name + " ", el("span", { cls: "status-badge " + r.status,
         text: r.status === "active" ? "Active" : "Closed (last seen " + r.last_seen + ")" })]), fl,
@@ -105,6 +109,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261126-allclass").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261128-fix").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();
