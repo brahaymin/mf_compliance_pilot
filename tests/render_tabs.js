@@ -253,6 +253,20 @@ async function runTab(tab) {
       });
     });
     if (dateChecked !== 94 + 296) errors.push(new Error("etf expected 390 displayed dates checked, got " + dateChecked));
+    // Active cards whose latest filing is from an earlier year say so; exactly these four, with the right date.
+    const staleExpect = { "Vanguard Mega Cap 300 Growth Index Fund": "2021-12-17", "Vanguard Mega Cap 300 Index Fund": "2021-12-17",
+      "Vanguard Mega Cap 300 Value Index Fund": "2021-12-17", "Vanguard Small-Cap Value Index Fund": "2024-04-26" };
+    let staleSeen = 0;
+    window.document.querySelectorAll("#etf .fund-card").forEach(function (card) {
+      const name = card.querySelector("h2").textContent.replace(/\s+(Active|Closed.*)$/, "").trim();
+      const lab = card.querySelector(".filing-stale");
+      if (staleExpect[name]) {
+        staleSeen++;
+        if (!lab || lab.textContent.trim() !== "· Fees from filing dated " + staleExpect[name] + ", newer filing not yet read")
+          errors.push(new Error("etf stale label wrong or missing: " + name + " " + (lab && lab.textContent)));
+      } else if (lab) errors.push(new Error("etf unexpected stale label: " + name));
+    });
+    if (staleSeen !== 4) errors.push(new Error("etf expected 4 stale-labeled Vanguard cards, got " + staleSeen));
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
     if (fimuRow && fimuRow.querySelector("a.fee-filing")) {
