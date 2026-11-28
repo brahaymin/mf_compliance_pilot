@@ -1,0 +1,2165 @@
+{
+"C000002699": {
+"accession": "0000355437-26-000210",
+"expense_net": 0.41,
+"expense_total": 0.42,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000210/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.42%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.41%25",
+"waiver_amount": 0.01
+},
+"C000002700": {
+"accession": "0000355437-26-000209",
+"expense_net": 0.18,
+"expense_total": 0.21,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000209/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.21%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+"waiver_amount": 0.03
+},
+"C000002721": {
+"accession": "0000355437-26-000202",
+"expense_net": 0.29,
+"expense_total": 0.3,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000202/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.30%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.29%25",
+"waiver_amount": 0.01
+},
+"C000002722": {
+"accession": "0000355437-26-000201",
+"expense_net": 0.27,
+"expense_total": 0.28,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000201/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.28%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.27%25",
+"waiver_amount": 0.01
+},
+"C000002730": {
+"accession": "0000355437-26-000134",
+"expense_net": 0.15,
+"expense_total": 0.15,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000134/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.15%25",
+"waiver_amount": null
+},
+"C000002731": {
+"accession": "0000355437-26-000133",
+"expense_net": 0.18,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000133/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+"waiver_amount": 0.01
+},
+"C000002733": {
+"accession": "0000355437-26-000132",
+"expense_net": 0.24,
+"expense_total": 0.24,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000132/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.24%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.24%25",
+"waiver_amount": null
+},
+"C000002738": {
+"accession": "0000355437-26-000199",
+"expense_net": 0.31,
+"expense_total": 0.31,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000199/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.31%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.31%25",
+"waiver_amount": null
+},
+"C000002765": {
+"accession": "0000861929-26-000036",
+"expense_net": 0.06,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/861929/000086192926000036/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.06%25",
+"waiver_amount": 0.01
+},
+"C000007057": {
+"accession": "0000794105-26-000107",
+"expense_net": 0.15,
+"expense_total": 0.15,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000107/f44788d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
+"waiver_amount": null
+},
+"C000007058": {
+"accession": "0000794105-26-000109",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000109/f44795d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000007060": {
+"accession": "0000794105-26-000108",
+"expense_net": 0.15,
+"expense_total": 0.15,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000108/f44790d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
+"waiver_amount": null
+},
+"C000007061": {
+"accession": "0000794105-26-000112",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000112/f44800d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000007062": {
+"accession": "0000794105-26-000110",
+"expense_net": 0.15,
+"expense_total": 0.15,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000110/f44792d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
+"waiver_amount": null
+},
+"C000007063": {
+"accession": "0000794105-26-000113",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000113/f44825d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007064": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.025,
+"expense_total": 0.025,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25%200.02%25",
+"waiver_amount": null
+},
+"C000007773": {
+"accession": "0000036405-26-000185",
+"expense_net": 0.14,
+"expense_total": 0.14,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000185/f44770d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
+"waiver_amount": null
+},
+"C000007774": {
+"accession": "0000036405-26-000182",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000182/f44771d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007775": {
+"accession": "0000036405-26-000208",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000208/f44867d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000007776": {
+"accession": "0000036405-26-000213",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000213/f44871d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007777": {
+"accession": "0000036405-26-000216",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000216/f44877d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000007778": {
+"accession": "0001683863-25-004110",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004110/f41676d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007779": {
+"accession": "0000036405-26-000202",
+"expense_net": 0.19,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000202/f44822d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
+"waiver_amount": null
+},
+"C000007780": {
+"accession": "0000036405-26-000223",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007781": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25%200.035%25",
+"waiver_amount": null
+},
+"C000007782": {
+"accession": "0000036405-26-000199",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000199/f44851d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007783": {
+"accession": "0000036405-26-000207",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000207/f44865d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000007784": {
+"accession": "0000036405-26-000210",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000210/f44869d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007785": {
+"accession": "0000036405-26-000217",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000217/f44874d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000007786": {
+"accession": "0001683863-24-003041",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003041/f38349d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007787": {
+"accession": "0000036405-26-000209",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000209/f44866d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000007788": {
+"accession": "0000036405-26-000211",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000211/f44870d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007789": {
+"accession": "0000036405-26-000215",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000215/f44876d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000007790": {
+"accession": "0001683863-24-003037",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003037/f38352d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007791": {
+"accession": "0000036405-26-000220",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000220/f44885d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000007792": {
+"accession": "0000036405-26-000225",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000225/f44889d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007793": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Mid-Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20mid-capitalization%20stocks.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000007794": {
+"accession": "0000036405-26-000205",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000205/f44853d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000007795": {
+"accession": "0000036405-26-000190",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000190/f44793d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000007796": {
+"accession": "0000036405-26-000193",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000193/f44799d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000007797": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=0.01%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000007798": {
+"accession": "0000036405-26-000206",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000206/f44854d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000007799": {
+"accession": "0000036405-26-000186",
+"expense_net": 0.19,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000186/f44789d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
+"waiver_amount": null
+},
+"C000007800": {
+"accession": "0000036405-26-000191",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000191/f44801d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000007801": {
+"accession": "0000036405-26-000201",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000201/f44860d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000007802": {
+"accession": "0001683863-24-003017",
+"expense_net": 0.19,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003017/f38324d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
+"waiver_amount": null
+},
+"C000007803": {
+"accession": "0001683863-24-003059",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003059/f38383d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000007804": {
+"accession": "0001683863-24-003078",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003078/f38308d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000007805": {
+"accession": "0000036405-26-000212",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000212/f44868d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000007806": {
+"accession": "0000036405-26-000214",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000214/f44873d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000007807": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000007808": {
+"accession": "0000036405-26-000197",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000197/f44849d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000008010": {
+"accession": "0000734383-26-000137",
+"expense_net": 0.27,
+"expense_total": 0.27,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000137/f45320d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.27%25",
+"waiver_amount": null
+},
+"C000008011": {
+"accession": "0000734383-26-000138",
+"expense_net": 0.13,
+"expense_total": 0.13,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000138/f45322d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.13%25",
+"waiver_amount": null
+},
+"C000008012": {
+"accession": "0000734383-26-000135",
+"expense_net": 0.11,
+"expense_total": 0.11,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000135/f45324d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.11%25",
+"waiver_amount": null
+},
+"C000008020": {
+"accession": "0001193125-26-077504",
+"expense_net": 0.17,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077504/f44036d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
+"waiver_amount": null
+},
+"C000012140": {
+"accession": "0000923202-26-000068",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000068/f44811d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000012141": {
+"accession": "0000923202-26-000059",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000059/f45001d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000012205": {
+"accession": "0000052848-26-000656",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000656/f45503d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012206": {
+"accession": "0000052848-26-000646",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000646/f45476d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012208": {
+"accession": "0000052848-26-000663",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000663/f45504d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012209": {
+"accession": "0000052848-26-000649",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000649/f45479d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012212": {
+"accession": "0000052848-26-000662",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000662/f45505d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012213": {
+"accession": "0000052848-26-000652",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000652/f45480d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012214": {
+"accession": "0000052848-26-000653",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000653/f45496d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012215": {
+"accession": "0000052848-26-000645",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000645/f45463d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012216": {
+"accession": "0000052848-26-000657",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000657/f45497d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012217": {
+"accession": "0000052848-26-000650",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000650/f45464d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012218": {
+"accession": "0000052848-26-000654",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000654/f45498d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012219": {
+"accession": "0000052848-26-000644",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000644/f45466d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012220": {
+"accession": "0000052848-26-000659",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000659/f45499d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012221": {
+"accession": "0000052848-26-000664",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000664/f45468d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012222": {
+"accession": "0000052848-26-000658",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000658/f45500d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012223": {
+"accession": "0000052848-26-000648",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000648/f45470d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012224": {
+"accession": "0000052848-26-000655",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000655/f45501d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012225": {
+"accession": "0000052848-26-000647",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000647/f45473d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012226": {
+"accession": "0000052848-26-000661",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000661/f45502d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000012227": {
+"accession": "0000052848-26-000651",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000651/f45474d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000015900": {
+"accession": "0001193125-26-077565",
+"expense_net": 0.29,
+"expense_total": 0.29,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077565/f44204d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.29%25",
+"waiver_amount": null
+},
+"C000015901": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000015902": {
+"accession": "0001193125-26-077568",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077568/f44207d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000015903": {
+"accession": "0001193125-26-077578",
+"expense_net": 0.23,
+"expense_total": 0.23,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077578/f44212d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.23%25",
+"waiver_amount": null
+},
+"C000015904": {
+"accession": "0001193125-26-077576",
+"expense_net": 0.08,
+"expense_total": 0.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077576/f44215d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
+"waiver_amount": null
+},
+"C000015905": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000015906": {
+"accession": "0001193125-26-077581",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077581/f44217d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000015907": {
+"accession": "0001193125-26-077569",
+"expense_net": 0.23,
+"expense_total": 0.23,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077569/f44208d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.23%25",
+"waiver_amount": null
+},
+"C000015908": {
+"accession": "0001193125-26-077574",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077574/f44209d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000015909": {
+"accession": "0001193125-26-077575",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077575/f44210d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000015910": {
+"accession": "0001193125-26-077577",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077577/f44211d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000017399": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.77,
+"expense_total": 0.78,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.78%25%201.77%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.77%25%200.87%25%200.90%25",
+"waiver_amount": 0.01
+},
+"C000017400": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.9,
+"expense_total": 1.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.78%25%201.77%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.77%25%200.87%25%200.90%25",
+"waiver_amount": 0.16
+},
+"C000017421": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.7,
+"expense_total": 0.72,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.72%25%200.91%25%201.02%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.70%25%200.80%25%200.85%25",
+"waiver_amount": 0.02
+},
+"C000017422": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.85,
+"expense_total": 1.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.72%25%200.91%25%201.02%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.70%25%200.80%25%200.85%25",
+"waiver_amount": 0.17
+},
+"C000019128": {
+"accession": "0000035315-26-000786",
+"expense_net": 0.3,
+"expense_total": 0.3,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.30%25",
+"waiver_amount": null
+},
+"C000019665": {
+"accession": "0000215829-26-000017",
+"expense_net": 0.37,
+"expense_total": 0.39,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.39%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.37%25",
+"waiver_amount": 0.02
+},
+"C000019666": {
+"accession": "0000215829-26-000017",
+"expense_net": 0.68,
+"expense_total": 0.7,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+"waiver_amount": 0.02
+},
+"C000019668": {
+"accession": "0000215829-26-000017",
+"expense_net": 1.42,
+"expense_total": 1.42,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+"waiver_amount": null
+},
+"C000019669": {
+"accession": "0000215829-26-000017",
+"expense_net": 0.65,
+"expense_total": 0.66,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+"waiver_amount": 0.01
+},
+"C000019670": {
+"accession": "0000215829-26-000017",
+"expense_net": 0.44,
+"expense_total": 0.45,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+"waiver_amount": 0.01
+},
+"C000019680": {
+"accession": "0000754510-26-000241",
+"expense_net": 0.65,
+"expense_total": 0.65,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.65%25",
+"waiver_amount": null
+},
+"C000023379": {
+"accession": "0001193125-26-252394",
+"expense_net": 0.91,
+"expense_total": 0.91,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
+"waiver_amount": null
+},
+"C000023381": {
+"accession": "0001193125-26-252394",
+"expense_net": 1.66,
+"expense_total": 1.66,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
+"waiver_amount": null
+},
+"C000023382": {
+"accession": "0001193125-26-252394",
+"expense_net": 0.66,
+"expense_total": 0.66,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
+"waiver_amount": null
+},
+"C000024520": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20an%20intermediate-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000024522": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%200.50%25%200.50%25%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000031350": {
+"accession": "0000734383-26-000130",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000130/f45292d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
+"waiver_amount": null
+},
+"C000032361": {
+"accession": "0001999371-26-007522",
+"expense_net": 1.29,
+"expense_total": 1.29,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.29%25%203.01%25%201.01%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.29%25%201.87%25%200.87%25",
+"waiver_amount": null
+},
+"C000032363": {
+"accession": "0001999371-26-007522",
+"expense_net": 1.87,
+"expense_total": 3.01,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.29%25%203.01%25%201.01%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.29%25%201.87%25%200.87%25",
+"waiver_amount": 1.14
+},
+"C000032364": {
+"accession": "0001999371-26-007522",
+"expense_net": 0.87,
+"expense_total": 1.01,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.29%25%203.01%25%201.01%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.29%25%201.87%25%200.87%25",
+"waiver_amount": 0.14
+},
+"C000032366": {
+"accession": "0001999371-26-007519",
+"expense_net": 0.87,
+"expense_total": 1.9,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 1.03
+},
+"C000032375": {
+"accession": "0001999371-26-007520",
+"expense_net": 1.36,
+"expense_total": 1.36,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+"waiver_amount": null
+},
+"C000032376": {
+"accession": "0001999371-26-007520",
+"expense_net": 1.87,
+"expense_total": 3.26,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+"waiver_amount": 1.39
+},
+"C000032377": {
+"accession": "0001999371-26-007520",
+"expense_net": 0.87,
+"expense_total": 1.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+"waiver_amount": 0.19
+},
+"C000032379": {
+"accession": "0001999371-26-007521",
+"expense_net": 0.87,
+"expense_total": 1.5,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 0.63
+},
+"C000032424": {
+"accession": "0000734383-26-000136",
+"expense_net": 0.13,
+"expense_total": 0.13,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000136/f45323d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.13%25",
+"waiver_amount": null
+},
+"C000034427": {
+"accession": "0000036405-26-000221",
+"expense_net": 0.19,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000221/f44886d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
+"waiver_amount": null
+},
+"C000034428": {
+"accession": "0001683863-24-003005",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003005/f38304d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000034429": {
+"accession": "0000036405-26-000222",
+"expense_net": 0.19,
+"expense_total": 0.19,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000222/f44887d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
+"waiver_amount": null
+},
+"C000034430": {
+"accession": "0001683863-24-003077",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003077/f38306d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000035633": {
+"accession": "0001193125-26-077570",
+"expense_net": 0.13,
+"expense_total": 0.13,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077570/f44205d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.13%25",
+"waiver_amount": null
+},
+"C000038295": {
+"accession": "0001193125-26-077532",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077532/f44059d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
+"waiver_amount": null
+},
+"C000042669": {
+"accession": "0001999371-26-007519",
+"expense_net": 1.12,
+"expense_total": 2.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 0.98
+},
+"C000042670": {
+"accession": "0001999371-26-007519",
+"expense_net": 1.37,
+"expense_total": 1.86,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 0.49
+},
+"C000042673": {
+"accession": "0001999371-26-007521",
+"expense_net": 1.12,
+"expense_total": 4.63,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 3.51
+},
+"C000042674": {
+"accession": "0001999371-26-007521",
+"expense_net": 1.37,
+"expense_total": 1.91,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+"waiver_amount": 0.54
+},
+"C000043572": {
+"accession": "0001193125-26-077535",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077535/f44065d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+"waiver_amount": null
+},
+"C000043573": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
+"waiver_amount": null
+},
+"C000046841": {
+"accession": "0000794105-26-000121",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000121/f44831d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000046842": {
+"accession": "0000794105-26-000117",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000117/f44832d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000046843": {
+"accession": "0000794105-26-000119",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000119/f44833d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000046844": {
+"accession": "0000794105-26-000124",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000124/f44834d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000051262": {
+"accession": "0000923202-26-000061",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000061/f44813d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000051979": {
+"accession": "0000052848-26-000628",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
+"waiver_amount": null
+},
+"C000051980": {
+"accession": "0000052848-26-000628",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
+"waiver_amount": null
+},
+"C000051981": {
+"accession": "0001683863-21-007313",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007313/f10559d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000055209": {
+"accession": "0001683863-21-007298",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007298/f10525d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000055210": {
+"accession": "0001683863-21-007295",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007295/f10521d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000055212": {
+"accession": "0001683863-21-007330",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007330/f10529d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000055213": {
+"accession": "0001683863-21-007297",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007297/f10524d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000055215": {
+"accession": "0001683863-21-007299",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007299/f10526d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000055216": {
+"accession": "0001683863-21-007301",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007301/f10523d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000056118": {
+"accession": "0001193125-26-193816",
+"expense_net": 1.21,
+"expense_total": 1.33,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+"waiver_amount": 0.12
+},
+"C000056119": {
+"accession": "0001193125-26-193816",
+"expense_net": 0.96,
+"expense_total": 1.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+"waiver_amount": 0.12
+},
+"C000065038": {
+"accession": "0001193125-26-077566",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077566/f44201d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000065039": {
+"accession": "0001193125-26-077561",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077561/f44200d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000070757": {
+"accession": "0001193125-26-193816",
+"expense_net": 1.96,
+"expense_total": 2.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+"waiver_amount": 0.12
+},
+"C000074580": {
+"accession": "0001193125-26-077534",
+"expense_net": 0.08,
+"expense_total": 0.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077534/f44066d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.08%25",
+"waiver_amount": null
+},
+"C000074581": {
+"accession": "0001193125-26-077533",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077533/f44067d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000080841": {
+"accession": "0001021882-26-000456",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000456/f45485d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080842": {
+"accession": "0001021882-26-000467",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000467/f45471d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080843": {
+"accession": "0001021882-26-000465",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000465/f45469d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080844": {
+"accession": "0001021882-26-000452",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000452/f45492d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080845": {
+"accession": "0001021882-26-000462",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000462/f45482d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080846": {
+"accession": "0001021882-26-000464",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000464/f45475d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080847": {
+"accession": "0001021882-26-000451",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000451/f45487d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080848": {
+"accession": "0001021882-26-000458",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000458/f45483d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080849": {
+"accession": "0001021882-26-000463",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000463/f45478d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080850": {
+"accession": "0001021882-26-000446",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000446/f45493d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080851": {
+"accession": "0001021882-26-000466",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000466/f45477d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080852": {
+"accession": "0001021882-26-000469",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000469/f45467d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080853": {
+"accession": "0001021882-26-000450",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000450/f45490d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080854": {
+"accession": "0001021882-26-000455",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000455/f45486d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080855": {
+"accession": "0001021882-26-000461",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000461/f45481d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080856": {
+"accession": "0001021882-26-000448",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000448/f45491d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000080857": {
+"accession": "0001021882-26-000457",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000457/f45484d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000080858": {
+"accession": "0001021882-26-000468",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000468/f45472d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000080859": {
+"accession": "0001021882-26-000447",
+"expense_net": 0.04,
+"expense_total": 0.04,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000447/f45489d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
+"waiver_amount": null
+},
+"C000080860": {
+"accession": "0001021882-26-000454",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000454/f45488d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.02%25",
+"waiver_amount": null
+},
+"C000080861": {
+"accession": "0001021882-26-000470",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000470/f45465d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000081425": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25%200.02%25",
+"waiver_amount": null
+},
+"C000087887": {
+"accession": "0000754510-26-000241",
+"expense_net": 0.94,
+"expense_total": 0.94,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
+"waiver_amount": null
+},
+"C000087889": {
+"accession": "0000754510-26-000241",
+"expense_net": 1.69,
+"expense_total": 1.69,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
+"waiver_amount": null
+},
+"C000087890": {
+"accession": "0000754510-26-000241",
+"expense_net": 0.94,
+"expense_total": 0.94,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
+"waiver_amount": null
+},
+"C000087891": {
+"accession": "0000754510-26-000241",
+"expense_net": 0.69,
+"expense_total": 0.69,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
+"waiver_amount": null
+},
+"C000092009": {
+"accession": "0001021882-26-000439",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000439/f45566d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092010": {
+"accession": "0001021882-26-000441",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000441/f45569d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092011": {
+"accession": "0001021882-26-000449",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000449/f45567d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092012": {
+"accession": "0001021882-26-000440",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000440/f45570d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092013": {
+"accession": "0001021882-26-000438",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000438/f45568d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092014": {
+"accession": "0001021882-26-000444",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000444/f45580d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092015": {
+"accession": "0001021882-26-000474",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000474/f45509d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092016": {
+"accession": "0001021882-26-000445",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000445/f45582d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092017": {
+"accession": "0001021882-26-000442",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000442/f45583d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092018": {
+"accession": "0001021882-26-000473",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000473/f45507d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092019": {
+"accession": "0001021882-26-000472",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000472/f45510d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092020": {
+"accession": "0001021882-26-000443",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000443/f45584d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092021": {
+"accession": "0001021882-26-000475",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000475/f45508d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+"waiver_amount": null
+},
+"C000092022": {
+"accession": "0001021882-26-000453",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000453/f45585d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
+"waiver_amount": null
+},
+"C000092024": {
+"accession": "0000857489-26-000105",
+"expense_net": 0.12,
+"expense_total": 0.12,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000105/f44739d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
+"waiver_amount": null
+},
+"C000092025": {
+"accession": "0000857489-26-000106",
+"expense_net": 0.12,
+"expense_total": 0.12,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000106/f44740d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
+"waiver_amount": null
+},
+"C000092026": {
+"accession": "0000857489-26-000107",
+"expense_net": 0.11,
+"expense_total": 0.11,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000107/f44741d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.11%25",
+"waiver_amount": null
+},
+"C000092027": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092028": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092029": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092030": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092031": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092032": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092034": {
+"accession": "0000891190-26-000228",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000228/f45650d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000092035": {
+"accession": "0000891190-26-000232",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000232/f45656d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000092036": {
+"accession": "0000891190-26-000226",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000226/f45645d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000092037": {
+"accession": "0000891190-26-000235",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000235/f45655d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000092038": {
+"accession": "0000891190-26-000238",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000238/f45647d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000092039": {
+"accession": "0000891190-26-000230",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000230/f45651d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000092040": {
+"accession": "0000891190-26-000227",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000227/f45644d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
+"waiver_amount": null
+},
+"C000092041": {
+"accession": "0000891190-26-000237",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000237/f45653d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000092042": {
+"accession": "0000891190-26-000233",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000233/f45652d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000092043": {
+"accession": "0000891190-26-000224",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000224/f45521d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
+"waiver_amount": null
+},
+"C000092044": {
+"accession": "0000891190-26-000225",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000225/f45520d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000092045": {
+"accession": "0000891190-26-000234",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000234/f45659d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000092046": {
+"accession": "0001193125-25-325143",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm#:~:text=Vanguard%20S%26P%20Small-Cap%20600%20Growth%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20S%26P%20Small-Cap%20600%20Growth%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20small-capitalization%20growth%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.08%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.02%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
+"waiver_amount": null
+},
+"C000092047": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000092048": {
+"accession": "0000891190-26-000229",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000229/f45648d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
+"waiver_amount": null
+},
+"C000092049": {
+"accession": "0000891190-26-000236",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000236/f45654d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000092055": {
+"accession": "0000036405-26-000183",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000094036": {
+"accession": "0001193125-26-077488",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077488/f44218d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000094037": {
+"accession": "0001193125-26-077508",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077508/f44037d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000094038": {
+"accession": "0001193125-26-077510",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077510/f44038d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
+"waiver_amount": null
+},
+"C000094039": {
+"accession": "0001193125-26-077488",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077488/f44218d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000096106": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000096107": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.05,
+"expense_total": 0.05,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
+"waiver_amount": null
+},
+"C000096109": {
+"accession": "0001193125-26-077485",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
+"waiver_amount": null
+},
+"C000096110": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.035,
+"expense_total": 0.035,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25%200.035%25",
+"waiver_amount": null
+},
+"C000096111": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Mid-Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20mid-capitalization%20stocks.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000096112": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=0.01%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000105302": {
+"accession": "0001193125-26-077530",
+"expense_net": 0.08,
+"expense_total": 0.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077530/f44063d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
+"waiver_amount": null
+},
+"C000105304": {
+"accession": "0000036405-26-000188",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000188/f44798d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000105305": {
+"accession": "0001683863-24-003055",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003055/f38371d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000105306": {
+"accession": "0000036405-26-000224",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000224/f44890d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000105307": {
+"accession": "0000036405-26-000226",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000226/f44891d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000105308": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20an%20intermediate-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000105309": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%200.50%25%200.50%25%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000105310": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Short-Term%20Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20a%20short-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000105311": {
+"accession": "0000794105-26-000106",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Short-Term%20Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20a%20short-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000109500": {
+"accession": "0001193125-26-077546",
+"expense_net": 0.13,
+"expense_total": 0.13,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077546/f44089d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.13%25",
+"waiver_amount": null
+},
+"C000109501": {
+"accession": "0001193125-26-077548",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.10%25",
+"waiver_amount": null
+},
+"C000109502": {
+"accession": "0001193125-26-077545",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077545/f44090d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
+"waiver_amount": null
+},
+"C000109503": {
+"accession": "0001193125-26-077547",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077547/f44092d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000109504": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000109505": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000109506": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000109507": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000118814": {
+"accession": "0001193125-26-024985",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024985/f43881d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000118815": {
+"accession": "0001193125-26-024990",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024990/f43883d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000118816": {
+"accession": "0001193125-26-032830",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.02%25",
+"waiver_amount": null
+},
+"C000118817": {
+"accession": "0001193125-26-024992",
+"expense_net": 0.14,
+"expense_total": 0.14,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024992/f43875d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
+"waiver_amount": null
+},
+"C000121545": {
+"accession": "0001193125-22-056975",
+"expense_net": 0.18,
+"expense_total": 0.18,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.15%25%20Other%20Expenses%200.03%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.18%25",
+"waiver_amount": null
+},
+"C000121546": {
+"accession": "0001193125-22-056975",
+"expense_net": 0.32,
+"expense_total": 0.32,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.28%25%20Other%20Expenses%200.04%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.32%25",
+"waiver_amount": null
+},
+"C000125378": {
+"accession": "0001193125-26-252394",
+"expense_net": 0.61,
+"expense_total": 0.61,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
+"waiver_amount": null
+},
+"C000126407": {
+"accession": "0001193125-26-077516",
+"expense_net": 0.2,
+"expense_total": 0.2,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077516/f44022d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.20%25",
+"waiver_amount": null
+},
+"C000126408": {
+"accession": "0001193125-26-077518",
+"expense_net": 0.15,
+"expense_total": 0.15,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077518/f44024d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
+"waiver_amount": null
+},
+"C000126409": {
+"accession": "0001193125-26-077519",
+"expense_net": 0.08,
+"expense_total": 0.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077519/f44023d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.08%25",
+"waiver_amount": null
+},
+"C000127650": {
+"accession": "0001741773-25-001048",
+"expense_net": 0.14,
+"expense_total": 0.14,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000174177325001048/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
+"waiver_amount": null
+},
+"C000135474": {
+"accession": "0000734383-26-000133",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000133/f45293d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000135477": {
+"accession": "0000923202-26-000059",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000059/f45001d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000135478": {
+"accession": "0000923202-26-000060",
+"expense_net": 0.16,
+"expense_total": 0.16,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000060/f44810d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
+"waiver_amount": null
+},
+"C000153131": {
+"accession": "0001193125-26-077554",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/225997/000119312526077554/f44107d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+"waiver_amount": null
+},
+"C000153132": {
+"accession": "0001193125-26-077582",
+"expense_net": 0.03,
+"expense_total": 0.03,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/225997/000119312526077582/f44109d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+"waiver_amount": null
+},
+"C000155407": {
+"accession": "0000036405-26-000181",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
+"waiver_amount": null
+},
+"C000163310": {
+"accession": "0001193125-26-077527",
+"expense_net": 0.16,
+"expense_total": 0.16,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077527/f44060d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
+"waiver_amount": null
+},
+"C000163311": {
+"accession": "0001193125-26-077528",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077528/f44061d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.07%25",
+"waiver_amount": null
+},
+"C000163313": {
+"accession": "0001193125-26-077542",
+"expense_net": 0.16,
+"expense_total": 0.16,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077542/f44081d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.16%25",
+"waiver_amount": null
+},
+"C000163314": {
+"accession": "0001193125-26-077558",
+"expense_net": 0.07,
+"expense_total": 0.07,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077558/f44082d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.07%25",
+"waiver_amount": null
+},
+"C000170274": {
+"accession": "0000036405-26-000184",
+"expense_net": 0.01,
+"expense_total": 0.01,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000184/f44775d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
+"waiver_amount": null
+},
+"C000170275": {
+"accession": "0001683863-25-004149",
+"expense_net": 0.02,
+"expense_total": 0.02,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004149/f41906d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.02%25",
+"waiver_amount": null
+},
+"C000170276": {
+"accession": "0000036405-26-000219",
+"expense_net": 0.01,
+"expense_total": 0.01,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000219/f44879d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
+"waiver_amount": null
+},
+"C000170277": {
+"accession": "0001683863-24-000933",
+"expense_net": 0.025,
+"expense_total": 0.025,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000168386324000933/f37650d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25",
+"waiver_amount": null
+},
+"C000170278": {
+"accession": "0001193125-26-077509",
+"expense_net": 0.046,
+"expense_total": 0.046,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077509/f44035d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.046%25",
+"waiver_amount": null
+},
+"C000170279": {
+"accession": "0000794105-26-000116",
+"expense_net": 0.01,
+"expense_total": 0.01,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000116/f44830d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
+"waiver_amount": null
+},
+"C000171406": {
+"accession": "0001193125-26-193816",
+"expense_net": 0.88,
+"expense_total": 1.0,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+"waiver_amount": 0.12
+},
+"C000171437": {
+"accession": "0000035315-26-000786",
+"expense_net": 0.5,
+"expense_total": 0.5,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.50%25%200.50%25%201.36%25%200.35%25%200.25%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.50%25%200.50%25%201.36%25%200.30%25%200.25%25",
+"waiver_amount": null
+},
+"C000171438": {
+"accession": "0000035315-26-000786",
+"expense_net": 0.5,
+"expense_total": 0.5,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.50%25%200.50%25%201.36%25%200.35%25%200.25%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.50%25%200.50%25%201.36%25%200.30%25%200.25%25",
+"waiver_amount": null
+},
+"C000171439": {
+"accession": "0000035315-26-000786",
+"expense_net": 1.36,
+"expense_total": 1.36,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.50%25%200.50%25%201.36%25%200.35%25%200.25%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.50%25%200.50%25%201.36%25%200.30%25%200.25%25",
+"waiver_amount": null
+},
+"C000171440": {
+"accession": "0000035315-26-000786",
+"expense_net": 0.3,
+"expense_total": 0.35,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.50%25%200.50%25%201.36%25%200.35%25%200.25%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.50%25%200.50%25%201.36%25%200.30%25%200.25%25",
+"waiver_amount": 0.05
+},
+"C000182415": {
+"accession": "0000355437-26-000135",
+"expense_net": 0.22,
+"expense_total": 0.23,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000135/c497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.23%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.22%25",
+"waiver_amount": 0.01
+},
+"C000205020": {
+"accession": "0000035315-26-000786",
+"expense_net": 0.25,
+"expense_total": 0.25,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.50%25%200.50%25%201.36%25%200.35%25%200.25%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.50%25%200.50%25%201.36%25%200.30%25%200.25%25",
+"waiver_amount": null
+},
+"C000205040": {
+"accession": "0000754510-26-000241",
+"expense_net": 0.57,
+"expense_total": 0.57,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
+"waiver_amount": null
+},
+"C000205053": {
+"accession": "0000215829-26-000017",
+"expense_net": 0.31,
+"expense_total": 0.32,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+"waiver_amount": 0.01
+},
+"C000209799": {
+"accession": "0001193125-26-077560",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077560/f44199d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000209800": {
+"accession": "0000794105-26-000111",
+"expense_net": 0.06,
+"expense_total": 0.06,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000111/f44797d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+"waiver_amount": null
+},
+"C000209801": {
+"accession": "0001193125-26-077571",
+"expense_net": 0.16,
+"expense_total": 0.16,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077571/f44093d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
+"waiver_amount": null
+},
+"C000209802": {
+"accession": "0001193125-26-077524",
+"expense_net": 0.08,
+"expense_total": 0.08,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077524/f44058d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
+"waiver_amount": null
+},
+"C000263822": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.87,
+"expense_total": 1.77,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.78%25%201.77%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.77%25%200.87%25%200.90%25",
+"waiver_amount": 0.9
+},
+"C000263825": {
+"accession": "0001193125-26-081516",
+"expense_net": 0.8,
+"expense_total": 0.91,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/892071/000119312526081516/d93988d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.72%25%200.91%25%201.02%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%202%200.70%25%200.80%25%200.85%25",
+"waiver_amount": 0.11
+},
+"C000268948": {
+"accession": "0000930413-26-002005",
+"expense_net": 0.06,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000093041326002005/c116846_497-ixbrl.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.06%25",
+"waiver_amount": 0.03
+},
+"C000268961": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.41,
+"expense_total": 0.43,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.43%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.41%25",
+"waiver_amount": 0.02
+},
+"C000268962": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.18,
+"expense_total": 0.22,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.22%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+"waiver_amount": 0.04
+},
+"C000268963": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.29,
+"expense_total": 0.33,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.27%25%20Other%20Expenses%201%200.06%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.33%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.29%25",
+"waiver_amount": 0.04
+},
+"C000268964": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.27,
+"expense_total": 0.31,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.25%25%20Other%20Expenses%201%200.06%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.31%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.27%25",
+"waiver_amount": 0.04
+},
+"C000268965": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.15,
+"expense_total": 0.17,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.12%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.17%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.15%25",
+"waiver_amount": 0.02
+},
+"C000268966": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.18,
+"expense_total": 0.21,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.16%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.21%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+"waiver_amount": 0.03
+},
+"C000268967": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.24,
+"expense_total": 0.26,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.26%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.24%25",
+"waiver_amount": 0.02
+},
+"C000268968": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.31,
+"expense_total": 0.33,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Objective%20The%20investment%20objective%20of%20the%20U.S.%20Small%20Cap%20Value%20Portfolio%20%28the%20%E2%80%9CPortfolio%E2%80%9D%29%20is%20to%20achieve%20long-term%20capital%20appreciation.%20Fees%20and%20Expenses%20of%20the%20Portfolio%20This%20table%20describes%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%20or%20sell%20ETF%20Class%20shares%20of%20the%20Portfolio.%20You%20may%20also%20incur%20usual%20and%20customary%20brokerage%20commissions%20when%20buying%20or%20selling%20the%20ETF%20Class%20shares%20of%20the%20Portfolio%2C%20which%20are%20not%20reflected%20in%20the%20table%20or%20Example%20that%20follows.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.28%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.33%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.31%25",
+"waiver_amount": 0.02
+},
+"C000268969": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.18,
+"expense_total": 0.21,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.15%25%20Other%20Expenses%201%200.06%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.21%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+"waiver_amount": 0.03
+},
+"C000268970": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.32,
+"expense_total": 0.33,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Objective%20The%20investment%20objective%20of%20the%20U.S.%20Small%20Cap%20Growth%20Portfolio%20%28the%20%E2%80%9CPortfolio%E2%80%9D%29%20is%20to%20achieve%20long-term%20capital%20appreciation.%20Fees%20and%20Expenses%20of%20the%20Portfolio%20This%20table%20describes%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%20or%20sell%20ETF%20Class%20shares%20of%20the%20Portfolio.%20You%20may%20also%20incur%20usual%20and%20customary%20brokerage%20commissions%20when%20buying%20or%20selling%20the%20ETF%20Class%20shares%20of%20the%20Portfolio%2C%20which%20are%20not%20reflected%20in%20the%20table%20or%20Example%20that%20follows.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.28%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.33%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.32%25",
+"waiver_amount": 0.01
+},
+"C000268971": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.14,
+"expense_total": 0.16,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.14%25",
+"waiver_amount": 0.02
+},
+"C000268972": {
+"accession": "0000355437-26-000120",
+"expense_net": 0.22,
+"expense_total": 0.24,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.19%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.24%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.22%25",
+"waiver_amount": 0.02
+},
+"C000272858": {
+"accession": "0001999371-26-007319",
+"expense_net": 0.79,
+"expense_total": 0.93,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007319/taoz-497k_032726.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.93%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%200.79%25",
+"waiver_amount": 0.14
+},
+"C000272859": {
+"accession": "0001999371-26-007478",
+"expense_net": 0.79,
+"expense_total": 0.98,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007478/tfgz-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.98%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%200.79%25",
+"waiver_amount": 0.19
+},
+"C000275281": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000275282": {
+"accession": null,
+"expense_net": null,
+"expense_total": null,
+"filing_url": null,
+"waiver_amount": null
+},
+"C000275827": {
+"accession": "0001193125-26-252383",
+"expense_net": 0.88,
+"expense_total": 1.13,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526252383/d898313d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.13%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%200.88%25",
+"waiver_amount": 0.25
+},
+"C000275829": {
+"accession": "0001193125-26-252373",
+"expense_net": 0.61,
+"expense_total": 0.75,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252373/d125384d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.75%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%200.61%25",
+"waiver_amount": 0.14
+},
+"C000276005": {
+"accession": "0002109839-26-000013",
+"expense_net": 0.12,
+"expense_total": 0.12,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=that%20follows.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.12%25%20Other%20Expenses%201%20None-,Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
+"waiver_amount": null
+},
+"C000276006": {
+"accession": "0002109839-26-000013",
+"expense_net": 0.12,
+"expense_total": 0.12,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Example%20below.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.12%25%20Other%20Expenses%201%20None-,Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
+"waiver_amount": null
+},
+"C000276007": {
+"accession": "0002109839-26-000013",
+"expense_net": 0.09,
+"expense_total": 0.09,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
+"waiver_amount": null
+},
+"C000276008": {
+"accession": "0002109839-26-000013",
+"expense_net": 0.1,
+"expense_total": 0.1,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.10%25",
+"waiver_amount": null
+},
+"C000276223": {
+"accession": "0000035315-26-000342",
+"expense_net": 0.2,
+"expense_total": 0.21,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000342/filing12348.htm#:~:text=Total%20annual%20operating%20expenses%200.21%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.20%25",
+"waiver_amount": 0.01
+},
+"C000276224": {
+"accession": "0000215829-26-000051",
+"expense_net": 0.3,
+"expense_total": 0.31,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm#:~:text=Total%20annual%20operating%20expenses%200.31%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.30%25",
+"waiver_amount": 0.01
+},
+"C000276225": {
+"accession": "0000754510-26-000101",
+"expense_net": 0.57,
+"expense_total": 0.59,
+"filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000101/filing12457.htm#:~:text=Total%20annual%20operating%20expenses%200.59%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.57%25",
+"waiver_amount": 0.02
+}
+}

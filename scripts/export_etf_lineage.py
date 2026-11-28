@@ -34,11 +34,14 @@ FEE_STATUS = "published"
 FEE_SOURCE = "v1 MF DB"
 FEE_SOURCE_META = "v1 MF DB, accession"
 ROW_KEYS = {"status", "last_seen", "fund_name", "series_id", "registrant_cik", "classes", "filing", "link_status", "source"}
+ROW_OPTIONAL = {"filing_note"}
+MIXED_NOTE = "Some classes' fees come from other filings, linked per class."
+FIG = re.compile(r"\d+(?:\.\d+)?%")
 CLASS_REQUIRED = {"name", "ticker", "etf", "active", "last_year"}
 CLASS_OPTIONAL = {
     "class_id", "expense_total", "expense_net", "waiver_amount",
     "accession", "filing_url", "source", "form", "reason",
-    "total_line", "net_line",
+    "total_line", "net_line", "filing_date",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
 BLANK_REASONS = {
@@ -131,6 +134,19 @@ def load_primary_documents(db_path=None) -> dict:
         con.close()
 
 
+def load_filing_dates(db_path=None) -> dict:
+    """accession -> filing_date from the v1 DB filings table (read-only). A missing table gives {}."""
+    path, con = _open_ro(db_path)
+    if con is None:
+        return {}
+    try:
+        return {a: d for a, d in con.execute("SELECT accession, filing_date FROM filings WHERE accession IS NOT NULL")}
+    except sqlite3.Error:
+        return {}
+    finally:
+        con.close()
+
+
 def _filing_from_db(doc) -> dict | None:
     url = (doc or {}).get("source_url") or ""
     if not url:
@@ -141,6 +157,22 @@ def _filing_from_db(doc) -> dict | None:
         "accession": doc.get("accession"),
         "url": url,
     }
+
+
+def own_figure_line(line, value) -> str:
+    """Trim a fee-table row to its label plus this class's own figure.
+
+    Filings often put every class's figure on one row ("Total ... 0.91% 1.66% 0.61% 0.66%").
+    Keep the label as worded and only the figure equal to this class's stored value. If the row has a
+    single figure, or the class's own figure is not on it, return the line unchanged (never invent one).
+    """
+    figs = list(FIG.finditer(line))
+    if len(figs) < 2:
+        return line
+    for m in figs:
+        if abs(float(m.group()[:-1]) - float(value)) < 1e-9:
+            return (line[:figs[0].start()].rstrip() + " " + m.group()).strip()
+    return line
 
 
 def etf_fee_fields(fee) -> dict | None:
@@ -165,19 +197,19 @@ def etf_fee_fields(fee) -> dict | None:
         out["form"] = fee["form"]
     line = (fee.get("total_line") or "").strip()
     if line:
-        out["total_line"] = line
+        out["total_line"] = own_figure_line(line, total)
     # Exact Net line only when the filing has an after-waiver line; never invent one.
     if fee.get("waiver_line") and not fee.get("net_defaulted"):
         net_line = (fee.get("net_line") or "").strip()
         if net_line:
-            out["net_line"] = net_line
+            out["net_line"] = own_figure_line(net_line, net)
     waiver = round(total - net, 2)
     if waiver > 0:
         out["waiver_amount"] = waiver
     return out
 
 
-def _public_class(c, year, fees_map) -> dict:
+def _public_class(c, year, fees_map, dates=None) -> dict:
     item = {
         "name": c["name"],
         "ticker": c.get("ticker") or "",
@@ -193,6 +225,10 @@ def _public_class(c, year, fees_map) -> dict:
     if cid and (item["active"] or item["etf"]):
         fields = etf_fee_fields((fees_map or {}).get(cid))
         if fields:
+            fee = (fees_map or {}).get(cid)
+            d = (dates or {}).get(fields.get("accession")) or fee.get("filing_date")
+            if d:
+                fields["filing_date"] = d
             item.update(fields)
         elif item["etf"] and cid in BLANK_REASONS:
             item["reason"] = BLANK_REASONS[cid]
@@ -219,7 +255,22 @@ def _fee_counts(rows):
     return published, blank
 
 
-def build(full: list, source_year, hidden=None, primary_docs=None) -> dict:
+def _fee_filing(classes, fees_map):
+    """Card filing = the most recent filing any published class's fees were read from (one source of truth)."""
+    seen = {}
+    for c in classes:
+        f = (fees_map or {}).get(c.get("class_id")) if "accession" in c else None
+        if f and c.get("accession"):
+            seen[c["accession"]] = (c.get("filing_date") or f.get("filing_date") or "", c["accession"], c.get("form"),
+                                    c["filing_url"].split("#", 1)[0])
+    if not seen:
+        return None, None
+    date, acc, form, url = max(seen.values())
+    filing = {"form": form, "date": date or None, "accession": acc, "url": url}
+    return filing, (MIXED_NOTE if len(seen) > 1 else None)
+
+
+def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=None) -> dict:
     hidden = hidden or {}
     primary_docs = primary_docs or {}
     rows = []
@@ -233,20 +284,28 @@ def build(full: list, source_year, hidden=None, primary_docs=None) -> dict:
         active = any(c["etf"] for c in cur) and any(not c["etf"] for c in cur)
         last_seen = min(max(c.get("last_year", year) for c in r["classes"] if c["etf"]),
                         max(c.get("last_year", year) for c in r["classes"] if not c["etf"]))
-        filing = _filing_from_db(primary_docs.get(r["series_id"]))
         kept = [c for c in r["classes"] if _keep_class(c, year, active, last_seen)]
-        rows.append({
+        classes = sorted((_public_class(c, year, r.get("fees") or {}, filing_dates) for c in kept),
+                         key=lambda c: (c["etf"], c["name"]))
+        filing, note = _fee_filing(classes, r.get("fees") or {})
+        link_status = "fee" if filing else "none"
+        if not filing:
+            filing = _filing_from_db(primary_docs.get(r["series_id"]))
+            link_status = "db" if filing else "none"
+        row = {
             "status": "active" if active else "closed",
             "last_seen": last_seen,
             "fund_name": r.get("fund_name") or r["series_id"],
             "series_id": r["series_id"],
             "registrant_cik": int(r["cik"]),
-            "classes": sorted((_public_class(c, year, r.get("fees") or {}) for c in kept),
-                              key=lambda c: (c["etf"], c["name"])),
+            "classes": classes,
             "filing": filing,
             "source": SOURCE,
-            "link_status": "db" if filing else "none",
-        })
+            "link_status": link_status,
+        }
+        if note:
+            row["filing_note"] = note
+        rows.append(row)
     rows.sort(key=lambda x: (x["fund_name"].lower(), x["series_id"]))
     fees_published, fees_blank = _fee_counts(rows)
     fees_published_active, fees_blank_active = _fee_counts([r for r in rows if r["status"] == "active"])
@@ -258,9 +317,13 @@ def build(full: list, source_year, hidden=None, primary_docs=None) -> dict:
                        "Closed: last seen together in an earlier year (last seen year shown).", "etf_classes": sum(c["etf"] for r in rows for c in r["classes"]),
         "other_classes": sum(not c["etf"] for r in rows for c in r["classes"]),
         "registrants": len({r["registrant_cik"] for r in rows}),
+        "links_from_fee": sum(r["link_status"] == "fee" for r in rows),
         "links_from_db": sum(r["link_status"] == "db" for r in rows),
-        "links_none": sum(r["link_status"] != "db" for r in rows),
+        "links_none": sum(r["link_status"] == "none" for r in rows),
+        "links_mixed": sum("filing_note" in r for r in rows),
         "link_source": LINK_SOURCE,
+        "link_rule": "Latest prospectus = the most recent filing the fees on that card were read from (run11 fee accession); "
+                     "series_primary_document only when no class on the card has a published fee.",
         "scope": "Same portfolio only: a series whose SEC class list has a class named 'ETF Class' or 'ETF Shares' "
                  "alongside mutual fund classes. No 'similar' funds.",
         "hidden_series": len(hidden) if hidden else omitted,
@@ -329,8 +392,10 @@ def shape_errors(data) -> list:
     rows = data.get("rows")
     if not isinstance(rows, list) or not rows: return e + ["rows empty"]
     if m.get("series") != len(rows): e.append("meta.series count")
+    if m.get("links_from_fee") != sum(r.get("link_status") == "fee" for r in rows): e.append("meta.links_from_fee")
     if m.get("links_from_db") != sum(r.get("link_status") == "db" for r in rows): e.append("meta.links_from_db")
-    if m.get("links_none") != sum(r.get("link_status") != "db" for r in rows): e.append("meta.links_none")
+    if m.get("links_none") != sum(r.get("link_status") == "none" for r in rows): e.append("meta.links_none")
+    if m.get("links_mixed") != sum("filing_note" in r for r in rows): e.append("meta.links_mixed")
     published, blank = _fee_counts(rows)
     if m.get("fees_published") != published: e.append("meta.fees_published")
     if m.get("fees_blank") != blank: e.append("meta.fees_blank")
@@ -339,7 +404,7 @@ def shape_errors(data) -> list:
     if m.get("fees_blank_active") not in (None, blank_a): e.append("meta.fees_blank_active")
     if m.get("fee_source") != FEE_SOURCE_META: e.append("meta.fee_source")
     for i, r in enumerate(rows):
-        if set(r) != ROW_KEYS: e.append(f"row {i} keys {sorted(set(r) ^ ROW_KEYS)}")
+        if set(r) - ROW_OPTIONAL != ROW_KEYS: e.append(f"row {i} keys {sorted((set(r) - ROW_OPTIONAL) ^ ROW_KEYS)}")
         if r.get("status") not in ("active", "closed") or not isinstance(r.get("last_seen"), int): e.append(f"row {i} status")
         if not SERIES.match(str(r.get("series_id"))): e.append(f"row {i} series_id")
         cl = r.get("classes") or []
@@ -348,13 +413,18 @@ def shape_errors(data) -> list:
         for c in cl:
             e.extend(_class_errors(i, c))
         f = r.get("filing")
-        if r.get("link_status") == "db":
+        if r.get("link_status") == "fee":
+            fee_accs = {c.get("accession") for c in cl if c.get("accession")}
+            if not f or f.get("accession") not in fee_accs:
+                e.append(f"row {i} prospectus link is not a fee-source accession")
+            if ("filing_note" in r) != (len(fee_accs) > 1): e.append(f"row {i} mixed-filing note")
+        if r.get("link_status") in ("db", "fee"):
             acc = str((f or {}).get("accession") or "")
             url = str((f or {}).get("url") or "")
             if not f or not ACC.match(acc) or not URL.match(url) or acc.replace("-", "") not in url:
                 e.append(f"row {i} filing link")
         elif f is not None:
-            e.append(f"row {i} link published without a DB primary document")
+            e.append(f"row {i} link published without a source")
     text = json.dumps(data).lower()
     for banned in ("filing_id", "local_path"):
         if banned in text: e.append(f"banned field {banned}")
@@ -371,8 +441,9 @@ def main(argv=None) -> int:
     full = json.loads(Path(a.full).read_text())
     hidden = load_hidden_series(a.db)
     primary_docs = load_primary_documents(a.db)
+    filing_dates = load_filing_dates(a.db)
     data = build(full, (full[0].get("source_year") if full else None) or 2026,
-                 hidden=hidden, primary_docs=primary_docs)
+                 hidden=hidden, primary_docs=primary_docs, filing_dates=filing_dates)
     errs = shape_errors(data)
     if errs:
         print("shape gate failed: " + "; ".join(errs[:20]), file=sys.stderr); return 2

@@ -1,5 +1,6 @@
 """MF-to-ETF tab: lineage plus confirmed ETF fees; only verified links. Synthetic rows only except published-JSON tests."""
 import json
+import re
 import sqlite3
 import sys
 import tempfile
@@ -119,11 +120,13 @@ def test_published_json_omits_live_official_file_error_series():
     assert data["meta"]["closed_series"] == 5
     assert data["meta"]["series"] == 98
     assert data["meta"]["hidden_series"] == 5
-    assert data["meta"]["links_from_db"] == 84
-    assert data["meta"]["links_none"] == 14
+    assert data["meta"]["links_from_fee"] == 94
+    assert data["meta"]["links_from_db"] == 0
+    assert data["meta"]["links_none"] == 4
+    assert data["meta"]["links_mixed"] == 89
     assert data["meta"]["link_source"] == etf.LINK_SOURCE
-    assert sum(1 for r in data["rows"] if r["link_status"] == "db" and r["filing"]) == 84
-    assert sum(r["filing"] is None for r in data["rows"]) == 14
+    assert sum(1 for r in data["rows"] if r["link_status"] == "fee" and r["filing"]) == 94
+    assert sum(r["filing"] is None for r in data["rows"]) == 4
     if etf.DB_DEFAULT.is_file():
         hidden = etf.load_hidden_series()
         published = {r["series_id"] for r in data["rows"]}
@@ -132,6 +135,8 @@ def test_published_json_omits_live_official_file_error_series():
         docs = etf.load_primary_documents()
         for r in data["rows"]:
             url = (docs.get(r["series_id"]) or {}).get("source_url") or ""
+            if r["link_status"] == "fee":
+                continue  # the fee filing wins over the older document map
             if url:
                 assert r["link_status"] == "db" and r["filing"]["url"] == url
             else:
@@ -362,7 +367,7 @@ def test_published_json_has_confirmed_allclass_fees():
             key = (c["accession"], url.split("#", 1)[1])
             by_frag.setdefault(key, []).append(c)
     for _, group in by_frag.items():
-        assert len({c.get("total_line") for c in group}) == 1
+        assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line")) for c in group}) == 1
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
                  if c.get("etf") and c.get("filing_url")]
@@ -464,3 +469,82 @@ def test_published_json_sister_waiver_and_no_waiver_and_fallback():
     assert blank["etf"] is True
     assert blank["reason"] == "not yet effective, no final prospectus"
     assert "expense_total" not in blank and "filing_url" not in blank
+
+
+def _fee_classes(data):
+    for r in data["rows"]:
+        for c in r["classes"]:
+            if "expense_total" in c:
+                yield r, c
+
+
+def test_every_prospectus_link_is_a_fee_source_accession():
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    assert etf.shape_errors(data) == []
+    checked = mixed = 0
+    for r in data["rows"]:
+        accs = {c["accession"] for c in r["classes"] if c.get("accession")}
+        if not accs:
+            assert r["link_status"] == "none" and r["filing"] is None and "filing_note" not in r
+            continue
+        assert r["link_status"] == "fee"
+        assert r["filing"]["accession"] in accs, r["fund_name"]
+        assert r["filing"]["accession"].replace("-", "") in r["filing"]["url"]
+        assert ("filing_note" in r) == (len(accs) > 1), r["fund_name"]
+        checked += 1
+        mixed += "filing_note" in r
+        if "filing_note" in r:
+            assert r["filing_note"] == etf.MIXED_NOTE
+    assert (checked, mixed) == (94, 89)
+
+
+def test_source_lines_show_only_the_class_own_figure():
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    for _, c in _fee_classes(data):
+        for key, val in (("total_line", "expense_total"), ("net_line", "expense_net")):
+            if key in c:
+                figs = etf.FIG.findall(c[key])
+                assert len(figs) == 1, c[key]
+                assert abs(float(figs[0][:-1]) - c[val]) < 1e-9, c[key]
+    assert etf.own_figure_line("Total annual operating expenses 0.91% 1.66% 0.61% 0.66%", 0.61) == \
+        "Total annual operating expenses 0.61%"
+    assert etf.own_figure_line("Total Annual Fund Operating Expenses 0.025% 0.02%", 0.02) == \
+        "Total Annual Fund Operating Expenses 0.02%"
+    assert etf.own_figure_line("Total X 0.5%", 0.5) == "Total X 0.5%"
+    assert etf.own_figure_line("Total X 0.5% 0.6%", 0.9) == "Total X 0.5% 0.6%"  # never invent a figure
+    long_rows = [c for _, c in _fee_classes(data) if c.get("accession") and len(etf.FIG.findall(c["total_line"])) > 1]
+    assert long_rows == []
+
+
+def test_fix_changes_no_figure_and_no_fee_link():
+    before = json.loads((ROOT / "tests" / "fixtures" / "etf_fees_before_fix.json").read_text())
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    now = {c["class_id"]: c for r in data["rows"] for c in r["classes"] if c.get("class_id")}
+    assert set(before) == set(now)
+    changes = 0
+    for cid, b in before.items():
+        for k, v in b.items():
+            if now[cid].get(k) != v:
+                changes += 1
+    assert changes == 0
+    # A waiver line still gets its own net figure; net is never defaulted to total.
+    for _, c in _fee_classes(data):
+        if c.get("waiver_amount"):
+            assert "net_line" in c and c["expense_net"] < c["expense_total"]
+
+
+def test_every_displayed_filing_date_matches_the_db_date():
+    fx = json.loads((ROOT / "tests" / "fixtures" / "etf_filing_dates_db.json").read_text())
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    n = 0
+    for r in data["rows"]:
+        if r["filing"]:
+            assert r["filing"]["date"] == fx[r["filing"]["accession"]], r["fund_name"]
+            n += 1
+        for _, c in [(r, c) for c in r["classes"] if "expense_total" in c]:
+            assert c["filing_date"] == fx[c["accession"]], c["name"]
+            n += 1
+    assert n == 94 + 296
+    if etf.DB_DEFAULT.is_file():
+        live = etf.load_filing_dates()
+        assert all(live.get(a) == d for a, d in fx.items())
