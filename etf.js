@@ -86,7 +86,9 @@
       var f = r.filing, fl = f ? el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }),
         el("a", { text: f.form + " " + f.accession, href: f.url }),
         " · filed " + f.date + " · source: " + (r.link_status === "fee" ? "the filing the fees were read from" : "v1 MF DB")]
-        .concat(r.filing_note ? [el("span", { cls: "filing-note", text: " · " + r.filing_note })] : []))
+        .concat(r.filing_note ? [el("span", { cls: "filing-note", text: " · " + r.filing_note })] : [])
+        .concat(r.status === "active" && f.date && m.source_year && +f.date.slice(0, 4) < +m.source_year
+          ? [el("span", { cls: "filing-stale", text: " · Fees from filing dated " + f.date + ", newer filing not yet read" })] : []))
         : el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }), "not found in v1 data"]);
       var card = el("article", { cls: "fund-card" }, [el("h2", {}, [r.fund_name + " ", el("span", { cls: "status-badge " + r.status,
         text: r.status === "active" ? "Active" : "Closed (last seen " + r.last_seen + ")" })]), fl,
@@ -110,6 +112,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261128-fix2").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261128-fix3").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();
