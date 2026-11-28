@@ -36,6 +36,7 @@
       if (c.filing_url) {
         srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
         srcKids.push(" ");
+        if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date + " " }));
       }
       srcKids.push(el("span", { cls: "fee-source", text: "source: v1 MF DB" + (c.accession ? " · " + c.accession : "") }));
       return [
@@ -109,6 +110,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261128-fix").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261128-fix2").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();

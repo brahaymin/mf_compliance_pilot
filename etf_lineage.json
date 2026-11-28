@@ -51,7 +51,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.21%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.03
+     "waiver_amount": 0.03,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -68,7 +69,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.22%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.04
+     "waiver_amount": 0.04,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -101,7 +103,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Example%20below.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.12%25%20Other%20Expenses%201%20None-,Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
      "source": "v1 MF DB",
      "form": "N-1A/A",
-     "total_line": "Total Annual Fund Operating Expenses 0.12%"
+     "total_line": "Total Annual Fund Operating Expenses 0.12%",
+     "filing_date": "2026-11-13"
     },
     {
      "name": "ETF Class",
@@ -116,7 +119,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=that%20follows.%20Shareholder%20Fees%20%28fees%20paid%20directly%20from%20your%20investment%29%20%3A%20None%20Annual%20Fund%20Operating%20Expenses%20%28expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fee%200.12%25%20Other%20Expenses%201%20None-,Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
      "source": "v1 MF DB",
      "form": "N-1A/A",
-     "total_line": "Total Annual Fund Operating Expenses 0.12%"
+     "total_line": "Total Annual Fund Operating Expenses 0.12%",
+     "filing_date": "2026-11-13"
     }
    ],
    "filing": {
@@ -148,7 +152,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.10%25",
      "source": "v1 MF DB",
      "form": "N-1A/A",
-     "total_line": "Total Annual Fund Operating Expenses 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 0.10%",
+     "filing_date": "2026-11-13"
     },
     {
      "name": "ETF Class",
@@ -163,7 +168,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "N-1A/A",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-11-13"
     }
    ],
    "filing": {
@@ -197,7 +203,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.70%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.68%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class C",
@@ -213,7 +220,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 1.42%",
-     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.42%"
+     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.42%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class I",
@@ -230,7 +238,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.45%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.44%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class M",
@@ -247,7 +256,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.66%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.65%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class Z",
@@ -264,7 +274,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.32%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.31%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Fidelity Intermediate Municipal Income Fund",
@@ -281,7 +292,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.39%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.37%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -298,7 +310,8 @@
      "form": "485BPOS",
      "total_line": "Total annual operating expenses 0.31%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-06-11"
     }
    ],
    "filing": {
@@ -331,7 +344,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.94%"
+     "total_line": "Total annual operating expenses 0.94%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class C",
@@ -346,7 +360,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 1.69%"
+     "total_line": "Total annual operating expenses 1.69%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class I",
@@ -361,7 +376,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.69%"
+     "total_line": "Total annual operating expenses 0.69%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class M",
@@ -376,7 +392,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.94%"
+     "total_line": "Total annual operating expenses 0.94%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class Z",
@@ -391,7 +408,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.94%25%200.94%25%201.69%25%200.69%25%200.57%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.57%"
+     "total_line": "Total annual operating expenses 0.57%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "Fidelity Real Estate Income Fund",
@@ -406,7 +424,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=Total%20annual%20operating%20expenses%200.65%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.65%"
+     "total_line": "Total annual operating expenses 0.65%",
+     "filing_date": "2026-09-28"
     },
     {
      "name": "ETF Class",
@@ -423,7 +442,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.59%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.57%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-06-11"
     }
    ],
    "filing": {
@@ -457,7 +477,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.50%",
-     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%"
+     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%",
+     "filing_date": "2026-10-29"
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class C",
@@ -473,7 +494,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 1.36%",
-     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.36%"
+     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.36%",
+     "filing_date": "2026-10-29"
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class I",
@@ -490,7 +512,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.35%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%",
-     "waiver_amount": 0.05
+     "waiver_amount": 0.05,
+     "filing_date": "2026-10-29"
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class M",
@@ -506,7 +529,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.50%",
-     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%"
+     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%",
+     "filing_date": "2026-10-29"
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class Z",
@@ -522,7 +546,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.25%",
-     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.25%"
+     "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.25%",
+     "filing_date": "2026-10-29"
     },
     {
      "name": "Fidelity Short-Term Bond Fund",
@@ -537,7 +562,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=Total%20annual%20operating%20expenses%200.30%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.30%"
+     "total_line": "Total annual operating expenses 0.30%",
+     "filing_date": "2026-10-29"
     },
     {
      "name": "ETF Class",
@@ -554,7 +580,8 @@
      "form": "485BPOS",
      "total_line": "Total annual operating expenses 0.21%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.20%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-06-11"
     }
    ],
    "filing": {
@@ -589,7 +616,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 1.21%",
-     "waiver_amount": 0.12
+     "waiver_amount": 0.12,
+     "filing_date": "2026-04-30"
     },
     {
      "name": "Class C",
@@ -606,7 +634,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 2.08%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 1.96%",
-     "waiver_amount": 0.12
+     "waiver_amount": 0.12,
+     "filing_date": "2026-04-30"
     },
     {
      "name": "Class I",
@@ -623,7 +652,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.08%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.96%",
-     "waiver_amount": 0.12
+     "waiver_amount": 0.12,
+     "filing_date": "2026-04-30"
     },
     {
      "name": "Class R6",
@@ -640,7 +670,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.00%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.88%",
-     "waiver_amount": 0.12
+     "waiver_amount": 0.12,
+     "filing_date": "2026-04-30"
     },
     {
      "name": "ETF Class",
@@ -657,7 +688,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.13%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.88%",
-     "waiver_amount": 0.25
+     "waiver_amount": 0.25,
+     "filing_date": "2026-06-02"
     }
    ],
    "filing": {
@@ -690,7 +722,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.61%"
+     "total_line": "Total Annual Fund Operating Expenses 0.61%",
+     "filing_date": "2026-06-02"
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class A",
@@ -705,7 +738,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.91%"
+     "total_line": "Total Annual Fund Operating Expenses 0.91%",
+     "filing_date": "2026-06-02"
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class C",
@@ -720,7 +754,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1.66%"
+     "total_line": "Total Annual Fund Operating Expenses 1.66%",
+     "filing_date": "2026-06-02"
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class I",
@@ -735,7 +770,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526252394/d116090d497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.91%25%201.66%25%200.61%25%200.66%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.66%"
+     "total_line": "Total Annual Fund Operating Expenses 0.66%",
+     "filing_date": "2026-06-02"
     },
     {
      "name": "ETF Class",
@@ -752,7 +788,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.75%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.61%",
-     "waiver_amount": 0.14
+     "waiver_amount": 0.14,
+     "filing_date": "2026-06-02"
     }
    ],
    "filing": {
@@ -787,7 +824,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.91%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.80%",
-     "waiver_amount": 0.11
+     "waiver_amount": 0.11,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "I CLASS",
@@ -804,7 +842,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.72%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.70%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "N Class",
@@ -821,7 +860,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.02%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.85%",
-     "waiver_amount": 0.17
+     "waiver_amount": 0.17,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -864,7 +904,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.77%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.87%",
-     "waiver_amount": 0.9
+     "waiver_amount": 0.9,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "I CLASS",
@@ -881,7 +922,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.78%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.77%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "N Class",
@@ -898,7 +940,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.06%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.90%",
-     "waiver_amount": 0.16
+     "waiver_amount": 0.16,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -940,7 +983,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.29%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.29%"
+     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.29%",
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg American Opportunities Fund - Class C",
@@ -957,7 +1001,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 3.01%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.87%",
-     "waiver_amount": 1.14
+     "waiver_amount": 1.14,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg American Opportunities Fund - Class I",
@@ -974,7 +1019,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.01%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
-     "waiver_amount": 0.14
+     "waiver_amount": 0.14,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R3",
@@ -991,7 +1037,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.86%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.37%",
-     "waiver_amount": 0.49
+     "waiver_amount": 0.49,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R4",
@@ -1008,7 +1055,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 2.10%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.12%",
-     "waiver_amount": 0.98
+     "waiver_amount": 0.98,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R5",
@@ -1025,7 +1073,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.90%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
-     "waiver_amount": 1.03
+     "waiver_amount": 1.03,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "ETF Class",
@@ -1042,7 +1091,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.93%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.79%",
-     "waiver_amount": 0.14
+     "waiver_amount": 0.14,
+     "filing_date": "2026-03-31"
     }
    ],
    "filing": {
@@ -1076,7 +1126,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.36%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.36%"
+     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.36%",
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg Focus Growth Fund - Class C",
@@ -1093,7 +1144,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 3.26%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.87%",
-     "waiver_amount": 1.39
+     "waiver_amount": 1.39,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg Focus Growth Fund - Class I",
@@ -1110,7 +1162,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.06%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
-     "waiver_amount": 0.19
+     "waiver_amount": 0.19,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R3",
@@ -1127,7 +1180,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.91%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.37%",
-     "waiver_amount": 0.54
+     "waiver_amount": 0.54,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R4",
@@ -1144,7 +1198,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 4.63%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.12%",
-     "waiver_amount": 3.51
+     "waiver_amount": 3.51,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R5",
@@ -1161,7 +1216,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.50%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
-     "waiver_amount": 0.63
+     "waiver_amount": 0.63,
+     "filing_date": "2026-04-01"
     },
     {
      "name": "ETF Class",
@@ -1178,7 +1234,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.98%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.79%",
-     "waiver_amount": 0.19
+     "waiver_amount": 0.19,
+     "filing_date": "2026-04-01"
     }
    ],
    "filing": {
@@ -1212,7 +1269,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.15%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.15%"
+     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.15%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1229,7 +1287,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.15%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1264,7 +1323,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1281,7 +1341,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.21%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.03
+     "waiver_amount": 0.03,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1316,7 +1377,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.23%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.22%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1333,7 +1395,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.24%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.22%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1366,7 +1429,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000174177325001048/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.14%"
+     "total_line": "Total Annual Fund Operating Expenses 0.14%",
+     "filing_date": "2025-02-28"
     },
     {
      "name": "ETF Class",
@@ -1383,7 +1447,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.16%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.14%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1416,7 +1481,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.15%25%20Other%20Expenses%200.03%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.18%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.18%"
+     "total_line": "Total Annual Fund Operating Expenses 0.18%",
+     "filing_date": "2022-02-28"
     },
     {
      "name": "ETF Class",
@@ -1433,7 +1499,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.21%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.03
+     "waiver_amount": 0.03,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1468,7 +1535,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.06%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-08-05"
     },
     {
      "name": "ETF Class",
@@ -1485,7 +1553,8 @@
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.06%",
-     "waiver_amount": 0.03
+     "waiver_amount": 0.03,
+     "filing_date": "2026-07-01"
     }
    ],
    "filing": {
@@ -1520,7 +1589,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.42%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.41%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1537,7 +1607,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.43%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.41%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1570,7 +1641,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.28%25%20Other%20Expenses%200.04%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.32%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.32%"
+     "total_line": "Total Annual Fund Operating Expenses 0.32%",
+     "filing_date": "2022-02-28"
     },
     {
      "name": "ETF Class",
@@ -1587,7 +1659,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.32%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1622,7 +1695,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.28%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.27%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1639,7 +1713,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.31%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.27%",
-     "waiver_amount": 0.04
+     "waiver_amount": 0.04,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1673,7 +1748,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.31%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.31%"
+     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.31%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1690,7 +1766,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.31%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1725,7 +1802,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.30%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.29%",
-     "waiver_amount": 0.01
+     "waiver_amount": 0.01,
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1742,7 +1820,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.29%",
-     "waiver_amount": 0.04
+     "waiver_amount": 0.04,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1776,7 +1855,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.24%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.24%"
+     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.24%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Class",
@@ -1793,7 +1873,8 @@
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.26%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.24%",
-     "waiver_amount": 0.02
+     "waiver_amount": 0.02,
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -1826,7 +1907,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000182/f44771d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Select Shares",
@@ -1841,7 +1923,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000184/f44775d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.01%"
+     "total_line": "Total Annual Fund Operating Expenses 0.01%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -1856,7 +1939,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000185/f44770d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.14%"
+     "total_line": "Total Annual Fund Operating Expenses 0.14%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -1871,7 +1955,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -1904,7 +1989,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000663/f45504d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -1919,7 +2005,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000649/f45479d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -1952,7 +2039,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000653/f45496d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -1967,7 +2055,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000645/f45463d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -2000,7 +2089,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000657/f45497d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -2015,7 +2105,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000650/f45464d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -2048,7 +2139,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000068/f44811d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -2063,7 +2155,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000059/f45001d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -2078,7 +2171,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000059/f45001d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -2093,7 +2187,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000060/f44810d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.16%"
+     "total_line": "Total Annual Fund Operating Expenses 0.16%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -2108,7 +2203,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/923202/000092320226000061/f44813d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -2141,7 +2237,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000133/f45293d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-05-28"
     },
     {
      "name": "ETF Shares",
@@ -2156,7 +2253,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000130/f45292d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
+     "filing_date": "2026-05-28"
     }
    ],
    "filing": {
@@ -2234,7 +2332,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077516/f44022d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.20%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.20%"
+     "total_line": "Total Annual Fund Operating Expenses 0.20%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -2249,7 +2348,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077519/f44023d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.08%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.08%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.08%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -2264,7 +2364,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077518/f44024d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.15%"
+     "total_line": "Total Annual Fund Operating Expenses 0.15%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -2297,7 +2398,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077570/f44205d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.13%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.13%"
+     "total_line": "Total Annual Fund Operating Expenses 0.13%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Plus Shares",
@@ -2312,7 +2414,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -2327,7 +2430,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Investor Shares",
@@ -2342,7 +2446,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077565/f44204d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.29%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.29%"
+     "total_line": "Total Annual Fund Operating Expenses 0.29%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -2357,7 +2462,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077568/f44207d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -2390,7 +2496,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000654/f45498d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -2405,7 +2512,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000644/f45466d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -2438,7 +2546,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077576/f44215d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.08%"
+     "total_line": "Total Annual Fund Operating Expenses 0.08%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Plus Shares",
@@ -2453,7 +2562,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -2468,7 +2578,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Investor Shares",
@@ -2483,7 +2594,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077578/f44212d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.23%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.23%"
+     "total_line": "Total Annual Fund Operating Expenses 0.23%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -2498,7 +2610,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077581/f44217d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -2531,7 +2644,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
      "source": "v1 MF DB",
      "form": "497",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -2546,7 +2660,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
      "source": "v1 MF DB",
      "form": "497",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -2561,7 +2676,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007313/f10559d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2021-12-17"
     }
    ],
    "filing": {
@@ -2594,7 +2710,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -2609,7 +2726,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25%200.035%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.035%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.035%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Select Shares",
@@ -2624,7 +2742,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004149/f41906d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.02%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 0.02%",
+     "filing_date": "2025-04-29"
     },
     {
      "name": "Institutional Shares",
@@ -2639,7 +2758,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25%200.035%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -2654,7 +2774,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000202/f44822d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.19%"
+     "total_line": "Total Annual Fund Operating Expenses 0.19%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -2669,7 +2790,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000199/f44851d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -2702,7 +2824,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000659/f45499d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -2717,7 +2840,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000664/f45468d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -2750,7 +2874,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077530/f44063d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.08%"
+     "total_line": "Total Annual Fund Operating Expenses 0.08%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Plus Shares",
@@ -2765,7 +2890,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -2780,7 +2906,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077485/f44231d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25%200.03%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -2795,7 +2922,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077535/f44065d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -2828,7 +2956,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077571/f44093d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.16%"
+     "total_line": "Total Annual Fund Operating Expenses 0.16%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -2843,7 +2972,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077534/f44066d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.08%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.08%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.08%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -2858,7 +2988,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077533/f44067d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -2891,7 +3022,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000105/f44739d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.12%"
+     "total_line": "Total Annual Fund Operating Expenses 0.12%",
+     "filing_date": "2026-04-21"
     },
     {
      "name": "Institutional Shares",
@@ -2906,7 +3038,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000107/f44741d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.11%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.11%"
+     "total_line": "Total Annual Fund Operating Expenses 0.11%",
+     "filing_date": "2026-04-21"
     },
     {
      "name": "ETF Shares",
@@ -2921,7 +3054,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000085748926000106/f44740d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.12%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.12%"
+     "total_line": "Total Annual Fund Operating Expenses 0.12%",
+     "filing_date": "2026-04-21"
     }
    ],
    "filing": {
@@ -2954,7 +3088,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000210/f44869d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -2969,7 +3104,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000217/f44874d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -2984,7 +3120,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000207/f44865d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -2999,7 +3136,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003041/f38349d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2024-04-26"
     }
    ],
    "filing": {
@@ -3032,7 +3170,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000658/f45500d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3047,7 +3186,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000648/f45470d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3080,7 +3220,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077524/f44058d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.08%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.08%"
+     "total_line": "Total Annual Fund Operating Expenses 0.08%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -3095,7 +3236,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077532/f44059d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -3128,7 +3270,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000655/f45501d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3143,7 +3286,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000647/f45473d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3176,7 +3320,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000661/f45502d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3191,7 +3336,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000651/f45474d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3224,7 +3370,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000109/f44795d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -3239,7 +3386,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20an%20intermediate-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -3254,7 +3402,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20an%20intermediate-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -3269,7 +3418,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000107/f44788d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.15%"
+     "total_line": "Total Annual Fund Operating Expenses 0.15%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -3284,7 +3434,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000121/f44831d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -3317,7 +3468,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000450/f45490d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -3332,7 +3484,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000455/f45486d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3347,7 +3500,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000461/f45481d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3380,7 +3534,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000452/f45492d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -3395,7 +3550,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000462/f45482d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3410,7 +3566,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000464/f45475d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3472,7 +3629,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077527/f44060d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.16%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.16%"
+     "total_line": "Total Annual Fund Operating Expenses 0.16%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -3487,7 +3645,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077528/f44061d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.07%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -3520,7 +3679,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077542/f44081d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.16%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.16%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.16%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -3535,7 +3695,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1004655/000119312526077558/f44082d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.07%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -3568,7 +3729,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000211/f44870d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -3583,7 +3745,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000215/f44876d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -3598,7 +3761,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000209/f44866d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -3613,7 +3777,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003037/f38352d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2024-04-26"
     }
    ],
    "filing": {
@@ -3646,7 +3811,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000111/f44797d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -3661,7 +3827,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%200.50%25%200.50%25%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -3676,7 +3843,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%200.50%25%200.50%25%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -3691,7 +3859,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000117/f44832d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -3724,7 +3893,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000448/f45491d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -3739,7 +3909,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000457/f45484d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3754,7 +3925,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000468/f45472d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3787,7 +3959,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000451/f45487d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -3802,7 +3975,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000458/f45483d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3817,7 +3991,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000463/f45478d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3879,7 +4054,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000656/f45503d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -3894,7 +4070,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000646/f45476d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -3927,7 +4104,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007299/f10526d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2021-12-17"
     },
     {
      "name": "ETF Shares",
@@ -3942,7 +4120,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007301/f10523d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2021-12-17"
     }
    ],
    "filing": {
@@ -3975,7 +4154,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007298/f10525d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2021-12-17"
     },
     {
      "name": "ETF Shares",
@@ -3990,7 +4170,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007295/f10521d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2021-12-17"
     }
    ],
    "filing": {
@@ -4023,7 +4204,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007330/f10529d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2021-12-17"
     },
     {
      "name": "ETF Shares",
@@ -4038,7 +4220,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007297/f10524d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2021-12-17"
     }
    ],
    "filing": {
@@ -4071,7 +4254,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000224/f44890d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -4086,7 +4270,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000221/f44886d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.19%"
+     "total_line": "Total Annual Fund Operating Expenses 0.19%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -4101,7 +4286,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003005/f38304d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2024-04-26"
     }
    ],
    "filing": {
@@ -4134,7 +4320,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000225/f44889d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -4149,7 +4336,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Mid-Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20mid-capitalization%20stocks.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -4164,7 +4352,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Mid-Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20mid-capitalization%20stocks.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -4179,7 +4368,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000220/f44885d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -4194,7 +4384,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000205/f44853d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -4227,7 +4418,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000226/f44891d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -4242,7 +4434,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000222/f44887d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.19%"
+     "total_line": "Total Annual Fund Operating Expenses 0.19%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -4257,7 +4450,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003077/f38306d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2024-04-26"
     }
    ],
    "filing": {
@@ -4290,7 +4484,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000447/f45489d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -4305,7 +4500,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000454/f45488d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.02%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4320,7 +4516,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000470/f45465d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4353,7 +4550,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077574/f44209d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -4368,7 +4566,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077575/f44210d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Investor Shares",
@@ -4383,7 +4582,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077569/f44208d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.23%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.23%"
+     "total_line": "Total Annual Fund Operating Expenses 0.23%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -4398,7 +4598,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077577/f44211d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -4431,7 +4632,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000138/f45322d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.13%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.13%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.13%",
+     "filing_date": "2026-05-28"
     },
     {
      "name": "Institutional Shares",
@@ -4446,7 +4648,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000135/f45324d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.11%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.11%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.11%",
+     "filing_date": "2026-05-28"
     },
     {
      "name": "Investor Shares",
@@ -4461,7 +4664,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000137/f45320d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.27%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.27%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.27%",
+     "filing_date": "2026-05-28"
     },
     {
      "name": "ETF Shares",
@@ -4476,7 +4680,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/734383/000073438326000136/f45323d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.13%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.13%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.13%",
+     "filing_date": "2026-05-28"
     }
    ],
    "filing": {
@@ -4509,7 +4714,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000438/f45568d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4524,7 +4730,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000444/f45580d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4557,7 +4764,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000439/f45566d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4572,7 +4780,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000441/f45569d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4605,7 +4814,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000449/f45567d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4620,7 +4830,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000440/f45570d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4653,7 +4864,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000472/f45510d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4668,7 +4880,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000443/f45584d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4701,7 +4914,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000474/f45509d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4716,7 +4930,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000445/f45582d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4749,7 +4964,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000473/f45507d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4764,7 +4980,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000442/f45583d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4797,7 +5014,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000475/f45508d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4812,7 +5030,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000453/f45585d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4845,7 +5064,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000232/f45656d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4860,7 +5080,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000228/f45650d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4893,7 +5114,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000235/f45655d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4908,7 +5130,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000226/f45645d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4941,7 +5164,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000233/f45652d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4956,7 +5180,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000224/f45521d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -4989,7 +5214,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000230/f45651d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5004,7 +5230,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000238/f45647d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5037,7 +5264,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000237/f45653d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5052,7 +5280,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000227/f45644d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5093,7 +5322,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm#:~:text=Vanguard%20S%26P%20Small-Cap%20600%20Growth%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20S%26P%20Small-Cap%20600%20Growth%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20small-capitalization%20growth%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.08%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.02%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
+     "filing_date": "2025-12-19"
     }
    ],
    "filing": {
@@ -5125,7 +5355,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000234/f45659d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5140,7 +5371,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000225/f45520d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5173,7 +5405,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000236/f45654d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5188,7 +5421,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000089119026000229/f45648d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5221,7 +5455,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000112/f44800d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -5236,7 +5471,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Short-Term%20Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20a%20short-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -5251,7 +5487,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Short-Term%20Bond%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20performance%20of%20a%20market-weighted%20bond%20index%20with%20a%20short-term%20dollar-weighted%20average%20maturity.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20Institutional%20Shares%20or%20Institutional%20Plus%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Purchases%20None%20None%20Purchase%20Fee%20None%20None%20Sales%20Charge%20%28Load%29%20Imposed%20on%20Reinvested%20Dividends%20None%20None%20Redemption%20Fee%20None%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Institutional%20Shares%20Institutional%20Plus%20Shares%20Management%20Fees%200.03%25%200.02%25%2012b-1%20Distribution%20Fee%20None%20None%20Other%20Expenses%200.00%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -5266,7 +5503,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000108/f44790d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.15%"
+     "total_line": "Total Annual Fund Operating Expenses 0.15%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -5281,7 +5519,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000119/f44833d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -5314,7 +5553,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000446/f45493d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -5329,7 +5569,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000466/f45477d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5344,7 +5585,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000469/f45467d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5377,7 +5619,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000456/f45485d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "Institutional Shares",
@@ -5392,7 +5635,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000467/f45471d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -5407,7 +5651,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000102188226000465/f45469d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -5440,7 +5685,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024985/f43881d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-01-28"
     },
     {
      "name": "Institutional Shares",
@@ -5455,7 +5701,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.02%25",
      "source": "v1 MF DB",
      "form": "497",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-02-02"
     },
     {
      "name": "Investor Shares",
@@ -5470,7 +5717,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024992/f43875d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.14%"
+     "total_line": "Total Annual Fund Operating Expenses 0.14%",
+     "filing_date": "2026-01-28"
     },
     {
      "name": "ETF Shares",
@@ -5485,7 +5733,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024990/f43883d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-01-28"
     }
    ],
    "filing": {
@@ -5547,7 +5796,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000188/f44798d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -5562,7 +5812,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000191/f44801d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -5577,7 +5828,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000186/f44789d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.19%"
+     "total_line": "Total Annual Fund Operating Expenses 0.19%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -5592,7 +5844,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000201/f44860d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -5625,7 +5878,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000193/f44799d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -5640,7 +5894,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=0.01%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -5655,7 +5910,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=0.01%25%200.00%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -5670,7 +5926,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000190/f44793d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -5685,7 +5942,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000206/f44854d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -5718,7 +5976,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003055/f38371d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2024-04-26"
     },
     {
      "name": "Institutional Shares",
@@ -5733,7 +5992,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003059/f38383d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2024-04-26"
     },
     {
      "name": "Investor Shares",
@@ -5748,7 +6008,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003017/f38324d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.19%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.19%"
+     "total_line": "Total Annual Fund Operating Expenses 0.19%",
+     "filing_date": "2024-04-26"
     },
     {
      "name": "ETF Shares",
@@ -5763,7 +6024,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003078/f38308d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2024-04-26"
     }
    ],
    "filing": {
@@ -5796,7 +6058,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/225997/000119312526077554/f44107d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -5811,7 +6074,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/225997/000119312526077582/f44109d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -5844,7 +6108,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000113/f44825d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -5859,7 +6124,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Select Shares",
@@ -5874,7 +6140,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000116/f44830d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.01%"
+     "total_line": "Total Annual Fund Operating Expenses 0.01%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -5889,7 +6156,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.025%"
+     "total_line": "Total Annual Fund Operating Expenses 0.025%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -5904,7 +6172,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000110/f44792d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.15%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.15%"
+     "total_line": "Total Annual Fund Operating Expenses 0.15%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -5919,7 +6188,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000124/f44834d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -5952,7 +6222,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.10%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.10%"
+     "total_line": "Total Annual Fund Operating Expenses 0.10%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Select Shares",
@@ -5967,7 +6238,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000168386324000933/f37650d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.025%"
+     "total_line": "Total Annual Fund Operating Expenses 0.025%",
+     "filing_date": "2024-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -5982,7 +6254,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077545/f44090d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Investor Shares",
@@ -5997,7 +6270,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077546/f44089d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.13%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.13%"
+     "total_line": "Total Annual Fund Operating Expenses 0.13%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -6012,7 +6286,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077547/f44092d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -6045,7 +6320,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077508/f44037d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Plus Shares",
@@ -6060,7 +6336,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077488/f44218d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Select Shares",
@@ -6075,7 +6352,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077509/f44035d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.046%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.046%"
+     "total_line": "Total Annual Fund Operating Expenses 0.046%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -6090,7 +6368,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077488/f44218d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25%200.05%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Investor Shares",
@@ -6105,7 +6384,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077504/f44036d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -6120,7 +6400,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/736054/000119312526077510/f44038d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -6153,7 +6434,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000214/f44873d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Plus Shares",
@@ -6168,7 +6450,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.02%"
+     "total_line": "Total Annual Fund Operating Expenses 0.02%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Select Shares",
@@ -6183,7 +6466,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000219/f44879d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.01%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.01%"
+     "total_line": "Total Annual Fund Operating Expenses 0.01%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -6198,7 +6482,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25%200.02%25",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -6213,7 +6498,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000212/f44868d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -6228,7 +6514,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000197/f44849d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -6261,7 +6548,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077560/f44199d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "Institutional Shares",
@@ -6276,7 +6564,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077561/f44200d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%"
+     "total_line": "Total Annual Fund Operating Expenses 0.07%",
+     "filing_date": "2026-02-27"
     },
     {
      "name": "ETF Shares",
@@ -6291,7 +6580,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/857489/000119312526077566/f44201d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%"
+     "total_line": "Total Annual Fund Operating Expenses 0.06%",
+     "filing_date": "2026-02-27"
     }
    ],
    "filing": {
@@ -6324,7 +6614,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000662/f45505d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -6339,7 +6630,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000652/f45480d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.09%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.09%"
+     "total_line": "Total Annual Fund Operating Expenses 0.09%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -6372,7 +6664,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000213/f44871d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.05%"
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Institutional Shares",
@@ -6387,7 +6680,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000216/f44877d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 1 0.03%"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "Investor Shares",
@@ -6402,7 +6696,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000208/f44867d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.17%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%"
+     "total_line": "Total Annual Fund Operating Expenses 0.17%",
+     "filing_date": "2026-04-28"
     },
     {
      "name": "ETF Shares",
@@ -6417,7 +6712,8 @@
      "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004110/f41676d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%"
+     "total_line": "Total Annual Fund Operating Expenses 0.04%",
+     "filing_date": "2025-04-29"
     }
    ],
    "filing": {

@@ -531,3 +531,20 @@ def test_fix_changes_no_figure_and_no_fee_link():
     for _, c in _fee_classes(data):
         if c.get("waiver_amount"):
             assert "net_line" in c and c["expense_net"] < c["expense_total"]
+
+
+def test_every_displayed_filing_date_matches_the_db_date():
+    fx = json.loads((ROOT / "tests" / "fixtures" / "etf_filing_dates_db.json").read_text())
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    n = 0
+    for r in data["rows"]:
+        if r["filing"]:
+            assert r["filing"]["date"] == fx[r["filing"]["accession"]], r["fund_name"]
+            n += 1
+        for _, c in [(r, c) for c in r["classes"] if "expense_total" in c]:
+            assert c["filing_date"] == fx[c["accession"]], c["name"]
+            n += 1
+    assert n == 94 + 296
+    if etf.DB_DEFAULT.is_file():
+        live = etf.load_filing_dates()
+        assert all(live.get(a) == d for a, d in fx.items())

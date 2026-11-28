@@ -41,7 +41,7 @@ CLASS_REQUIRED = {"name", "ticker", "etf", "active", "last_year"}
 CLASS_OPTIONAL = {
     "class_id", "expense_total", "expense_net", "waiver_amount",
     "accession", "filing_url", "source", "form", "reason",
-    "total_line", "net_line",
+    "total_line", "net_line", "filing_date",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
 BLANK_REASONS = {
@@ -134,6 +134,19 @@ def load_primary_documents(db_path=None) -> dict:
         con.close()
 
 
+def load_filing_dates(db_path=None) -> dict:
+    """accession -> filing_date from the v1 DB filings table (read-only). A missing table gives {}."""
+    path, con = _open_ro(db_path)
+    if con is None:
+        return {}
+    try:
+        return {a: d for a, d in con.execute("SELECT accession, filing_date FROM filings WHERE accession IS NOT NULL")}
+    except sqlite3.Error:
+        return {}
+    finally:
+        con.close()
+
+
 def _filing_from_db(doc) -> dict | None:
     url = (doc or {}).get("source_url") or ""
     if not url:
@@ -196,7 +209,7 @@ def etf_fee_fields(fee) -> dict | None:
     return out
 
 
-def _public_class(c, year, fees_map) -> dict:
+def _public_class(c, year, fees_map, dates=None) -> dict:
     item = {
         "name": c["name"],
         "ticker": c.get("ticker") or "",
@@ -212,6 +225,10 @@ def _public_class(c, year, fees_map) -> dict:
     if cid and (item["active"] or item["etf"]):
         fields = etf_fee_fields((fees_map or {}).get(cid))
         if fields:
+            fee = (fees_map or {}).get(cid)
+            d = (dates or {}).get(fields.get("accession")) or fee.get("filing_date")
+            if d:
+                fields["filing_date"] = d
             item.update(fields)
         elif item["etf"] and cid in BLANK_REASONS:
             item["reason"] = BLANK_REASONS[cid]
@@ -244,7 +261,7 @@ def _fee_filing(classes, fees_map):
     for c in classes:
         f = (fees_map or {}).get(c.get("class_id")) if "accession" in c else None
         if f and c.get("accession"):
-            seen[c["accession"]] = (f.get("filing_date") or "", c["accession"], c.get("form"),
+            seen[c["accession"]] = (c.get("filing_date") or f.get("filing_date") or "", c["accession"], c.get("form"),
                                     c["filing_url"].split("#", 1)[0])
     if not seen:
         return None, None
@@ -253,7 +270,7 @@ def _fee_filing(classes, fees_map):
     return filing, (MIXED_NOTE if len(seen) > 1 else None)
 
 
-def build(full: list, source_year, hidden=None, primary_docs=None) -> dict:
+def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=None) -> dict:
     hidden = hidden or {}
     primary_docs = primary_docs or {}
     rows = []
@@ -268,7 +285,7 @@ def build(full: list, source_year, hidden=None, primary_docs=None) -> dict:
         last_seen = min(max(c.get("last_year", year) for c in r["classes"] if c["etf"]),
                         max(c.get("last_year", year) for c in r["classes"] if not c["etf"]))
         kept = [c for c in r["classes"] if _keep_class(c, year, active, last_seen)]
-        classes = sorted((_public_class(c, year, r.get("fees") or {}) for c in kept),
+        classes = sorted((_public_class(c, year, r.get("fees") or {}, filing_dates) for c in kept),
                          key=lambda c: (c["etf"], c["name"]))
         filing, note = _fee_filing(classes, r.get("fees") or {})
         link_status = "fee" if filing else "none"
@@ -424,8 +441,9 @@ def main(argv=None) -> int:
     full = json.loads(Path(a.full).read_text())
     hidden = load_hidden_series(a.db)
     primary_docs = load_primary_documents(a.db)
+    filing_dates = load_filing_dates(a.db)
     data = build(full, (full[0].get("source_year") if full else None) or 2026,
-                 hidden=hidden, primary_docs=primary_docs)
+                 hidden=hidden, primary_docs=primary_docs, filing_dates=filing_dates)
     errs = shape_errors(data)
     if errs:
         print("shape gate failed: " + "; ".join(errs[:20]), file=sys.stderr); return 2

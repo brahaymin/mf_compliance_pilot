@@ -234,6 +234,25 @@ async function runTab(tab) {
       linkChecked++;
     });
     if (linkChecked !== 94 || mixedNotes !== 89) errors.push(new Error("etf expected 94 linked cards / 89 mixed notes, got " + linkChecked + "/" + mixedNotes));
+    // Every displayed filing date equals the v1 DB filings.filing_date for the linked accession.
+    const dbDates = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "etf_filing_dates_db.json"), "utf8"));
+    let dateChecked = 0;
+    function accOf(a) { const m = (a.getAttribute("href") || "").match(/\/(\d{18})\//); return m && (m[1].slice(0, 10) + "-" + m[1].slice(10, 12) + "-" + m[1].slice(12)); }
+    window.document.querySelectorAll("#etf .fund-card").forEach(function (card) {
+      const pl = card.querySelector("p.filing a");
+      if (pl) {
+        const m = card.querySelector("p.filing").textContent.match(/filed (\d{4}-\d{2}-\d{2})/);
+        if (!m || m[1] !== dbDates[accOf(pl)]) errors.push(new Error("etf card date != DB date: " + card.querySelector("h2").textContent));
+        dateChecked++;
+      }
+      card.querySelectorAll("td.fee-src").forEach(function (td) {
+        const a = td.querySelector("a.fee-filing"), dEl = td.querySelector(".fee-date");
+        if (!a) return;
+        if (!dEl || dEl.textContent.trim() !== "filed " + dbDates[accOf(a)]) errors.push(new Error("etf fee source date != DB date: " + td.textContent));
+        dateChecked++;
+      });
+    });
+    if (dateChecked !== 94 + 296) errors.push(new Error("etf expected 390 displayed dates checked, got " + dateChecked));
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
     if (fimuRow && fimuRow.querySelector("a.fee-filing")) {
