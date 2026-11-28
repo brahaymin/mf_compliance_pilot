@@ -18,3 +18,5 @@
 .etf-classes .fee-src { font-size: 0.85rem; }
 .etf-classes .fee-source { color: var(--muted, #555); }
 .etf-classes td.blank { font-style: italic; color: var(--muted, #555); }
+
+.filing-stale { color: #8a4b00; font-weight: 600; }
