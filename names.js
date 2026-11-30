@@ -79,9 +79,20 @@
     addMeta("Generated", formatGeneratedAt(meta.generated_at));
     addMeta("Source", SOURCE_LABEL);
     var review = meta.review_score || {};
-    addMeta("Review score", formatScore(review.score_both_correct));
-    if (review.gate_result) addMeta("Gate result", review.gate_result);
-    if (review.known_limitation) addMeta("Known limitation", review.known_limitation);
+    // Do not present score_both_correct (Nov 18 names grade 0.90) or the
+    // Nov 18 gate result as current. Match the accuracy-bar wording.
+    var policy = "";
+    if (typeof review.policy_sentence_score === "number") {
+      var n = review.n != null ? String(review.n) : "20";
+      policy = "Policy sentences were graded " + formatScore(review.policy_sentence_score) +
+        " on a " + n + "-row sample (Nov 18). ";
+    }
+    addMeta(
+      "Accuracy",
+      "Fund names are taken from the linked filing. Where the SEC yearly series list still differs, that list name is noted on the row. Earlier series-list names are shown as “formerly named.” " +
+        policy +
+        "A new 20-row sample of the changed names is being graded and is not yet published as a score."
+    );
   }
 
   function rowMatches(row, query) {
