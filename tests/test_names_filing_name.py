@@ -62,8 +62,11 @@ def test_policy_sentences_and_other_row_fields_unchanged():
         key = (old["accession"], old["series_id"])
         assert key in now
         row = now[key]
-        for field in ("policy_sentence", "filing_date", "form", "sec_filing_url", "other_funds_count", "note"):
+        for field in ("policy_sentence", "filing_date", "form", "other_funds_count", "note"):
             assert row[field] == old[field], field
+        # View links were restaged to the primary document (plus a highlight when unique).
+        assert old["accession"].replace("-", "") in row["sec_filing_url"]
+        assert "-index.htm" not in row["sec_filing_url"].split("#", 1)[0].lower()
 
 
 def test_renames_carry_list_note_and_every_row_has_a_filing_date():
