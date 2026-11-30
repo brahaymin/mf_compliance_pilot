@@ -4,9 +4,9 @@
   "match": "ticker/class/series ID only",
   "counts": {
    "a": 17,
-   "b": 5,
+   "b": 6,
    "c": 0,
-   "unsettled": 15
+   "unsettled": 14
   },
   "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied"
  },
@@ -552,8 +552,10 @@
    "ids_found": [
     "VIOG"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "b",
+   "how": "ID found; no matching column",
+   "label": "Fees confirmed in later filing 497 0000891190-26-000222, filed 2026-06-30",
+   "note": "hand read chunk 4: S&P Small-Cap 600 Growth Index Fund ETF Shares table, Total 0.10% (restated); 0.07% was another fund"
   },
   {
    "ticker": "VTAPX",
