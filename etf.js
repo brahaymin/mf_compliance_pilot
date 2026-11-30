@@ -56,6 +56,9 @@
       } else {
         netKids.push(el("span", { cls: "fee-note", text: "no waiver in filing" }));
       }
+      if (c.fee_pending_note) {
+        netKids.push(el("span", { cls: "fee-pending", text: c.fee_pending_note }));
+      }
       return [
         el("td", { cls: "num" }, totalKids),
         el("td", { cls: "num" }, netKids),
@@ -131,6 +134,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261130-dfa15").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261130-dfa15b").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();

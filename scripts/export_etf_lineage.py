@@ -42,7 +42,7 @@ CLASS_OPTIONAL = {
     "class_id", "expense_total", "expense_net", "waiver_amount",
     "accession", "filing_url", "source", "form", "reason",
     "total_line", "net_line", "filing_date",
-    "fee_basis", "fee_label", "expense_net_cap", "cap_line",
+    "fee_basis", "fee_label", "expense_net_cap", "cap_line", "fee_pending_note",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
 BLANK_REASONS = {
@@ -379,13 +379,12 @@ def _class_errors(i, c) -> list:
                 e.append(f"row {i} empty net_line")
         elif c.get("waiver_amount"):
             e.append(f"row {i} waiver missing net_line")
-        if c.get("fee_basis") == "pro_forma":
-            if (c.get("fee_label") or "").strip() != "pro forma (reorganization)":
-                e.append(f"row {i} pro forma label")
-        elif c.get("fee_basis") and c.get("fee_basis") != "cap":
+        if c.get("fee_basis") and c.get("fee_basis") != "cap":
             e.append(f"row {i} fee_basis")
         if "expense_net_cap" in c:
             e.append(f"row {i} cap on published fee")
+        if "fee_pending_note" in c and not (c.get("fee_pending_note") or "").strip():
+            e.append(f"row {i} empty fee_pending_note")
     has_cap = c.get("fee_basis") == "cap" or "expense_net_cap" in c
     if has_cap:
         if has_fee or has_reason:

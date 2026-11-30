@@ -50,9 +50,10 @@ FEES = (
 )
 
 ETF = (
-    "Accuracy: lineage: unreviewed; fees: 283 of 297 active share classes with Total and Net; "
-    "12 active Dimensional classes with a labeled net cap (not an exact Net); "
-    "3 Dimensional ETF classes with labeled pro forma reorganization figures (included in the 283). "
+    "Accuracy: lineage: unreviewed; fees: 290 of 297 active share classes with Total and Net; "
+    "5 active Dimensional ETF classes with a labeled net cap (not an exact Net); "
+    "10 Dimensional classes keep their February 2026 figures with a fee-update-pending note "
+    "(included in the 290), because a later filing is not yet tied to the share class by ID or ticker. "
     "Two active ETF classes that are not yet effective, and four closed-series older classes, have "
     "no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full "
     "filing; check each item against the linked SEC document."
