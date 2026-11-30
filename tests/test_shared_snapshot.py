@@ -20,6 +20,9 @@ def test_shared_snapshot_date():
     assert priorities["sample_meta"]["sample_entry_count"] == rules["meta"]["sample_entry_count"]
     assert priorities["sample_meta"]["status_counts"]["current"] == rules["meta"]["status_counts"]["current"]
     assert priorities["current_rule_count"] == rules["meta"]["status_counts"]["current"]
+    legacy = _load("sample_rules.json")
+    assert legacy["meta"]["snapshot_date_america_chicago"] == snap
+    assert legacy["meta"]["sample_count"] == 360
 
 
 def test_coverage_js_renders_snapshot_date():
