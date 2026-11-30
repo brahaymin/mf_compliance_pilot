@@ -69,7 +69,16 @@ POLICY_ASSET_RE = re.compile(
     r"(?i)(?:at least|no less than|not less than|minimum of)\s+80\s*%\s+"
     r"of(?:\s+(?:its|the fund['’]?s))?\s+(?:net\s+)?assets"
 )
-TURNOVER_RE = re.compile(r"(?i)portfolio\s+turnover|average value of (?:its|the fund['’]?s) portfolio")
+TURNOVER_RE = re.compile(
+    r"(?i)portfolio\s+turnover|average value of (?:its|the fund['’]?s) portfolio|"
+    r"% of the average value|no portfolio turnover|higher portfolio turnover"
+)
+BOILERPLATE_START_RE = re.compile(
+    r"(?i)ask your salesperson|visit your financial intermediary|"
+    r"objective may be changed without shareholder approval"
+)
+MIN_START_CHARS = 8
+MIN_START_WORDS = 2
 GENERIC_START_RE = re.compile(
     r"(?i)^(the\s+fund['’]?s\s+investment\s+objective|the\s+fund\s+will\s+invest|"
     r"the\s+fund\s+has\s+adopted)\b"
@@ -741,14 +750,14 @@ def pick_section_target(
     in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
     if in_section_stored:
         # Prefer the earliest in-section occurrence (usually the fund summary).
-        return in_section_stored[0], match_count, None
+        return snap_to_policy_sentence(hay, in_section_stored[0]), match_count, None
 
     if bounds:
         discovered = []
         for s, e in bounds:
             discovered.extend(discover_policy_spans(hay, s, e))
         if discovered:
-            return discovered[0], match_count, None
+            return snap_to_policy_sentence(hay, discovered[0]), match_count, None
 
     def _in_sibling_section(span: tuple[int, int]) -> bool:
         if not other_names:
@@ -765,7 +774,7 @@ def pick_section_target(
     # A unique stored policy is safe to use when section bounds were cut short
     # by a false heading, unless it clearly sits in a sibling fund's section.
     if len(stored) == 1 and not _in_sibling_section(stored[0]):
-        return stored[0], match_count, None
+        return snap_to_policy_sentence(hay, stored[0]), match_count, None
 
     if bounds and (other_funds > 0 or other_names) and not stored:
         if not heading_positions(hay, self_names, require_cue=False):
@@ -779,17 +788,17 @@ def pick_section_target(
     # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
     if other_funds <= 0 and not other_names:
         if len(stored) >= 1:
-            return stored[0], match_count, None
+            return snap_to_policy_sentence(hay, stored[0]), match_count, None
         discovered = discover_policy_spans(hay, 0, len(hay))
         if discovered:
-            return discovered[0], match_count, None
+            return snap_to_policy_sentence(hay, discovered[0]), match_count, None
         return None, match_count, "policy sentence not found"
 
     # Multi-fund but no heading for this fund.
     # Keep the old close-name heuristic as a last resort.
     target = pick_occurrence(stored, hay, self_names, other_funds)
     if target:
-        return target, match_count, None
+        return snap_to_policy_sentence(hay, target), match_count, None
     if not heading_positions(hay, self_names, require_cue=False) and not find_spans(hay, (self_names or [""])[0] if self_names else ""):
         return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
     if stored:
@@ -804,6 +813,32 @@ def pick_section_target(
 
 def is_turnover_term(text: str) -> bool:
     return bool(TURNOVER_RE.search(text or ""))
+
+
+def is_weak_start_term(text: str) -> bool:
+    """Reject starts Chrome will not uniquely land: too short, turnover residue, boilerplate."""
+    t = (text or "").strip()
+    if len(t) < MIN_START_CHARS or len(t.split()) < MIN_START_WORDS:
+        return True
+    if is_turnover_term(t) or BOILERPLATE_START_RE.search(t):
+        return True
+    return False
+
+
+def snap_to_policy_sentence(hay: str, span: tuple[int, int]) -> tuple[int, int]:
+    """Move a stored/discovered span so it starts at the 80% policy sentence, not turnover residue."""
+    s, e = span
+    if e <= s:
+        return span
+    m = POLICY_ASSET_RE.search(hay[s:e])
+    if not m:
+        return span
+    ss, se = sentence_at(hay, s + m.start())
+    # If that sentence still opens with turnover residue, start at the 80% match.
+    if is_turnover_term(hay[ss:min(ss + 80, se)]):
+        ss = s + m.start()
+        ss, se = sentence_at(hay, ss)
+    return ss, se
 
 
 def _clip_to_block(hay: str, start: int, end: int, blocks: list[tuple[int, int]] | None) -> str:
@@ -841,19 +876,30 @@ def heading_start_term(
     for name in _clean_names(self_names):
         end = heading_pos + len(name)
         if end <= len(hay) and hay[heading_pos:end].casefold() == name.casefold():
-            if term_in_one_block(blocks, heading_pos, end):
+            if term_in_one_block(blocks, heading_pos, end) and not is_weak_start_term(hay[heading_pos:end]):
                 return hay[heading_pos:end]
     slice_ = hay[heading_pos:min(block_end, heading_pos + MAX_START)]
     if not slice_.strip():
         return None
+    # Drop a trailing exchange listing; en-dashes in "(NYSE Arca, Inc. – FECM)" often miss in Chrome.
+    slice_ = re.sub(
+        r"\s*\((?:NYSE|Nasdaq|Cboe|Arca)[^)]*\)\s*$",
+        "",
+        slice_.strip(),
+        flags=re.I,
+    ) or slice_
     words = slice_.split()
-    # Prefer a short heading (up to 16 words) that stays in this block.
-    for i in range(min(len(words), 16), 0, -1):
+    # Prefer a short heading (up to 16 words) that stays in this block; never a 1-letter start.
+    for i in range(min(len(words), 16), 1, -1):
         cand = " ".join(words[:i])
         clipped = trim_end_to_boundary(hay, heading_pos, cand) or cand
-        if clipped and term_in_one_block(blocks, heading_pos, heading_pos + len(clipped)):
+        if (
+            clipped
+            and not is_weak_start_term(clipped)
+            and term_in_one_block(blocks, heading_pos, heading_pos + len(clipped))
+        ):
             return clipped
-    return _clip_to_block(hay, heading_pos, block_end, blocks) or None
+    return None
 
 
 def policy_end_term(
@@ -906,7 +952,7 @@ def range_from_section_heading(
         return None
     start_term = heading_start_term(hay, heading_pos, self_names, blocks)
     end_term = policy_end_term(hay, ts, te, blocks)
-    if not start_term or not end_term or is_turnover_term(start_term):
+    if not start_term or not end_term or is_weak_start_term(start_term):
         return None
     if not term_in_one_block(blocks, heading_pos, heading_pos + len(start_term)):
         return None
@@ -937,6 +983,61 @@ def range_from_section_heading(
     }
 
 
+
+def range_from_section_lead(
+    hay: str,
+    target: tuple[int, int],
+    self_names: list[str],
+    other_names: list[str],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+) -> dict | None:
+    """Range from a non-turnover sentence in this fund's section to the 80% sentence.
+
+    Unlike unique_start_or_range, this is not capped at MAX_RANGE_WINDOW, so a
+    lead sentence after the heading can still pin a policy that follows a long fee table.
+    """
+    ts, te = target
+    bounds = section_bounds(hay, self_names, other_names)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    heads = (
+        heading_positions(hay, self_names, require_cue=True)
+        or heading_positions(hay, self_names, require_cue=False)
+        or block_heading_positions(hay, self_names, blocks)
+    )
+    before = [h for h in heads if h <= ts]
+    start_at = before[-1] if before else (sec[0] if sec else None)
+    if start_at is None:
+        return None
+    end_term = policy_end_term(hay, ts, te, blocks)
+    if not end_term or is_weak_start_term(end_term):
+        # end may be short; still usable if it is the policy lead-in
+        if not end_term:
+            return None
+    sents = sentence_spans(hay)
+    for s, e, _text in sents:
+        if s < start_at or s >= ts:
+            continue
+        cand = _clip_to_block(hay, s, e, blocks)
+        if not cand or is_weak_start_term(cand):
+            continue
+        if cand.casefold() in (end_term or "").casefold() or (end_term or "").casefold() in cand.casefold():
+            continue
+        hits = fragment_matches(hay, cand, end=end_term, blocks=blocks)
+        if len(hits) == 1 and hits[0][0] >= start_at:
+            return {
+                "anchor_type": "range",
+                "start": cand,
+                "end": end_term,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(cand, end_term),
+                "match_count": match_count,
+                "reason": None,
+            }
+    return None
+
+
 def refine_generic_unique_start(
     hay: str,
     rec: dict,
@@ -954,8 +1055,17 @@ def refine_generic_unique_start(
     if pinned.get("anchor_type") == "context" and (pinned.get("prefix") or pinned.get("suffix")):
         if (pinned.get("start") or "").casefold().startswith(start[:24].casefold()) or pinned.get("start") == start:
             return pinned
-        # If pin_with_context chose a clipped start, still prefer it when unique.
         return pinned
+    # Lengthen a generic unique_start so Chrome does not hit an earlier look-alike.
+    ts, te = target
+    box = block_containing(blocks, ts)
+    limit = min(te, box[1] if box else te)
+    longer = (trim_end_to_boundary(hay, ts, hay[ts:limit]) or hay[ts:limit]).strip()
+    if longer and len(longer) > len(start) and not is_weak_start_term(longer) and unique_in(hay, longer) and term_in_one_block(blocks, ts, ts + len(longer)):
+        rec = dict(rec)
+        rec["start"] = longer
+        rec["anchor"] = build_fragment(longer)
+        return rec
     return rec
 
 
@@ -977,6 +1087,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         start = trim_end_to_boundary(hay, ts, start)
         if (
             start
+            and not is_weak_start_term(start)
             and unique_in(hay, start, folded)
             and at_word_boundary(hay, ts)
             and term_in_one_block(blocks, ts, ts + len(start))
@@ -998,7 +1109,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         end_term = end_term.strip()
         if not start_term or not end_term:
             return None
-        if is_turnover_term(start_term):
+        if is_weak_start_term(start_term):
             return None
         # A range whose end is already inside the start wraps two policy
         # copies (first 80% sentence, then the next) and lands on the wrong fund.
@@ -1057,7 +1168,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         # One sentence, one block. Multi-sentence starts cross cells/divs
         # and Chrome will not match them (e.g. a turnover sentence used as start).
         cand = _clip_to_block(hay, start_s, end_s, blocks)
-        if len(cand) < MIN_START or is_turnover_term(cand):
+        if len(cand) < MIN_START or is_weak_start_term(cand):
             continue
         rec = emit_range(cand, end_token)
         if rec:
@@ -1072,7 +1183,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
                     continue
                 # Keep the candidate inside the previous sentence's block.
                 cand = _clip_to_block(hay, max(prev_s, prev_e - len(cand) - 8), prev_e, blocks) or cand
-                if is_turnover_term(cand):
+                if is_weak_start_term(cand):
                     continue
                 rec = emit_range(cand, end_token)
                 if rec:
@@ -1082,7 +1193,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
     words = before.split()
     for i in range(1, len(words) + 1):
         cand = " ".join(words[-i:])
-        if len(cand) < MIN_START or is_turnover_term(cand):
+        if len(cand) < MIN_START or is_weak_start_term(cand):
             continue
         rec = emit_range(cand, end_token)
         if rec:
@@ -1144,6 +1255,17 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
         start = hay[ts:min(te_clip, ts + max(MIN_START, min(MAX_START, te_clip - ts)))]
     if box and not term_in_one_block(blocks, ts, ts + len(start)):
         start = trim_end_to_boundary(hay, ts, hay[ts:box[1]]) or hay[ts:box[1]]
+    if is_weak_start_term(start):
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "prefix": None,
+            "suffix": None,
+            "anchor": None,
+            "match_count": match_count,
+            "reason": "start term is too short, boilerplate, or turnover residue",
+        }
     start_end = ts + len(start)
     if box:
         before = hay[box[0]:ts].split() if ts > box[0] else []
@@ -1331,6 +1453,11 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     )
     if headed:
         return headed
+    lead = range_from_section_lead(
+        hay, target, self_names, other_names, match_count, doc.blocks
+    )
+    if lead:
+        return lead
     if rec["anchor_type"] != "labeled":
         return rec
     return pin_with_context(hay, target, match_count, blocks=doc.blocks)

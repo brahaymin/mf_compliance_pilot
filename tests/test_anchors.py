@@ -316,3 +316,39 @@ def test_generic_unique_start_gets_in_block_suffix(tmp_path):
     if rec["anchor_type"] == "context":
         assert rec.get("prefix") or rec.get("suffix")
 
+
+DIRTY_POLICY_DOC = (
+    "<html><body>"
+    "<h1>NexPoint Credit Catalyst Fund</h1>"
+    "<p>During the most recent fiscal year, the Fund’s portfolio turnover rate was 377% of the average value of its portfolio. "
+    "11 Principal Investment Strategies The Fund seeks to achieve its investment objective by investing, "
+    "under normal circumstances, at least 80% of its net assets in credit instruments.</p>"
+    "</body></html>"
+)
+DIRTY_STORED = (
+    "% of the average value of its portfolio. 11 Principal Investment Strategies The Fund seeks to achieve "
+    "its investment objective by investing,"
+)
+
+
+def test_snap_dirty_stored_policy_skips_turnover_residue(tmp_path):
+    cache, _ = _doc(tmp_path, DIRTY_POLICY_DOC)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000020", "Names",
+        "S000093541", "names_policy",
+        {"policy_sentence": DIRTY_STORED, "fund_name": "NexPoint Credit Catalyst Fund", "other_funds_count": 0},
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["anchor"]
+    start = (rec.get("start") or "")
+    assert "% of the average value" not in start.lower()
+    assert "turnover" not in start.lower()
+
+
+def test_range_rejects_one_letter_and_salesperson_starts():
+    assert anchors.is_weak_start_term("T")
+    assert anchors.is_weak_start_term("% of the average value of")
+    assert anchors.is_weak_start_term("Ask your salesperson or visit your financial intermediary’s website for more information.")
+    assert not anchors.is_weak_start_term("Beta Bond Fund")
+    assert not anchors.is_weak_start_term("Under normal circumstances, the Fund will invest at least 80%")
+

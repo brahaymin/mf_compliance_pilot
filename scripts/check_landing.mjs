@@ -56,10 +56,10 @@ async function measure(url, fragment, start) {
     const want = norm(needle);
     let targetY = null;
     let targetH = null;
+    const candidates = [];
     if (want && document.body) {
       const sel = "td,th,p,div,li,h1,h2,h3,h4,h5,h6,section,article,blockquote,dt,dd,caption";
       const nodes = document.body.querySelectorAll(sel);
-      let bestLen = Infinity;
       for (const el of nodes) {
         const t = norm(el.innerText || "");
         if (!t.includes(want)) continue;
@@ -72,19 +72,31 @@ async function measure(url, fragment, start) {
         }
         if (childHas) continue;
         const r = el.getBoundingClientRect();
-        const y = r.top + scrollY;
-        const len = t.length;
-        if (len < bestLen) {
-          bestLen = len;
-          targetY = Math.round(y);
-          targetH = Math.round(r.height);
-        }
+        candidates.push({
+          y: Math.round(r.top + scrollY),
+          h: Math.round(r.height),
+          len: t.length,
+        });
       }
     }
-    const inView =
-      targetY != null &&
-      targetY < scrollY + innerHeight &&
-      targetY + (targetH || 0) > scrollY - 4;
+    const inViewOf = (c) =>
+      c.y < scrollY + innerHeight && c.y + (c.h || 0) > scrollY - 4;
+    // Prefer a start-term leaf actually in the viewport after #:~:text= scroll.
+    // The shortest leaf anywhere on the page is often a later running header.
+    let chosen = null;
+    const visible = candidates.filter(inViewOf);
+    if (visible.length) {
+      visible.sort((a, b) => Math.abs(a.y - scrollY) - Math.abs(b.y - scrollY));
+      chosen = visible[0];
+    } else if (candidates.length) {
+      candidates.sort((a, b) => a.len - b.len);
+      chosen = candidates[0];
+    }
+    if (chosen) {
+      targetY = chosen.y;
+      targetH = chosen.h;
+    }
+    const inView = chosen ? inViewOf(chosen) : false;
     const landed = Boolean(inView && (scrollY > 8 || (targetY != null && targetY < innerHeight)));
     return { scrollY, innerHeight, scrollHeight, targetY, targetH, inView, highlights, landed };
   }, start || "");
