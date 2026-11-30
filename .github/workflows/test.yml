@@ -23,6 +23,8 @@ jobs:
         run: python scripts/refresh_pilot_data.py --skip-db --skip-contacts
       - name: Refresh left no changes
         run: git diff --exit-code
+      - name: Names generator-output allow-list
+        run: python scripts/check_generator_output.py names_policy80.json
 
   source-gate:
     runs-on: ubuntu-latest
