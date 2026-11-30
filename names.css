@@ -73,3 +73,12 @@
   font-size: 0.82rem;
 }
 .names-table .fund-note { font-style: italic; opacity: 0.85; }
+
+.names-table .fund-name-note,
+.names-table .fund-formerly {
+  margin-top: 0.25rem;
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.9;
+}
+.names-table .fund-formerly { display: block; }
