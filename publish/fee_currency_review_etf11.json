@@ -4,11 +4,18 @@
   "match": "ticker/class/series ID only",
   "counts": {
    "a": 18,
-   "b": 13,
-   "c": 2,
-   "unsettled": 4
+   "b": 14,
+   "c": 3,
+   "unsettled": 2
   },
-  "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied"
+  "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied",
+  "open_items": [
+   {
+    "lane": "Names",
+    "accession": "0001999371-26-007526",
+    "note": "Filing titles the fund 'Thornburg Focus Growth Fund'; our data says 'Thornburg Core Growth Fund' (THCGX, TCGCX, THIGX, THCRX, TCGRX, THGRX). No change made."
+   }
+  ]
  },
  "rows": [
   {
@@ -127,8 +134,12 @@
    "ids_found": [
     "FREI"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "c",
+   "how": "ID found; no matching column",
+   "new_total": 0.76,
+   "new_net": 0.57,
+   "label": "Updated from later filing 497K 0000754510-26-000241, filed 2026-09-28",
+   "note": "final chunk: Fidelity Real Estate Income Fund ETF Class own table: total 0.76%, waiver 0.19%, net 0.57%; shown total 0.59% (net unchanged)"
   },
   {
    "ticker": "FSTB",
@@ -144,8 +155,10 @@
    "ids_found": [
     "FSTB"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "b",
+   "how": "ID found; no matching column",
+   "label": "Fees confirmed in later filing 497K 0000035315-26-000786, filed 2026-10-29",
+   "note": "final chunk: Fidelity Short-Term Bond Fund ETF Class table 0.21% total / 0.20% net = shown"
   },
   {
    "ticker": "FGIAX",
@@ -537,7 +550,8 @@
     "VMGAX"
    ],
    "result": "unsettled",
-   "how": "ID found; no matching column"
+   "how": "ID found; no matching column",
+   "note": "final chunk: fund name in our data (Mega Cap 300 Growth Index Fund) not in doc; doc uses another Mega Cap title - open"
   },
   {
    "ticker": "MGK",
@@ -554,7 +568,8 @@
     "MGK"
    ],
    "result": "unsettled",
-   "how": "ID found; no matching column"
+   "how": "ID found; no matching column",
+   "note": "final chunk: fund name in our data (Mega Cap 300 Growth Index Fund) not in doc; doc uses another Mega Cap title - open"
   },
   {
    "ticker": "VIOG",
