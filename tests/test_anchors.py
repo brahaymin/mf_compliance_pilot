@@ -195,3 +195,114 @@ def test_visible_text_inline_tags_do_not_add_spaces():
     assert anchors.visible_text("0.09<span>%</span>") == "0.09%"
     assert anchors.visible_text("foo</p><p>bar") == "foo bar"
     assert anchors.visible_text("Fee Waiver and Reimbursement<br>(2)") == "Fee Waiver and Reimbursement (2)"
+
+
+def _terms(loc):
+    return [t for t in (loc.get("start"), loc.get("end"), loc.get("prefix"), loc.get("suffix")) if t]
+
+
+def test_parse_text_fragment_alias_matches_parse_fragment():
+    frag = "#:~:text=Shares%20purchased%20in%20an%20Edward%20Jones"
+    assert anchors.parse_text_fragment(frag)["start"] == anchors.parse_fragment(frag)["start"]
+    assert anchors.parse_text_fragment("") == {"start": "", "end": None, "prefix": None, "suffix": None}
+
+
+def test_pick_safe_term_drops_ascii_hyphen_from_real_failing_rows():
+    # Real headless-Chrome failures from 0001193125-26-331721: terms containing
+    # ASCII hyphen-minus (fee-based, 529-A, Front-end) did not land. Hyphen-free
+    # slices of the same blocks do.
+    hay = (
+        "Sales Charge Waivers: Shares purchased in an Edward Jones fee-based program. "
+        "Purchases of Class 529-A shares through a rollover from either another education "
+        "savings plan or a security used for qualified distributions. "
+        "Front-end sales charge* waivers on Class A shares available at Janney"
+    )
+    ej = anchors.pick_safe_term(hay, "Shares purchased in an Edward Jones fee-based program.")
+    assert ej and "-" not in ej
+    assert "Edward Jones" in ej
+    roll = anchors.pick_safe_term(
+        hay,
+        "Purchases of Class 529-A shares through a rollover from either another education "
+        "savings plan or a security used for qualified distributions.",
+    )
+    assert roll and "-" not in roll
+    assert "rollover" in roll
+    janney = anchors.pick_safe_term(
+        hay, "Front-end sales charge* waivers on Class A shares available at Janney"
+    )
+    assert janney and "-" not in janney
+    assert "Janney" in janney
+    assert anchors.unique_in(hay, ej)
+    assert anchors.unique_in(hay, roll)
+    assert anchors.unique_in(hay, janney)
+
+
+def test_rule_row_avoids_ascii_hyphen_on_real_chrome_failures(tmp_path):
+    # HTML shape copied from the Guggenheim 497 that failed the first landing run:
+    # floated bullet lines, a Class 529-A sentence split across font tags, and a
+    # Front-end heading that includes an ASCII hyphen and a literal asterisk.
+    html = """
+    <div>
+      <div style="float:left;width:3.51pt;"><font>&#8226;</font></div>
+      <div style="float:left;width:504.00pt;"><font>Shares purchased in an Edward Jones fee-based program.</font></div>
+    </div>
+    <div>
+      <div style="float:left;width:3.51pt;"><font>&#8226;</font></div>
+      <div style="float:left;width:504.00pt;"><font>Purchases of Class 529-A shares through a rollover from either another education
+      savings plan or a security used </font><font>for qualified distributions.</font></div>
+    </div>
+    <div style="margin-top:12pt;"><font style="font-weight:bold;">Front-end sales charge* waivers on Class A shares available at Janney</font></div>
+    <div>
+      <div style="float:left;width:3.51pt;"><font>&#8226;</font></div>
+      <div style="float:left;width:504.00pt;"><font>Shares exchanged into the same share class of a different Fund.</font></div>
+    </div>
+    """
+    _cache, doc = _doc(tmp_path, html)
+    cases = [
+        "Shares purchased in an Edward Jones fee-based program.",
+        "Purchases of Class 529-A shares through a rollover from either another education savings plan or a security used for qualified distributions.",
+        "Front-end sales charge* waivers on Class A shares available at Janney",
+    ]
+    for snippet in cases:
+        loc = anchors.locate_rule_row(doc, {"source_snippet": snippet})
+        assert loc.get("anchor", "").startswith("#:~:text="), loc
+        assert loc["anchor_type"] in {"unique_start", "range", "affix"}
+        assert loc.get("match_count") == 1
+        for term in _terms(loc):
+            assert "-" not in term, term
+            assert any(
+                anchors.typography_fold(term).casefold() in anchors.typography_fold(b).casefold()
+                for b in doc.blocks
+            )
+
+
+def test_rule_row_scopes_repeated_wording_to_fund_heading(tmp_path):
+    html = (
+        "<h1>Alpha Bond Fund</h1>"
+        "<p>The Advisor has contractually agreed to waive fees through August 2027.</p>"
+        "<h1>Beta Bond Fund</h1>"
+        "<p>The Advisor has contractually agreed to waive fees through August 2027.</p>"
+    )
+    _cache, doc = _doc(tmp_path, html)
+    snippet = "The Advisor has contractually agreed to waive fees through August 2027."
+    loc_a = anchors.locate_rule_row(doc, {
+        "source_snippet": snippet,
+        "fund_names": ["Alpha Bond Fund"],
+        "other_fund_names": ["Beta Bond Fund"],
+        "tickers": ["ALFAX"],
+    })
+    loc_b = anchors.locate_rule_row(doc, {
+        "source_snippet": snippet,
+        "fund_names": ["Beta Bond Fund"],
+        "other_fund_names": ["Alpha Bond Fund"],
+        "tickers": ["BETAX"],
+    })
+    assert loc_a.get("anchor", "").startswith("#:~:text=")
+    assert loc_b.get("anchor", "").startswith("#:~:text=")
+    assert loc_a["anchor"] != loc_b["anchor"]
+    joined_a = " ".join(_terms(loc_a))
+    joined_b = " ".join(_terms(loc_b))
+    assert "Alpha" in joined_a
+    assert "Beta" in joined_b
+    assert loc_a.get("match_count") == 1
+    assert loc_b.get("match_count") == 1

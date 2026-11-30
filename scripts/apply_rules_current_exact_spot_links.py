@@ -32,6 +32,20 @@ def open_db(path: Path = DB_DEFAULT):
     return con
 
 
+def fund_names_map(con, series_ids: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    ids = sorted({s for s in series_ids if s})
+    for i in range(0, len(ids), 400):
+        part = ids[i:i + 400]
+        q = "SELECT series_id, fund_name FROM funds WHERE series_id IN ({})".format(
+            ",".join("?" * len(part))
+        )
+        for sid, name in con.execute(q, part):
+            if sid and name:
+                out[sid] = name
+    return out
+
+
 def filings_map(con, accs: list[str]) -> dict:
     out = {}
     accs = sorted(set(accs))
@@ -72,6 +86,8 @@ def apply() -> dict:
     con = open_db()
     try:
         fmap = filings_map(con, accs)
+        series_ids = [s for r in current for s in (r.get("series_ids") or [])]
+        name_map = fund_names_map(con, series_ids)
     finally:
         con.close()
 
@@ -102,8 +118,20 @@ def apply() -> dict:
                 }, None, r["edgar_url"]))
             continue
         doc = cache.get(path)
+        acc_names = []
+        seen_names = set()
         for r in rows:
-            loc = anchors.locate_rule_row(doc, r)
+            for s in (r.get("series_ids") or []):
+                n = name_map.get(s)
+                if n and n not in seen_names:
+                    seen_names.add(n)
+                    acc_names.append(n)
+        for r in rows:
+            item = dict(r)
+            self_names = [name_map[s] for s in (r.get("series_ids") or []) if s in name_map]
+            item["fund_names"] = self_names
+            item["other_fund_names"] = [n for n in acc_names if n not in self_names]
+            loc = anchors.locate_rule_row(doc, item)
             r.pop("link_note", None)
             if loc.get("anchor") and loc.get("anchor_type") != "labeled":
                 frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]

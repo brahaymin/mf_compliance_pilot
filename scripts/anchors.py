@@ -225,6 +225,11 @@ def parse_fragment(frag: str) -> dict | None:
     return {"start": start, "end": end, "prefix": prefix, "suffix": suffix}
 
 
+def parse_text_fragment(fragment: str) -> dict:
+    """Alias used by check_landing.py; always returns a token dict."""
+    return parse_fragment(fragment) or {"start": "", "end": None, "prefix": None, "suffix": None}
+
+
 def loose_pattern(text: str) -> re.Pattern | None:
     """Case-insensitive pattern that allows flexible spaces, including before %."""
     text = norm_space(text)
@@ -994,6 +999,204 @@ def _block_span(index, start: int, end: int) -> tuple[int, int, int, int] | None
     return first[0], first[1], last[0], last[1] + 1
 
 
+# Chrome's text-fragment matcher does not land on a term that contains
+# ASCII hyphen-minus (U+002D). Em/en dashes are fine. Keep every emitted
+# start/end/prefix/suffix hyphen-free and unique in the visible text.
+ASCII_HYPHEN = "-"
+MIN_SAFE_TERM = 16
+_HEADING_HINT_RE = re.compile(
+    r"(?i)\b(?:waivers?|discounts?|available at|sales charge|letters? of intent|"
+    r"rights of accumulation|breakpoints?|investment objective|prospectus)\b"
+)
+
+
+def has_ascii_hyphen(text: str) -> bool:
+    return ASCII_HYPHEN in (text or "")
+
+
+def hyphen_free_spans(text: str) -> list[str]:
+    """Maximal word-spans of text that contain no ASCII hyphen-minus."""
+    words = norm_space(text).split()
+    spans: list[str] = []
+    cur: list[str] = []
+    for w in words:
+        if ASCII_HYPHEN in w:
+            if cur:
+                spans.append(" ".join(cur))
+                cur = []
+        else:
+            cur.append(w)
+    if cur:
+        spans.append(" ".join(cur))
+    return spans
+
+
+def is_weak_start_term(text: str) -> bool:
+    t = norm_space(text)
+    words = t.split()
+    # Allow short but distinctive three-word headings such as "Alpha Bond Fund".
+    if len(t) < 12:
+        return True
+    if len(words) < 3 and len(t) < MIN_START:
+        return True
+    return False
+
+
+def pick_safe_term(hay: str, text: str, min_len: int = MIN_START,
+                   require_unique: bool = True, allow_short: bool = False) -> str | None:
+    """Hyphen-free, word-bounded term taken from text.
+
+    unique_start terms must be unique by themselves. Range/affix terms only
+    have to appear in the text; the combination is checked by fragment_matches.
+    """
+    text = norm_space(text)
+    if not text:
+        return None
+    folded = typography_fold(hay).casefold()
+    floor = 3 if allow_short else 12
+
+    def ok(cand: str) -> bool:
+        cand = norm_space(cand)
+        if not cand or has_ascii_hyphen(cand):
+            return False
+        if len(cand) < floor:
+            return False
+        if not allow_short and is_weak_start_term(cand):
+            return False
+        needle = typography_fold(cand).casefold()
+        if folded.find(needle) < 0:
+            return False
+        if require_unique and not unique_in(hay, cand, folded):
+            return False
+        return True
+
+    def from_span(span: str) -> str | None:
+        clipped = _clip_term(span)
+        if ok(clipped):
+            return clipped
+        words = norm_space(span).split()
+        # Prefer longer windows; try from both the start and other offsets
+        # so a generic prefix ("Purchases of Class") is not the only attempt.
+        for length in range(len(words), 2, -1):
+            for i in range(0, len(words) - length + 1):
+                cand = _clip_term(" ".join(words[i:i + length]))
+                if len(cand) < min_len and length < len(words):
+                    continue
+                if ok(cand):
+                    return cand
+        return None
+
+    if not has_ascii_hyphen(text):
+        return from_span(text)
+    for span in sorted(hyphen_free_spans(text), key=len, reverse=True):
+        got = from_span(span)
+        if got:
+            return got
+    return None
+
+
+def _identity_needles(item: dict) -> list[str]:
+    raw: list[str] = []
+    for key in ("fund_names", "fund_name", "sec_list_name"):
+        val = item.get(key)
+        if isinstance(val, list):
+            raw.extend(str(v) for v in val if v)
+        elif val:
+            raw.append(str(val))
+    for t in item.get("tickers") or []:
+        if t:
+            raw.append(str(t))
+    for sid in item.get("series_ids") or []:
+        if sid:
+            raw.append(str(sid))
+    for cid in item.get("class_ids") or []:
+        if cid:
+            raw.append(str(cid))
+    out: list[str] = []
+    seen: set[str] = set()
+    for n in raw:
+        folded = typography_fold(norm_space(n)).casefold()
+        if len(folded) < 5 or folded in seen:
+            continue
+        seen.add(folded)
+        out.append(folded)
+    out.sort(key=len, reverse=True)
+    return out
+
+
+def _other_needles(item: dict) -> list[str]:
+    raw: list[str] = []
+    val = item.get("other_fund_names")
+    if isinstance(val, list):
+        raw.extend(str(v) for v in val if v)
+    elif val:
+        raw.append(str(val))
+    out: list[str] = []
+    seen: set[str] = set()
+    for n in raw:
+        folded = typography_fold(norm_space(n)).casefold()
+        if len(folded) < 5 or folded in seen:
+            continue
+        seen.add(folded)
+        out.append(folded)
+    return out
+
+
+def _section_slice(blocks: list[str], item: dict) -> tuple[int, int] | None:
+    """Block range [start, end) for this fund's section, if a heading is found."""
+    needles = _identity_needles(item)
+    if not needles or not blocks:
+        return None
+    others = _other_needles(item)
+    hits: list[int] = []
+    other_hits: list[int] = []
+    folded_blocks = [typography_fold(b).casefold() for b in blocks]
+    for i, fb in enumerate(folded_blocks):
+        if any(n in fb for n in needles):
+            if len(blocks[i]) <= 320 or any(n == fb or fb.startswith(n) for n in needles):
+                hits.append(i)
+        elif others and any(n in fb for n in others) and len(blocks[i]) <= 320:
+            other_hits.append(i)
+    if not hits:
+        return None
+    start = hits[0]
+    end = len(blocks)
+    for j in other_hits:
+        if j > start:
+            end = j
+            break
+    if end == len(blocks):
+        self_set = set(needles)
+        for j in range(start + 1, len(blocks)):
+            if j in hits:
+                continue
+            b = blocks[j]
+            fb = folded_blocks[j]
+            if any(n in fb for n in self_set):
+                continue
+            title_like = len(b) <= 80 and not b.endswith((".", ";", ":"))
+            if title_like or (len(b) <= 200 and _HEADING_HINT_RE.search(b)):
+                end = j
+                break
+    return start, end
+
+
+def _heading_index(blocks: list[str], bi: int, fund_needles: list[str] | None = None) -> int | None:
+    lo = max(0, bi - 50)
+    best = None
+    for j in range(bi, lo - 1, -1):
+        b = blocks[j]
+        if not b or len(b) > 240:
+            continue
+        fb = typography_fold(b).casefold()
+        if fund_needles and any(n in fb for n in fund_needles):
+            return j
+        if _HEADING_HINT_RE.search(b) or (len(b) <= 90 and not b.endswith((".", ";", ":"))):
+            if best is None:
+                best = j
+    return best
+
+
 def _clip_term(text: str, max_len: int = 180) -> str:
     text = norm_space(text)
     if len(text) <= max_len:
@@ -1008,8 +1211,22 @@ def _clip_term(text: str, max_len: int = 180) -> str:
     return " ".join(out) if out else text[:max_len]
 
 
+def _terms_are_safe(start: str, end: str | None = None,
+                    prefix: str | None = None, suffix: str | None = None) -> bool:
+    for term in (start, end, prefix, suffix):
+        if term and has_ascii_hyphen(term):
+            return False
+    return bool(start)
+
+
 def _finalize_terms(hay: str, start: str, end: str | None = None,
                     prefix: str | None = None, suffix: str | None = None) -> dict:
+    if not _terms_are_safe(start, end, prefix, suffix):
+        return {
+            "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
+            "prefix": None, "suffix": None, "match_count": 0,
+            "reason": "start term would contain an ASCII hyphen", "unique": False,
+        }
     n = fragment_matches(hay, start, end, prefix, suffix)
     if end or prefix or suffix:
         atype = "affix" if (prefix or suffix) else "range"
@@ -1037,82 +1254,143 @@ def _finalize_terms(hay: str, start: str, end: str | None = None,
     }
 
 
-def _fragment_in_blocks(hay: str, blocks: list[str], span: tuple[int, int, int, int]) -> dict:
+def _try_heading_range(hay: str, blocks: list[str], bi: int, snippet_block: str,
+                       fund_needles: list[str] | None = None) -> dict | None:
+    """Range from a heading-scoped, hyphen-free start to the snippet end."""
+    hj = _heading_index(blocks, bi, fund_needles)
+    if hj is None or hj == bi:
+        return None
+    start = pick_safe_term(hay, blocks[hj], require_unique=False)
+    end = pick_safe_term(hay, snippet_block, require_unique=False, allow_short=True)
+    if not start or not end:
+        return None
+    if typography_fold(start).casefold() == typography_fold(end).casefold():
+        return None
+    loc = _finalize_terms(hay, start, end)
+    if loc.get("match_count", 0) == 1 and loc.get("anchor"):
+        return loc
+    return None
+
+
+def _fragment_in_blocks(hay: str, blocks: list[str], span: tuple[int, int, int, int],
+                        fund_needles: list[str] | None = None) -> dict:
     """Build a fragment whose every term sits inside one block.
 
     A row or multi-cell passage is a range from the label cell to the value cell.
     Prefix and suffix, when used, also come from a single neighboring block.
+    Terms never include ASCII hyphen-minus, which Chrome will not land on.
     """
     bi, b_off, bj, e_off = span
     first = blocks[bi]
     last = blocks[bj]
+    labeled = {
+        "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
+        "match_count": 0, "reason": "no unique single-block start for this rule row",
+    }
+
+    def accept(loc: dict | None) -> dict | None:
+        if not loc or not loc.get("anchor"):
+            return None
+        if loc.get("match_count", 0) < 1:
+            return None
+        if loc.get("anchor_type") == "unique_start" and loc.get("match_count") != 1:
+            return None
+        if loc.get("anchor_type") in {"range", "affix"} and loc.get("match_count") != 1:
+            # Prefer a uniquely landing range; allow >=1 only as last resort below.
+            return loc if loc.get("match_count") >= 1 else None
+        return loc
+
     if bi == bj:
         raw = first[b_off:e_off] or first
-        start = _clip_term(raw)
-        loc = _finalize_terms(hay, start)
-        if loc["anchor_type"] == "unique_start" and loc["match_count"] == 1:
-            return loc
-        words = norm_space(raw).split()
-        if len(words) >= 6:
-            mid = max(2, len(words) // 2)
-            s = _clip_term(" ".join(words[:mid]))
-            e = _clip_term(" ".join(words[mid:]))
+        # Prefer a hyphen-free unique start from the whole block (not a mid-sentence clip).
+        for source in (first, raw):
+            start = pick_safe_term(hay, source)
+            if start:
+                loc = accept(_finalize_terms(hay, start))
+                if loc and loc["anchor_type"] == "unique_start":
+                    return loc
+        # Two hyphen-free spans in the same block can form a range.
+        spans = hyphen_free_spans(raw if raw else first)
+        if len(spans) >= 2:
+            s = pick_safe_term(hay, spans[0], min_len=MIN_SAFE_TERM, require_unique=False)
+            e = pick_safe_term(hay, spans[-1], min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True)
             if s and e and typography_fold(s).casefold() != typography_fold(e).casefold():
-                loc2 = _finalize_terms(hay, s, e)
-                if loc2["match_count"] >= 1:
-                    return loc2
-        if bi > 0:
-            prefix = _clip_term(blocks[bi - 1], 80)
+                loc = accept(_finalize_terms(hay, s, e))
+                if loc and loc.get("match_count") == 1:
+                    return loc
+        headed = _try_heading_range(hay, blocks, bi, first, fund_needles)
+        if headed:
+            return headed
+        start = pick_safe_term(hay, first) or pick_safe_term(hay, raw, min_len=MIN_SAFE_TERM)
+        if start and bi > 0:
+            prefix = pick_safe_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False)
             if prefix:
-                loc2 = _finalize_terms(hay, start, prefix=prefix)
-                if loc2["match_count"] >= 1:
-                    return loc2
-        if bj + 1 < len(blocks):
-            suffix = _clip_term(blocks[bj + 1], 80)
+                loc = accept(_finalize_terms(hay, start, prefix=prefix))
+                if loc and loc.get("match_count") == 1:
+                    return loc
+        if start and bj + 1 < len(blocks):
+            suffix = pick_safe_term(hay, blocks[bj + 1], min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True)
             if suffix:
-                loc2 = _finalize_terms(hay, start, suffix=suffix)
-                if loc2["match_count"] >= 1:
-                    return loc2
-        if loc.get("anchor") and loc["anchor_type"] == "unique_start" and loc["match_count"] == 1:
-            return loc
-        return {
-            "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
-            "match_count": 0, "reason": "no unique single-block start for this rule row",
-        }
+                loc = accept(_finalize_terms(hay, start, suffix=suffix))
+                if loc and loc.get("match_count") == 1:
+                    return loc
+        labeled["reason"] = "no unique hyphen-free single-block start for this rule row"
+        return labeled
 
-    start = _clip_term(first[b_off:] or first)
-    end = _clip_term(last[:e_off] or last)
-    if not start or not end or typography_fold(start).casefold() == typography_fold(end).casefold():
-        start = _clip_term(first)
-        end = _clip_term(last)
-    loc = _finalize_terms(hay, start, end)
-    if loc["match_count"] >= 1:
-        return loc
-    if bi > 0:
-        prefix = _clip_term(blocks[bi - 1], 80)
+    start = (
+        pick_safe_term(hay, first[b_off:] or first, require_unique=False)
+        or pick_safe_term(hay, first, require_unique=False)
+    )
+    end = (
+        pick_safe_term(hay, last[:e_off] or last, require_unique=False, allow_short=True)
+        or pick_safe_term(hay, last, require_unique=False, allow_short=True)
+    )
+    if start and end and typography_fold(start).casefold() != typography_fold(end).casefold():
+        loc = accept(_finalize_terms(hay, start, end))
+        if loc and loc.get("match_count") == 1:
+            return loc
+    headed = _try_heading_range(hay, blocks, bi, last, fund_needles)
+    if headed:
+        return headed
+    if start and end and bi > 0:
+        prefix = pick_safe_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False)
         if prefix:
-            loc = _finalize_terms(hay, start, end, prefix=prefix)
-            if loc["match_count"] >= 1:
+            loc = accept(_finalize_terms(hay, start, end, prefix=prefix))
+            if loc and loc.get("match_count") == 1:
                 return loc
-    return {
-        "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
-        "match_count": 0, "reason": "no unique single-block range for this rule row",
-    }
+    labeled["reason"] = "no unique hyphen-free single-block range for this rule row"
+    return labeled
 
 
 def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
-    """Pin a current Rules row to its source passage, with each term in one block."""
+    """Pin a current Rules row to its source passage, with each term in one block.
+
+    Scope the search to the fund's own section when the fund name, ticker, or
+    series/class ID can be matched to a heading, then prefer a heading-scoped
+    range. Every term is hyphen-free so headless Chrome can land on it.
+    """
     hay = doc.text
     blocks = doc.blocks or ([hay] if hay else [])
+    fund_needles = _identity_needles(item)
     used_span = None
+    section = _section_slice(blocks, item)
+    search_plan: list[tuple[int, list[str]]] = []
+    if section:
+        s0, s1 = section
+        search_plan.append((s0, blocks[s0:s1]))
+    search_plan.append((0, blocks))
     for cand in _snippet_candidates(item):
-        run = _longest_run_in_blocks(blocks, cand)
-        if not run:
-            continue
-        _joined, index = _join_blocks(blocks)
-        span = _block_span(index, run[0], run[1])
-        if span:
-            used_span = span
+        for offset, subset in search_plan:
+            run = _longest_run_in_blocks(subset, cand)
+            if not run:
+                continue
+            _joined, index = _join_blocks(subset)
+            span = _block_span(index, run[0], run[1])
+            if not span:
+                continue
+            used_span = (span[0] + offset, span[1], span[2] + offset, span[3])
+            break
+        if used_span:
             break
     if used_span is None:
         return {
@@ -1123,7 +1401,7 @@ def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
             "match_count": 0,
             "reason": "source snippet not found in the cached filing text",
         }
-    loc = _fragment_in_blocks(hay, blocks, used_span)
+    loc = _fragment_in_blocks(hay, blocks, used_span, fund_needles=fund_needles)
     if not loc.get("anchor") or loc.get("match_count", 0) == 0:
         return {
             "anchor_type": "labeled",
@@ -1134,6 +1412,15 @@ def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
             "reason": loc.get("reason") or "no unique start, range, or affix for this rule row",
         }
     terms = [loc.get("start"), loc.get("end"), loc.get("prefix"), loc.get("suffix")]
+    if any(has_ascii_hyphen(term) for term in terms if term):
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "a fragment term would contain an ASCII hyphen",
+        }
     folded_blocks = [typography_fold(b).casefold() for b in blocks]
     for term in terms:
         if not term:
