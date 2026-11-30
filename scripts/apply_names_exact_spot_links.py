@@ -57,10 +57,17 @@ def primary_url(filing: dict | None) -> str | None:
 def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
     data = json.loads(names_path.read_text(encoding="utf-8"))
     rows = data["rows"]
+    siblings = {}
+    for r in rows:
+        acc = r["accession"]
+        siblings.setdefault(acc, [])
+        for name in (r.get("fund_name"), r.get("sec_list_name")):
+            if name and name not in siblings[acc]:
+                siblings[acc].append(name)
     filings = load_filings(db_path, [r["accession"] for r in rows])
     cache = anchors.DocumentCache()
     results = []
-    counts = {"unique_start": 0, "range": 0, "labeled": 0}
+    counts = {"unique_start": 0, "range": 0, "context": 0, "labeled": 0}
 
     for i, row in enumerate(rows):
         acc = row["accession"]
@@ -82,6 +89,14 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
                 },
             )
         else:
+            item = dict(row)
+            item["sibling_fund_names"] = [
+                n for n in siblings.get(acc, [])
+                if (n or "").casefold() not in {
+                    (row.get("fund_name") or "").casefold(),
+                    (row.get("sec_list_name") or "").casefold(),
+                }
+            ]
             rec = anchors.anchor_for(
                 cache,
                 path,
@@ -89,7 +104,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
                 "Names",
                 row.get("series_id") or "",
                 "names_policy",
-                row,
+                item,
             )
             rec["primary_url"] = url
         results.append(rec)
@@ -99,13 +114,16 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
             row["sec_filing_url"] = dest + rec["anchor"]
             if row.get("link_note") == anchors.LABEL:
                 del row["link_note"]
+            if "link_reason" in row:
+                del row["link_reason"]
         else:
             row["sec_filing_url"] = dest
             row["link_note"] = anchors.LABEL
+            row["link_reason"] = rec.get("reason") or "no exact-spot anchor"
         if (i + 1) % 100 == 0:
             print(
                 f"... {i+1}/{len(rows)} unique={counts['unique_start']} "
-                f"range={counts['range']} labeled={counts['labeled']}",
+                f"range={counts['range']} context={counts.get('context', 0)} labeled={counts['labeled']}",
                 flush=True,
             )
 
@@ -116,6 +134,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
         "rows": len(rows),
         "unique_start": counts["unique_start"],
         "range": counts["range"],
+        "context": counts.get("context", 0),
         "labeled": counts["labeled"],
         "parse_seconds_median": timing["parse_seconds_median"],
         "parse_seconds_max": timing["parse_seconds_max"],
@@ -128,7 +147,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
         "generated_at": meta["link_fix_generated_at"],
         "source": meta["link_fix_counts"]["source"],
         "timing": timing,
-        "counts": {"rows": len(rows), **{k: counts[k] for k in ("unique_start", "range", "labeled")}},
+        "counts": {"rows": len(rows), **{k: counts.get(k, 0) for k in ("unique_start", "range", "context", "labeled")}},
         "rows": [
             {
                 "key": r["key"],

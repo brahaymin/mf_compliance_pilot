@@ -104,3 +104,133 @@ def test_document_cache_parses_once_and_records_timing(tmp_path):
     timing = cache.timing()
     assert timing["docs"] == 1
     assert timing["parse_seconds_max"] >= timing["parse_seconds_median"] >= 0
+
+
+def test_encode_token_percent_encodes_hyphen_ampersand_comma():
+    assert anchors.encode_token("small-mid") == "small%2Dmid"
+    assert anchors.encode_token("A & B") == "A%20%26%20B"
+    assert anchors.encode_token("75,000") == "75%2C000"
+
+
+def test_build_fragment_prefix_and_suffix_syntax():
+    frag = anchors.build_fragment(
+        "at least 80% of its net assets",
+        prefix="Beta Bond Fund",
+        suffix="Principal risks",
+    )
+    assert frag.startswith("#:~:text=")
+    body = frag.split("text=", 1)[1]
+    # prefix-,start,-suffix  (hyphen delimiters are literal, not encoded)
+    assert body.count("-," ) == 1
+    assert ",-" in body
+    prefix, rest = body.split("-,", 1)
+    start, suffix = rest.split(",-", 1)
+    from urllib.parse import unquote
+    assert unquote(prefix) == "Beta Bond Fund"
+    assert unquote(start) == "at least 80% of its net assets"
+    assert unquote(suffix) == "Principal risks"
+    assert "%2D" in anchors.encode_token("small-mid")
+
+
+IDENTICAL_BOILER = (
+    "Each fund follows the same introductory language about diversification and risk. " * 16
+)
+CONTEXT_DOC = (
+    "<html><body>"
+    f"<h1>Alpha Bond Fund</h1><p>{IDENTICAL_BOILER}</p><p>{POLICY}</p>"
+    f"<h1>Beta Bond Fund</h1><p>{IDENTICAL_BOILER}</p><p>{POLICY}</p>"
+    "</body></html>"
+)
+
+
+def test_names_policy_context_prefix_pins_repeated_boilerplate(tmp_path):
+    assert len(IDENTICAL_BOILER) > 900
+    cache, _ = _doc(tmp_path, CONTEXT_DOC)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000003", "Names",
+        "S000000002", "names_policy",
+        {"policy_sentence": POLICY, "fund_name": "Beta Bond Fund", "other_funds_count": 1,
+         "sibling_fund_names": ["Alpha Bond Fund"]},
+    )
+    assert rec["anchor_type"] == "context"
+    assert rec["match_count"] == 2
+    assert rec["anchor"].startswith("#:~:text=")
+    assert "-," in rec["anchor"]  # prefix-,
+    from urllib.parse import unquote
+    body = rec["anchor"].split("text=", 1)[1]
+    prefix = unquote(body.split("-,", 1)[0])
+    assert "Beta Bond Fund" in prefix
+    hits = anchors.fragment_matches(
+        anchors.visible_text(CONTEXT_DOC), rec["start"],
+        prefix=rec["prefix"], suffix=rec["suffix"],
+    )
+    assert len(hits) == 1
+
+
+SECTION_DOC = (
+    "<html><body>"
+    "<h1>Adaptive Risk Managed U.S. Equity Fund</h1>"
+    "<p>The fund invests, under normal circumstances, at least 80% of its net assets "
+    "plus borrowings for investment purposes in equity securities of large-cap companies.</p>"
+    "<h1>Janus Henderson Small-Mid Cap Value Fund</h1>"
+    "<p>The fund pursues its investment objective by investing, under normal circumstances, "
+    "at least 80% of its net assets plus borrowings for investment purposes in equity securities "
+    "of small- and mid-cap companies with value characteristics.</p>"
+    "</body></html>"
+)
+STORED_OTHER = (
+    "The fund invests, under normal circumstances, at least 80% of its net assets "
+    "plus borrowings for investment purposes in equity securities of large-cap companies."
+)
+
+
+def test_names_policy_binds_to_fund_section_not_sister_policy(tmp_path):
+    cache, _ = _doc(tmp_path, SECTION_DOC)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000004", "Names",
+        "S000035097", "names_policy",
+        {
+            "policy_sentence": STORED_OTHER,  # sister fund's wording, not this fund's
+            "fund_name": "Janus Henderson Small-Mid Cap Value Fund",
+            "other_funds_count": 1,
+            "sibling_fund_names": ["Adaptive Risk Managed U.S. Equity Fund"],
+        },
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["anchor"] and rec["anchor"].startswith("#:~:text=")
+    hay = anchors.visible_text(SECTION_DOC)
+    mid = hay.lower().index("janus henderson small-mid cap value fund")
+    adaptive = hay.lower().index("adaptive risk managed")
+    hits = anchors.fragment_matches(
+        hay, rec["start"], end=rec.get("end"),
+        prefix=rec.get("prefix"), suffix=rec.get("suffix"),
+    )
+    assert len(hits) == 1
+    # May land on the fund heading or the policy sentence, but must be in this fund's section.
+    assert hits[0][0] >= mid
+    assert hits[0][0] > adaptive
+    assert "large-cap" not in hay[hits[0][0]:hits[0][1]].lower()
+
+
+def test_visible_text_and_find_spans_honor_flush_registered_mark(tmp_path):
+    html = "<html><body><h1>YieldMax<sup>®</sup> Magnificent 7 Fund of Option Income ETFs</h1>"
+    html += "<p>in Underlying YieldMax<sup>®</sup> ETFs.</p></body></html>"
+    assert anchors.visible_text(html) == (
+        "YieldMax® Magnificent 7 Fund of Option Income ETFs in Underlying YieldMax® ETFs."
+    )
+    hay = anchors.visible_text(html)
+    # Stored strings still have a space before ® (old extractor).
+    hits = anchors.find_spans(hay, "YieldMax ® Magnificent 7 Fund of Option Income ETFs")
+    assert len(hits) == 1
+    assert hay[hits[0][0]:hits[0][1]] == "YieldMax® Magnificent 7 Fund of Option Income ETFs"
+    cache, doc = _doc(tmp_path, html)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000005", "Names",
+        "S000083695", "names_policy",
+        {"policy_sentence": "in Underlying YieldMax ® ETFs.",
+         "fund_name": "YieldMax ® Magnificent 7 Fund of Option Income ETFs",
+         "other_funds_count": 1},
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["match_count"] == 1
+    assert rec["anchor"]

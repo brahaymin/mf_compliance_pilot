@@ -1,0 +1,54 @@
+"""Regression tests from MDB's PR #34 waiver grade (11 FAIL + #2 control).
+
+Snippets are public SEC 497K excerpts under tests/fixtures/fragment_cases/.
+The old space-padded fragment must not match flush <SUP> footnotes; the
+corrected flush fragment must match exactly once. #2 is the passing control
+(the HTML already has a real space before <SUP>).
+"""
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import anchors  # noqa: E402
+
+CASES = ROOT / "tests/fixtures/fragment_cases"
+
+
+def _manifest():
+    return json.loads((CASES / "manifest.json").read_text(encoding="utf-8"))
+
+
+def test_fragment_cases_manifest_covers_mdb_11_and_control():
+    man = _manifest()
+    ids = {rec["id"] for rec in man}
+    assert ids == {"2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "26", "28"}
+    control = next(r for r in man if r["id"] == "2")
+    assert control["role"] == "control_pass"
+    assert control["expect_old"] == 1 and control["expect_corrected"] == 1
+    fails = [r for r in man if r["id"] != "2"]
+    assert len(fails) == 11
+    for rec in fails:
+        assert rec["role"] == "fail_flush_sup"
+        assert rec["expect_old"] == 0 and rec["expect_corrected"] == 1
+
+
+def test_old_space_padded_fragments_fail_flush_sup_and_control_passes():
+    for rec in _manifest():
+        html = (CASES / rec["html"]).read_text(encoding="utf-8")
+        text = anchors.visible_text(html)
+        old_n = len(anchors.fragment_matches(text, rec["old_fragment"]))
+        corr_n = len(anchors.fragment_matches(text, rec["corrected_fragment"]))
+        assert old_n == rec["expect_old"], rec["id"]
+        assert corr_n == rec["expect_corrected"], rec["id"]
+
+
+def test_visible_text_joins_inline_sup_and_breaks_on_block_and_nbsp():
+    assert anchors.visible_text("Reimbursement<sup>(2)</sup>") == "Reimbursement(2)"
+    assert anchors.visible_text("Reimbursement <sup>(2)</sup>") == "Reimbursement (2)"
+    assert anchors.visible_text("Fee&nbsp;Waiver") == "Fee Waiver"
+    assert anchors.visible_text("<p>Fee</p><p>Waiver</p>") == "Fee Waiver"
+    assert anchors.visible_text("A<br>B") == "A B"
+    assert anchors.visible_text("A<span>B</span>C") == "ABC"

@@ -21,9 +21,10 @@ import hashlib
 import html as htmllib
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Callable
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 LABEL = (
     "No exact-spot anchor is possible; this link opens the primary document "
@@ -31,14 +32,50 @@ LABEL = (
 )
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
+TAG_NAME_RE = re.compile(r"^</?\s*([A-Za-z][A-Za-z0-9:-]*)")
 HIDDEN_RE = re.compile(r"(?is)<ix:hidden\b[^>]*>.*?</ix:hidden>")
 SCRIPT_RE = re.compile(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1>")
 COMMENT_RE = re.compile(r"(?is)<!--.*?-->")
+
+# Chrome renders these as breaks (whitespace). Inline tags (SUP, SUB, SPAN, B,
+# I, U, EM, STRONG, FONT, A, SMALL, and any other non-block tag) add no space,
+# so footnote markers stay flush: Reimbursement<sup>(2)</sup> -> Reimbursement(2).
+BLOCK_TAGS = frozenset({
+    "address", "article", "aside", "blockquote", "body", "br", "caption",
+    "center", "col", "colgroup", "dd", "dir", "div", "dl", "dt", "fieldset",
+    "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5",
+    "h6", "header", "hr", "html", "legend", "li", "main", "nav", "ol", "p",
+    "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th",
+    "thead", "title", "tr", "ul", "details", "dialog",
+})
 SENT_RE = re.compile(r"(?<=[.?!])\s+(?=[A-Z0-9“\"'(\[])")
 
 MIN_START = 24
 MAX_START = 280
 MAX_RANGE_WINDOW = 900
+MAX_CONTEXT = 2000
+MIN_CONTEXT = 4
+
+# A names-rule 80% policy mentions a share of assets, not mere "80% exposure".
+POLICY_ASSET_RE = re.compile(
+    r"(?i)(?:at least|no less than|not less than|minimum of)\s+80\s*%\s+"
+    r"of(?:\s+(?:its|the fund['’]?s))?\s+(?:net\s+)?assets"
+)
+HEAD_FOLLOW_RE = re.compile(
+    r"(?is)(?:seeks\b|investment objective|principal investment strateg|"
+    r"under normal (?:circumstances|market conditions|conditions)|"
+    r"has adopted a policy|will invest at least|pursues its investment|"
+    r"\([A-Z]{2,5}\)|NYSE|Nasdaq|Cboe|ticker\b)"
+)
+# Next fund heading: Title ending in Fund/ETF/Portfolio, then a section cue.
+GENERIC_HEADING_RE = re.compile(
+    r"((?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{4,90}?)(?:\s(?:Fund|ETF|Portfolio)))"
+    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|\([A-Z]{2,5}\)))"
+)
+GENERIC_HEADING_SKIP_RE = re.compile(
+    r"^(?:the|this|each|a|an|its|their|our|other|another|such|these|those)\s",
+    re.I,
+)
 
 IMPLEMENTED_RULE_TYPES = frozenset({"names_policy"})
 RESERVED_RULE_TYPES = frozenset({"fee_schedule", "waiver", "rule_row", "etf_prospectus"})
@@ -48,11 +85,26 @@ def norm_space(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ").replace("\xad", "")).strip()
 
 
+def _tag_to_space_or_empty(match: re.Match) -> str:
+    raw = match.group(0)
+    name_m = TAG_NAME_RE.match(raw)
+    if not name_m:
+        return " "
+    name = name_m.group(1).split(":", 1)[-1].lower()
+    return " " if name in BLOCK_TAGS else ""
+
+
 def visible_text(html: str) -> str:
+    """Browser-faithful visible text for text-fragment matching.
+
+    Block-level elements and <br> become whitespace; inline tags (including
+    SUP/SUB footnote markers) add none. Entities, including nbsp, are decoded
+    and whitespace is collapsed. Generation and the source gate both use this.
+    """
     text = SCRIPT_RE.sub(" ", html or "")
     text = COMMENT_RE.sub(" ", text)
     text = HIDDEN_RE.sub(" ", text)
-    text = TAG_RE.sub(" ", text)
+    text = TAG_RE.sub(_tag_to_space_or_empty, text)
     text = htmllib.unescape(text)
     return norm_space(text)
 
@@ -74,21 +126,78 @@ def read_cached_bytes(path) -> bytes:
 
 
 def encode_token(text: str) -> str:
-    return quote(norm_space(text), safe="")
+    """Percent-encode a text-fragment token, including '-', '&' and ','."""
+    # urllib.parse.quote leaves RFC 3986 unreserved characters, including '-',
+    # but text-fragment syntax uses '-', '&' and ',' as delimiters.
+    encoded = quote(norm_space(text), safe="")
+    return encoded.replace("-", "%2D").replace("&", "%26").replace(",", "%2C")
 
 
-def build_fragment(start: str, end: str | None = None) -> str:
-    frag = "#:~:text=" + encode_token(start)
+def build_fragment(
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+) -> str:
+    """Build #:~:text=[prefix-,]textStart[,textEnd][,-suffix]."""
+    frag = "#:~:text="
+    if prefix:
+        frag += encode_token(prefix) + "-,"
+    frag += encode_token(start)
     if end:
         frag += "," + encode_token(end)
+    if suffix:
+        frag += ",-" + encode_token(suffix)
     return frag
+
+
+def is_word_char(ch: str) -> bool:
+    if not ch:
+        return False
+    cat = unicodedata.category(ch)
+    return cat[0] in ("L", "N") or cat in ("Mn", "Mc", "Me", "Pc")
+
+
+def at_word_boundary(text: str, pos: int) -> bool:
+    if pos <= 0 or pos >= len(text):
+        return True
+    return is_word_char(text[pos - 1]) != is_word_char(text[pos])
+
+
+def trim_end_to_boundary(hay: str, pos: int, token: str) -> str:
+    """Shrink a token that starts at pos so its end sits on a word boundary."""
+    if not token:
+        return token
+    if pos + len(token) <= len(hay) and hay[pos:pos + len(token)].lower() != token.lower():
+        token = hay[pos:pos + len(token)]
+    while token and not at_word_boundary(hay, pos + len(token)):
+        token = token[:-1]
+    return token
+
+
+def _flexible_pattern(needle: str) -> str:
+    """Spaces in a stored string may be absent in Chrome-faithful text (YieldMax ® vs YieldMax®)."""
+    n = norm_space(needle)
+    out = []
+    for ch in n:
+        if ch.isspace():
+            out.append(r"\s*")
+        else:
+            out.append(re.escape(ch))
+    return "".join(out)
 
 
 def find_spans(hay: str, needle: str) -> list[tuple[int, int]]:
     needle_n = norm_space(needle)
     if not needle_n:
         return []
-    return [(m.start(), m.end()) for m in re.finditer(re.escape(needle_n), hay, flags=re.IGNORECASE)]
+    hits = [(m.start(), m.end()) for m in re.finditer(re.escape(needle_n), hay, flags=re.IGNORECASE)]
+    if hits:
+        return hits
+    pat = _flexible_pattern(needle_n)
+    if pat == re.escape(needle_n):
+        return []
+    return [(m.start(), m.end()) for m in re.finditer(pat, hay, flags=re.IGNORECASE)]
 
 
 def unique_in(hay: str, snippet: str, folded: str | None = None) -> bool:
@@ -100,6 +209,130 @@ def unique_in(hay: str, snippet: str, folded: str | None = None) -> bool:
     if i < 0:
         return False
     return text.find(needle, i + 1) < 0
+
+
+def word_bounded_finds(folded: str, needle: str) -> list[tuple[int, int]]:
+    needle = norm_space(needle).lower()
+    if not needle:
+        return []
+    out = []
+    start = 0
+    while True:
+        i = folded.find(needle, start)
+        if i < 0:
+            break
+        j = i + len(needle)
+        # Browser rule: a word-boundary check is waived on a side whose
+        # query character on that side is itself a non-word character
+        # (e.g. "Reimbursement(2)" ends with ')').
+        start_ok = at_word_boundary(folded, i) or not is_word_char(needle[0])
+        end_ok = at_word_boundary(folded, j) or not is_word_char(needle[-1])
+        if start_ok and end_ok:
+            out.append((i, j))
+        start = i + 1
+    return out
+
+
+def _immediate_prefix_ok(folded: str, pos: int, prefix: str) -> bool:
+    prefix = norm_space(prefix).lower()
+    if not prefix:
+        return True
+    i = pos
+    while i > 0 and folded[i - 1].isspace():
+        i -= 1
+    n = len(prefix)
+    if i < n or folded[i - n : i] != prefix:
+        return False
+    return at_word_boundary(folded, i - n) or not is_word_char(prefix[0])
+
+
+def _immediate_suffix_ok(folded: str, pos: int, suffix: str) -> bool:
+    suffix = norm_space(suffix).lower()
+    if not suffix:
+        return True
+    i = pos
+    while i < len(folded) and folded[i].isspace():
+        i += 1
+    n = len(suffix)
+    if i + n > len(folded) or folded[i : i + n] != suffix:
+        return False
+    return at_word_boundary(folded, i + n) or not is_word_char(suffix[-1])
+
+
+def parse_text_fragment(fragment: str) -> dict:
+    """Parse #:~:text=[prefix-,]textStart[,textEnd][,-suffix] into tokens.
+
+    Tokens are split on unencoded commas; '-', '&' and ',' inside a token
+    are percent-encoded. A trailing '-' on the first token marks a prefix;
+    a leading '-' on the last token marks a suffix.
+    """
+    s = (fragment or "").strip()
+    if "#:~:text=" in s:
+        s = s.split("#:~:text=", 1)[1]
+    elif s.lower().startswith("text="):
+        s = s[5:]
+    # One directive only; drop following &text= or other directives.
+    s = re.split(r"&(?:text=|$)", s, maxsplit=1)[0]
+    s = s.split("&", 1)[0]
+    empty = {"start": "", "end": None, "prefix": None, "suffix": None}
+    if not s:
+        return empty
+    parts = s.split(",")
+    prefix = end = suffix = None
+    if parts and parts[0].endswith("-") and len(parts) > 1:
+        prefix = unquote(parts.pop(0)[:-1])
+    if parts and parts[-1].startswith("-") and len(parts) > 1:
+        suffix = unquote(parts.pop()[1:])
+    start = unquote(parts[0]) if parts else ""
+    if len(parts) > 1:
+        end = unquote(parts[1])
+    return {
+        "start": norm_space(start),
+        "end": norm_space(end) if end else None,
+        "prefix": norm_space(prefix) if prefix else None,
+        "suffix": norm_space(suffix) if suffix else None,
+    }
+
+
+def fragment_matches(
+    text: str,
+    fragment: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+) -> list[tuple[int, int]]:
+    """Spans matching a text fragment (case-insensitive, whitespace-normalized, word-bounded).
+
+    `fragment` may be a full #:~:text=[prefix-,]start[,end][,-suffix] directive,
+    or a bare start token (with optional end/prefix/suffix kwargs). Apply
+    visible_text() to HTML before calling; this matcher does not re-parse tags.
+    """
+    start = fragment
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"]
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    hay = text
+    folded = hay.lower()
+    hits = []
+    for s, e in word_bounded_finds(folded, start):
+        if prefix and not _immediate_prefix_ok(folded, s, prefix):
+            continue
+        end_at = e
+        if end:
+            found_end = None
+            for es, ee in word_bounded_finds(folded[e:], end):
+                found_end = e + ee
+                break
+            if found_end is None:
+                continue
+            end_at = found_end
+        if suffix and not _immediate_suffix_ok(folded, end_at, suffix):
+            continue
+        hits.append((s, end_at))
+    return hits
 
 
 def sentence_spans(hay: str) -> list[tuple[int, int, str]]:
@@ -152,6 +385,128 @@ def unique_prefix(hay: str, text: str, min_len: int = MIN_START, folded: str | N
     return text if unique_in(hay, text, folded) else None
 
 
+def _clean_names(names: list[str]) -> list[str]:
+    out = []
+    seen = set()
+    for name in names:
+        n = norm_space(name)
+        if len(n) < 5:
+            continue
+        key = n.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(n)
+    return out
+
+
+def is_heading_follow(hay: str, end: int) -> bool:
+    return bool(HEAD_FOLLOW_RE.search(hay[end : end + 240]))
+
+
+def _is_toc_cluster(hay: str, end: int) -> bool:
+    """True when the name sits in a list of fund titles, not a fund section start."""
+    fol = hay[end:end + 220]
+    if re.search(r"(?is)seeks\b|investment objective|principal investment", fol):
+        return False
+    # Another Fund/ETF/Portfolio title starts very soon (table of contents / share list).
+    return bool(re.search(
+        r"(?is)^.{0,160}?\b(?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{3,60}\s)?(?:Fund|ETF|Portfolio)\b",
+        fol,
+    )) and not is_heading_follow(hay, end)
+
+
+def heading_positions(hay: str, names: list[str], require_cue: bool = True) -> list[int]:
+    pos = []
+    for name in _clean_names(names):
+        for s, e in find_spans(hay, name):
+            if _is_toc_cluster(hay, e):
+                continue
+            if not require_cue or is_heading_follow(hay, e):
+                pos.append(s)
+    return sorted(set(pos))
+
+
+def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int, str]]:
+    self_keys = {n.casefold() for n in _clean_names(self_names)}
+    out = []
+    for m in GENERIC_HEADING_RE.finditer(hay):
+        title = norm_space(m.group(1))
+        if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title):
+            continue
+        if title.casefold() in self_keys or any(title.casefold() in n or n in title.casefold() for n in self_keys):
+            continue
+        out.append((m.start(), title))
+    return out
+
+
+def section_bounds(hay: str, self_names: list[str], other_names: list[str]) -> list[tuple[int, int]]:
+    """[start, end) ranges after this fund's heading and before the next fund's heading."""
+    self_heads = heading_positions(hay, self_names, require_cue=True)
+    if not self_heads:
+        # Fall back to any mention, so a late cover page still binds a section.
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+    if not self_heads:
+        return []
+    other_heads = heading_positions(hay, other_names, require_cue=True)
+    other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
+    other_heads = sorted(set(other_heads))
+    bounds = []
+    for i, start in enumerate(self_heads):
+        nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
+        nxt_other = min((p for p in other_heads if p > start), default=len(hay))
+        end = min(nxt_self if nxt_self > start else len(hay), nxt_other)
+        # Do not let a same-fund mention that is not a heading shrink the section;
+        # nxt_self may be a TOC repeat. Prefer next other-fund heading when it is
+        # later than a close self mention only if the self mention looks like a heading.
+        # Already using heading_positions for self_heads when cues exist.
+        if end <= start:
+            end = nxt_other
+        bounds.append((start, max(start, end)))
+    # Merge overlapping / adjacent sections.
+    bounds.sort()
+    merged = []
+    for s, e in bounds:
+        if merged and s <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def in_sections(pos: int, bounds: list[tuple[int, int]]) -> bool:
+    return any(s <= pos < e for s, e in bounds)
+
+
+def sentence_at(hay: str, pos: int) -> tuple[int, int]:
+    """Expand a position (e.g. an '80%' match) to a sentence span."""
+    sents = sentence_spans(hay)
+    if not sents:
+        return pos, min(len(hay), pos + 1)
+    i = nearest_sentence_index(sents, pos)
+    return sents[i][0], sents[i][1]
+
+
+def discover_policy_spans(hay: str, start: int, end: int) -> list[tuple[int, int]]:
+    region = hay[start:end]
+    spans = []
+    for m in POLICY_ASSET_RE.finditer(region):
+        abs_pos = start + m.start()
+        s, e = sentence_at(hay, abs_pos)
+        # Keep the sentence inside or touching the section.
+        if e <= start or s >= end:
+            continue
+        spans.append((max(s, start), min(e, end)))
+    # Dedup
+    uniq = []
+    seen = set()
+    for s, e in spans:
+        if (s, e) not in seen:
+            seen.add((s, e))
+            uniq.append((s, e))
+    return uniq
+
+
 def pick_occurrence(
     spans: list[tuple[int, int]],
     hay: str,
@@ -185,6 +540,81 @@ def pick_occurrence(
     return None
 
 
+def pick_section_target(
+    hay: str,
+    policy: str,
+    self_names: list[str],
+    other_names: list[str],
+    other_funds: int,
+) -> tuple[tuple[int, int] | None, int, str | None]:
+    """Return (target_span, stored_policy_match_count, reason_if_none)."""
+    stored = find_spans(hay, policy)
+    match_count = len(stored)
+    bounds = section_bounds(hay, self_names, other_names)
+
+    in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
+    if in_section_stored:
+        # Prefer the earliest in-section occurrence (usually the fund summary).
+        return in_section_stored[0], match_count, None
+
+    if bounds:
+        discovered = []
+        for s, e in bounds:
+            discovered.extend(discover_policy_spans(hay, s, e))
+        if discovered:
+            return discovered[0], match_count, None
+
+    def _in_sibling_section(span: tuple[int, int]) -> bool:
+        if not other_names:
+            return False
+        sib_heads = heading_positions(hay, other_names, require_cue=True)
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+        s = span[0]
+        prev_sib = [p for p in sib_heads if p <= s]
+        if not prev_sib:
+            return False
+        prev_self = [p for p in self_heads if p <= s]
+        return not prev_self or prev_sib[-1] > prev_self[-1]
+
+    # A unique stored policy is safe to use when section bounds were cut short
+    # by a false heading, unless it clearly sits in a sibling fund's section.
+    if len(stored) == 1 and not _in_sibling_section(stored[0]):
+        return stored[0], match_count, None
+
+    if bounds and (other_funds > 0 or other_names) and not stored:
+        if not heading_positions(hay, self_names, require_cue=False):
+            return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
+        return (
+            None,
+            match_count,
+            "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)",
+        )
+
+    # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
+    if other_funds <= 0 and not other_names:
+        if len(stored) >= 1:
+            return stored[0], match_count, None
+        discovered = discover_policy_spans(hay, 0, len(hay))
+        if discovered:
+            return discovered[0], match_count, None
+        return None, match_count, "policy sentence not found"
+
+    # Multi-fund but no heading for this fund.
+    # Keep the old close-name heuristic as a last resort.
+    target = pick_occurrence(stored, hay, self_names, other_funds)
+    if target:
+        return target, match_count, None
+    if not heading_positions(hay, self_names, require_cue=False) and not find_spans(hay, (self_names or [""])[0] if self_names else ""):
+        return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
+    if stored:
+        return (
+            None,
+            match_count,
+            "policy occurrences lie outside this fund's section (after its heading and before the next fund heading)",
+        )
+    return None, match_count, "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)"
+
+
 def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_count: int) -> dict:
     """unique start, then an EDV-style range from a unique nearby sentence, else labeled."""
     ts, te = target
@@ -192,10 +622,14 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
     folded = hay.casefold()
     start = unique_prefix(hay, policy_slice, folded=folded)
     if start:
-        return {
+        start = trim_end_to_boundary(hay, ts, start)
+        if start and unique_in(hay, start, folded) and at_word_boundary(hay, ts):
+            return {
             "anchor_type": "unique_start",
             "start": start,
             "end": None,
+            "prefix": None,
+            "suffix": None,
             "anchor": build_fragment(start),
             "match_count": match_count,
             "reason": None,
@@ -221,6 +655,8 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
                 "anchor_type": "range",
                 "start": cand,
                 "end": end_token,
+                "prefix": None,
+                "suffix": None,
                 "anchor": build_fragment(cand, end_token),
                 "match_count": match_count,
                 "reason": None,
@@ -237,6 +673,8 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
                     "anchor_type": "range",
                     "start": cand,
                     "end": end_token,
+                    "prefix": None,
+                    "suffix": None,
                     "anchor": build_fragment(cand, end_token),
                     "match_count": match_count,
                     "reason": None,
@@ -254,6 +692,8 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
                 "anchor_type": "range",
                 "start": cand,
                 "end": end_token,
+                "prefix": None,
+                "suffix": None,
                 "anchor": build_fragment(cand, end_token),
                 "match_count": match_count,
                 "reason": None,
@@ -262,9 +702,139 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         "anchor_type": "labeled",
         "start": None,
         "end": None,
+        "prefix": None,
+        "suffix": None,
         "anchor": None,
         "match_count": match_count,
         "reason": "no unique nearby sentence",
+    }
+
+
+def _start_token(hay: str, ts: int, te: int) -> str:
+    slice_ = hay[ts:te]
+    words = slice_.split()
+    cand = []
+    for w in words:
+        cand.append(w)
+        text = " ".join(cand)
+        if len(text) < MIN_START and w is not words[-1]:
+            continue
+        if len(text) > MAX_START:
+            cand.pop()
+            text = " ".join(cand)
+            break
+        if hay[ts:ts + len(text)].lower() != text.lower():
+            text = hay[ts:ts + len(text)]
+        text = trim_end_to_boundary(hay, ts, text)
+        if text and len(text) >= min(MIN_START, te - ts) and at_word_boundary(hay, ts):
+            return text
+    raw = trim_end_to_boundary(hay, ts, slice_[:MAX_START])
+    return raw or slice_
+
+
+def _words_before(hay: str, pos: int) -> list[str]:
+    return hay[:pos].split()
+
+
+def _words_after(hay: str, pos: int) -> list[str]:
+    return hay[pos:].split()
+
+
+def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dict:
+    """Pin a non-unique passage with #:~:text=[prefix-,]start[,-suffix]."""
+    ts, te = target
+    start = _start_token(hay, ts, te)
+    # Re-align start length to the exact slice at ts.
+    if hay[ts:ts + len(start)].lower() != start.lower():
+        # Use a character prefix that definitely starts at ts.
+        start = hay[ts:min(te, ts + max(MIN_START, min(MAX_START, te - ts)))]
+    start_end = ts + len(start)
+    before = _words_before(hay, ts)
+    after = _words_after(hay, start_end)
+
+    def prefix_of(n: int) -> str | None:
+        if n <= 0 or not before:
+            return None
+        words = before[-n:]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT:
+            words = words[1:]  # drop the far side; keep text immediately before start
+            text = " ".join(words)
+        return text or None
+
+    def suffix_of(n: int) -> str | None:
+        if n <= 0 or not after:
+            return None
+        words = after[:n]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT:
+            words = words[:-1]  # keep text immediately after start
+            text = " ".join(words)
+        return text or None
+
+    def try_combo(prefix: str | None, suffix: str | None) -> dict | None:
+        if not prefix and not suffix:
+            return None
+        hits = fragment_matches(hay, start, prefix=prefix, suffix=suffix)
+        if len(hits) != 1:
+            return None
+        hs, he = hits[0]
+        if hs != ts:
+            return None
+        return {
+            "anchor_type": "context",
+            "start": start,
+            "end": None,
+            "prefix": prefix,
+            "suffix": suffix,
+            "anchor": build_fragment(start, prefix=prefix, suffix=suffix),
+            "match_count": match_count,
+            "reason": None,
+        }
+
+    # Grow prefix, then suffix, then both, stopping at the first unique match.
+    max_p = len(before)
+    max_s = len(after)
+    # Cap word counts by MAX_CONTEXT roughly (avg 5 chars/word).
+    max_p = min(max_p, 400)
+    max_s = min(max_s, 400)
+
+    for n in range(1, max_p + 1):
+        rec = try_combo(prefix_of(n), None)
+        if rec:
+            return rec
+        if prefix_of(n) and len(prefix_of(n) or "") >= MAX_CONTEXT:
+            break
+    for n in range(1, max_s + 1):
+        rec = try_combo(None, suffix_of(n))
+        if rec:
+            return rec
+        if suffix_of(n) and len(suffix_of(n) or "") >= MAX_CONTEXT:
+            break
+    # Combined, growing the shorter side first in lockstep.
+    limit = max(max_p, max_s)
+    for n in range(1, limit + 1):
+        p = prefix_of(min(n, max_p)) if max_p else None
+        s = suffix_of(min(n, max_s)) if max_s else None
+        rec = try_combo(p, s)
+        if rec:
+            return rec
+        if (p and len(p) >= MAX_CONTEXT) and (s and len(s) >= MAX_CONTEXT):
+            break
+
+    return {
+        "anchor_type": "labeled",
+        "start": None,
+        "end": None,
+        "prefix": None,
+        "suffix": None,
+        "anchor": None,
+        "match_count": match_count,
+        "reason": (
+            f"surrounding text is not unique; could not build a context anchor that "
+            f"matches once ({match_count} occurrences share the same nearby text "
+            f"within {MAX_CONTEXT} characters)"
+        ),
     }
 
 
@@ -330,6 +900,8 @@ def result_row(key: dict, doc: CachedDocument | None, located: dict) -> dict:
         "reason": located.get("reason"),
         "start": located.get("start"),
         "end": located.get("end"),
+        "prefix": located.get("prefix"),
+        "suffix": located.get("suffix"),
     }
 
 
@@ -337,21 +909,33 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     """Highlight the 80% policy sentence for one Names row."""
     hay = doc.text
     policy = item.get("policy_sentence") or ""
-    spans = find_spans(hay, policy)
-    match_count = len(spans)
-    names = [item.get("fund_name") or "", item.get("sec_list_name") or ""]
+    self_names = _clean_names([
+        item.get("fund_name") or "",
+        item.get("sec_list_name") or "",
+    ])
+    other_names = _clean_names(item.get("sibling_fund_names") or [])
+    # Do not treat this fund's own aliases as siblings.
+    self_keys = {n.casefold() for n in self_names}
+    other_names = [n for n in other_names if n.casefold() not in self_keys]
     other = item.get("other_funds_count") or 0
-    target = pick_occurrence(spans, hay, names, other)
+    target, match_count, miss_reason = pick_section_target(
+        hay, policy, self_names, other_names, other
+    )
     if not target:
         return {
             "anchor_type": "labeled",
             "start": None,
             "end": None,
+            "prefix": None,
+            "suffix": None,
             "anchor": None,
             "match_count": match_count,
-            "reason": "policy sentence not found" if not spans else "could not pick occurrence",
+            "reason": miss_reason or "policy sentence not found",
         }
-    return unique_start_or_range(hay, policy, target, match_count)
+    rec = unique_start_or_range(hay, policy, target, match_count)
+    if rec["anchor_type"] != "labeled":
+        return rec
+    return pin_with_context(hay, target, match_count)
 
 
 def _reserved(doc: CachedDocument, item: dict) -> dict:

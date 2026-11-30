@@ -41,7 +41,7 @@ def test_anchor_fixture_shape_and_counts_match_published_rows():
     assert "timing" in fx and fx["timing"]["docs"] >= 1
     assert "parse_seconds_median" in fx["timing"] and "parse_seconds_max" in fx["timing"]
     assert len(fx["rows"]) == len(data["rows"]) == 1397
-    counts = {"unique_start": 0, "range": 0, "labeled": 0}
+    counts = {"unique_start": 0, "range": 0, "context": 0, "labeled": 0}
     by_key = {}
     for rec in fx["rows"]:
         key = rec["key"]
@@ -52,9 +52,12 @@ def test_anchor_fixture_shape_and_counts_match_published_rows():
         counts[rec["anchor_type"]] += 1
         if rec["anchor_type"] == "labeled":
             assert rec["anchor"] in (None, "")
+            assert rec.get("reason")
         else:
             assert rec["anchor"].startswith("#:~:text=")
             assert rec["doc_sha256"] and len(rec["doc_sha256"]) == 64
+            if rec["anchor_type"] == "context":
+                assert "-," in rec["anchor"] or ",-" in rec["anchor"]
         by_key[(key["accession"], key["data_point_id"])] = rec
     assert counts == {k: fx["counts"][k] for k in counts}
     assert data["meta"]["link_fix_counts"]["unique_start"] == counts["unique_start"]
@@ -64,8 +67,11 @@ def test_anchor_fixture_shape_and_counts_match_published_rows():
             assert not rec.get("anchor")
             assert "#:~:text=" not in r["sec_filing_url"]
             assert LABEL_SNIPPET in r["link_note"]
+            assert r.get("link_reason")
+            assert rec.get("reason") == r.get("link_reason")
         else:
             assert r["sec_filing_url"].endswith(rec["anchor"])
+            assert not r.get("link_reason")
 
 
 def test_sterling_view_link_is_primary_with_policy_highlight():
