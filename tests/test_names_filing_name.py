@@ -115,8 +115,16 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
         ["typography marks", /State Street\s*®\s*SPDR/],
         ["formerly", /Formerly named:[\s\S]*QuantShares/],
         ["formerly years", /2018–2022|2018-2022/],
+        ["honest accuracy", /not yet published as a score/],
       ];
       const missing = checks.filter(([, re]) => !re.test(body)).map(([n]) => n);
+      const metaText = (window.document.getElementById("names-meta") && window.document.getElementById("names-meta").textContent) || "";
+      if (/Review score/.test(metaText) || /\b0\.90\b/.test(metaText) || /Gate result/.test(metaText)) {
+        missing.push("stale banner score");
+      }
+      if (!/Policy sentences were graded 1\.00/.test(metaText) || !/not yet published as a score/.test(metaText)) {
+        missing.push("honest banner wording");
+      }
       if (errors.length) missing.push("jsdom " + errors.join("; "));
       if (missing.length) {
         console.error("MISSING " + missing.join(", "));
