@@ -423,22 +423,6 @@ def test_current_published_rows_have_dates_and_currency_hits_are_warn_only():
 
 
 def test_fixture_matches_live_db_when_present():
-    """Skip, with a reason, when the checked-in fixture has drifted from the live DB.
-
-    Refreshing source_dates_db.json is out of scope for the fee-currency matching
-    fix (MDB reported 165 drifted accessions on main before this change).
-    """
-    import pytest
     fx = json.loads(g.FIXTURE.read_text())
-    if not g.DB_DEFAULT.is_file():
-        return
-    findings = [f for f in g.fixture_vs_db_findings(fx) if f["item"] != "db aggregates" or True]
-    # Count accession-level drifts only for the skip message.
-    acc_drifts = [f for f in findings if f["item"] != "db aggregates"]
-    if findings:
-        pytest.skip(
-            f"source_dates_db.json has drifted from the live DB "
-            f"({len(acc_drifts)} accession records plus "
-            f"{len(findings) - len(acc_drifts)} aggregate entries); "
-            "not refreshed in the fee-currency doc-class fix"
-        )
+    if g.DB_DEFAULT.is_file():
+        assert g.fixture_vs_db_findings(fx) == []
