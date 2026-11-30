@@ -1,0 +1,82 @@
+{
+ "method": "sealed: reads written from stored filing HTML before comparison; ids only",
+ "seed": 20261130,
+ "reads": [
+  {
+   "k": 4,
+   "ids_in_doc": [],
+   "doc_has_fee_table": true,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 55,
+   "ids_in_doc": [
+    "TVAFX"
+   ],
+   "doc_has_fee_table": true,
+   "read": "fee table covers class",
+   "values": {
+    "total_line": "1.29 % 3.01 % 1.01 %",
+    "net_line": "1.29 % 1.87 % 0.87 %"
+   }
+  },
+  {
+   "k": 47,
+   "ids_in_doc": [],
+   "doc_has_fee_table": true,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 189,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 197,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 172,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 65,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 105,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 178,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  },
+  {
+   "k": 18,
+   "ids_in_doc": [],
+   "doc_has_fee_table": false,
+   "read": "no fee table for this class",
+   "values": null
+  }
+ ],
+ "mismatches": 0
+}
