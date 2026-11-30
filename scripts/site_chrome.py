@@ -72,18 +72,23 @@ def names_accuracy(names_json: Path) -> str:
     review = (data.get("meta") or {}).get("review_score")
     if not isinstance(review, dict) or not isinstance(review.get("score_both_correct"), (int, float)):
         raise ChromeError("names_policy80.json meta.review_score.score_both_correct is missing")
-    parts = [
-        "Accuracy: graded {:.2f} (fund name and policy sentence both correct) on a random sample of {} rows".format(
-            review["score_both_correct"], review.get("n", "?")),
-    ]
-    if isinstance(review.get("policy_sentence_score"), (int, float)):
-        parts[0] += "; policy sentence alone {:.2f}".format(review["policy_sentence_score"])
-    parts[0] += "."
-    if review.get("gate"):
-        parts.append("Quality gate ({}): {}.".format(review["gate"], review.get("gate_result", "not recorded")))
-    if review.get("known_limitation"):
-        parts.append("Known limitation: {}".format(review["known_limitation"]))
-    return " ".join(parts)
+    # Do not present the Nov 18 fund-name score (0.90) as the current grade;
+    # the published names have changed and a new sample is being graded.
+    policy = review.get("policy_sentence_score")
+    policy_bit = (
+        "Policy sentences were graded {:.2f} on a {}-row sample (Nov 18). ".format(
+            policy, review.get("n", "20")
+        )
+        if isinstance(policy, (int, float))
+        else ""
+    )
+    return (
+        "Fund names are taken from the linked filing. Where the SEC yearly series list "
+        "still differs, that list name is noted on the row. Earlier series-list names "
+        "are shown as “formerly named.” "
+        + policy_bit
+        + "A new 20-row sample of the changed names is being graded and is not yet published as a score."
+    )
 
 
 def blocks_for(page: str, kind: str, names_text: str) -> dict:

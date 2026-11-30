@@ -227,14 +227,27 @@ GENERIC_HEADINGS = {
 }
 
 PREFIX_STRIP_RE = re.compile(
-    r"^(?:fund\s+summary|summary(?:\s+section)?|supplement(?:\s+dated)?|prospectus|"
-    r"important information(?:\s+about\s+the\s+fund)?)(?:\s*[:.\\-—–]*)\s*",
+    r"^(?:fund\s+summary|summary(?:\s+(?:section|information))?|supplement(?:\s+dated)?|"
+    r"prospectus|important information(?:\s+about\s+the\s+fund)?)(?:\s*[:.—–-]*)\s*",
     re.I,
 )
 SUFFIX_STRIP_RE = re.compile(
-    r"\s*(?:[—–-]\s*)?(?:fund\s+summary|class\s+[A-Z0-9]+(?:\s*\([^)]*\))?\s+shares"
-    r"|\(the\s+.{0,3}fund.{0,3}\)|ticker:\s*[A-Z]{2,5})\s*$",
+    r"\s*(?:[—–-]\s*)?(?:fund\s+summary|"
+    r"class\s+[A-Z0-9]+(?:\s*\([^)]*\))?\s+shares|"
+    r"\(the\s+.{0,3}fund.{0,3}\)|"
+    r"ticker:\s*[A-Z]{2,5}|"
+    r"(?:class\s+)?ticker\s*/\s*(?:stock\s+)?exchange\b.*|"
+    r"ticker\s*/\s*exchange\b.*)\s*$",
     re.I,
+)
+FORMERLY_PAREN_RE = re.compile(
+    r"\s*\(\s*(?:formerly|prior\s+to)\b[^)]*\)\s*$",
+    re.I,
+)
+EXCHANGE_TAIL_RE = re.compile(
+    r"(?i)\s*(?:[—–-]\s*)?(?:listed\s+on\s+)?(?:the\s+)?"
+    r"(?:NYSE(?:\s+Arca|\s+American)?|Cboe(?:\s+BZX(?:\s+Exchange)?)?|"
+    r"NASDAQ(?:\s+Stock\s+Market)?)\s*$",
 )
 
 
@@ -252,8 +265,10 @@ def clean_fund_name(value: str) -> str | None:
     text = PREFIX_STRIP_RE.sub("", cut).strip(" :-—–")
     text = re.sub(r"(?i)^(?:risk/?return\s+summary(?:\s+information)?|summary(?:\s+section)?)\s*[:.\-—–]*\s*", "", text)
     text = SUFFIX_STRIP_RE.sub("", text).strip(" :-—–")
-    text = re.sub(r"(?i)\s*(?:[—–-]\s*)?(?:summary(?:\s+section)?|risk/?return\s+summary(?:\s+information)?)\s*$", "", text)
+    text = re.sub(r"(?i)\s*(?:[—–-]\s*)?(?:summary(?:\s+(?:section|information))?|risk/?return\s+summary(?:\s+information)?)\s*$", "", text)
     text = re.sub(r"(?i)\s+nasdaq\s*$", "", text)
+    text = EXCHANGE_TAIL_RE.sub("", text)
+    text = FORMERLY_PAREN_RE.sub("", text).strip(" :-—–")
     text = re.sub(r"\s+", " ", text).strip(" :-—–")
     if len(text) > 160 or len(text) < 8:
         return None
@@ -265,8 +280,35 @@ def clean_fund_name(value: str) -> str | None:
     return text
 
 
+def follow_ix_continuation(raw: str, attrs: str, body: str) -> str:
+    """Append ix:continuation text referenced by continuedAt on a RiskReturnHeading."""
+    parts = [body]
+    m = re.search(r"""continuedAt\s*=\s*["']([^"']+)["']""", attrs, re.I)
+    nxt = m.group(1) if m else None
+    seen: set[str] = set()
+    while nxt and nxt not in seen:
+        seen.add(nxt)
+        found = None
+        for am, bm in re.findall(
+            r"<ix:continuation\b([^>]*)>([\s\S]*?)</ix:continuation>", raw, flags=re.I
+        ):
+            idm = re.search(r"""\bid\s*=\s*["']([^"']+)["']""", am, re.I)
+            if idm and idm.group(1) == nxt:
+                found = (am, bm)
+                break
+        if not found:
+            break
+        already = typography_key(visible_text(" ".join(parts)))
+        piece = typography_key(visible_text(found[1]))
+        if piece and piece not in already:
+            parts.append(found[1])
+        cm = re.search(r"""continuedAt\s*=\s*["']([^"']+)["']""", found[0], re.I)
+        nxt = cm.group(1) if cm else None
+    return " ".join(parts)
+
+
 def ixbrl_series_names(raw: str) -> dict[str, str]:
-    """Map series_id -> RiskReturnHeading text bound to that series."""
+    """Map series_id -> RiskReturnHeading text bound to that series, following ix:continuation."""
     ctx_series: dict[str, set[str]] = defaultdict(set)
     for cid, body in CONTEXT_RE.findall(raw):
         for sid in SID_RE.findall(body):
@@ -280,7 +322,7 @@ def ixbrl_series_names(raw: str) -> dict[str, str]:
         sids = set(s.upper() for s in SID_RE.findall(ctx))
         sids |= ctx_series.get(ctx, set())
         sids |= set(s.upper() for s in SID_RE.findall(attrs))
-        heading = clean_fund_name(body)
+        heading = clean_fund_name(follow_ix_continuation(raw, attrs, body))
         if not heading or not sids:
             continue
         for sid in sids:
@@ -367,6 +409,52 @@ def unique_document_match(list_name: str, candidates: list[str]) -> str | None:
     return best
 
 
+GEO_PHRASES = (
+    "new york", "new jersey", "new mexico", "north carolina", "south carolina",
+    "north dakota", "south dakota", "west virginia", "rhode island",
+    "district of columbia", "puerto rico", "california", "massachusetts",
+    "pennsylvania", "connecticut", "washington", "virginia", "maryland",
+    "illinois", "florida", "texas", "ohio", "michigan", "georgia", "arizona",
+    "colorado", "minnesota", "wisconsin", "missouri", "indiana", "tennessee",
+    "oregon", "alabama", "alaska", "arkansas", "delaware", "hawaii", "idaho",
+    "iowa", "kansas", "kentucky", "louisiana", "maine", "mississippi",
+    "montana", "nebraska", "nevada", "new hampshire", "oklahoma",
+    "utah", "vermont", "wyoming",
+)
+
+
+def distinctive_geo_phrases(list_name: str) -> list[str]:
+    key = typography_key(list_name)
+    return [p for p in GEO_PHRASES if re.search(rf"\b{re.escape(p)}\b", key)]
+
+
+def geography_or_name_tiebreak(list_name: str, candidates: list[str]) -> str | None:
+    """When a 497 has no series/class ID, bind by a unique geography or name phrase.
+
+    Example: two series on one SAI (New York vs California Intermediate) — pick
+    the candidate that uniquely carries this series' geography tokens.
+    """
+    phrases = distinctive_geo_phrases(list_name)
+    if not phrases:
+        return None
+    hits: list[str] = []
+    seen: set[str] = set()
+    for c in candidates:
+        name = clean_fund_name(c) or c
+        key = typography_key(name)
+        if not all(re.search(rf"\b{re.escape(p)}\b", key) for p in phrases):
+            continue
+        if not is_plausible_fund_name(name, list_name):
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        hits.append(name)
+    if len(hits) == 1:
+        return hits[0]
+    return None
+
+
 def ticker_name_match(raw: str, tickers: list[str], candidates: list[str]) -> str | None:
     if not tickers:
         return None
@@ -396,19 +484,70 @@ def ticker_name_match(raw: str, tickers: list[str], candidates: list[str]) -> st
     return None
 
 
-def load_cache(cache_dir: Path) -> dict[str, dict[int, str]]:
-    sn: dict[str, dict[int, str]] = defaultdict(dict)
-    for path in sorted(glob.glob(str(cache_dir / "series_class_*.csv"))):
-        m = re.search(r"(20\d{2})", os.path.basename(path))
+def _normalize_header(cell: str) -> str:
+    return (cell or "").replace("\ufeff", "").strip().lower().replace(" ", "_")
+
+
+def find_csv_header_index(path: Path | str, max_scan: int = 30) -> int:
+    """Return the line index of the header row, skipping title/preamble rows."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for i, line in enumerate(fh):
+            if i >= max_scan:
+                break
+            try:
+                cells = next(csv.reader([line]))
+            except csv.Error:
+                continue
+            norms = [_normalize_header(c) for c in cells]
+            if "series_id" in norms and "series_name" in norms:
+                return i
+    raise ValueError(f"no series_id/series_name header in {path}")
+
+
+def iter_series_class_rows(path: Path | str):
+    """Yield (series_id, series_name) from a yearly SEC series-class CSV."""
+    path = Path(path)
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        lines = fh.readlines()
+    idx = find_csv_header_index(path)
+    reader = csv.DictReader(lines[idx:])
+    for row in reader:
+        row = {_normalize_header(k): (v or "").strip() for k, v in row.items() if k}
+        sid, name = row.get("series_id"), row.get("series_name")
+        if not sid or not name or name in {"[NULL]", "NULL"}:
+            continue
+        if not re.fullmatch(r"S\d{9}", sid, re.I):
+            continue
+        yield sid.strip(), name
+
+
+def cache_year_row_counts(cache_dir: Path) -> dict[int, int]:
+    """Unique series counts per yearly file (after header-offset load)."""
+    counts: dict[int, int] = {}
+    for path in sorted(Path(cache_dir).glob("series_class_*.csv")):
+        m = re.search(r"(20\d{2})", path.name)
         if not m:
             continue
         year = int(m.group(1))
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            for row in csv.DictReader(fh):
-                row = {k.strip().lower().replace(" ", "_"): v for k, v in row.items() if k}
-                sid, name = row.get("series_id"), row.get("series_name")
-                if sid and name and name != "[NULL]":
-                    sn[sid.strip()][year] = name.strip()
+        counts[year] = len({sid for sid, _name in iter_series_class_rows(path)})
+    return counts
+
+
+def load_cache(cache_dir: Path) -> dict[str, dict[int, str]]:
+    """Load series_id -> {year: series_name} from every yearly cache file.
+
+    Some SEC yearly files (2012, 2015, 2017) have a title or blank row above
+    the header, and 2012 also has a dash underline row. Find the header in
+    each file rather than assuming it is on line 1.
+    """
+    sn: dict[str, dict[int, str]] = defaultdict(dict)
+    for path in sorted(Path(cache_dir).glob("series_class_*.csv")):
+        m = re.search(r"(20\d{2})", path.name)
+        if not m:
+            continue
+        year = int(m.group(1))
+        for sid, name in iter_series_class_rows(path):
+            sn[sid][year] = name
     return sn
 
 
@@ -551,6 +690,14 @@ def classify_and_pick(list_name: str, filing_name: str | None, source: str | Non
 
 
 def extract_for_row(row: dict, raw: str, tickers: list[str]) -> tuple[str | None, str | None]:
+    """Resolve the filing name for this series.
+
+    Prefer a heading or SGML name bound to the Series ID. If the stored
+    document has no series or class ID (typical of some 497s), bind first by
+    this series' class tickers, then by a documented geography or name
+    tie-break among cover candidates (as with the New York vs California
+    Intermediate SAI).
+    """
     sid = (row.get("series_id") or "").strip().upper()
     list_name = row["fund_name"]
     bound = None
@@ -586,6 +733,9 @@ def extract_for_row(row: dict, raw: str, tickers: list[str]) -> tuple[str | None
     tmatch = ticker_name_match(raw, tickers, candidates)
     if tmatch and is_plausible_fund_name(tmatch, list_name):
         return tmatch, "filing_text"
+    geo = geography_or_name_tiebreak(list_name, candidates)
+    if geo:
+        return geo, "filing_text"
     umatch = unique_document_match(list_name, candidates)
     if umatch and is_plausible_fund_name(umatch, list_name):
         return umatch, "filing_text"
@@ -706,6 +856,33 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True) -
     return out, report
 
 
+
+def relabel_formerly(data: dict, cache_dir: Path) -> tuple[dict, dict]:
+    """Rebuild formerly_named from the cache without re-extracting fund names."""
+    cache = load_cache(cache_dir)
+    changed = 0
+    new_rows = []
+    for row in data["rows"]:
+        formerly = formerly_entries(cache.get(row["series_id"], {}), row["fund_name"])
+        updated = dict(row)
+        if updated.get("formerly_named") != formerly:
+            changed += 1
+        updated["formerly_named"] = formerly
+        new_rows.append(updated)
+    out = dict(data)
+    out["rows"] = new_rows
+    report = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "counts": {
+            "rows": len(new_rows),
+            "formerly_named_rows": sum(1 for r in new_rows if r["formerly_named"]),
+            "formerly_named_series": len({r["series_id"] for r in new_rows if r["formerly_named"]}),
+            "formerly_named_changed_rows": changed,
+        },
+    }
+    return out, report
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="src", default=str(REPO / "names_policy80.json"))
@@ -714,9 +891,17 @@ def main(argv=None) -> int:
     ap.add_argument("--db", default=str(DB_DEFAULT))
     ap.add_argument("--cache-dir", default=str(CACHE_DEFAULT))
     ap.add_argument("--no-fetch", action="store_true", help="do not attempt SEC header fetches for gaps")
+    ap.add_argument(
+        "--relabel-formerly",
+        action="store_true",
+        help="rebuild formerly_named from the yearly cache only; do not re-extract fund names",
+    )
     args = ap.parse_args(argv)
     data = json.loads(Path(args.src).read_text(encoding="utf-8"))
-    out, report = apply(data, Path(args.db), Path(args.cache_dir), fetch_gaps=not args.no_fetch)
+    if args.relabel_formerly:
+        out, report = relabel_formerly(data, Path(args.cache_dir))
+    else:
+        out, report = apply(data, Path(args.db), Path(args.cache_dir), fetch_gaps=not args.no_fetch)
     Path(args.dest).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
