@@ -77,8 +77,8 @@ async function runTab(tab) {
   }
   if (tab.name === "etf") {
     const totals = window.document.querySelectorAll(".fee-total");
-    if (totals.length !== 291) {
-      errors.push(new Error("etf expected 291 fee totals, got " + totals.length));
+    if (totals.length !== 289) {
+      errors.push(new Error("etf expected 289 fee totals, got " + totals.length));
     }
     let waiverExample = false;
     window.document.querySelectorAll("#etf .etf-classes tbody tr").forEach(function (tr) {
@@ -119,8 +119,8 @@ async function runTab(tab) {
       errors.push(new Error("etf default Active view expected 93 series, got " + shown.length));
     }
     const totalLines = window.document.querySelectorAll(".fee-total-line");
-    if (totalLines.length !== 291) {
-      errors.push(new Error("etf expected 291 exact total lines, got " + totalLines.length));
+    if (totalLines.length !== 289) {
+      errors.push(new Error("etf expected 289 exact total lines, got " + totalLines.length));
     }
     let waiverLines = false;
     window.document.querySelectorAll("#etf .etf-classes tbody tr").forEach(function (tr) {
@@ -173,6 +173,12 @@ async function runTab(tab) {
     const dl = dfsv && dfsv.querySelector(".fee-label");
     if (!dl || dl.textContent.trim() !== "net capped at 0.27% from 1 Nov 2026" || dfsv.querySelector(".fee-net"))
       errors.push(new Error("etf DFSV cap label wrong or rendered as exact Net"));
+    [["DCOR","0.14%"],["DFAC","0.17%"]].forEach(function (pair) {
+      const tr = rowByTicker(pair[0]);
+      const lab = tr && tr.querySelector(".fee-label");
+      if (!lab || lab.textContent.trim() !== "net capped at " + pair[1] + " from 1 Nov 2026" || tr.querySelector(".fee-net") || tr.querySelector(".fee-pending"))
+        errors.push(new Error("etf " + pair[0] + " cap row wrong"));
+    });
     let proForma = 0, capLabels = 0, capAsNet = 0;
     window.document.querySelectorAll("#etf .etf-classes tbody tr").forEach(function (tr) {
       const labs = Array.prototype.map.call(tr.querySelectorAll(".fee-label"), function (n) { return (n.textContent || "").trim(); });
@@ -190,8 +196,8 @@ async function runTab(tab) {
     });
     if (proForma !== 0) errors.push(new Error("etf expected no pro forma labels, got " + proForma));
     const pend = window.document.querySelectorAll(".fee-pending").length;
-    if (pend !== 10) errors.push(new Error("etf expected 10 fee-pending notes, got " + pend));
-    if (capLabels !== 5) errors.push(new Error("etf expected 5 cap labels, got " + capLabels));
+    if (pend !== 8) errors.push(new Error("etf expected 8 fee-pending notes, got " + pend));
+    if (capLabels !== 7) errors.push(new Error("etf expected 7 cap labels, got " + capLabels));
     if (capAsNet) errors.push(new Error("etf rendered a cap as an exact Net"));
     const frifx = rowByTicker("FRIFX");
     const frifxHref = frifx && frifx.querySelector("a.fee-filing") && frifx.querySelector("a.fee-filing").getAttribute("href") || "";
@@ -219,7 +225,7 @@ async function runTab(tab) {
     });
     if (blankOk !== 2) errors.push(new Error("etf expected 2 TCW not-yet-effective blank ETF rows, got " + blankOk));
     const metaText = (window.document.getElementById("etf-meta") && window.document.getElementById("etf-meta").textContent) || "";
-    if (metaText.indexOf("290 of 297") < 0 || metaText.indexOf("labeled net cap") < 0) {
+    if (metaText.indexOf("288 of 297") < 0 || metaText.indexOf("labeled net cap") < 0) {
       errors.push(new Error("etf meta missing active fee counts: " + JSON.stringify(metaText.slice(0, 400))));
     }
     // Sisters in one fee table may share a highlight; different exact lines must not.

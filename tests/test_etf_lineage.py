@@ -306,12 +306,12 @@ def test_published_json_has_confirmed_allclass_fees():
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
-    assert data["meta"]["fees_published"] == 291
+    assert data["meta"]["fees_published"] == 289
     assert data["meta"]["fees_blank"] == 6
-    assert data["meta"]["fees_published_active"] == 290
+    assert data["meta"]["fees_published_active"] == 288
     assert data["meta"]["fees_blank_active"] == 2
-    assert data["meta"]["fees_capped"] == 5
-    assert data["meta"]["fees_capped_active"] == 5
+    assert data["meta"]["fees_capped"] == 7
+    assert data["meta"]["fees_capped_active"] == 7
     assert data["meta"]["active_series"] == 93
     assert data["meta"]["fee_source"] == etf.FEE_SOURCE_META
     published = blank = etf_fees = sister_fees = waivers = inactive = 0
@@ -364,10 +364,10 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-    assert published == 291 and blank == 6
-    assert etf_fees == 87 and sister_fees == 204
-    assert data["meta"]["fees_published_active"] == 86 + 204
-    assert data["meta"]["fees_capped"] == 5
+    assert published == 289 and blank == 6
+    assert etf_fees == 85 and sister_fees == 204
+    assert data["meta"]["fees_published_active"] == 84 + 204
+    assert data["meta"]["fees_capped"] == 7
     assert reasons["C000275281"] == "not yet effective, no final prospectus"
     assert reasons["C000275282"] == "not yet effective, no final prospectus"
     for cid in ("C000092028", "C000092030", "C000092032", "C000109507"):
@@ -392,7 +392,7 @@ FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/fi
 SHARED_DIM = "0000355437-26-000120"
 SHARED_N1A = "0002109839-26-000013"
 DIM_CLASSES = [
-    "C000268961", "C000268962", "C000268965", "C000268966", "C000268969", "C000268970", "C000268971",
+    "C000268961", "C000268962", "C000268969", "C000268970", "C000268971",
 ]
 
 
@@ -543,11 +543,12 @@ MEGA_CAP_497 = {"C000055215", "C000055216", "C000055209", "C000055210", "C000055
 
 
 PENDING_NOTE = "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker."
-DIMENSIONAL15_PENDING = {"C000268962", "C000268965", "C000268966", "C000002730", "C000002731", "C000182415",
+DIMENSIONAL15_PENDING = {"C000268962", "C000002730", "C000002731", "C000182415",
                          "C000002722", "C000002738", "C000002721", "C000002733"}
 DIMENSIONAL15_CAP = {  # ticker-tied in 0000355437-26-000248 Section II; cap from Section VI
     "C000268972": (0.17, "DUHP"), "C000268964": (0.25, "DFAS"), "C000268968": (0.27, "DFSV"),
     "C000268963": (0.26, "DFAT"), "C000268967": (0.22, "DXUV"),
+    "C000268965": (0.14, "DCOR"), "C000268966": (0.17, "DFAC"),
 }
 DIMENSIONAL15 = DIMENSIONAL15_PENDING | set(DIMENSIONAL15_CAP)
 

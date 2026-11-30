@@ -22,13 +22,13 @@
   "hidden_series": 5,
   "hide_source": "v1 MF DB (read-only): series_data_quality.flag = official_file_error",
   "hide_rule": "Every series with series_data_quality.flag = official_file_error is omitted; not a hardcoded list.",
-  "fees_published": 291,
+  "fees_published": 289,
   "fees_blank": 6,
-  "fees_published_active": 290,
+  "fees_published_active": 288,
   "fees_blank_active": 2,
   "fee_source": "v1 MF DB, accession",
-  "fees_capped": 5,
-  "fees_capped_active": 5
+  "fees_capped": 7,
+  "fees_capped_active": 7
  },
  "rows": [
   {
@@ -1278,29 +1278,27 @@
     },
     {
      "name": "ETF Class",
-     "ticker": "",
      "etf": true,
      "active": true,
      "last_year": 2026,
      "class_id": "C000268965",
-     "expense_total": 0.17,
-     "expense_net": 0.15,
-     "accession": "0000355437-26-000120",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.12%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.17%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.15%25",
+     "ticker": "DCOR",
+     "accession": "0000355437-26-000248",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm#:~:text=U.S.%20Core%20Equity%201%20Portfolio%20Institutional%20Class%20%E2%80%93%200.23%25%20ETF%20Class%20%E2%80%93%200.15%25,ETF%20Class%20%E2%80%93%200.14%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.15%",
-     "waiver_amount": 0.02,
-     "filing_date": "2026-02-27",
-     "fee_pending_note": "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker."
+     "form": "497",
+     "filing_date": "2026-09-25",
+     "fee_basis": "cap",
+     "fee_label": "net capped at 0.14% from 1 Nov 2026",
+     "expense_net_cap": 0.14,
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.14%"
     }
    ],
    "filing": {
-    "form": "497K",
-    "date": "2026-02-27",
-    "accession": "0000355437-26-000134",
-    "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000134/c497k.htm"
+    "form": "497",
+    "date": "2026-09-25",
+    "accession": "0000355437-26-000248",
+    "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
    "link_status": "fee",
@@ -1334,29 +1332,27 @@
     },
     {
      "name": "ETF Class",
-     "ticker": "",
      "etf": true,
      "active": true,
      "last_year": 2026,
      "class_id": "C000268966",
-     "expense_total": 0.21,
-     "expense_net": 0.18,
-     "accession": "0000355437-26-000120",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Fee%200.16%25%20Other%20Expenses%201%200.05%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.21%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement%200.18%25",
+     "ticker": "DFAC",
+     "accession": "0000355437-26-000248",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm#:~:text=U.S.%20Core%20Equity%202%20Portfolio%20Institutional%20Class%20%E2%80%93%200.18%25%20ETF%20Class%20%E2%80%93%200.18%25,ETF%20Class%20%E2%80%93%200.17%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.21%",
-     "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
-     "waiver_amount": 0.03,
-     "filing_date": "2026-02-27",
-     "fee_pending_note": "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker."
+     "form": "497",
+     "filing_date": "2026-09-25",
+     "fee_basis": "cap",
+     "fee_label": "net capped at 0.17% from 1 Nov 2026",
+     "expense_net_cap": 0.17,
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.17%"
     }
    ],
    "filing": {
-    "form": "497K",
-    "date": "2026-02-27",
-    "accession": "0000355437-26-000133",
-    "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000133/c497k.htm"
+    "form": "497",
+    "date": "2026-09-25",
+    "accession": "0000355437-26-000248",
+    "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
    "link_status": "fee",
