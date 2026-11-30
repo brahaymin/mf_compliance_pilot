@@ -1,23 +1,23 @@
 {
   "source": "Derived only from the already-screened public structured_rules_sample.json. Counts and public filing identifiers only; no new EDGAR data and no personal information.",
   "sample_meta": {
-    "snapshot_date_america_chicago": "2026-11-09 15:28 CST",
+    "snapshot_date_america_chicago": "2026-11-30 11:50 CST",
     "schema": "structured_rules_v2",
-    "sample_entry_count": 9068,
+    "sample_entry_count": 9083,
     "status_counts": {
-      "current": 3135,
-      "historical": 5933
+      "current": 3136,
+      "historical": 5947
     },
     "fund_families_in_sample": [
       "Fidelity",
       "Guggenheim",
       "New Age Alpha Funds Trust"
     ],
-    "distinct_tickers_in_sample": 560,
-    "selection_note": "Guggenheim + New Age Alpha Funds Trust: ALL current rules plus their full historical version chains (filings since 2010-01-01; unchanged 497 restatements omitted from timelines). Fidelity: stratified ≤1800 entries (Advisor tickers preferred; category/status mix) since 2025-06-01. Rules identical across share-class tickers are merged. Privacy-screened.",
-    "coverage_note": "Pilot sample for partner demos: complete Guggenheim family structured rules (all downloaded trusts, including Rydex / Transparent Value / Claymore-era ETFs which typically have no sales-charge rules) plus a Fidelity slice. Not the complete live library. Automated structured extraction is unreviewed and is not legal advice."
+    "distinct_tickers_in_sample": 502,
+    "selection_note": "All current rules plus historical versions from filings dated on/after Guggenheim 2010-01-01, Fidelity 2025-06-01, New Age Alpha 2010-01-01; Fidelity capped at 1800 (balanced category/status mix). Includes filings by successor registrants linked to those tickers. Rules identical across share-class tickers are merged into one entry with a tickers list; chain fields (prior date, superseded_by) are shown for chain_shown_for and flagged when they vary by ticker. Each entry's chain_id lists every version of that rule (all years) in `chains`; filing details are in `filings`. Unchanged 497 restatements are omitted as entries (they appear in the chain). Historical snippets are shortened.",
+    "coverage_note": "One-time static pilot sample for partner demos. Not the complete live library. Automated structured extraction is unreviewed and is not legal advice."
   },
-  "current_rule_count": 3135,
+  "current_rule_count": 3136,
   "appendix_i_coverage": [
     {
       "fund_family": "Fidelity",
@@ -33,14 +33,14 @@
       "has_roa": true,
       "has_loi": true,
       "has_waiver": true,
-      "household_rows": 180,
-      "spouse_rows": 29,
-      "reinstatement_rows": 9,
-      "exchange_rows": 125,
+      "household_rows": 174,
+      "spouse_rows": 23,
+      "reinstatement_rows": 36,
+      "exchange_rows": 112,
       "nav_transfer_rows": 0,
-      "n529_rows": 99,
+      "n529_rows": 89,
       "charity_rows": 0,
-      "named_intermediaries": 12,
+      "named_intermediaries": 13,
       "intermediary_names": [
         "Ameriprise Financial",
         "D.A. Davidson & Co.",
@@ -53,17 +53,18 @@
         "PFS Investments Inc.",
         "Robert W. Baird & Co.",
         "Stifel",
+        "US Bancorp Investments",
         "Wells Fargo Advisors"
       ]
     },
     {
       "fund_family": "Guggenheim",
-      "current_rules": 1719,
+      "current_rules": 1720,
       "categories": {
         "sales_charge_waiver": 1324,
         "waiver_limitation": 66,
         "roa": 107,
-        "loi": 82,
+        "loi": 83,
         "breakpoint_schedule": 140
       },
       "has_breakpoint": true,
@@ -146,7 +147,7 @@
       "roa": true,
       "reinstatement": true,
       "named_intermediaries": true,
-      "named_intermediary_count": 12,
+      "named_intermediary_count": 13,
       "current_rules": 1260
     },
     {
@@ -156,7 +157,7 @@
       "reinstatement": true,
       "named_intermediaries": true,
       "named_intermediary_count": 20,
-      "current_rules": 1719
+      "current_rules": 1720
     },
     {
       "fund_family": "New Age Alpha Funds Trust",
@@ -169,47 +170,123 @@
     }
   ],
   "ror_histogram": {
-    "current_reinstatement_rows": 219,
+    "current_reinstatement_rows": 246,
     "windows": {
-      "60": 15,
-      "90": 79,
-      "unparsed": 125
+      "60": 17,
+      "90": 89,
+      "unparsed": 140
     },
     "by_family": {
+      "Fidelity": {
+        "60": 2,
+        "90": 19,
+        "unparsed": 15
+      },
       "Guggenheim": {
-        "unparsed": 114,
         "60": 14,
-        "90": 63
+        "90": 63,
+        "unparsed": 114
       },
       "New Age Alpha Funds Trust": {
+        "60": 1,
         "90": 7,
-        "unparsed": 11,
-        "60": 1
-      },
-      "Fidelity": {
-        "90": 9
+        "unparsed": 11
       }
     },
-    "unparsed_rows": 125,
+    "unparsed_rows": 140,
     "note": "Windows are parsed from public prospectus text in the sample. Many rows mention reinstatement without a clear day count, so they are marked unparsed rather than forced into a bucket."
   },
   "loi_13_month": {
-    "current_loi_rows": 343,
-    "cite_13_month": 233,
+    "current_loi_rows": 344,
+    "cite_13_month": 234,
     "do_not_cite_13_month": 110,
     "nonstandard_examples": [
       {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-324258",
+        "fund_family": "Fidelity",
+        "accession": "0000035315-26-000764",
         "form_type": "485BPOS",
-        "filing_date": "2026-07-29",
+        "filing_date": "2026-10-27",
+        "tickers": [
+          "FAMZX",
+          "FCNQX",
+          "FIAIX"
+        ]
+      },
+      {
+        "fund_family": "Fidelity",
+        "accession": "0000315700-26-000068",
+        "form_type": "485BPOS",
+        "filing_date": "2026-09-24",
+        "tickers": [
+          "FACDX",
+          "FBTAX",
+          "FCLAX",
+          "FELAX"
+        ]
+      },
+      {
+        "fund_family": "Guggenheim",
+        "accession": "0001193125-26-331722",
+        "form_type": "497",
+        "filing_date": "2026-08-04",
         "tickers": [
           "RMQAX",
           "RYABX",
           "RYAEX",
           "RYAFX",
           "RYAGX",
-          "RYAHX"
+          "RYAHX",
+          "RYAKX",
+          "RYANX",
+          "RYAPX",
+          "RYAQX",
+          "RYARX",
+          "RYATX",
+          "RYBKX",
+          "RYBMX",
+          "RYBOX",
+          "RYDAX",
+          "RYELX",
+          "RYENX",
+          "RYESX",
+          "RYFNX",
+          "RYHEX",
+          "RYIEX",
+          "RYINX",
+          "RYJSX",
+          "RYLGX",
+          "RYLSX",
+          "RYLVX",
+          "RYMGX",
+          "RYMNX",
+          "RYMVX",
+          "RYPDX",
+          "RYREX",
+          "RYRTX",
+          "RYSDX",
+          "RYSGX",
+          "RYSVX",
+          "RYTHX",
+          "RYTLX",
+          "RYTSX",
+          "RYUTX",
+          "RYWDX",
+          "RYWTX",
+          "RYWWX"
+        ]
+      },
+      {
+        "fund_family": "Guggenheim",
+        "accession": "0001193125-26-331721",
+        "form_type": "497",
+        "filing_date": "2026-08-04",
+        "tickers": [
+          "RYIDX",
+          "RYLDX",
+          "RYTMX",
+          "RYTTX",
+          "RYVLX",
+          "RYVTX"
         ]
       },
       {
@@ -217,101 +294,6 @@
         "accession": "0001193125-26-324260",
         "form_type": "485BPOS",
         "filing_date": "2026-07-29",
-        "tickers": [
-          "RYIDX",
-          "RYLDX",
-          "RYTMX",
-          "RYTTX",
-          "RYVLX",
-          "RYVTX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-187701",
-        "form_type": "485BPOS",
-        "filing_date": "2026-04-28",
-        "tickers": [
-          "RYMEX",
-          "RYMQX",
-          "RYMTX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-027283",
-        "form_type": "485BPOS",
-        "filing_date": "2026-01-28",
-        "tickers": [
-          "GIBAX",
-          "GIFAX",
-          "GIJAX",
-          "GILDX",
-          "GIOAX",
-          "GIYAX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-027283",
-        "form_type": "485BPOS",
-        "filing_date": "2026-01-28",
-        "tickers": [
-          "GIBAX",
-          "GIFAX",
-          "GIJAX",
-          "GILDX",
-          "GIOAX",
-          "GIYAX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-331722",
-        "form_type": "497",
-        "filing_date": "2026-08-04",
-        "tickers": [
-          "RMQAX",
-          "RYABX",
-          "RYAEX",
-          "RYAFX",
-          "RYAGX",
-          "RYAHX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-331721",
-        "form_type": "497",
-        "filing_date": "2026-08-04",
-        "tickers": [
-          "RYIDX",
-          "RYLDX",
-          "RYTMX",
-          "RYTTX",
-          "RYVLX",
-          "RYVTX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-331722",
-        "form_type": "497",
-        "filing_date": "2026-08-04",
-        "tickers": [
-          "RMQAX",
-          "RYABX",
-          "RYAEX",
-          "RYAFX",
-          "RYAGX",
-          "RYAHX"
-        ]
-      },
-      {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-331721",
-        "form_type": "497",
-        "filing_date": "2026-08-04",
         "tickers": [
           "RYIDX",
           "RYLDX",
@@ -332,21 +314,56 @@
           "RYAEX",
           "RYAFX",
           "RYAGX",
-          "RYAHX"
+          "RYAHX",
+          "RYAKX",
+          "RYANX",
+          "RYAPX",
+          "RYAQX",
+          "RYARX",
+          "RYATX",
+          "RYBKX",
+          "RYBMX",
+          "RYBOX",
+          "RYDAX",
+          "RYELX",
+          "RYENX",
+          "RYESX",
+          "RYFNX",
+          "RYHEX",
+          "RYIEX",
+          "RYINX",
+          "RYJSX",
+          "RYLGX",
+          "RYLSX",
+          "RYLVX",
+          "RYMGX",
+          "RYMNX",
+          "RYMVX",
+          "RYPDX",
+          "RYREX",
+          "RYRTX",
+          "RYSDX",
+          "RYSGX",
+          "RYSVX",
+          "RYTHX",
+          "RYTLX",
+          "RYTSX",
+          "RYUTX",
+          "RYWDX",
+          "RYWTX",
+          "RYWWX"
         ]
       },
       {
-        "fund_family": "Guggenheim",
-        "accession": "0001193125-26-324260",
+        "fund_family": "Fidelity",
+        "accession": "0000225322-26-000117",
         "form_type": "485BPOS",
-        "filing_date": "2026-07-29",
+        "filing_date": "2026-06-24",
         "tickers": [
-          "RYIDX",
-          "RYLDX",
-          "RYTMX",
-          "RYTTX",
-          "RYVLX",
-          "RYVTX"
+          "FAPJX",
+          "FGQMX",
+          "FSBHX",
+          "FWOAX"
         ]
       },
       {
@@ -358,25 +375,157 @@
           "RYMEX",
           "RYMQX",
           "RYMTX"
+        ]
+      },
+      {
+        "fund_family": "Fidelity",
+        "accession": "0000225322-26-000081",
+        "form_type": "497",
+        "filing_date": "2026-04-28",
+        "tickers": [
+          "FAGIX"
+        ]
+      },
+      {
+        "fund_family": "Fidelity",
+        "accession": "0000035315-26-000167",
+        "form_type": "485BPOS",
+        "filing_date": "2026-03-27",
+        "tickers": [
+          "FASJX"
+        ]
+      },
+      {
+        "fund_family": "Fidelity",
+        "accession": "0000035373-26-000021",
+        "form_type": "485BPOS",
+        "filing_date": "2026-02-24",
+        "tickers": [
+          "FASHX",
+          "FHUGX",
+          "FMNFX"
+        ]
+      },
+      {
+        "fund_family": "New Age Alpha Funds Trust",
+        "accession": "0001580642-26-000493",
+        "form_type": "485BPOS",
+        "filing_date": "2026-01-28",
+        "tickers": [
+          "GURAX",
+          "SAOAX",
+          "SECEX",
+          "SECIX",
+          "SECUX",
+          "SEQAX",
+          "SEVAX"
         ]
       }
     ]
   },
   "intermediary_appendix": {
-    "accessions_with_named_intermediary": 93,
+    "accessions_with_named_intermediary": 134,
     "length_histogram": {
-      "1": 46,
-      "2": 3,
-      "4": 5,
-      "5": 2,
-      "6": 8,
-      "8": 6,
-      "9": 9,
-      "10": 5,
-      "11": 4,
-      "12": 5
+      "1": 25,
+      "2": 17,
+      "3": 8,
+      "4": 11,
+      "5": 3,
+      "6": 5,
+      "7": 2,
+      "8": 5,
+      "9": 15,
+      "10": 19,
+      "11": 14,
+      "12": 8,
+      "13": 2
     },
     "top_appendices": [
+      {
+        "accession": "0001193125-21-144374",
+        "n_intermediaries": 13,
+        "fund_family": "Guggenheim",
+        "form_type": "485BPOS",
+        "filing_date": "2021-04-30",
+        "examples": [
+          "Ameriprise Financial",
+          "Charges” section on page",
+          "Edward Jones",
+          "FEES AND EXPENSES OF THE FUND",
+          "Investment in Investment Vehicles Risk",
+          "Janney Montgomery Scott LLC",
+          "Merrill Lynch",
+          "Morgan Stanley Smith Barney LLC"
+        ]
+      },
+      {
+        "accession": "0001193125-22-213569",
+        "n_intermediaries": 13,
+        "fund_family": "Guggenheim",
+        "form_type": "497",
+        "filing_date": "2022-08-05",
+        "examples": [
+          "AND EXPENSES OF THE FUND",
+          "Ameriprise Financial",
+          "E*Trade",
+          "Edward Jones",
+          "FEES AND EXPENSES OF THE FUND",
+          "High Yield and Unrated Securities Risk—High yield debt securities in the lower",
+          "Janney Montgomery Scott LLC",
+          "Merrill Lynch, Pierce, Fenner & Smith Incorporated (“Merrill"
+        ]
+      },
+      {
+        "accession": "0001193125-22-177376",
+        "n_intermediaries": 12,
+        "fund_family": "Guggenheim",
+        "form_type": "497",
+        "filing_date": "2022-06-21",
+        "examples": [
+          "Ameriprise Financial",
+          "Edward Jones",
+          "Eligible Guggenheim",
+          "Janney Montgomery Scott LLC",
+          "Lynch brokerage",
+          "Lynch’s policies relating to sales",
+          "Merrill Lynch",
+          "Morgan Stanley"
+        ]
+      },
+      {
+        "accession": "0001193125-25-168051",
+        "n_intermediaries": 12,
+        "fund_family": "Guggenheim",
+        "form_type": "485BPOS",
+        "filing_date": "2025-07-29",
+        "examples": [
+          "Ameriprise Financial",
+          "E*Trade",
+          "Edward Jones",
+          "JP Morgan Securities LLC",
+          "Janney Montgomery Scott LLC",
+          "Merrill Lynch",
+          "Morgan Stanley Smith Barney LLC",
+          "Oppenheimer & Co."
+        ]
+      },
+      {
+        "accession": "0001193125-25-168098",
+        "n_intermediaries": 12,
+        "fund_family": "Guggenheim",
+        "form_type": "485BPOS",
+        "filing_date": "2025-07-29",
+        "examples": [
+          "Ameriprise Financial",
+          "E*Trade",
+          "Edward Jones",
+          "JP Morgan Securities LLC",
+          "Janney Montgomery Scott LLC",
+          "Merrill Lynch",
+          "Morgan Stanley Smith Barney LLC",
+          "Oppenheimer & Co."
+        ]
+      },
       {
         "accession": "0001193125-26-027283",
         "n_intermediaries": 12,
@@ -391,57 +540,6 @@
           "Janney Montgomery Scott LLC",
           "Merrill Lynch",
           "Morgan Stanley",
-          "Oppenheimer & Co."
-        ]
-      },
-      {
-        "accession": "0001193125-26-187701",
-        "n_intermediaries": 12,
-        "fund_family": "Guggenheim",
-        "form_type": "485BPOS",
-        "filing_date": "2026-04-28",
-        "examples": [
-          "Ameriprise Financial",
-          "E*Trade",
-          "Edward Jones",
-          "JP Morgan Securities LLC",
-          "Janney Montgomery Scott LLC",
-          "Merrill Lynch",
-          "Morgan Stanley Smith Barney LLC",
-          "Oppenheimer & Co."
-        ]
-      },
-      {
-        "accession": "0001193125-26-324258",
-        "n_intermediaries": 12,
-        "fund_family": "Guggenheim",
-        "form_type": "485BPOS",
-        "filing_date": "2026-07-29",
-        "examples": [
-          "Ameriprise Financial",
-          "E*Trade",
-          "Edward Jones",
-          "JP Morgan Securities LLC",
-          "Janney Montgomery Scott LLC",
-          "Merrill Lynch",
-          "Morgan Stanley Smith Barney LLC",
-          "Oppenheimer & Co."
-        ]
-      },
-      {
-        "accession": "0001193125-26-324260",
-        "n_intermediaries": 12,
-        "fund_family": "Guggenheim",
-        "form_type": "485BPOS",
-        "filing_date": "2026-07-29",
-        "examples": [
-          "Ameriprise Financial",
-          "E*Trade",
-          "Edward Jones",
-          "JP Morgan Securities LLC",
-          "Janney Montgomery Scott LLC",
-          "Merrill Lynch",
-          "Morgan Stanley Smith Barney LLC",
           "Oppenheimer & Co."
         ]
       },
@@ -463,53 +561,19 @@
         ]
       },
       {
-        "accession": "0001193125-22-028196",
-        "n_intermediaries": 11,
-        "fund_family": "Guggenheim",
-        "form_type": "497",
-        "filing_date": "2022-02-04",
-        "examples": [
-          "Ameriprise Financial",
-          "Edward Jones",
-          "Janney Montgomery Scott LLC",
-          "Lynch brokerage",
-          "Lynch’s policies relating to sales",
-          "Merrill Lynch",
-          "Morgan Stanley",
-          "Oppenheimer & Co."
-        ]
-      },
-      {
-        "accession": "0001193125-24-016994",
-        "n_intermediaries": 11,
+        "accession": "0001193125-26-187701",
+        "n_intermediaries": 12,
         "fund_family": "Guggenheim",
         "form_type": "485BPOS",
-        "filing_date": "2024-01-29",
+        "filing_date": "2026-04-28",
         "examples": [
           "Ameriprise Financial",
           "E*Trade",
           "Edward Jones",
-          "J.P. Morgan Securities LLC",
+          "JP Morgan Securities LLC",
           "Janney Montgomery Scott LLC",
           "Merrill Lynch",
-          "Morgan Stanley",
-          "Oppenheimer & Co."
-        ]
-      },
-      {
-        "accession": "0001193125-24-016997",
-        "n_intermediaries": 11,
-        "fund_family": "Guggenheim",
-        "form_type": "485BPOS",
-        "filing_date": "2024-01-29",
-        "examples": [
-          "Ameriprise Financial",
-          "E*Trade",
-          "Edward Jones",
-          "J.P. Morgan Securities LLC",
-          "Janney Montgomery Scott LLC",
-          "Merrill Lynch",
-          "Morgan Stanley",
+          "Morgan Stanley Smith Barney LLC",
           "Oppenheimer & Co."
         ]
       }
@@ -527,7 +591,9 @@
         "GIJAX",
         "GILDX",
         "GIOAX",
-        "GIYAX"
+        "GIYAX",
+        "SIHAX",
+        "SIUSX"
       ],
       "category": "waiver_limitation"
     },
@@ -579,16 +645,6 @@
     },
     {
       "fund_family": "Guggenheim",
-      "accession": "0001193125-23-017681",
-      "form_type": "485BPOS",
-      "filing_date": "2023-01-27",
-      "tickers": [
-        "GUDAX"
-      ],
-      "category": "waiver_limitation"
-    },
-    {
-      "fund_family": "Guggenheim",
       "accession": "0001193125-22-021639",
       "form_type": "485BPOS",
       "filing_date": "2022-01-28",
@@ -599,13 +655,13 @@
     }
   ],
   "householding_phrase_counts": {
-    "household": 259,
-    "spouse": 88,
-    "child / children": 69,
-    "401(k)": 151,
-    "529": 149,
-    "IRA": 478,
-    "trust": 122,
-    "multi-broker / other broker": 31
+    "household": 253,
+    "spouse": 82,
+    "child / children": 62,
+    "401(k)": 111,
+    "529": 139,
+    "IRA": 428,
+    "trust": 110,
+    "multi-broker / other broker": 5
   }
 }
