@@ -38,6 +38,7 @@ ANCHOR_FIXTURES = (
     ANCHOR_FIXTURE,
     REPO / "tests" / "fixtures" / "fee_link_anchors.json",
     REPO / "tests" / "fixtures" / "etf_link_anchors.json",
+    REPO / "tests" / "fixtures" / "rules_current_link_anchors.json",
 )
 INDEX_RE = re.compile(r"-index\.html?($|[?#])", re.I)
 BROWSE_RE = re.compile(r"https?://www\.sec\.gov/cgi-bin/browse-edgar", re.I)
@@ -55,7 +56,8 @@ EXACT_SPOT_TABS = {
     "Names": True,
     "Fee Changes": True,
     "ETF": True,
-    "Rules": False,
+    # Current structured rules are enforced; historical and Legacy stay info.
+    "Rules": "current",
 }
 
 
@@ -142,8 +144,17 @@ def adapt_rules(root_load=_load):
                         r.get("filing_date"), r.get("accession"), r.get("form_type")))
     s = root_load("structured_rules_sample.json")
     for r in s["rules"]:
+        is_current = r.get("status") == "current"
+        note = r.get("link_note") or ""
+        kw = dict(current=is_current)
+        if is_current:
+            kw.update(
+                data_point_id=r["id"],
+                rule_type="rule_row",
+                labeled=EXACT_SPOT_LABEL in note,
+            )
         out.append(trip("Rules", f'structured {r["id"]} ({r.get("status")})', r.get("edgar_url"), r.get("filing_date"),
-                        r.get("accession"), r.get("form_type"), current=r.get("status") == "current"))
+                        r.get("accession"), r.get("form_type"), **kw))
     for acc, f in s["filings"].items():
         out.append(trip("Rules", f"structured filing {acc}", f.get("edgar_url"), f.get("filing_date"), acc, f.get("form_type")))
     return out
@@ -477,6 +488,16 @@ def _valid_exact_spot(item, rec) -> bool:
     return True
 
 
+def item_tab_enforced(t, tab_enforced) -> bool:
+    """True when this displayed link is in an enforced exact-spot scope."""
+    flag = tab_enforced.get(t.get("tab"))
+    if flag is True:
+        return True
+    if flag == "current":
+        return bool(t.get("current"))
+    return False
+
+
 def exact_spot_findings(items, fixture_index=None, tab_enforced=None) -> list:
     """Check displayed filing links against the exact-spot rule.
 
@@ -500,7 +521,7 @@ def exact_spot_findings(items, fixture_index=None, tab_enforced=None) -> list:
     # Valid exact-spot siblings, for labeled index companions (enforced tabs only).
     valid_groups = set()
     for t in filing_items:
-        if not tab_enforced.get(t.get("tab")):
+        if not item_tab_enforced(t, tab_enforced):
             continue
         rec = fixture_index.get(anchor_key(t))
         if _valid_exact_spot(t, rec):
@@ -513,18 +534,24 @@ def exact_spot_findings(items, fixture_index=None, tab_enforced=None) -> list:
         by_tab_count[tab] = by_tab_count.get(tab, 0) + 1
 
     for tab, enabled in tab_enforced.items():
-        n = by_tab_count.get(tab, 0)
-        if not enabled:
-            out.append(F(
-                tab, "exact_spot_anchor_missing", "not yet enforced",
-                f"{n} filing links",
-                "enforced after this tab's exact-spot fix",
-                "info",
-            ))
+        if enabled is True:
+            continue
+        if enabled == "current":
+            n = sum(1 for t in filing_items if t.get("tab") == tab and not t.get("current"))
+            label = f"{n} historical and Legacy filing links"
+        else:
+            n = by_tab_count.get(tab, 0)
+            label = f"{n} filing links"
+        out.append(F(
+            tab, "exact_spot_anchor_missing", "not yet enforced",
+            label,
+            "enforced after this tab's exact-spot fix",
+            "info",
+        ))
 
     for t in filing_items:
         tab = t.get("tab") or ""
-        if tab not in tab_enforced or not tab_enforced[tab]:
+        if not item_tab_enforced(t, tab_enforced):
             continue
         item = t.get("item") or ""
         url = t.get("link") or ""

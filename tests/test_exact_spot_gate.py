@@ -170,3 +170,7 @@ def test_enforced_names_on_published_tree_has_zero_failures():
     assert fails(fee_f) == []
     etf_f = g.exact_spot_findings(g.adapt_etf(), g.load_anchor_index())
     assert fails(etf_f) == []
+    rules_f = g.exact_spot_findings(g.adapt_rules(), g.load_anchor_index())
+    assert fails(rules_f) == []
+    hist = [f for f in infos(rules_f) if f["item"] == "not yet enforced"]
+    assert hist and "historical and Legacy" in hist[0]["shown"]

@@ -857,6 +857,12 @@
       text(link, "View EDGAR document");
       foot.appendChild(link);
     }
+    if (rule.link_note && String(rule.link_note).trim()) {
+      var note = document.createElement("p");
+      note.className = "link-note";
+      text(note, rule.link_note);
+      foot.appendChild(note);
+    }
     card.appendChild(foot);
     var issue = currentIssue();
     if (issue && issue.sources && issue.sources.length) {
