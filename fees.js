@@ -98,19 +98,29 @@
           " · form " + (form || "not recorded")));
         return el("p", { cls: "sub filing" }, kids);
       }
-      var sub = el("div", {}, [
+      var subKids = [
         filingLine("New fee appeared in", r0.filing_accession_new, r0.filing_date_new, r0.form_new, r0.filing_url_new, r0.doc_url_new),
         filingLine("Compared against prior", r0.filing_accession_prior, r0.filing_date_prior, r0.form_prior, r0.filing_url_prior, r0.doc_url_prior),
         el("p", { cls: "sub" }, [document.createTextNode("Fund series: "),
           el("a", { text: r0.series_id, href: seriesUrl(r0.series_id) })])
-      ]);
+      ];
+      var notes = [];
+      g.forEach(function (r) {
+        var n = r.currency_note || r.note;
+        if (n && notes.indexOf(n) === -1) notes.push(n);
+      });
+      notes.forEach(function (n) {
+        subKids.push(el("p", { cls: "notice info currency-note", text: n }));
+      });
+      var sub = el("div", {}, subKids);
       var tickers = ((data.meta || {}).series_tickers || {})[r0.series_id] || [];
       var card = el("article", { cls: "fund-card" }, [el("h2", {}, [document.createTextNode(r0.fund_name + " "),
         el("span", { cls: "type-badge", text: r0.fund_type }), document.createTextNode(" ")]
         .concat(tickerBits(tickers))), sub,
         el("div", { cls: "fee-table-wrap" }, [table])]);
       card.setAttribute("data-type", r0.fund_type);
-      card.setAttribute("data-search", (r0.fund_name + " " + tickers.map(tickerName).join(" ")).toLowerCase());
+      if (notes.length) card.setAttribute("data-has-currency-note", "1");
+      card.setAttribute("data-search", (r0.fund_name + " " + tickers.map(tickerName).join(" ") + " " + notes.join(" ")).toLowerCase());
       els.list.appendChild(card);
     });
     apply();
