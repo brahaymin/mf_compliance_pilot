@@ -86,13 +86,22 @@
 
   function rowMatches(row, query) {
     if (!query) return true;
+    var former = "";
+    if (Array.isArray(row.formerly_named)) {
+      former = row.formerly_named.map(function (item) {
+        return (item && item.name ? item.name : "") + " " + (item && item.years ? item.years : "");
+      }).join(" ");
+    }
     var hay = [
       row.fund_name,
+      row.sec_list_name,
       row.series_id,
       row.filing_date,
       row.form,
       row.policy_sentence,
-      row.note
+      row.note,
+      row.name_note,
+      former
     ].join(" ").toLowerCase();
     return hay.indexOf(query) !== -1;
   }
@@ -127,6 +136,23 @@
         className: "fund-others",
         text: "and " + others + " other funds in this filing"
       }));
+    }
+    var nameNote = row && row.name_note;
+    if (typeof nameNote === "string" && nameNote.trim()) {
+      td.appendChild(el("div", { className: "fund-note fund-name-note", text: nameNote }));
+    }
+    if (Array.isArray(row.formerly_named) && row.formerly_named.length) {
+      var parts = row.formerly_named.map(function (item) {
+        var nm = item && item.name ? String(item.name) : "";
+        var yrs = item && item.years ? String(item.years) : "";
+        return yrs ? (nm + " (" + yrs + ")") : nm;
+      }).filter(Boolean);
+      if (parts.length) {
+        td.appendChild(el("div", {
+          className: "fund-formerly",
+          text: "Formerly named: " + parts.join("; ")
+        }));
+      }
     }
     var note = row && row.note;
     if (typeof note === "string" && note.trim()) {

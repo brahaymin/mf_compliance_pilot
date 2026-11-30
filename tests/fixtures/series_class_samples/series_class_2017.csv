@@ -1,0 +1,4 @@
+Open Gov Series and Class List v final,,,,,,,,,,,,,
+rep_file_num,CIK,entity_name,entity_org_type,series_id,series_name,class_id,class_name,class_ticker_symbol,street1,street2,city,state_code,zip
+811-00001,0000000001,Example Trust,30,S000000001,Example Alpha Fund,C000000001,Class A,AAAA,1 MAIN,[NULL],NEW YORK,NY,10001
+811-00005,0000000005,Example Trust,30,S000000005,Example Epsilon Fund,C000000006,Class I,EEEE,1 MAIN,[NULL],NEW YORK,NY,10001

@@ -1,0 +1,4 @@
+Reporting File Number,CIK Number,Entity Name,Entity Org Type,Series ID,Series Name,Class ID,Class Name,Class Ticker,Address_1,Address_2,City,State,Zip Code
+811-00001,0000000001,Example Trust,30,S000000001,Example Alpha Fund,C000000001,Class A,AAAA,1 MAIN,,NEW YORK,NY,10001
+811-00001,0000000001,Example Trust,30,S000000001,Example Alpha Fund,C000000002,Class I,AAAAI,1 MAIN,,NEW YORK,NY,10001
+811-00002,0000000002,Example Trust,30,S000000002,Example Beta Fund,C000000003,Class A,BBBB,1 MAIN,,NEW YORK,NY,10001

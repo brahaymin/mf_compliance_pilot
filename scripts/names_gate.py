@@ -63,4 +63,25 @@ def shape_errors(data, max_errors: int = 20) -> list:
             add(f"row {i} bad other_funds_count")
         if not isinstance(row.get("note"), str):
             add(f"row {i} note is not a string")
+        if "name_note" in row and not isinstance(row.get("name_note"), str):
+            add(f"row {i} name_note is not a string")
+        if "name_class" in row and row["name_class"] not in ("same", "typography", "rename", "unconfirmed"):
+            add(f"row {i} bad name_class")
+        if "formerly_named" in row:
+            former = row["formerly_named"]
+            if not isinstance(former, list):
+                add(f"row {i} formerly_named is not a list")
+            else:
+                for item in former:
+                    if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not isinstance(item.get("years"), str):
+                        add(f"row {i} bad formerly_named entry")
+                        break
+        if row.get("name_class") == "rename":
+            note = row.get("name_note") or ""
+            if "SEC series list shows:" not in note:
+                add(f"row {i} rename is missing the SEC series list note")
+        if row.get("name_class") == "unconfirmed":
+            note = row.get("name_note") or ""
+            if "Filing name not confirmed" not in note:
+                add(f"row {i} unconfirmed is missing the gap note")
     return errors

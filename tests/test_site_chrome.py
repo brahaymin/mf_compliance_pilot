@@ -45,8 +45,11 @@ def test_accuracy_status_is_honest():
         acc = _block((ROOT / page).read_text(encoding="utf-8"), "accuracy")
         if page == "index.html":
             assert 'data-accuracy="graded"' in acc
-            assert f"{score:.2f}" in acc
-            assert "Quality gate" in acc and "Known limitation" in acc
+            assert "Fund names are taken from the linked filing" in acc
+            assert "formerly named" in acc
+            assert "1.00" in acc and "Nov 18" in acc
+            assert "not yet published as a score" in acc
+            assert f"{score:.2f}" not in acc  # do not present the stale 0.90 names grade
         elif page == "fees.html":
             assert 'data-accuracy="supervised"' in acc
         elif page == "etf.html":
@@ -74,7 +77,7 @@ def test_check_mode_detects_stale_page(tmp_path):
     for page in PAGES + ["names_policy80.json"]:
         (tmp_path / page).write_bytes((ROOT / page).read_bytes())
     data = json.loads((tmp_path / "names_policy80.json").read_text(encoding="utf-8"))
-    data["meta"]["review_score"]["score_both_correct"] = 0.5
+    data["meta"]["review_score"]["policy_sentence_score"] = 0.5
     (tmp_path / "names_policy80.json").write_text(json.dumps(data), encoding="utf-8")
     assert site_chrome.apply(tmp_path, check=True) == ["index.html"]
     site_chrome.apply(tmp_path)
