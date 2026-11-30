@@ -15,6 +15,13 @@ header cache, and weekly refresh is not allowed to call EDGAR, so unconfirmed
 rows keep the SEC series-list name until a separately approved fetch run
 labels them sec_header. Do not invent a fill from an unlabeled source.
 
+Keep-live weekly design: pass --graded with the published Names JSON. Existing
+rows (keyed by series_id, and class_id when present) whose accession has not
+changed keep the graded live name and record name_source=graded_live. Only
+new rows, or rows whose source filing accession changed, are cleaned.
+Those record name_source=new_clean or changed_clean. A name_stability check
+must fail the weekly run if a graded name changes without an approved entry.
+
 Typography differences (registered marks, TM, /MA/, punctuation, spacing, &/and)
 keep the filing's spelling and get no rename note. Real mismatches show the
 filing name plus "SEC series list shows: …". Historical series-list names from
@@ -930,16 +937,55 @@ def extract_for_row(row: dict, raw: str, tickers: list[str]) -> tuple[str | None
     return None, None
 
 
-def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True) -> tuple[dict, dict]:
+
+NAME_SOURCES = ("graded_live", "new_clean", "changed_clean")
+
+
+def row_identity(row: dict) -> tuple:
+    """Stable key for a published Names row: series_id, plus class_id when present."""
+    sid = (row.get("series_id") or "").strip().upper()
+    cid = (row.get("class_id") or "").strip().upper()
+    return (sid, cid) if cid else (sid,)
+
+
+def index_graded_rows(rows: list[dict]) -> dict:
+    """Map row_identity -> {accession: row} for the graded live file."""
+    index: dict = {}
+    for row in rows:
+        key = row_identity(row)
+        acc = (row.get("accession") or "").strip()
+        index.setdefault(key, {})[acc] = row
+    return index
+
+
+def keep_live_status(row: dict, graded_index: dict | None) -> str:
+    """Return graded_live, changed_clean, or new_clean."""
+    if not graded_index:
+        return "new_clean"
+    matches = graded_index.get(row_identity(row)) or {}
+    if not matches:
+        return "new_clean"
+    acc = (row.get("accession") or "").strip()
+    if acc in matches:
+        return "graded_live"
+    return "changed_clean"
+
+
+def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True, graded: dict | None = None) -> tuple[dict, dict]:
     rows = data["rows"]
-    accessions = sorted({r["accession"] for r in rows})
-    series_ids = sorted({r["series_id"] for r in rows})
-    con = open_db(db_path)
-    try:
-        paths, urls, tickers = load_paths_and_tickers(con, accessions, series_ids)
-    finally:
-        con.close()
+    graded_index = index_graded_rows((graded or {}).get("rows") or [])
+    statuses = [keep_live_status(r, graded_index) for r in rows]
+    extract_rows = [r for r, st in zip(rows, statuses) if st != "graded_live"]
+    accessions = sorted({r["accession"] for r in extract_rows})
+    series_ids = sorted({r["series_id"] for r in extract_rows})
+    paths, urls, tickers = {}, {}, {}
     cache = load_cache(cache_dir)
+    if extract_rows:
+        con = open_db(db_path)
+        try:
+            paths, urls, tickers = load_paths_and_tickers(con, accessions, series_ids)
+        finally:
+            con.close()
 
     texts: dict[str, str] = {}
     for acc in accessions:
@@ -963,8 +1009,28 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True) -
     fetch_blocked = False
     fetch_status = None
 
+    name_sources = defaultdict(int)
     new_rows = []
-    for row in rows:
+    for row, status in zip(rows, statuses):
+        if status == "graded_live":
+            live = graded_index[row_identity(row)][(row.get("accession") or "").strip()]
+            updated = dict(row)
+            updated["fund_name"] = live["fund_name"]
+            for field in ("sec_list_name", "fund_name_source", "name_class", "name_note", "formerly_named"):
+                if field in live:
+                    updated[field] = live[field]
+            if "sec_list_name" not in updated:
+                updated["sec_list_name"] = row["fund_name"]
+            updated["name_source"] = "graded_live"
+            if updated.get("formerly_named"):
+                formerly_rows += 1
+            if updated["fund_name"] != row["fund_name"]:
+                changed_name += 1
+            classes[updated.get("name_class") or "same"] += 1
+            sources[updated.get("fund_name_source") or "graded_live"] += 1
+            name_sources["graded_live"] += 1
+            new_rows.append(updated)
+            continue
         raw = texts.get(row["accession"]) or ""
         list_name = row["fund_name"]
         filing_name, source = extract_for_row(row, raw, sorted(tickers.get(row["series_id"], [])))
@@ -1008,6 +1074,8 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True) -
         updated["name_class"] = picked["name_class"]
         updated["name_note"] = picked["name_note"]
         updated["formerly_named"] = formerly
+        updated["name_source"] = status
+        name_sources[status] += 1
         new_rows.append(updated)
 
     out = dict(data)
@@ -1040,6 +1108,10 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True) -
         "unconfirmed_gaps": classes.get("unconfirmed", 0),
         "fetch_blocked": fetch_blocked,
         "fetch_status": fetch_status,
+        "by_name_source": dict(name_sources),
+        "graded_live": name_sources.get("graded_live", 0),
+        "new_clean": name_sources.get("new_clean", 0),
+        "changed_clean": name_sources.get("changed_clean", 0),
     }
     return out, report
 
@@ -1093,12 +1165,31 @@ def main(argv=None) -> int:
         action="store_true",
         help="rebuild formerly_named from the yearly cache only; do not re-extract fund names",
     )
+    ap.add_argument(
+        "--graded",
+        default="",
+        help=(
+            "published/graded Names JSON. Existing rows with the same series "
+            "(and class_id when present) and the same accession keep the graded "
+            "live name (name_source=graded_live). Only new or accession-changed "
+            "rows are cleaned."
+        ),
+    )
     args = ap.parse_args(argv)
     data = json.loads(Path(args.src).read_text(encoding="utf-8"))
     if args.relabel_formerly:
         out, report = relabel_formerly(data, Path(args.cache_dir))
     else:
-        out, report = apply(data, Path(args.db), Path(args.cache_dir), fetch_gaps=not args.no_fetch)
+        graded = None
+        if args.graded:
+            graded = json.loads(Path(args.graded).read_text(encoding="utf-8"))
+        out, report = apply(
+            data,
+            Path(args.db),
+            Path(args.cache_dir),
+            fetch_gaps=not args.no_fetch,
+            graded=graded,
+        )
     Path(args.dest).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
