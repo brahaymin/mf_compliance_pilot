@@ -2,6 +2,7 @@
   "use strict";
 
   const state = { tier: "all", ready: "all", groups: [], stats: null };
+  const ASSET_VERSION = (document.documentElement.getAttribute("data-asset-version") || "1").replace(/[^\w.-]/g, "");
 
   function el(tag, attrs, children) {
     const node = document.createElement(tag);
@@ -296,8 +297,8 @@
   }
 
   Promise.all([
-    fetch("priorities_ideas.json").then((r) => { if (!r.ok) throw new Error("ideas " + r.status); return r.json(); }),
-    fetch("priorities_demo_stats.json").then((r) => { if (!r.ok) throw new Error("stats " + r.status); return r.json(); }),
+    fetch("priorities_ideas.json?v=" + ASSET_VERSION).then((r) => { if (!r.ok) throw new Error("ideas " + r.status); return r.json(); }),
+    fetch("priorities_demo_stats.json?v=" + ASSET_VERSION).then((r) => { if (!r.ok) throw new Error("stats " + r.status); return r.json(); }),
   ]).then(([ideas, stats]) => {
     state.groups = ideas.groups || [];
     state.stats = stats;
