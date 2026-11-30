@@ -741,6 +741,7 @@ def pick_section_target(
     self_names: list[str],
     other_names: list[str],
     other_funds: int,
+    blocks: list[tuple[int, int]] | None = None,
 ) -> tuple[tuple[int, int] | None, int, str | None]:
     """Return (target_span, stored_policy_match_count, reason_if_none)."""
     stored = find_spans(hay, policy)
@@ -750,14 +751,14 @@ def pick_section_target(
     in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
     if in_section_stored:
         # Prefer the earliest in-section occurrence (usually the fund summary).
-        return snap_to_policy_sentence(hay, in_section_stored[0]), match_count, None
+        return snap_to_policy_sentence(hay, in_section_stored[0], blocks=blocks), match_count, None
 
     if bounds:
         discovered = []
         for s, e in bounds:
             discovered.extend(discover_policy_spans(hay, s, e))
         if discovered:
-            return snap_to_policy_sentence(hay, discovered[0]), match_count, None
+            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
 
     def _in_sibling_section(span: tuple[int, int]) -> bool:
         if not other_names:
@@ -774,7 +775,7 @@ def pick_section_target(
     # A unique stored policy is safe to use when section bounds were cut short
     # by a false heading, unless it clearly sits in a sibling fund's section.
     if len(stored) == 1 and not _in_sibling_section(stored[0]):
-        return snap_to_policy_sentence(hay, stored[0]), match_count, None
+        return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
 
     if bounds and (other_funds > 0 or other_names) and not stored:
         if not heading_positions(hay, self_names, require_cue=False):
@@ -788,17 +789,17 @@ def pick_section_target(
     # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
     if other_funds <= 0 and not other_names:
         if len(stored) >= 1:
-            return snap_to_policy_sentence(hay, stored[0]), match_count, None
+            return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
         discovered = discover_policy_spans(hay, 0, len(hay))
         if discovered:
-            return snap_to_policy_sentence(hay, discovered[0]), match_count, None
+            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
         return None, match_count, "policy sentence not found"
 
     # Multi-fund but no heading for this fund.
     # Keep the old close-name heuristic as a last resort.
     target = pick_occurrence(stored, hay, self_names, other_funds)
     if target:
-        return snap_to_policy_sentence(hay, target), match_count, None
+        return snap_to_policy_sentence(hay, target, blocks=blocks), match_count, None
     if not heading_positions(hay, self_names, require_cue=False) and not find_spans(hay, (self_names or [""])[0] if self_names else ""):
         return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
     if stored:
@@ -825,19 +826,32 @@ def is_weak_start_term(text: str) -> bool:
     return False
 
 
-def snap_to_policy_sentence(hay: str, span: tuple[int, int]) -> tuple[int, int]:
-    """Move a stored/discovered span so it starts at the 80% policy sentence, not turnover residue."""
+def snap_to_policy_sentence(
+    hay: str,
+    span: tuple[int, int],
+    blocks: list[tuple[int, int]] | None = None,
+) -> tuple[int, int]:
+    """Move a stored/discovered span so it starts at the 80% policy sentence, not turnover residue.
+
+    If the sentence begins in a prior heading block (e.g. "Principal Investment
+    Strategies" then the 80% paragraph), start at the block that contains the 80%.
+    """
     s, e = span
     if e <= s:
         return span
-    m = POLICY_ASSET_RE.search(hay[s:e])
+    m = POLICY_ASSET_RE.search(hay[s:min(e + 400, len(hay))])
     if not m:
         return span
-    ss, se = sentence_at(hay, s + m.start())
-    # If that sentence still opens with turnover residue, start at the 80% match.
+    pos = s + m.start()
+    ss, se = sentence_at(hay, pos)
+    box = block_containing(blocks, pos)
+    if box and box[0] > ss:
+        ss = box[0]
+        se = max(se, min(box[1], e if e > pos else box[1]))
     if is_turnover_term(hay[ss:min(ss + 80, se)]):
-        ss = s + m.start()
-        ss, se = sentence_at(hay, ss)
+        ss, se = sentence_at(hay, pos)
+        if box and box[0] > ss:
+            ss = box[0]
     return ss, se
 
 
@@ -908,18 +922,34 @@ def policy_end_term(
     te: int,
     blocks: list[tuple[int, int]] | None,
 ) -> str | None:
-    box = block_containing(blocks, ts)
-    start_limit = min(te, box[1] if box else te)
-    first_slice = hay[ts:start_limit]
-    if not first_slice.strip():
+    """An 80%-policy end term in one block. Do not use a unique_prefix of hay[ts:]
+    only — that can yield a generic heading like "Principal Investment Strategies"
+    that is common earlier in the filing and makes heading ranges non-unique.
+    """
+    region_end = min(len(hay), max(te, ts) + 400)
+    m = POLICY_ASSET_RE.search(hay[ts:region_end])
+    pos = ts + m.start() if m else ts
+    box = block_containing(blocks, pos) or block_containing(blocks, ts)
+    start = box[0] if box else pos
+    # Prefer the 80% block, even if ts still sits on a prior heading line.
+    if box and pos >= box[0]:
+        start = box[0]
+    limit = min(box[1] if box else te, start + MAX_START)
+    slice_ = hay[start:limit]
+    if not slice_.strip():
         return None
-    folded = hay.casefold()
-    token = unique_prefix(hay[ts:], first_slice, folded=folded[ts:]) or " ".join(first_slice.split()[:12])
-    if token:
-        token = trim_end_to_boundary(hay, ts, token) or token
-    if token and blocks and not term_in_one_block(blocks, ts, ts + len(token)):
-        token = _clip_to_block(hay, ts, start_limit, blocks)
-    return (token or first_slice).strip() or None
+    words = slice_.split()
+    # Prefer a term that includes "80%", long enough to be the policy, one block.
+    for n in range(min(16, len(words)), 5, -1):
+        cand = " ".join(words[:n])
+        cand = trim_end_to_boundary(hay, start, cand) or cand
+        if "80%" in cand and term_in_one_block(blocks, start, start + len(cand)):
+            return cand
+    cand = " ".join(words[:12]) if words else slice_
+    cand = trim_end_to_boundary(hay, start, cand) or cand
+    if cand and term_in_one_block(blocks, start, start + len(cand)):
+        return cand
+    return _clip_to_block(hay, start, limit, blocks) or None
 
 
 def range_from_section_heading(
@@ -1010,32 +1040,97 @@ def range_from_section_lead(
     if start_at is None:
         return None
     end_term = policy_end_term(hay, ts, te, blocks)
-    if not end_term or is_weak_start_term(end_term):
-        # end may be short; still usable if it is the policy lead-in
-        if not end_term:
+    if not end_term:
+        return None
+
+    def _is_fee_or_share_boilerplate(start_term: str) -> bool:
+        low = start_term.casefold()
+        needles = (
+            "class/ticker",
+            "fees and expenses",
+            "this table describes the fees",
+            "important additional information",
+            "annual fund operating expenses",
+            "contingent deferred sales charge",
+            "shareholder fees",
+            "example this example",
+        )
+        return any(n in low for n in needles)
+
+    def _emit(start_term: str) -> dict | None:
+        if not start_term or is_weak_start_term(start_term):
             return None
-    sents = sentence_spans(hay)
-    for s, e, _text in sents:
-        if s < start_at or s >= ts:
-            continue
-        cand = _clip_to_block(hay, s, e, blocks)
-        if not cand or is_weak_start_term(cand):
-            continue
-        if cand.casefold() in (end_term or "").casefold() or (end_term or "").casefold() in cand.casefold():
-            continue
-        hits = fragment_matches(hay, cand, end=end_term, blocks=blocks)
+        if start_term.casefold() in end_term.casefold() or end_term.casefold() in start_term.casefold():
+            return None
+        hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
         if len(hits) == 1 and hits[0][0] >= start_at:
             return {
                 "anchor_type": "range",
-                "start": cand,
+                "start": start_term,
                 "end": end_term,
                 "prefix": None,
                 "suffix": None,
-                "anchor": build_fragment(cand, end_term),
+                "anchor": build_fragment(start_term, end_term),
                 "match_count": match_count,
                 "reason": None,
             }
-    return None
+        return None
+
+    # Walk visible blocks in the fund section, not sentence starts. A sentence
+    # often begins before the heading ("PROSPECTUS 7 FUND NAME The Fund’s
+    # investment objective is…") and would be skipped if we required s >= heading.
+    # Prefer an objective / policy-adjacent unique start over fee-table or
+    # share-class boilerplate; fall back to those only if nothing better pins.
+    preferred = None
+    fallback = None
+
+    def _consider(start_term: str) -> None:
+        nonlocal preferred, fallback
+        rec = _emit(start_term)
+        if not rec:
+            return
+        if preferred is None and not _is_fee_or_share_boilerplate(start_term):
+            preferred = rec
+        elif fallback is None:
+            fallback = rec
+
+    # Only the first blocks after the heading (objective / summary) and the
+    # last blocks just before the 80% policy. Walking every intervening fee or
+    # statutory block on a 1MB single-fund filing makes fragment_matches too
+    # expensive and is also a worse pin.
+    in_section = [
+        box for box in (blocks or [])
+        if box[1] > start_at and box[0] < ts
+    ]
+    head_n, tail_n = 40, 25
+    if len(in_section) <= head_n + tail_n:
+        candidates = in_section
+    else:
+        seen: set[tuple[int, int]] = set()
+        candidates = []
+        for box in in_section[:head_n] + in_section[-tail_n:]:
+            if box not in seen:
+                seen.add(box)
+                candidates.append(box)
+
+    for box in candidates:
+        if preferred:
+            break
+        b0 = max(box[0], start_at)
+        cand = _clip_to_block(hay, b0, box[1], blocks)
+        _consider(cand)
+        if preferred:
+            break
+        words = hay[b0:box[1]].split()
+        for n in (8, 10, 12, 16):
+            if n > len(words):
+                break
+            gram = " ".join(words[:n])
+            gram = trim_end_to_boundary(hay, b0, gram) or gram
+            _consider(gram)
+            if preferred:
+                break
+    return preferred or fallback
 
 
 def refine_generic_unique_start(
@@ -1432,7 +1527,7 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     other_names = [n for n in other_names if n.casefold() not in self_keys]
     other = item.get("other_funds_count") or 0
     target, match_count, miss_reason = pick_section_target(
-        hay, policy, self_names, other_names, other
+        hay, policy, self_names, other_names, other, blocks=doc.blocks
     )
     if not target:
         return {

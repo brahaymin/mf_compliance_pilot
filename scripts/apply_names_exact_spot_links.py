@@ -111,6 +111,8 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
                     (row.get("sec_list_name") or "").casefold(),
                 }
             ]
+            if only_keys is not None:
+                print(f"relocating {acc} {row.get('series_id') or ''} ({i+1}/{len(rows)})", flush=True)
             rec = anchors.anchor_for(
                 cache,
                 path,

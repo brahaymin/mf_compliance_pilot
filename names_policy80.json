@@ -98,16 +98,16 @@
         }
       ]
     },
-    "link_fix_generated_at": "2026-11-30T23:07:04+00:00",
+    "link_fix_generated_at": "2026-11-30T23:38:35+00:00",
     "link_fix_counts": {
       "rows": 1397,
-      "unique_start": 713,
-      "range": 467,
+      "unique_start": 718,
+      "range": 559,
       "context": 8,
-      "labeled": 209,
-      "parse_seconds_median": 0.6324,
-      "parse_seconds_max": 3.8673,
-      "docs_parsed": 70,
+      "labeled": 112,
+      "parse_seconds_median": 0.5225,
+      "parse_seconds_max": 5.1692,
+      "docs_parsed": 172,
       "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches"
     }
   },
@@ -734,7 +734,7 @@
       "filing_date": "2026-11-03",
       "form": "497",
       "accession": "0001193125-26-445162",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526445162/d370378d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526445162/d370378d497.htm#:~:text=The%20State%20Street%20SPDR%20Portfolio%20S%26P%20400%20Mid%20Cap%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20investment%20results,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus the amount of borrowings for investment purposes) in the securities comprising the index it seeks to track.",
       "status": "pilot",
       "sec_list_name": "State Street(R) SPDR(R) Portfolio S&P 400(TM) Mid Cap ETF",
@@ -762,9 +762,7 @@
           "name": "SPDR(R) Portfolio S&P 400 Mid Cap ETF",
           "years": "2020–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (76 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "New Covenant Income Fund",
@@ -774,16 +772,14 @@
       "filing_date": "2026-11-03",
       "form": "497",
       "accession": "0001104659-26-121562",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1070222/000110465926121562/tm2624196d2_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1070222/000110465926121562/tm2624196d2_497.htm#:~:text=The%20Fund%E2%80%99s%20investment%20objective%20is%20a%20high%20level%20of%20current%20income%20with%20preservation%20of%20capital.,Under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20will%20be%20invested%20in",
       "policy_sentence": "Under normal market conditions, at least 80% of the Fund’s net assets will be invested in a diversified portfolio of bonds and other debt obligations of varying maturities.",
       "status": "pilot",
       "sec_list_name": "New Covenant Income Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "AB Core Opportunities Fund",
@@ -1058,16 +1054,14 @@
       "filing_date": "2026-11-02",
       "form": "497",
       "accession": "0001193125-26-441915",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1037897/000119312526441915/d153607d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1037897/000119312526441915/d153607d497.htm#:~:text=Closed%20to%20new%20investors.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20Assets%20in%20equity%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its Assets in equity securities of growth companies.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Mid Cap Value Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "JPMorgan SMID Cap Equity Fund",
@@ -1077,7 +1071,7 @@
       "filing_date": "2026-11-02",
       "form": "497",
       "accession": "0001193125-26-441909",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526441909/d184923d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526441909/d184923d497.htm#:~:text=Closed%20to%20new%20investors.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20Assets%20in%20equity%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its Assets in equity securities of growth companies.",
       "status": "pilot",
       "sec_list_name": "JPMorgan SMID Cap Equity Fund",
@@ -1089,9 +1083,7 @@
           "name": "JPMorgan Intrepid Mid Cap Fund",
           "years": "2010–2020"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "JPMorgan Value Advantage Fund",
@@ -1101,16 +1093,14 @@
       "filing_date": "2026-11-02",
       "form": "497",
       "accession": "0001193125-26-441906",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526441906/d184917d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526441906/d184917d497.htm#:~:text=Closed%20to%20new%20investors.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20Assets%20in%20equity%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its Assets in equity securities of growth companies.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Value Advantage Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "JPMorgan Preferred and Income Securities ETF",
@@ -1352,16 +1342,14 @@
       "filing_date": "2026-10-30",
       "form": "497",
       "accession": "0001193125-26-441744",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/745467/000119312526441744/d178544d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/745467/000119312526441744/d178544d497.htm#:~:text=FURTHER%20INFORMATION%20ABOUT%20THE%20FUNDS%E2%80%99%20INVESTMENT%20OBJECTIVES%20AND%20PRINCIPAL%20INVESTMENT%20STRATEGIES,The%20Fund%20attempts%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25",
       "policy_sentence": "The Fund attempts to achieve its investment objective by investing, under normal circumstances, at least 80% of its net assets, including the amount of any borrowings for investment purposes, in securities of growth companies.",
       "status": "pilot",
       "sec_list_name": "Meridian Small Cap Growth Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "1290 Equity 500 Index Fund",
@@ -2350,16 +2338,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001623632-26-001627",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001627/fadvs2768-form.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001627/fadvs2768-form.htm#:~:text=The%20Fund%E2%80%99s%20investment%20adviser%20%28the%20%E2%80%9CAdviser%E2%80%9D%29%20actively%20manages%20the%20Fund%E2%80%99s%20portfolio%2C%20seeking%20to%20buy%20securities%20to%20further%20its%20investment%20objective%20and%20to%20sell%20a%20security%20when%2C%20in%20the%20view%20of%20the%20Adviser%2C%20it%20is%20no%20longer%20attractive%20in%20furthering%20the%20Fund%E2%80%99s%20investment%20objective%20or,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in investment grade securities.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes Conservative Microshort Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "EA BRIDGEWAY SELECT SMALL-CAP VALUE ETF",
@@ -2742,16 +2728,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001206774-26-000582",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1075065/000120677426000582/safunds4699441-485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1075065/000120677426000582/safunds4699441-485bpos.htm#:~:text=Generally%2C%20the%20Fund%20acquires%20obligations%20that%20mature%20between%20one%20and%20ten%20years%20from%20the%20date%20of%20settlement.%20During%20normal%20market%20conditions%2C%20the%20Fund%20will%20seek%20to%20maintain%20an%20average%20portfolio%20duration%20within%20minus%20half%20a%20year%20to%20plus%20one%20year%20%28%2D0.5%20to%201.0%20years%29%20of%20the%20average,The%20Fund%20has%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of",
       "policy_sentence": "The Fund has a non-fundamental investment policy to invest, under normal circumstances, at least 80% of its net assets in fixed income securities issued in the U.S.",
       "status": "pilot",
       "sec_list_name": "SA U.S. Fixed Income Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BlackRock International Select Equity Fund",
@@ -2909,7 +2893,7 @@
       "filing_date": "2026-10-28",
       "form": "497",
       "accession": "0001193125-26-435684",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/774013/000119312526435684/d890264d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/774013/000119312526435684/d890264d497.htm#:~:text=redemption%20proceeds%2C%20whichever%20is%20lower%29,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus the amount of any borrowing for investment purposes, in investment grade New York municipal bonds and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock New York Municipal Opportunities Fund",
@@ -2921,9 +2905,7 @@
           "name": "BlackRock New York Municipal Bond Fund",
           "years": "2010–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Large Cap Focus Value Fund",
@@ -2933,7 +2915,7 @@
       "filing_date": "2026-10-28",
       "form": "497",
       "accession": "0001193125-26-435672",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526435672/d175061d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526435672/d175061d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in large cap value equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK LARGE CAP FOCUS VALUE FUND, INC.",
@@ -2945,9 +2927,7 @@
           "name": "BLACKROCK BASIC VALUE FUND, INC.",
           "years": "2010–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Bridge Builder Municipal High-Income Bond Fund",
@@ -3027,7 +3007,7 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001193125-26-434508",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/277751/000119312526434508/d186991d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/277751/000119312526434508/d186991d485bpos.htm#:~:text=Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund,Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund%20seeks%20capital%20appreciation.%20The%20fund%20pursues",
       "policy_sentence": "The fund invests, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities of U.S. companies.",
       "status": "pilot",
       "sec_list_name": "Janus Henderson Small-Mid Cap Value Fund",
@@ -3043,9 +3023,7 @@
           "name": "Janus Henderson Select Value Fund",
           "years": "2017–2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "American Beacon ARK Transformational Innovation Fund",
@@ -3072,16 +3050,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001104659-26-119635",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1070222/000110465926119635/tm2624196d1_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1070222/000110465926119635/tm2624196d1_485bpos.htm#:~:text=The%20Fund%E2%80%99s%20investment%20objective%20is%20a%20high%20level%20of%20current%20income%20with%20preservation%20of%20capital.,Under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20will%20be%20invested%20in",
       "policy_sentence": "Under normal market conditions, at least 80% of the Fund’s net assets will be invested in a diversified portfolio of bonds and other debt obligations of varying maturities.",
       "status": "pilot",
       "sec_list_name": "New Covenant Income Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "The U.S. Equity Portfolio",
@@ -3881,16 +3857,14 @@
       "filing_date": "2026-10-27",
       "form": "485BPOS",
       "accession": "0001193125-26-433786",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1659326/000119312526433786/d546717d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1659326/000119312526433786/d546717d485bpos.htm#:~:text=Closed%20to%20new%20investors.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20Assets%20will%20be%20invested%20in%20the%20equity",
       "policy_sentence": "Under normal circumstances, at least 80% of the Fund’s Assets will be invested in the equity securities of corporations that regularly pay dividends, including common stocks and debt securities and preferred securities convertible to common stock.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Equity Premium Income Fund",
       "fund_name_source": "sec_header",
       "name_class": "same",
       "name_note": "Name from the SEC filing header.",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Victory Pioneer Bond",
@@ -3941,16 +3915,14 @@
       "filing_date": "2026-10-27",
       "form": "485BPOS",
       "accession": "0001193125-26-433298",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1037897/000119312526433298/d16080d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1037897/000119312526433298/d16080d485bpos.htm#:~:text=Closed%20to%20new%20investors.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20Assets%20in%20equity%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its Assets in equity securities of growth companies.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Mid Cap Value Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "JPMorgan Growth Advantage Fund",
@@ -4621,16 +4593,14 @@
       "filing_date": "2026-10-23",
       "form": "485BPOS",
       "accession": "0001398344-26-018704",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/315774/000139834426018704/fp0101401-1_485bposixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/315774/000139834426018704/fp0101401-1_485bposixbrl.htm#:~:text=The%20objective%20of%20the%20DF%20Dent%20Midcap%20Growth%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20seek%20long%2Dterm%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in equity securities of medium-sized companies (“80% Policy”).",
       "status": "pilot",
       "sec_list_name": "DF Dent Midcap Growth Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BLACKROCK INTERNATIONAL SELECT EQUITY FUND",
@@ -4681,7 +4651,7 @@
       "filing_date": "2026-10-23",
       "form": "485BPOS",
       "accession": "0001193125-26-430368",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/774013/000119312526430368/d353306d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/774013/000119312526430368/d353306d485bpos.htm#:~:text=redemption%20proceeds%2C%20whichever%20is%20lower%29,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus the amount of any borrowing for investment purposes, in investment grade New York municipal bonds and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock New York Municipal Opportunities Fund",
@@ -4693,9 +4663,7 @@
           "name": "BlackRock New York Municipal Bond Fund",
           "years": "2010–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Large Cap Focus Value Fund",
@@ -4705,7 +4673,7 @@
       "filing_date": "2026-10-23",
       "form": "485BPOS",
       "accession": "0001193125-26-430341",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526430341/d856232d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526430341/d856232d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in large cap value equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK LARGE CAP FOCUS VALUE FUND, INC.",
@@ -4717,9 +4685,7 @@
           "name": "BLACKROCK BASIC VALUE FUND, INC.",
           "years": "2010–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Omni Small-Cap Value Fund",
@@ -4857,7 +4823,7 @@
       "filing_date": "2026-10-22",
       "form": "485BPOS",
       "accession": "0001081400-26-000529",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000529/allspring-20261101.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000529/allspring-20261101.htm#:~:text=Allspring%20Intermediate%20Tax%2FAMT%2DFree%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in%20municipal%20securities",
       "policy_sentence": "at least 80% of the Fund’s net assets plus borrowings for investment purposes in municipal securities whose interest is exempt from federal income tax, including federal alternative minimum tax (“AMT”) , and California individual income tax (this strategy may only be changed with the approval of shareholders);",
       "status": "pilot",
       "sec_list_name": "Allspring High Yield Municipal Bond Fund",
@@ -4873,9 +4839,7 @@
           "name": "Wells Fargo High Yield Municipal Bond Fund",
           "years": "2016–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Virtus Emerging Markets Opportunities Fund",
@@ -5664,16 +5628,14 @@
       "filing_date": "2026-10-09",
       "form": "497",
       "accession": "0001193125-26-418836",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1491978/000119312526418836/d190511d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1491978/000119312526418836/d190511d497.htm#:~:text=Ticker%3A%20SKOR,The%20Fund%20generally%20will%20invest%20under%20normal%20circumstances%20at%20least%2080%25%20of%20its%20total%20assets%20%28exclusive",
       "policy_sentence": "The Fund generally will invest under normal circumstances at least 80% of its total assets (exclusive of collateral held from securities lending) in the securities of its Underlying Index.",
       "status": "pilot",
       "sec_list_name": "FlexShares Credit-Scored US Corporate Bond Index Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Nuveen Dividend Growth Fund",
@@ -6086,7 +6048,7 @@
       "filing_date": "2026-10-02",
       "form": "497",
       "accession": "0000919574-26-006630",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/798737/000091957426006630/d186969d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/798737/000091957426006630/d186969d497.htm#:~:text=The%20investment%20objective%20of%20the%20Portfolio%20is%20to%20earn%20the%20highest%20level%20of%20current%20income%2C%20exempt%20from%20federal%20income%20tax%2C%20that%20is%20available%20without%20assuming%20what%20the%20Adviser%20considers%20to%20be%20undue%20risk%20to%20principal%20or%20income.,The%20Portfolio%20pursues%20its%20objective%20by%20investing%20principally%20in%20high%2Dyielding%2C%20predominantly%20investment",
       "policy_sentence": "As a matter of fundamental policy, the Portfolio invests, under normal circumstances, at least 80% of its net assets in municipal securities that pay interest that is exempt from federal income tax.",
       "status": "pilot",
       "sec_list_name": "AB National Portfolio",
@@ -6098,9 +6060,7 @@
           "name": "National Portfolio",
           "years": "2010–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BNY Dreyfus On-Chain Liquidity Fund",
@@ -6149,16 +6109,14 @@
       "filing_date": "2026-10-01",
       "form": "497",
       "accession": "0001992104-26-000466",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000466/f46356d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000466/f46356d1.htm#:~:text=The%20Fund%20seeks%20to%20provide%20investors%20with%20returns%20that%20match%20the%20price%20return%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF%20Trust%20up%20to%20a%20predetermined%20upside%20cap%20while%20providing%20a%20downside%20buffer%20against%20the%20first%205%25%20%28before%20fees%20and%20expenses%29%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in investments, including derivatives, that provide exposure to securities included in the S&P 500 ® Index.",
       "status": "pilot",
       "sec_list_name": "PGIM S&P 500 Quarterly Buffer 5 ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "PGIM S&P 500 BUFFER 12 ETF – JANUARY",
@@ -6926,16 +6884,14 @@
       "filing_date": "2026-09-30",
       "form": "485BPOS",
       "accession": "0000051931-26-000965",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/909427/000005193126000965/ck0000909427-20260930.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/909427/000005193126000965/ck0000909427-20260930.htm#:~:text=The%20Tax%2DExempt%20Bond%20Fund%20of%20America%2011,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its assets in, or derive at least 80% of its income from, securities that are exempt from regular federal income tax and that do not subject you to federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "LIMITED TERM TAX EXEMPT BOND FUND OF AMERICA",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "AMERICAN FUNDS SHORT-TERM TAX-EXEMPT BOND FUND",
@@ -6954,7 +6910,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Roundhill Dow Target 75,000 2030 ETF",
@@ -6964,16 +6920,14 @@
       "filing_date": "2026-09-29",
       "form": "497",
       "accession": "0001398344-26-017543",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426017543/fp0100942-1_497ixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426017543/fp0100942-1_497ixbrl.htm#:~:text=%28DJ%20%E2%80%94%20Cboe%20BZX%29,The%20Fund%20is%20an%20actively%2Dmanaged%20ETF%20that%20expects%20to%20achieve%20its%20investment",
       "policy_sentence": "The Fund has adopted a policy pursuant to Rule 35d-1 under the Investment Company Act of 1940, as amended (the “1940 Act”) to invest, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in instruments that provide exposure to the Underlying Index.",
       "status": "pilot",
       "sec_list_name": "Roundhill Dow 75,000 Target 2030 ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "rename",
       "name_note": "SEC series list shows: Roundhill Dow 75,000 Target 2030 ETF",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "​ GMO GLOBAL ASSET ALLOCATION FUND ​",
@@ -7431,16 +7385,14 @@
       "filing_date": "2026-09-28",
       "form": "485BPOS",
       "accession": "0001445546-26-007158",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1667919/000144554626007158/ft-20260531.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1667919/000144554626007158/ft-20260531.htm#:~:text=The%20investment%20objective%20of%20the%20FT%20Vest%20U.S.%20Equity%20Quarterly%202.5%20to,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any investment borrowings) in investments that provide exposure to equity securities issued by U.S. companies.",
       "status": "pilot",
       "sec_list_name": "FT Vest U.S. Equity Quarterly 2.5 to 15 Buffer ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (14 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "First Trust Flexible Income ETF",
@@ -7491,16 +7443,14 @@
       "filing_date": "2026-09-28",
       "form": "485BPOS",
       "accession": "0001213900-26-103973",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103973/ea0306029-01_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/766285/000121390026103973/ea0306029-01_485bpos.htm#:~:text=Current%20income%20and%20preservation%20of%20capital%2C%20consistent%20with%20Islamic%20principles.%20Current%20income%20is%20its%20primary%20objective.,Except%20for%20murabaha%20and%20wakala%20investments%2C%20the%20adviser%20employs%20a%20sustainable%20rating",
       "policy_sentence": "The adviser also uses negative screening to exclude companies primarily engaged in higher Sustainability risk businesses, such as companies in the business of fossil fuel exploration, production, or refining, and, to the extent prohibited by Islamic investment principles, companies primarily engaged in businesses such as alcohol, tobacco, pork products, pornography, interest-based banks, finance associations and insurers, weapons, and gambling. 3 Amana Income Fund It is the policy of the Income Fund, under normal circumstances, to invest at least 80% of its total net assets in income-producing securities, primarily dividend-paying common stocks.",
       "status": "pilot",
       "sec_list_name": "AMANA INCOME FUND",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Transamerica Large Value Opportunities",
@@ -7933,16 +7883,14 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0001193125-26-402693",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402693/d145506d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402693/d145506d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20growth%20equity%20securities%20issued",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets in growth equity securities issued by U.S. mid-capitalization companies and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK MID CAP GROWTH EQUITY PORTFOLIO",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BlackRock Sustainable Aware Advantage Large Cap Core Fund",
@@ -7952,7 +7900,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0001193125-26-402672",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402672/d100868d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402672/d100868d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in large cap equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Sustainable Aware Advantage Large Cap Core Fund",
@@ -7972,9 +7920,7 @@
           "name": "BlackRock Sustainable Advantage Large Cap Core Fund",
           "years": "2022–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Large Cap Focus Growth Fund",
@@ -7984,7 +7930,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0001193125-26-402659",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1097293/000119312526402659/d169222d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1097293/000119312526402659/d169222d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20is%20an%20aggressive%20growth%20fund%20that%20generally%20invests%20in%20not",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in large cap growth equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
@@ -7996,9 +7942,7 @@
           "name": "BLACKROCK FOCUS GROWTH FUND, INC.",
           "years": "2010–2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "NORTHERN TRUST NEW YORK INTERMEDIATE TAX-EXEMPT BOND ETF",
@@ -8025,16 +7969,14 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0001193125-26-402614",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402614/d150392d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526402614/d150392d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20total%20assets%20in%20equity",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its total assets in equity securities, primarily common stock, of companies in health sciences and related industries.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK HEALTH SCIENCES OPPORTUNITIES PORTFOLIO",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BLACKROCK HIGH EQUITY INCOME FUND",
@@ -8322,7 +8264,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0000919574-26-006524",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/899774/000091957426006524/d176762d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/899774/000091957426006524/d176762d485bpos.htm#:~:text=The%20investment%20objective%20of%20the%20Portfolio%20is%20to%20earn%20the%20highest%20level%20of%20current%20income%20exempt%20from%20both%20federal%20income%20tax%20and%20Commonwealth%20of%20Virginia%20personal%20income%20tax%20that%20is%20available%20without%20assuming%20what%20the%20Adviser%20considers%20to%20be%20undue%20risk.,The%20Portfolio%20pursues%20its%20objective%20by%20investing%20principally%20in%20high%2Dyielding%2C%20predominantly%20investment",
       "policy_sentence": "As a matter of fundamental policy, the Portfolio invests, under normal circumstances, at least 80% of its net assets in municipal securities that pay interest that is exempt from federal income tax.",
       "status": "pilot",
       "sec_list_name": "AB Virginia Portfolio",
@@ -8334,9 +8276,7 @@
           "name": "Virginia Portfolio",
           "years": "2010–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "AB New York Portfolio",
@@ -8346,7 +8286,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0000919574-26-006523",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/798737/000091957426006523/d176065d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/798737/000091957426006523/d176065d485bpos.htm#:~:text=The%20investment%20objective%20of%20the%20Portfolio%20is%20to%20earn%20the%20highest%20level%20of%20current%20income%20exempt%20from%20both%20federal%20income%20tax%20and%20New%20York%20State%20and%20City%20income%20tax%20that%20is%20available%20without%20assuming%20what%20the%20Adviser%20considers%20to%20be%20undue%20risk%20to%20principal%20or%20income.,The%20Portfolio%20pursues%20its%20objective%20by%20investing%20principally%20in%20high%2Dyielding%2C%20predominantly%20investment",
       "policy_sentence": "As a matter of fundamental policy, the Portfolio invests, under normal circumstances, at least 80% of its net assets in municipal securities that pay interest that is exempt from federal income tax.",
       "status": "pilot",
       "sec_list_name": "AB New York Portfolio",
@@ -8358,9 +8298,7 @@
           "name": "New York Portfolio",
           "years": "2010–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "MFS International Large Cap Value Fund",
@@ -8569,16 +8507,14 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0000088053-26-000768",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1503123/000008805326000768/dbxetf-20260925.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1503123/000008805326000768/dbxetf-20260925.htm#:~:text=Ticker%3A%20IND,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in component securities (including depositary receipts in respect of such securities) of the Underlying Index.",
       "status": "pilot",
       "sec_list_name": "Xtrackers Nifty 500 India ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (18 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BNY Mellon Equity Income Fund",
@@ -8882,7 +8818,7 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0001193125-26-401027",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/45288/000119312526401027/d123878d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/45288/000119312526401027/d123878d485bpos.htm#:~:text=Maximum%20front%2Dend%20sales%20charge%20%28load%29%20on%20purchases%2C%20as%20a%20%25%20of%20purchase%20price,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
       "policy_sentence": "Under normal market conditions, the fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in a diversified portfolio of bonds.",
       "status": "pilot",
       "sec_list_name": "John Hancock Bond Fund",
@@ -8894,9 +8830,7 @@
           "name": "Bond Fund",
           "years": "2010–2015"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "John Hancock High Yield Municipal Bond Fund",
@@ -9004,7 +8938,7 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0001193125-26-400920",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400920/d40017d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400920/d40017d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in non-U.S. equity securities and equity-like instruments of companies that are components of, or have characteristics similar to, the companies included in the MSCI EAFE ® Index (the “MSCI EAFE Index”) and derivatives that are tied economically to securities of the MSCI EAFE Index.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK ADVANTAGE INTERNATIONAL FUND",
@@ -9016,9 +8950,7 @@
           "name": "BLACKROCK GLOBAL OPPORTUNITIES PORTFOLIO",
           "years": "2010–2016"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Commodity Strategies Fund",
@@ -9028,7 +8960,7 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0001193125-26-400900",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400900/d75712d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400900/d75712d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus any borrowings for investment purposes, in commodity-linked derivatives or equity investments in commodity-related companies, including, but not limited to, companies operating in the mining, energy and agricultural sectors.",
       "status": "pilot",
       "sec_list_name": "BlackRock Commodity Strategies Fund",
@@ -9040,9 +8972,7 @@
           "name": "BlackRock Commodity Strategies Portfolio",
           "years": "2011"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Advantage Large Cap Value Fund",
@@ -9074,7 +9004,7 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0001193125-26-400820",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400820/d38089d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526400820/d38089d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities issued by U.S. and non-U.S. technology companies in all market capitalization ranges, selected for their rapid and sustainable growth potential from the development, advancement and use of technology.",
       "status": "pilot",
       "sec_list_name": "BlackRock Technology Opportunities Fund",
@@ -9090,9 +9020,7 @@
           "name": "BLACKROCK SCIENCE & TECHNOLOGY OPPORTUNITIES PORTFOLIO",
           "years": "2011–2017"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Columbia Capital Allocation Moderate Aggressive Portfolio",
@@ -9521,16 +9449,14 @@
       "filing_date": "2026-09-23",
       "form": "497",
       "accession": "0002078265-26-000396",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2078265/000207826526000396/497c.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2078265/000207826526000396/497c.htm#:~:text=The%20Fund%20seeks%20to%20provide%20investors%20with%20returns%20that%20generally%20match%20the%20price%20return%20%28excluding%20dividends%29%20of%20the%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF%20Trust%20%28the%20%E2%80%9CUnderlying%20ETF%E2%80%9D%29%2C%20up%20to%20the%20upside%20cap%20of%2015.05%25%20%28prior%20to%20taking%20into%20account%20management%20fees%20and%20other%20fees%29%20while%20providing%20a,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in investments that provide exposure to the Underlying ETF, consistent with the Fund's policy adopted pursuant to Rule 35d-1 under the Investment Company Act of 1940, as amended (the \"1940 Act\").",
       "status": "pilot",
       "sec_list_name": "U.S. Equities 15% Structured Buffer ETF - September Series",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (32 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Castellan Targeted Equity ETF",
@@ -9608,7 +9534,7 @@
       "filing_date": "2026-09-23",
       "form": "485BPOS",
       "accession": "0001193125-26-399386",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1398078/000119312526399386/d94779d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1398078/000119312526399386/d94779d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20dividend%2Dpaying",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets in dividend-paying equity securities and at least 40% of its assets outside of the United States (unless market conditions are not deemed favorable by Fund management, in which case the Fund would invest at least 30% of its assets outside of the United States).",
       "status": "pilot",
       "sec_list_name": "BLACKROCK GLOBAL DIVIDEND PORTFOLIO",
@@ -9624,9 +9550,7 @@
           "name": "BLACKROCK GLOBAL DIVIDEND INCOME PORTFOLIO",
           "years": "2011–2013"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Advantage Small Cap Core Fund",
@@ -9636,7 +9560,7 @@
       "filing_date": "2026-09-23",
       "form": "485BPOS",
       "accession": "0001193125-26-399312",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526399312/d154356d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526399312/d154356d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus any borrowings for investment purposes in equity securities or other financial instruments that are components of, or have market capitalizations similar to, the securities included in the Russell 2000 Index.",
       "status": "pilot",
       "sec_list_name": "BlackRock Advantage Small Cap Core Fund",
@@ -9648,9 +9572,7 @@
           "name": "BlackRock Disciplined Small Cap Core Fund",
           "years": "2013–2016"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Advantage Large Cap Core Fund",
@@ -9770,7 +9692,7 @@
       "filing_date": "2026-09-23",
       "form": "485BPOS",
       "accession": "0000930413-26-002974",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1005020/000093041326002974/c117786_485bpos-ixbl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1005020/000093041326002974/c117786_485bpos-ixbl.htm#:~:text=The%20Virtus%20Stone%20Harbor%20Emerging%20Markets%20Bond%20Fund%2C%20a%20series%20of%20Virtus%20Opportunities%20Trust%2C%20is%20the%20successor%20of%20the%20Stone%20Harbor%20Emerging%20Markets%20Corporate%20Debt%20Fund%2C%20formerly%20a%20series%20of%20Stone%20Harbor%20Investment%20Funds%20%28%E2%80%9CPredecessor%20Fund%E2%80%9D%29%2C%20resulting%20from%20a%20reorganization%20of%20the,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets (plus any borrowings made for investment purposes) in Emerging Markets Corporate Debt Investments.",
       "status": "pilot",
       "sec_list_name": "Virtus Stone Harbor Emerging Markets Bond Fund",
@@ -9782,9 +9704,7 @@
           "name": "Virtus Stone Harbor Emerging Markets Corporate Debt Fund",
           "years": "2022"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "DIGITAL ASSET DEBT STRATEGY ETF",
@@ -11064,16 +10984,14 @@
       "filing_date": "2026-09-08",
       "form": "497",
       "accession": "0001580642-26-006150",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226006150/pfg-funds_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226006150/pfg-funds_497.htm#:~:text=Principal%20Investment%20Strategies%3A%20The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20amounts%20for%20borrowing%2C%20in%20shares%20of%20mutual%20funds%20or%20exchange%20traded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20advised",
       "policy_sentence": "The Fund seeks to achieve its investment objective by investing at least 80% of its net assets, plus any amounts for borrowing, in shares of mutual funds or exchange traded funds (“ETFs”) advised by Capital Research and Management Company (“Capital Research”), under normal market circumstances (“American Underlying Funds”).",
       "status": "pilot",
       "sec_list_name": "Equity Index Strategy Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Acclivity Small Cap Value Fund",
@@ -11083,16 +11001,14 @@
       "filing_date": "2026-09-08",
       "form": "497",
       "accession": "0001580642-26-006100",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1518042/000158064226006100/acclivitydynamic497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1518042/000158064226006100/acclivitydynamic497.htm#:~:text=Investment%20Objective.%20The%20investment%20objective%20of%20the%20Acclivity%20Small%20Cap%20Value%20Fund%20%28the%20%E2%80%9CSmall%20Cap%20Value%20Fund%E2%80%9D%29%20is%20to%20seek%20long%2Dterm%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Small%20Cap%20Value%20Fund%20is%20expected%20to",
       "policy_sentence": "As a non-fundamental policy (i.e., one that can be changed by the Board of Trustees without shareholder approval), under normal market conditions, the Small Cap Value Fund will invest at least 80% of its total assets in equity securities of small cap U.S. companies.",
       "status": "pilot",
       "sec_list_name": "Acclivity Small Cap Value Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – September",
@@ -11337,7 +11253,7 @@
       "filing_date": "2026-09-04",
       "form": "497",
       "accession": "0001580642-26-006064",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226006064/toewsfunds_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226006064/toewsfunds_497.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%281%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20equity%20securities%20%28%E2%80%9C80%25",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its assets in equity securities (“80% investment policy”).",
       "status": "pilot",
       "sec_list_name": "Toews Managed Risk Equity Fund",
@@ -11353,9 +11269,7 @@
           "name": "Toews Tactical Defensive Alpha Fund",
           "years": "2015–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "HOLBROOK INCOME FUND",
@@ -11618,7 +11532,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Catalyst Nasdaq-100 Hedged Equity Fund",
@@ -11804,7 +11718,7 @@
       "filing_date": "2026-09-01",
       "form": "497",
       "accession": "0001133228-26-012022",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1797318/000113322826012022/aimetf-efp27219_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1797318/000113322826012022/aimetf-efp27219_497.htm#:~:text=%28Cboe%20BZX%E2%80%94SEPT%29%20March%201%2C%202026%2C%20as%20supplemented%20September%201%2C%202026,The%20Fund%20seeks%20to%20match%2C%20at%20the%20end%20of%20the%20current%20Outcome",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets in instruments with economic characteristics similar to U.S. equity securities.",
       "status": "pilot",
       "sec_list_name": "AllianzIM U.S. Equity Buffer10 Sep ETF",
@@ -11816,9 +11730,7 @@
           "name": "AllianzIM U.S. Large Cap Buffer10 Sep ETF",
           "years": "2023–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "eaton vance TAX-MANAGED MULTI-CAP growth fund",
@@ -13135,7 +13047,7 @@
       "filing_date": "2026-08-27",
       "form": "485BPOS",
       "accession": "0000030146-26-000388",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1423799/000003014626000388/c485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1423799/000003014626000388/c485bpos.htm#:~:text=Other%20expenses%3A,The%20fund%20is%20a%20%22government%20money%20market%20fund%2C%22%20as%20that%20term%20is",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets (plus any borrowings for investment 1 purposes) in U.S.",
       "status": "pilot",
       "sec_list_name": "BNY Dreyfus Institutional Preferred Treasury Obligations Fund",
@@ -13159,9 +13071,7 @@
           "name": "Dreyfus Institutional Preferred Treasury Obligations Fund",
           "years": "2021–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BNY Mellon Core Plus Fund",
@@ -13249,16 +13159,14 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001623632-26-001244",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1849998/000162363226001244/fhetf2653-form.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1849998/000162363226001244/fhetf2653-form.htm#:~:text=RISK%2FRETURN%20SUMMARY%3A%20INVESTMENT%20OBJECTIVE,The%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in fixed-income investments.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes Total Return Bond ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Federated Hermes Short-Intermediate Municipal Fund",
@@ -13307,7 +13215,7 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001580642-26-005664",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226005664/toewsfunds_485b.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226005664/toewsfunds_485b.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%281%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20equity%20securities%20%28%E2%80%9C80%25",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its assets in equity securities (“80% investment policy”).",
       "status": "pilot",
       "sec_list_name": "Toews Managed Risk Equity Fund",
@@ -13323,9 +13231,7 @@
           "name": "Toews Tactical Defensive Alpha Fund",
           "years": "2015–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "EAGLE ENERGY INFRASTRUCTURE FUND",
@@ -13357,7 +13263,7 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001193125-26-368474",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/918848/000119312526368474/d148589d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/918848/000119312526368474/d148589d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20primarily%20in",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in value equity securities of mid cap companies and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Mid-Cap Value Fund",
@@ -13373,9 +13279,7 @@
           "name": "BlackRock Mid Cap Dividend Fund",
           "years": "2017–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "iSHARES SECURITIZED INCOME ACTIVE ETF",
@@ -13492,16 +13396,14 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001193125-26-366519",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526366519/d115219d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526366519/d115219d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities issued by, or tied economically to, companies in emerging markets and derivatives that have similar economic characteristics to such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Defensive Advantage Emerging Markets Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Allspring Spectrum Moderate Growth Fund",
@@ -13716,16 +13618,14 @@
       "filing_date": "2026-08-25",
       "form": "485BPOS",
       "accession": "0001580642-26-005615",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226005615/pfg-funds_485b.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226005615/pfg-funds_485b.htm#:~:text=Temporary%20Investments,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "The Fund seeks to achieve its investment objective by investing at least 80% of its net assets, plus any amounts for borrowing, in shares of mutual funds or exchange traded funds (“ETFs”) advised by Capital Research and Management Company (“Capital Research”), under normal market circumstances (“American Underlying Funds”).",
       "status": "pilot",
       "sec_list_name": "Equity Index Strategy Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "F/m Accumulator BDC Fund",
@@ -13780,7 +13680,7 @@
       "filing_date": "2026-08-25",
       "form": "485BPOS",
       "accession": "0001193125-26-364722",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526364722/d110267d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526364722/d110267d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in equity securities issued by, or tied economically to, companies in emerging markets and derivatives that have similar economic characteristics to such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Advantage Emerging Markets Fund",
@@ -13796,9 +13696,7 @@
           "name": "BlackRock Emerging Markets Long/Short Equity Fund",
           "years": "2012–2016"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BLACKROCK EMERGING MARKETS FUND",
@@ -13808,7 +13706,7 @@
       "filing_date": "2026-08-25",
       "form": "485BPOS",
       "accession": "0001193125-26-364702",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/849402/000119312526364702/d107227d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/849402/000119312526364702/d107227d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20any%20borrowings",
       "policy_sentence": "Under normal conditions, the Fund invests at least 80% of its net assets plus any borrowings for investment purposes in equity securities of issuers located in countries with developing capital markets.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK EMERGING MARKETS FUND, INC.",
@@ -13820,9 +13718,7 @@
           "name": "BLACKROCK GLOBAL EMERGING MARKETS FUND, INC.",
           "years": "2010–2011"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Emerging Markets ex-China Fund",
@@ -13832,16 +13728,14 @@
       "filing_date": "2026-08-25",
       "form": "485BPOS",
       "accession": "0001193125-26-364653",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526364653/d113515d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526364653/d113515d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20any",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets plus any borrowings for investment purposes in securities of issuers located in countries with developing capital markets (other than China), and derivatives with similar economic characteristics.",
       "status": "pilot",
       "sec_list_name": "BlackRock Emerging Markets ex-China Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "WESTERN ASSET OREGON MUNICIPALS FUND",
@@ -14346,16 +14240,14 @@
       "filing_date": "2026-08-24",
       "form": "485BPOS",
       "accession": "0001193125-26-363563",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/814507/000119312526363563/d99087d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/814507/000119312526363563/d99087d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20seeks%20to%20achieve%20its%20objective%20by%20investing%20primarily%20in%20a",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus any borrowings for investment purposes, in dividend-paying equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK EQUITY DIVIDEND FUND",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BlackRock Global Equity Market Neutral Fund",
@@ -16185,16 +16077,14 @@
       "filing_date": "2026-08-05",
       "form": "485BPOS",
       "accession": "0001398344-26-013506",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426013506/fp0100272-1_485bposixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426013506/fp0100272-1_485bposixbrl.htm#:~:text=%28Nasdaq%20%E2%80%94%20NCLD%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings%20for",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in equity securities (which may include depositary receipts) or financial instruments (i.e., swap agreements or forward contracts) that provide exposure to Neocloud Companies.",
       "status": "pilot",
       "sec_list_name": "Roundhill Neocloud ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "AXS Knowledge Leaders ETF",
@@ -16204,16 +16094,14 @@
       "filing_date": "2026-08-05",
       "form": "497",
       "accession": "0001213900-26-085603",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1587982/000121390026085603/ea0297224-15_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1587982/000121390026085603/ea0297224-15_497.htm#:~:text=The%20investment%20objective%20of%20the%20AXS%20Knowledge%20Leaders%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20the",
       "policy_sentence": "The Fund is an actively managed exchange -traded fund (“ETF”) that, under normal market conditions, invests at least 80% of its net assets in investments providing significant exposure to real assets (“real asset -related investments”).",
       "status": "pilot",
       "sec_list_name": "AXS Knowledge Leaders ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "INCOME EQUITY FUND",
@@ -16284,16 +16172,14 @@
       "filing_date": "2026-08-04",
       "form": "485BPOS",
       "accession": "0001398344-26-013383",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426013383/fp0100177-1_485bposixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426013383/fp0100177-1_485bposixbrl.htm#:~:text=The%20Fund%20seeks%20to%20provide%20investors%20with%20the%20opportunity%20for%20substantial%20investment%20returns%20if%20the%20Dow%20Jones%20Industrial%20Average%20%28the%20%E2%80%9CUnderlying%20Index%E2%80%9D%29%20exceeds%20the%20Underlying%20Index%20Target%20%28defined%20below%29%20on%20the%20Defined%20Target%20Date%20%28defined%20below%29%2C%20as%20measured%20by%20the%20Underlying,The%20Fund%20has%20adopted%20a%20policy%20pursuant%20to%20Rule%2035d%2D1%20under%20the",
       "policy_sentence": "The Fund has adopted a policy pursuant to Rule 35d-1 under the Investment Company Act of 1940, as amended (the “1940 Act”) to invest, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in instruments that provide exposure to the Underlying Index.",
       "status": "pilot",
       "sec_list_name": "Roundhill Dow 75,000 Target 2030 ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "rename",
       "name_note": "SEC series list shows: Roundhill Dow 75,000 Target 2030 ETF",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Roundhill Quantum Computing ETF",
@@ -17378,16 +17264,14 @@
       "filing_date": "2026-07-31",
       "form": "497",
       "accession": "0001193125-26-327520",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/926243/000119312526327520/d27875d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/926243/000119312526327520/d27875d497.htm#:~:text=CUSIP%3A%20200626505,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20any",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets plus any borrowings for investment purposes (measured at the time of purchase) in stocks, primarily common stocks, of mid‑cap issuers.",
       "status": "pilot",
       "sec_list_name": "The MidCap Growth Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Harbor Short Term Treasury ETF",
@@ -18069,16 +17953,14 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001821268-26-000106",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1257927/000182126826000106/wz90012_485b.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1257927/000182126826000106/wz90012_485b.htm#:~:text=The%20primary%20investment%20objectives%20of%20the%20Fund%20are%20current%20income%20and%20capital%20preservation.%20A%20secondary%20investment%20objective%20is%20long%2Dterm%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in debt securities and related derivative instruments.",
       "status": "pilot",
       "sec_list_name": "Core Plus Income Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "OTG LATIN AMERICA ETF",
@@ -18105,7 +17987,7 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001771146-26-001516",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001516/ck0001771146-20260729.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001516/ck0001771146-20260729.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20seeks%20to%20meet%20its%20investment%20objective%20by%20investing%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%2C%20for%20investment%20purposes%29%20in%20large%2D%20and%20mid%2Dcap%20equity%20securities%2C%20including%20common",
       "policy_sentence": "Under normal market conditions, the Fund seeks to meet its investment objective by investing at least 80% of its net assets (plus the amount of borrowings, if any, for investment purposes) in large- and mid-cap equity securities, including 8 common stocks, related depository receipts ( i.e., American Depository Receipts or “ADRs,” European Depository Receipts or “EDRs,” and Global Depository Receipts or “GDRs”) and real estate investment trusts (“REITs”).",
       "status": "pilot",
       "sec_list_name": "Formidable Dividend and Income ETF",
@@ -18117,9 +17999,7 @@
           "name": "Formidable Small/Mid Cap ETF",
           "years": "2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "PLUMB EQUITY FUND",
@@ -18363,7 +18243,7 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001193125-26-323579",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/822977/000119312526323579/d86720d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/822977/000119312526323579/d86720d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20any%20borrowings",
       "policy_sentence": "The Fund invests, under normal circumstances, at least 80% of its net assets plus any borrowings for investment purposes (“Net Assets”) in short-term, investment grade fixed income securities.",
       "status": "pilot",
       "sec_list_name": "Goldman Sachs Short-Term Conservative Income Fund",
@@ -18375,9 +18255,7 @@
           "name": "Goldman Sachs Limited Maturity Obligations Fund",
           "years": "2014–2015"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Goldman Sachs Enhanced Income Fund",
@@ -18715,16 +18593,14 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001104659-26-088223",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1888997/000110465926088223/tm2617692d1_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1888997/000110465926088223/tm2617692d1_485bpos.htm#:~:text=Shares%20of%20the%20Funds%20are%20listed%20for%20trading%20on%20Cboe%20BZX%20Exchange%2C%20Inc.%20or%20The%20Nasdaq%20Stock%20Market%2C%20LLC%20%28each%2C%20an%20Exchange%2C%20and%20together%2C%20the%20Exchanges%29.%20Neither%20the%20Securities%20and%20Exchange%20Commission%20nor%20any%20state%20securities%20commission%20has%20approved%20or%20disapproved%20of%20these,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in equity and equity-related securities (such as convertible bonds, convertible preferred stock, depositary receipts, warrants and rights) issued by large U.S. companies.",
       "status": "pilot",
       "sec_list_name": "SEI QIM U.S. Equity Factor Allocation Active ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "SAAT AGGRESSIVE STRATEGY FUND",
@@ -18775,7 +18651,7 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001066602-26-000014",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1066602/000106660226000014/f45794d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1066602/000106660226000014/f45794d1.htm#:~:text=Class%2FTicker%3A%20A%2FISIAX%3B%20C%2FISICX%3B%20I%2FIISIX%3B%20R%2FISIRX%3B%20R6%2FVSIRX%3B%20W%2FISIWX,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in investments tied to GNMA Certificates.",
       "status": "pilot",
       "sec_list_name": "Voya Strategic Income Opportunities Fund",
@@ -18787,9 +18663,7 @@
           "name": "ING Strategic Income Fund",
           "years": "2013–2014"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Mercer Short Duration Fixed Income Fund",
@@ -19089,7 +18963,7 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0001623632-26-001091",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/856517/000162363226001091/mmot2603-form.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/856517/000162363226001091/mmot2603-form.htm#:~:text=paid%20by%20the%20Fund%E2%80%99s%20AS%20class%20%28after%20the%20voluntary%20waivers%20and%2For%20reimbursements%29%20will%20not%20exceed%200.50%25%20%28the%20%E2%80%9CFee%20Limit%E2%80%9D%29%20up%20to%20but%20not%20including%20the%20later%20of,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of the income that it distributes will be exempt from federal regular income tax.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes Municipal Obligations Fund",
@@ -19105,9 +18979,7 @@
           "name": "Federated Municipal Obligations Fund",
           "years": "2011–2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (9 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Federated Hermes Emerging Markets Equity Fund",
@@ -19117,7 +18989,7 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0001623632-26-001090",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001090/fadvs2578-form.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001090/fadvs2578-form.htm#:~:text=This%20table%20describes%20the%20fees%20and%20expenses%20that%20you%20may%20pay%20if%20you%20buy%2C%20hold%20and%20sell%20Class%20IS%20Shares%20%28IS%29%20and%20Class%20R6%20Shares%20%28R6%29%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables,The%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The Fund will invest its assets so that at least 80% of its net assets (plus any borrowing for investment purposes) are invested in equity securities of emerging market countries.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes Emerging Markets Equity Fund",
@@ -19129,9 +19001,7 @@
           "name": "Federated Emerging Markets Equity Fund",
           "years": "2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Hodges Small Cap Growth Fund",
@@ -19297,16 +19167,14 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0001193125-26-319029",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1478482/000119312526319029/d149540d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1478482/000119312526319029/d149540d485bpos.htm#:~:text=To%20seek%20a%20high%20level%20of%20current%20income%20consistent%20with%20preservation%20of%20capital%20and%20maintenance%20of%20liquidity.,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
       "policy_sentence": "Under normal market conditions, the fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in investment-grade bonds (securities rated from AAA to BBB by S&P Global Ratings (S&P) and Fitch Ratings, Inc.",
       "status": "pilot",
       "sec_list_name": "John Hancock Core Bond ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Eaton Vance National Ultra-Short Municipal Income Fund",
@@ -19469,16 +19337,14 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0000884546-26-000349",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/904333/000088454626000349/c485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/904333/000088454626000349/c485bpos.htm#:~:text=Ticker%20Symbol%3A%20SWYAX,The%20fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20primarily%20in",
       "policy_sentence": "The fund has a policy to invest, under normal circumstances, at least 80% of its assets (net assets, including, for this purpose, any borrowings for investment purposes) in underlying funds that are managed to seek investment returns that track particular market indices .",
       "status": "pilot",
       "sec_list_name": "Schwab Target 2010 Index Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (13 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Schwab ® Crypto Thematic ETF",
@@ -19510,7 +19376,7 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0000088053-26-000564",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/863209/000008805326000564/ict-20260728.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/863209/000008805326000564/ict-20260728.htm#:~:text=Account%20Maintenance%20Fee%20%28annually%2C%20for%20fund%20account%20balances,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in short-term US Treasury securities and/or repurchase agreements that are fully collateralized by these securities.",
       "status": "pilot",
       "sec_list_name": "DWS Treasury Portfolio",
@@ -19526,9 +19392,7 @@
           "name": "Deutsche Treasury Portfolio",
           "years": "2017"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "DWS Government & Agency Securities Portfolio",
@@ -19538,7 +19402,7 @@
       "filing_date": "2026-07-28",
       "form": "485BPOS",
       "accession": "0000088053-26-000563",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/858372/000008805326000563/cat-20260728.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/858372/000008805326000563/cat-20260728.htm#:~:text=Account%20Maintenance%20Fee%20%28annually%2C%20for%20fund%20account%20balances,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20net%20assets%2C%20plus%20the%20amount%20of",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of net assets, plus the amount of any borrowings for investment purposes, in US government securities and/or repurchase agreements that are fully collateralized by US government securities.",
       "status": "pilot",
       "sec_list_name": "DWS Government & Agency Securities Portfolio",
@@ -19554,9 +19418,7 @@
           "name": "Deutsche Government & Agency Securities Portfolio",
           "years": "2017"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Voya Ultra Short Income ETF",
@@ -20274,16 +20136,14 @@
       "filing_date": "2026-07-27",
       "form": "485BPOS",
       "accession": "0001193125-26-317922",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1480207/000119312526317922/d62831d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1480207/000119312526317922/d62831d485bpos.htm#:~:text=Since%20the%20Fund%E2%80%99s%20inception%2C%20the%20Fund%20has%20invested%20primarily%20in%20mortgage%2Dbacked%20securities%3B%20short%20term%20investments%2C%20such%20as%20notes%20issued%20by%20U.S.%20Government%20agencies%20and%20shares%20of%20money%20market%20funds%3B%20and%20other%20asset%2Dbacked%20obligations%2C%20collateralized%20loan%20obligations%20%28%E2%80%9CCLOs%E2%80%9D%29%2C,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus the amount of borrowings for investment purposes) in bonds.",
       "status": "pilot",
       "sec_list_name": "DoubleLine Total Return Bond Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "SA Columbia Focused Value Portfolio",
@@ -20614,7 +20474,7 @@
       "filing_date": "2026-07-24",
       "form": "485BPOS",
       "accession": "0001193125-26-316165",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/230382/000119312526316165/d350770d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/230382/000119312526316165/d350770d485bpos.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities of U.S. small and medium capitalization companies, and derivatives that have similar economic characteristics to such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Advantage SMID Cap Fund, Inc.",
@@ -20630,9 +20490,7 @@
           "name": "BlackRock Advantage U.S. Total Market Fund, Inc.",
           "years": "2018–2020"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "WESTERN ASSET INTERMEDIATE-TERM MUNICIPALS FUND",
@@ -20642,7 +20500,7 @@
       "filing_date": "2026-07-24",
       "form": "485BPOS",
       "accession": "0001193125-26-315634",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/764624/000119312526315634/d315729d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/764624/000119312526315634/d315729d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20%E2%80%9Cmunicipal%20securities.%E2%80%9D%20Municipal%20securities%20are%20securities%20and%20other%20investments%20with%20similar%20economic%20characteristics%2C%20the%20interest%20on%20which%20is%20exempt%20from%20regular%20federal",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its assets in “municipal securities.",
       "status": "pilot",
       "sec_list_name": "Western Asset Intermediate-Term Municipals Fund",
@@ -20654,9 +20512,7 @@
           "name": "Legg Mason Western Asset Intermediate-Term Municipals Fund",
           "years": "2010–2012"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "John Hancock Diversified Real Assets Fund",
@@ -20666,16 +20522,14 @@
       "filing_date": "2026-07-24",
       "form": "485BPOS",
       "accession": "0001193125-26-315464",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/22370/000119312526315464/d125098d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/22370/000119312526315464/d125098d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20of%20real%20asset%20companies%20worldwide.The",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in a portfolio of equity and equity-related securities that meet the fund’s value criteria, including without limitation exchange-traded and over-the-counter common and preferred stocks, warrants, options, rights, convertible securities, sponsored and unsponsored depositary receipts and shares, trust certificates, limited partnership interests, shares of other investment companies (including exchange-traded funds (ETFs)), and real estate investment trusts (REITs).",
       "status": "pilot",
       "sec_list_name": "John Hancock Diversified Real Assets Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "John Hancock Disciplined Value Fund",
@@ -20810,7 +20664,7 @@
       "filing_date": "2026-07-24",
       "form": "485BPOS",
       "accession": "0001193125-26-315203",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/773757/000119312526315203/d109693d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/773757/000119312526315203/d109693d485bpos.htm#:~:text=Management%20fees%28a%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in equity securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Columbia Integrated Large Cap Growth Fund II",
@@ -20830,9 +20684,7 @@
           "name": "Multi-Manager Growth Strategies Fund",
           "years": "2017–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Voya Balanced Income Fund",
@@ -20936,16 +20788,14 @@
       "filing_date": "2026-07-23",
       "form": "485BPOS",
       "accession": "0001213900-26-080866",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1587982/000121390026080866/ea0297224-01_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1587982/000121390026080866/ea0297224-01_485bpos.htm#:~:text=The%20investment%20objective%20of%20the%20AXS%20Knowledge%20Leaders%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20the",
       "policy_sentence": "The Fund is an actively managed exchange -traded fund (“ETF”) that, under normal market conditions, invests at least 80% of its net assets in investments providing significant exposure to real assets (“real asset -related investments”).",
       "status": "pilot",
       "sec_list_name": "AXS Knowledge Leaders ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Nasdaq-100 Autocallable Income ETF",
@@ -21454,7 +21304,7 @@
       "filing_date": "2026-07-17",
       "form": "497",
       "accession": "0001580642-26-004463",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1644419/000158064226004463/fmfocusequity497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1644419/000158064226004463/fmfocusequity497.htm#:~:text=as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29,There%20is%20no%20targeted%20market%20capitalization%20for%20the%20common%20stocks%20held%20by",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its total assets in equity securities.",
       "status": "pilot",
       "sec_list_name": "FM Focus Equity ETF",
@@ -21466,9 +21316,7 @@
           "name": "FMC Excelsior Focus Equity ETF",
           "years": "2022–2024"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "First Trust Indxx Quality Precious Metals Miners ETF",
@@ -22874,7 +22722,7 @@
       "filing_date": "2026-07-02",
       "form": "497",
       "accession": "0001193125-26-294662",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526294662/d107064d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526294662/d107064d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities issued by U.S. and non-U.S. technology companies in all market capitalization ranges, selected for their rapid and sustainable growth potential from the development, advancement and use of technology.",
       "status": "pilot",
       "sec_list_name": "BlackRock Technology Opportunities Fund",
@@ -22890,9 +22738,7 @@
           "name": "BLACKROCK SCIENCE & TECHNOLOGY OPPORTUNITIES PORTFOLIO",
           "years": "2011–2017"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (6 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Putnam Dynamic Asset Allocation Equity Fund",
@@ -22989,7 +22835,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "KURV U.S. LARGE CAP TAXOPTIMIZED ETF",
@@ -23016,16 +22862,14 @@
       "filing_date": "2026-07-01",
       "form": "497",
       "accession": "0001992104-26-000267",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000267/f45721d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000267/f45721d1.htm#:~:text=The%20Fund%20seeks%20to%20provide%20investors%20with%20returns%20that%20match%20the%20price%20return%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF%20Trust%20up%20to%20a%20predetermined%20upside%20cap%20while%20providing%20a%20downside%20buffer%20against%20the%20first%205%25%20%28before%20fees%20and%20expenses%29%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in investments, including derivatives, that provide exposure to securities included in the S&P 500 ® Index.",
       "status": "pilot",
       "sec_list_name": "PGIM S&P 500 Quarterly Buffer 5 ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "PGIM S&P 500 BUFFER 12 ETF – JANUARY",
@@ -23959,16 +23803,14 @@
       "filing_date": "2026-06-29",
       "form": "497",
       "accession": "0002078265-26-000295",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2078265/000207826526000295/497c.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2078265/000207826526000295/497c.htm#:~:text=%28the%20%22Fund%22%29%20seeks%20daily%20investment%20results%2C%20before%20fees%20and%20expenses%2C%20that%20correspond%20to%20two%20times%20%282x%29%20the%20daily%20performance%20of%20the%20publicly%2Dtraded%20common%20stock%20of%20NVIDIA%20Corporation%20%28NASDAQ%3A%20NVDA%29%20%28%22NVIDIA%22%20or%20the%20%22Underlying%20Security%22%29.%20The%20Fund%20does%20not%20seek%20to%20achieve%20its,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20net",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its net assets, plus any borrowings for investment purposes, in financial instruments (for example, swaps and futures) that, in the aggregate, provide leveraged exposure to the Underlying Security equal to approximately two times its daily performance.",
       "status": "pilot",
       "sec_list_name": "Corgi NVDA 2x Daily ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (88 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "TEMA ALTERNATIVE ASSET MANAGERS ETF",
@@ -24034,16 +23876,14 @@
       "filing_date": "2026-06-29",
       "form": "485BPOS",
       "accession": "0001580642-26-004011",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1750821/000158064226004011/epat-northsquare_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1750821/000158064226004011/epat-northsquare_485bpos.htm#:~:text=The%20investment%20objective%20of%20the%20North%20Square%20Convertible%20Bonds%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20provide%20income%20yield%20and%20capital%20appreciation%20in%20the%20medium%20to%20long%20term.,The%20Fund%20is%20an%20actively%2Dmanaged%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%2C%20under%20normal%20market",
       "policy_sentence": "The Fund is an actively-managed exchange-traded fund (“ETF”) that, under normal market conditions, invests at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in a diversified portfolio of convertible bonds.",
       "status": "pilot",
       "sec_list_name": "North Square Convertible Bonds ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "CM ADVISORS FIXED INCOME FUND",
@@ -24175,16 +24015,14 @@
       "filing_date": "2026-06-26",
       "form": "485BPOS",
       "accession": "0001992104-26-000204",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000204/f45572d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1992104/000199210426000204/f45572d1.htm#:~:text=The%20Fund%20seeks%20to%20provide%20investors%20with%20returns%20that%20match%20the%20price%20return%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF%20Trust%20up%20to%20a%20predetermined%20upside%20cap%20while%20providing%20a%20downside%20buffer%20against%20the%20first%205%25%20%28before%20fees%20and%20expenses%29%20of%20the%20State%20Street%C2%AE%20SPDR%C2%AE%20S%26P%20500%C2%AE%20ETF,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in investments, including derivatives, that provide exposure to securities included in the S&P 500 ® Index.",
       "status": "pilot",
       "sec_list_name": "PGIM S&P 500 Quarterly Buffer 5 ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Simplify US Equity PLUS Upside Convexity ETF",
@@ -24279,16 +24117,14 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001193125-26-285669",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526285669/d33372d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526285669/d33372d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20growth%20equity%20securities%20issued",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets in growth equity securities issued by U.S. mid-capitalization companies and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK MID CAP GROWTH EQUITY PORTFOLIO",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BlackRock Mid Cap Value Fund",
@@ -24298,7 +24134,7 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001193125-26-285582",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/918848/000119312526285582/d165630d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/918848/000119312526285582/d165630d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20primarily%20in",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in value equity securities of mid cap companies and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BlackRock Mid-Cap Value Fund",
@@ -24314,9 +24150,7 @@
           "name": "BlackRock Mid Cap Dividend Fund",
           "years": "2017–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BLACKROCK EQUITY DIVIDEND FUND",
@@ -24343,7 +24177,7 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001193125-26-285552",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526285552/d114501d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/216557/000119312526285552/d114501d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in large cap value equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK LARGE CAP FOCUS VALUE FUND, INC.",
@@ -24355,9 +24189,7 @@
           "name": "BLACKROCK BASIC VALUE FUND, INC.",
           "years": "2010–2021"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BlackRock Large Cap Focus Growth Fund",
@@ -24367,7 +24199,7 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001193125-26-285547",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1097293/000119312526285547/d106889d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1097293/000119312526285547/d106889d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20is%20an%20aggressive%20growth%20fund%20that%20generally%20invests%20in%20not",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets plus the amount of any borrowings for investment purposes in large cap growth equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
@@ -24379,9 +24211,7 @@
           "name": "BLACKROCK FOCUS GROWTH FUND, INC.",
           "years": "2010–2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "BLACKROCK HIGH EQUITY INCOME FUND",
@@ -24391,7 +24221,7 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001193125-26-285538",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526285538/d56913d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/844779/000119312526285538/d56913d497.htm#:~:text=%28fees%20paid%20directly%20from%20your%20investment%29,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20primarily%20in",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities and equity-related instruments, including equity-linked notes.",
       "status": "pilot",
       "sec_list_name": "BLACKROCK HIGH EQUITY INCOME FUND",
@@ -24407,9 +24237,7 @@
           "name": "BLACKROCK U.S. OPPORTUNITIES PORTFOLIO",
           "years": "2011–2016"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Victory California Bond",
@@ -24419,7 +24247,7 @@
       "filing_date": "2026-06-26",
       "form": "485BPOS",
       "accession": "0001193125-26-285494",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/908695/000119312526285494/f45526d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/908695/000119312526285494/f45526d1.htm#:~:text=The%20Victory%20California%20Bond%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20provides%20California%20investors%20with%20a%20high%20level%20of%20current%20interest%20income%20that%20is%20exempt%20from%20federal%20and%20California%20state%20income%20taxes.,Victory%20California%20Bond%20Fund%20Summary",
       "policy_sentence": "Victory California Bond Fund Summary Tax Information While the Fund is managed so that at least 80% of its annual interest income will be tax exempt, it may invest up to 20% of its assets in securities that generate income that is not tax exempt.",
       "status": "pilot",
       "sec_list_name": "Victory California Bond Fund",
@@ -24435,9 +24263,7 @@
           "name": "USAA California Bond Fund",
           "years": "2020"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Nuveen California High Yield Municipal Bond Fund",
@@ -24988,16 +24814,14 @@
       "filing_date": "2026-06-25",
       "form": "485BPOS",
       "accession": "0000912938-26-000711",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/356349/000091293826000711/c485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/356349/000091293826000711/c485bpos.htm#:~:text=MFS%20normally%20invests%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20net%20assets%20in%20U.S.",
       "policy_sentence": "Government Securities Fund Principal Investment Strategies MFS normally invests at least 80% of the fund’s net assets in U.S.",
       "status": "pilot",
       "sec_list_name": "MFS Government Securities Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "MFS ® Active Core Plus Bond ETF",
@@ -25075,7 +24899,7 @@
       "filing_date": "2026-06-24",
       "form": "485BPOS",
       "accession": "0001623632-26-000911",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/856517/000162363226000911/mmot2551-form.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/856517/000162363226000911/mmot2551-form.htm#:~:text=The%20Fund%20may%20incur%20and%20pay%20certain%20service%20fees%20%28shareholder%20services%2Faccount%20administration%20fees%29%20on%20its%20SEL%20class%20of%20up%20to%20a%20maximum%20of%200.25%25.%20However%2C,The%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in U.S.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes U.S. Treasury Cash Reserves",
@@ -25091,9 +24915,7 @@
           "name": "Federated U.S. Treasury Cash Reserves",
           "years": "2011–2019"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (11 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Beacon Dynamic Allocation Fund",
@@ -25288,16 +25110,14 @@
       "filing_date": "2026-06-24",
       "form": "497",
       "accession": "0000894189-26-018087",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1282693/000089418926018087/bairdbondfundsprosai.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1282693/000089418926018087/bairdbondfundsprosai.htm#:~:text=The%20investment%20objective%20of%20the%20Baird%20Municipal%20Bond%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20seek%20a%20high%20level%20of%20current%20income%20that%20is%20exempt%20from%20federal%20income%20tax%20and%20is%20consistent%20with%20the%20preservation%20of%20capital.,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20municipal%20bonds%20and%20debentures%2C",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets in the following types of U.S. dollar‑denominated debt obligations:",
       "status": "pilot",
       "sec_list_name": "Baird Municipal Bond Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (5 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Dearborn Partners Rising Dividend Fund",
@@ -25491,7 +25311,7 @@
       "filing_date": "2026-06-23",
       "form": "485BPOS",
       "accession": "0001193125-26-278852",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/764624/000119312526278852/d66910d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/764624/000119312526278852/d66910d485bpos.htm#:~:text=Class%201%20%28with%20or%20without%20redemption%20at%20end%20of%20period%29,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities%20and",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its assets in municipal securities and other investments with similar economic characteristics, the interest on which is exempt from regular federal income tax but which may be subject to the federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "Western Asset Managed Municipals Fund",
@@ -25503,9 +25323,7 @@
           "name": "Legg Mason Western Asset Managed Municipals Fund",
           "years": "2010–2012"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Bridge Builder Large Cap Value Fund",
@@ -25583,16 +25401,14 @@
       "filing_date": "2026-06-23",
       "form": "485BPOS",
       "accession": "0001193125-26-277772",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526277772/d139095d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526277772/d139095d485bpos.htm#:~:text=Ticker%3A%20AJTXX,Under%20normal%20conditions%2C%20the%20Fund%20invests%20primarily%20in%20municipal%20obligations%2C%20the%20interest",
       "policy_sentence": "As a fundamental policy, under normal circumstances, the Fund will invest at least 80% of the value of its Assets in municipal obligations.",
       "status": "pilot",
       "sec_list_name": "JPMorgan U.S. Treasury Plus Money Market Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "State Street SPDR Portfolio Nasdaq 100 ETF",
@@ -25619,16 +25435,14 @@
       "filing_date": "2026-06-23",
       "form": "485BPOS",
       "accession": "0001193125-26-277765",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526277765/d144058d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526277765/d144058d485bpos.htm#:~:text=Ticker%3A%20VTIXX,Under%20normal%20conditions%2C%20the%20Fund%20invests%20primarily%20in%20municipal%20obligations%2C%20the%20interest",
       "policy_sentence": "As a fundamental policy, under normal circumstances, the Fund will invest at least 80% of the value of its Assets in municipal obligations.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Tax Free Money Market Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "JPMorgan Flexible Debt ETF",
@@ -25655,16 +25469,14 @@
       "filing_date": "2026-06-23",
       "form": "497",
       "accession": "0000898432-26-000430",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000430/nbef-20250831.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000430/nbef-20250831.htm#:~:text=Class%20M%20Shares%20%28GEAMX%29,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities and other investment companies and derivatives that provide exposure to such securities.",
       "status": "pilot",
       "sec_list_name": "Custom Global Equity Allocation Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Custom Global Equity Allocation Fund",
@@ -25674,16 +25486,14 @@
       "filing_date": "2026-06-23",
       "form": "497",
       "accession": "0000898432-26-000428",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000428/nbef-20250831.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000428/nbef-20250831.htm#:~:text=Class%20M%20Shares%20%28GEAMX%29,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities and other investment companies and derivatives that provide exposure to such securities.",
       "status": "pilot",
       "sec_list_name": "Custom Global Equity Allocation Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Hoya Capital Housing ETF",
@@ -26692,16 +26502,14 @@
       "filing_date": "2026-06-18",
       "form": "485BPOS",
       "accession": "0000898432-26-000419",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000419/nbef-20250831.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/44402/000089843226000419/nbef-20250831.htm#:~:text=Class%20M%20Shares%20%28GEAMX%29,The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any",
       "policy_sentence": "The Fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities and other investment companies and derivatives that provide exposure to such securities.",
       "status": "pilot",
       "sec_list_name": "Custom Global Equity Allocation Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Inside Ownership 100 ETF",
@@ -27454,16 +27262,14 @@
       "filing_date": "2026-06-11",
       "form": "485BPOS",
       "accession": "0001398344-26-010749",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1618627/000139834426010749/fp0099219-1_485bposixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1618627/000139834426010749/fp0099219-1_485bposixbrl.htm#:~:text=The%20investment%20objective%20of%20Synera%20Funds%20Japan%20Active%2B%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20capital%20appreciation.,Under%20normal%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
       "policy_sentence": "The Fund has adopted a policy of investing under normal conditions, at least 80% of its net assets (plus any borrowings for investment purposes) in Japanese equity and equity-related securities.",
       "status": "pilot",
       "sec_list_name": "Synera Funds Japan Active+ ETF",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "WisdomTree U.S. Multifactor Fund",

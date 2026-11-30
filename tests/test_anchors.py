@@ -352,3 +352,77 @@ def test_range_rejects_one_letter_and_salesperson_starts():
     assert not anchors.is_weak_start_term("Beta Bond Fund")
     assert not anchors.is_weak_start_term("Under normal circumstances, the Fund will invest at least 80%")
 
+
+# Modeled on New Covenant Income Fund (0001104659-26-121562): the 80% policy
+# and fund heading are copy-pasted many times, but the investment-objective
+# sentence in the fund summary is unique. A running header also makes the
+# objective "sentence" start before the heading.
+REPEATED_POLICY = (
+    "Under normal market conditions, at least 80% of the Fund’s net assets will "
+    "be invested in a diversified portfolio of bonds and other debt obligations."
+)
+REPEATED_SECTION_DOC = (
+    "<html><body>"
+    "<p>SEI / PROSPECTUS 7</p>"
+    "<h1>New Covenant Income Fund</h1>"
+    "<p>The Fund’s investment objective is a high level of current income with preservation of capital.</p>"
+    "<p>Fees and Expenses This table describes the fees and expenses that you may pay.</p>"
+    "<h2>Principal Investment Strategies</h2>"
+    f"<p>{REPEATED_POLICY}</p>"
+    "<h1>New Covenant Income Fund</h1>"
+    "<h2>Principal Investment Strategies</h2>"
+    f"<p>{REPEATED_POLICY}</p>"
+    "<h1>New Covenant Income Fund</h1>"
+    "<h2>Principal Investment Strategies</h2>"
+    f"<p>{REPEATED_POLICY}</p>"
+    "</body></html>"
+)
+# Dirty stored policy from the NexPoint / New Covenant extracts: starts at
+# turnover residue / a strategies heading, not at the 80% sentence.
+DIRTY_STRATEGIES_STORED = "Principal Investment Strategies Under normal market conditions, at least 80%"
+
+
+def test_policy_end_term_uses_80_percent_block_not_strategies_heading():
+    hay, blocks = anchors.visible_document(REPEATED_SECTION_DOC)
+    # Span starts at the strategies heading, 80% is the next block.
+    hs = hay.find("Principal Investment Strategies")
+    he = hay.find(REPEATED_POLICY) + len(REPEATED_POLICY)
+    end = anchors.policy_end_term(hay, hs, he, blocks)
+    assert end
+    assert "80%" in end
+    assert not end.lower().startswith("principal investment strategies")
+
+
+def test_section_lead_pins_unique_objective_when_heading_and_policy_repeat(tmp_path):
+    cache, _ = _doc(tmp_path, REPEATED_SECTION_DOC)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0001104659-26-121562", "Names",
+        "S000024942", "names_policy",
+        {
+            "policy_sentence": DIRTY_STRATEGIES_STORED,
+            "fund_name": "New Covenant Income Fund",
+            "other_funds_count": 0,
+        },
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["anchor"]
+    start = rec.get("start") or ""
+    end = rec.get("end") or ""
+    assert "turnover" not in start.lower()
+    assert "% of the average value" not in start.lower()
+    hay, blocks = anchors.visible_document(REPEATED_SECTION_DOC)
+    hits = anchors.fragment_matches(
+        hay, rec["start"], end=rec.get("end"),
+        prefix=rec.get("prefix"), suffix=rec.get("suffix"), blocks=blocks,
+    )
+    assert len(hits) == 1
+    # Must land in the first fund section, at or after the unique objective.
+    obj = hay.lower().find("high level of current income")
+    second = hay.lower().find("new covenant income fund", hay.lower().find("new covenant income fund") + 1)
+    assert hits[0][0] < second
+    # Heading-only + 80% is not unique (3 copies); the unique objective should be used
+    # unless a unique_start already pins the first 80% sentence.
+    if rec["anchor_type"] == "range":
+        assert "80%" in end or "80%" in start
+        assert "high level of current income" in start.lower() or "80%" in start
+
