@@ -9,14 +9,15 @@ refresh step (and tests when the DB exists) check the fixture against the live D
   python scripts/source_gate.py --check            # exit 1 on any failure
   python scripts/source_gate.py --audit-out DIR    # write findings.csv / findings.md (read-only)
   python scripts/source_gate.py --refresh-fixture  # rebuild the fixture from the DB (read-only)
-  python scripts/source_gate.py --refresh-fee-index  # latest 485BPOS/497/497K per published series/class (read-only)
+  python scripts/source_gate.py --refresh-fee-index  # latest 485BPOS/497/497K per class, document-matched (read-only)
 Failures (severity "fail"): link/accession mismatch, date != DB date, form != DB form, accession not in DB,
 mixed filings on one card without a note, a "latest" item from an older year, derived-snapshot mismatch,
 coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
 Names Review score / Gate result (score_both_correct) as current, a fee/waiver/cap source link with no
-filing date. fee_source_not_current is warn-only on this PR if current published rows have unlabeled
-later filings (it does not fail --check until flipped to "fail"). Severity "info" or "warn" is audit-only
-(never fails the gate).
+filing date. fee_source_not_current is warn-only (FEE_CURRENCY_SEVERITY = "warn") and does not fail
+--check until flipped to "fail". A row labeled in publish/fee_currency_review.json (if that file is
+present) is reported as info, not warn; the gate still runs if the file is absent. Severity "info" or
+"warn" is audit-only (never fails the gate).
 """
 import argparse
 import csv
@@ -29,9 +30,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FIXTURE = REPO / "tests" / "fixtures" / "source_dates_db.json"
 FEE_INDEX = REPO / "tests" / "fixtures" / "fee_filings_index.json"
+FEE_REVIEW = REPO / "publish" / "fee_currency_review.json"
+FILINGS_ROOT = Path("/workspace/mf_compliance")
 CURRENCY_FORMS = ("485BPOS", "497", "497K")
 # Unlabeled later filings in current published data are reported as warn until
 # a publish go decides whether to update the figures or add a row label.
+# Do not flip this to "fail" in this change.
 FEE_CURRENCY_SEVERITY = "warn"
 CURRENCY_LABEL_RE = re.compile(
     r"later filing has no fee table|later filing|fee update pending|fee-update-pending",
@@ -482,27 +486,149 @@ def load_fee_index(path=None):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def build_fee_filings_index(db_path=None, root_load=_load):
+def _strip_series_header(raw):
+    """Drop the SEC cover series/class contract list so header IDs are not matches."""
+    return re.sub(
+        r"(?is)<SERIES-AND-CLASSES-CONTRACTS>.*?</SERIES-AND-CLASSES-CONTRACTS>",
+        " ",
+        raw or "",
+    )
+
+
+_FEE_TABLE_MARK = re.compile(
+    r"(?is)(?:Annual\s+Fund\s+Operating\s+Expenses|Fees\s+and\s+Expenses(?:\s+of\s+the\s+Fund)?"
+    r"|Shareholder\s+Fees|Total\s+Annual\s+Fund\s+Operating\s+Expenses)"
+)
+
+
+def fee_table_region(raw):
+    """Return the document's fee-table HTML, or None if no fee table is present.
+
+    Looks only at the body (cover series/class list removed). The span runs from
+    the first fee-table heading to the last heading plus a window that covers
+    the table body and nearby XBRL contextRef values.
+    """
+    body = _strip_series_header(raw or "")
+    marks = list(_FEE_TABLE_MARK.finditer(body))
+    if not marks:
+        return None
+    start = marks[0].start()
+    tbl = body.rfind("<table", max(0, start - 20000), start)
+    if tbl != -1:
+        start = tbl
+    end = min(len(body), marks[-1].end() + 80000)
+    return body[start:end]
+
+
+def _load_local_filing(local_path, filings_root=None):
+    """Read a stored filing. Never fetches EDGAR. Missing files return None."""
+    import gzip
+    import os
+    if not local_path:
+        return None
+    root = Path(filings_root) if filings_root else FILINGS_ROOT
+    fp = local_path if str(local_path).startswith("/") else str(root / local_path)
+    if not os.path.exists(fp):
+        return None
+    opener = gzip.open if fp.endswith(".gz") else open
+    with opener(fp, "rb") as fh:
+        data = fh.read()
+    if len(data) > 12_000_000:
+        data = data[:12_000_000]
+    return data.decode("utf-8", errors="replace")
+
+
+def filing_mentions_class(raw, class_id=None, series_id=None, tickers=None):
+    """True if the class/series ID or a ticker appears in the document's fee table.
+
+    A filing with no fee table does not count for any class. IDs are matched in
+    the fee-table HTML (so XBRL contextRef values count); tickers are matched as
+    whole words in the visible text of that same region.
+    """
+    region = fee_table_region(raw)
+    if not region:
+        return False
+    if class_id and class_id in region:
+        return True
+    if series_id and series_id in region:
+        return True
+    if tickers:
+        from html import unescape
+        vis = unescape(re.sub(r"<[^>]+>", " ", region))
+        for ticker in tickers:
+            if ticker and re.search(r"\b" + re.escape(str(ticker)) + r"\b", vis):
+                return True
+    return False
+
+
+def load_fee_currency_review(path=None):
+    """Load publish/fee_currency_review.json if present. Missing file → no labels."""
+    p = Path(path) if path else FEE_REVIEW
+    if not p.is_file():
+        return []
+    data = json.loads(p.read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        return list(data.get("rows") or [])
+    if isinstance(data, list):
+        return data
+    return []
+
+
+def _review_index(rows):
+    """Key labels on class_id + newer_accession + tab + field, as specified."""
+    out = {}
+    for r in rows or []:
+        key = (r.get("class_id") or None, r.get("newer_accession"), r.get("tab"), r.get("field"))
+        out.setdefault(key, []).append(r)
+    return out
+
+
+def _review_for(index, tab, class_id, field, newer_accession):
+    rows = (index or {}).get((class_id or None, newer_accession, tab, field)) or []
+    for r in rows:
+        if r.get("label") or r.get("result") in ("a", "b", "c"):
+            return r
+    return None
+
+
+def build_fee_filings_index(db_path=None, root_load=_load, filings_root=None):
     """Latest 485BPOS/497/497K per series and class for published Fee Changes and ETF rows.
 
-    Read-only (mode=ro, PRAGMA query_only=ON). Uses filing_classes (indexed by
-    class_contract_id) plus a funds→filings join so a later filing mapped only
-    at series level is still visible. Only identifiers that appear in the
-    published JSON, plus share classes of those series, are queried.
+    Read-only (mode=ro, PRAGMA query_only=ON). Candidate filings still come from
+    filing_classes and the funds→filings join, but a filing counts for a class
+    or series only when that class or series ID, or one of its tickers, appears
+    in the stored document's fee table. Uses cached local_path files only (no
+    EDGAR). Only identifiers that appear in the published JSON, plus share
+    classes of those series, are queried.
     """
+    import os
+    from collections import defaultdict
+
     path = Path(db_path or DB_DEFAULT)
     fees = root_load("fee_changes.json")
     etf = root_load("etf_lineage.json")
     series_ids = sorted({r["series_id"] for r in fees["rows"] if r.get("series_id")}
                         | {r["series_id"] for r in etf["rows"] if r.get("series_id")})
     class_ids = {c["class_id"] for r in etf["rows"] for c in r.get("classes") or [] if c.get("class_id")}
+    tickers_by_class = {}
+    tickers_by_series = defaultdict(set)
+    for r in fees["rows"]:
+        if r.get("series_id") and r.get("ticker"):
+            tickers_by_series[r["series_id"]].add(r["ticker"])
+    for r in etf["rows"]:
+        sid = r.get("series_id")
+        for c in r.get("classes") or []:
+            if c.get("class_id") and c.get("ticker"):
+                tickers_by_class[c["class_id"]] = c["ticker"]
+                if sid:
+                    tickers_by_series[sid].add(c["ticker"])
     con = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
     con.execute("PRAGMA query_only=ON")
     try:
         if series_ids:
             ph = ",".join("?" * len(series_ids))
-            for _sid, cid in con.execute(
-                f"""SELECT fu.series_id, sc.class_contract_id
+            for sid, cid, ticker in con.execute(
+                f"""SELECT fu.series_id, sc.class_contract_id, sc.ticker
                     FROM funds fu
                     JOIN share_classes sc ON sc.fund_id = fu.fund_id
                     WHERE fu.series_id IN ({ph})""",
@@ -510,39 +636,44 @@ def build_fee_filings_index(db_path=None, root_load=_load):
             ):
                 if cid:
                     class_ids.add(cid)
-        by_class, by_series = {}, {}
+                    if ticker:
+                        tickers_by_class.setdefault(cid, ticker)
+                        if sid:
+                            tickers_by_series[sid].add(ticker)
+        class_cands, series_cands = defaultdict(list), defaultdict(list)
+        paths = {}
 
-        def consider(sid, cid, acc, date, form):
+        def add_cand(sid, cid, acc, date, form, local_path):
             rec = {"accession": acc, "date": date, "form": form}
             if sid:
                 rec["series_id"] = sid
             if cid:
                 rec["class_id"] = cid
-            def newer(old):
-                return old is None or (date, acc) > (old.get("date") or "", old.get("accession") or "")
-            if cid and newer(by_class.get(cid)):
-                by_class[cid] = rec
-            if sid and newer(by_series.get(sid)):
-                by_series[sid] = rec
+            if local_path:
+                paths[acc] = local_path
+            if cid:
+                class_cands[cid].append(rec)
+            if sid:
+                series_cands[sid].append(rec)
 
         cids = sorted(class_ids)
         for i in range(0, len(cids), 200):
             chunk = cids[i:i + 200]
             ph = ",".join("?" * len(chunk))
             q = f"""
-                SELECT fc.series_id, fc.class_contract_id, f.accession, f.filing_date, f.form_type
+                SELECT fc.series_id, fc.class_contract_id, f.accession, f.filing_date, f.form_type, f.local_path
                 FROM filing_classes fc
                 JOIN filings f ON f.filing_id = fc.filing_id
                 WHERE fc.class_contract_id IN ({ph})
                   AND f.form_type IN ({",".join("?" * len(CURRENCY_FORMS))})
                   AND f.accession IS NOT NULL AND f.filing_date IS NOT NULL
             """
-            for sid, cid, acc, date, form in con.execute(q, (*chunk, *CURRENCY_FORMS)):
-                consider(sid, cid, acc, date, form)
+            for sid, cid, acc, date, form, local_path in con.execute(q, (*chunk, *CURRENCY_FORMS)):
+                add_cand(sid, cid, acc, date, form, local_path)
         if series_ids:
             ph = ",".join("?" * len(series_ids))
             q = f"""
-                SELECT fu.series_id, sc.class_contract_id, f.accession, f.filing_date, f.form_type
+                SELECT fu.series_id, sc.class_contract_id, f.accession, f.filing_date, f.form_type, f.local_path
                 FROM funds fu
                 JOIN filings f ON f.fund_id = fu.fund_id
                 LEFT JOIN share_classes sc ON sc.class_id = f.class_id
@@ -550,32 +681,106 @@ def build_fee_filings_index(db_path=None, root_load=_load):
                   AND f.form_type IN ({",".join("?" * len(CURRENCY_FORMS))})
                   AND f.accession IS NOT NULL AND f.filing_date IS NOT NULL
             """
-            for sid, cid, acc, date, form in con.execute(q, (*series_ids, *CURRENCY_FORMS)):
-                consider(sid, cid, acc, date, form)
+            for sid, cid, acc, date, form, local_path in con.execute(q, (*series_ids, *CURRENCY_FORMS)):
+                add_cand(sid, cid, acc, date, form, local_path)
     finally:
         con.close()
+
+    regions = {}
+
+    def region_for(acc):
+        if acc in regions:
+            return regions[acc]
+        raw = _load_local_filing(paths.get(acc), filings_root)
+        regions[acc] = fee_table_region(raw) if raw else None
+        # Store a flag: None means no file or no table. Keep raw only if needed
+        # for mention checks — mention uses region, so store region (or False).
+        return regions[acc]
+
+    def mentions(rec, cid=None, sid=None, tickers=None):
+        region = region_for(rec["accession"])
+        if not region:
+            return False
+        # Reuse filing_mentions_class on the already-sliced region by wrapping
+        # it as if it were a whole document that already is the fee table.
+        return filing_mentions_class(region, class_id=cid, series_id=sid, tickers=tickers)
+
+    def latest_of(cands, cid=None, sid=None, tickers=None):
+        seen = set()
+        ordered = sorted(cands, key=lambda r: (r.get("date") or "", r.get("accession") or ""), reverse=True)
+        for rec in ordered:
+            acc = rec.get("accession")
+            if acc in seen:
+                continue
+            seen.add(acc)
+            if mentions(rec, cid=cid, sid=sid, tickers=tickers):
+                out = {"accession": rec["accession"], "date": rec["date"], "form": rec["form"]}
+                if rec.get("series_id"):
+                    out["series_id"] = rec["series_id"]
+                if rec.get("class_id"):
+                    out["class_id"] = rec["class_id"]
+                return out
+        return None
+
+    sys.stderr.write(
+        f"fee index: {len(class_cands)} classes, {len(series_cands)} series, "
+        f"{len(paths)} stored accessions to consider\n"
+    )
+    sys.stderr.flush()
+    by_class, by_series = {}, {}
+    for cid, cands in class_cands.items():
+        sid = next((c.get("series_id") for c in cands if c.get("series_id")), None)
+        ticks = [t for t in (tickers_by_class.get(cid),) if t]
+        picked = latest_of(cands, cid=cid, sid=sid, tickers=ticks)
+        if picked:
+            by_class[cid] = picked
+    for sid, cands in series_cands.items():
+        ticks = sorted(tickers_by_series.get(sid) or [])
+        picked = latest_of(cands, cid=None, sid=sid, tickers=ticks)
+        if picked:
+            by_series[sid] = picked
+    sys.stderr.write(
+        f"fee index: kept {len(by_class)} classes, {len(by_series)} series; "
+        f"opened {len(regions)} documents\n"
+    )
+    sys.stderr.flush()
     return {
         "forms": list(CURRENCY_FORMS),
+        "match": "fee_table",
         "by_class": dict(sorted(by_class.items())),
         "by_series": dict(sorted(by_series.items())),
     }
 
 
-def fee_currency_findings(root_load=_load, index=None, severity=None):
+def fee_currency_findings(root_load=_load, index=None, severity=None, review=None):
     """Flag a displayed fee/waiver/cap sourced from a filing that a newer stored filing replaces.
 
     A later 485BPOS/497/497K for the same class (or series, when no class id is
     on the row) in the stored filings index is a hit, unless the row is
-    explicitly labeled (for example 'later filing has no fee table' or a
-    fee-update-pending note). Fee Changes are checked on the 'new' side only;
-    the prior figure is historical by design. Dimensional rows are included.
+    explicitly labeled on the page (for example 'later filing has no fee table'
+    or a fee-update-pending note) or in publish/fee_currency_review.json. A
+    labeled review row is info, not warn. The review file is optional. Fee
+    Changes are checked on the 'new' side only; the prior figure is historical
+    by design. Dimensional rows are included.
     """
     index = index if index is not None else load_fee_index()
+    if review is None:
+        review_rows = load_fee_currency_review()
+    elif isinstance(review, (str, Path)):
+        review_rows = load_fee_currency_review(review)
+    else:
+        review_rows = review
+    labels = _review_index(review_rows)
     sev = severity or FEE_CURRENCY_SEVERITY
     out = []
 
-    def hit(tab, item, shown, expected):
-        out.append(F(tab, "fee_source_not_current", item, shown, expected, sev))
+    def hit(tab, item, shown, expected, class_id, field, latest, page_labeled):
+        reviewed = _review_for(labels, tab, class_id, field, (latest or {}).get("accession"))
+        this_sev = "info" if reviewed else sev
+        if reviewed and reviewed.get("label"):
+            expected = f"{expected}; review: {reviewed['label']}"
+        out.append(F(tab, "fee_source_not_current", item, shown, expected, this_sev))
+        return reviewed
 
     for r in root_load("fee_changes.json")["rows"]:
         acc, date = r.get("filing_accession_new"), r.get("filing_date_new")
@@ -588,7 +793,7 @@ def fee_currency_findings(root_load=_load, index=None, severity=None):
                 f'current filing, or a label; later {latest["form"]} {latest["accession"]} '
                 f'filed {latest["date"]} is in the stored index'
             )
-            hit("Fee Changes", item, shown, expected)
+            hit("Fee Changes", item, shown, expected, r.get("class_id"), r.get("field"), latest, True)
 
     for r in root_load("etf_lineage.json")["rows"]:
         for c in r.get("classes") or []:
@@ -607,7 +812,7 @@ def fee_currency_findings(root_load=_load, index=None, severity=None):
                     f'current filing, or a label; later {latest["form"]} {latest["accession"]} '
                     f'filed {latest["date"]} is in the stored index'
                 )
-                hit("ETF", item, shown, expected)
+                hit("ETF", item, shown, expected, c.get("class_id"), c.get("field"), latest, True)
     return out
 
 
@@ -641,14 +846,14 @@ def fee_source_date_findings(root_load=_load):
     return out
 
 
-def run_checks(root_load=_load, fx=None, root=None, fee_index=None):
+def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None):
     fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
     triples = all_triples(root_load)
     root = Path(root) if root else REPO
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
             + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
             + names_name_findings(root_load) + banner_findings(root, root_load)
-            + fee_currency_findings(root_load, fee_index)
+            + fee_currency_findings(root_load, fee_index, review=review)
             + fee_source_date_findings(root_load)), triples
 
 
@@ -678,10 +883,11 @@ def main(argv=None):
     ap.add_argument("--audit-out")
     ap.add_argument("--refresh-fixture", action="store_true")
     ap.add_argument("--refresh-fee-index", action="store_true",
-                    help="rebuild tests/fixtures/fee_filings_index.json from the DB (read-only)")
+                    help="rebuild tests/fixtures/fee_filings_index.json from stored docs (read-only)")
     ap.add_argument("--verify-db", action="store_true", help="also check the fixture against the live DB (read-only)")
     ap.add_argument("--db", default=str(DB_DEFAULT))
     ap.add_argument("--root", help="directory with the published JSON files (default: this repo)")
+    ap.add_argument("--review-file", help="optional fee_currency_review.json; ignored if absent")
     a = ap.parse_args(argv)
     if a.refresh_fixture:
         FIXTURE.write_text(json.dumps(build_fixture(a.db), indent=0, sort_keys=True) + "\n", encoding="utf-8")
@@ -699,7 +905,7 @@ def main(argv=None):
     root = Path(a.root) if a.root else REPO
     def loader(name, root=root):
         return json.loads((root / name).read_text(encoding="utf-8"))
-    findings, triples = run_checks(root_load=loader, root=root)
+    findings, triples = run_checks(root_load=loader, root=root, review=a.review_file)
     if a.verify_db:
         findings += fixture_vs_db_findings(json.loads(FIXTURE.read_text(encoding="utf-8")), a.db)
     if a.audit_out:
