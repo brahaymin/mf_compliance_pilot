@@ -233,7 +233,7 @@ async function runTab(tab) {
       if (!!note !== (feeAccs.size > 1)) errors.push(new Error("etf mixed-filing note mismatch: " + card.querySelector("h2").textContent));
       linkChecked++;
     });
-    if (linkChecked !== 94 || mixedNotes !== 85) errors.push(new Error("etf expected 94 linked cards / 85 mixed notes, got " + linkChecked + "/" + mixedNotes));
+    if (linkChecked !== 94 || mixedNotes !== 84) errors.push(new Error("etf expected 94 linked cards / 84 mixed notes, got " + linkChecked + "/" + mixedNotes));
     // Every displayed filing date equals the v1 DB filings.filing_date for the linked accession.
     const dbDates = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "etf_filing_dates_db.json"), "utf8"));
     let dateChecked = 0;
@@ -273,6 +273,24 @@ async function runTab(tab) {
       }
     });
     if (newerSeen !== 4) errors.push(new Error("etf expected 4 newer Vanguard cards, got " + newerSeen));
+    // Six further Vanguard ETF classes restaged from their newest stored fee filing. EDV joins its
+    // sisters on the 2026-06-30 497 (card prospectus already that filing). The other five keep a
+    // mixed-filing card (sisters already on Apr 28 497Ks) and link their own Apr 28 497K.
+    const v6 = { EDV: ["0.05%", "497", "2026-06-30"], VUG: ["0.03%", "497K", "2026-04-28"],
+      VV: ["0.03%", "497K", "2026-04-28"], VOT: ["0.05%", "497K", "2026-04-28"],
+      VOE: ["0.05%", "497K", "2026-04-28"], VTV: ["0.03%", "497K", "2026-04-28"] };
+    Object.keys(v6).forEach(function (tk) {
+      const tr = rowByTicker(tk);
+      if (!tr) { errors.push(new Error("etf missing restaged row for " + tk)); return; }
+      const tot = (tr.querySelector(".fee-total") && tr.querySelector(".fee-total").textContent || "").trim();
+      if (tot !== v6[tk][0]) errors.push(new Error("etf " + tk + " total " + tot));
+      const src = tr.querySelector("td.fee-src");
+      const st = src ? src.textContent : "";
+      if (!src || st.indexOf(v6[tk][1]) < 0 || st.indexOf("filed " + v6[tk][2]) < 0)
+        errors.push(new Error("etf " + tk + " fee source wrong: " + st));
+      const href = (tr.querySelector("a.fee-filing") && tr.querySelector("a.fee-filing").getAttribute("href")) || "";
+      if (href.indexOf("#:~:text=") < 0) errors.push(new Error("etf " + tk + " missing text fragment"));
+    });
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
     if (fimuRow && fimuRow.querySelector("a.fee-filing")) {
