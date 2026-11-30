@@ -451,7 +451,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk5: tables for U.S. Large Cap Equity read 0.13% and 0.16% vs shown 0.14%; possible (c), class column not confirmed"
   },
   {
    "ticker": "",
@@ -468,7 +468,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk5: first table set for U.S. Large Cap Growth Portfolio reads 0.18% = shown; class column not yet confirmed as Institutional"
   },
   {
    "ticker": "",
@@ -485,7 +485,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk5: tables for U.S. Small Cap Growth read 0.31% and 0.33% vs shown 0.32%; possible (c), class column not confirmed"
   },
   {
    "ticker": "VSEMX",
@@ -502,7 +502,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000036405-26-000181, filed 2026-04-28",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
   },
   {
    "ticker": "VMGAX",
@@ -640,7 +640,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-077489, filed 2026-02-27",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
   }
  ]
 }
