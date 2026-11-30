@@ -9,10 +9,14 @@ refresh step (and tests when the DB exists) check the fixture against the live D
   python scripts/source_gate.py --check            # exit 1 on any failure
   python scripts/source_gate.py --audit-out DIR    # write findings.csv / findings.md (read-only)
   python scripts/source_gate.py --refresh-fixture  # rebuild the fixture from the DB (read-only)
+  python scripts/source_gate.py --refresh-fee-index  # latest 485BPOS/497/497K per published series/class (read-only)
 Failures (severity "fail"): link/accession mismatch, date != DB date, form != DB form, accession not in DB,
 mixed filings on one card without a note, a "latest" item from an older year, derived-snapshot mismatch,
 coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
-Names Review score / Gate result (score_both_correct) as current. Severity "info" is audit-only (never fails the gate).
+Names Review score / Gate result (score_both_correct) as current, a fee/waiver/cap source link with no
+filing date. fee_source_not_current is warn-only on this PR if current published rows have unlabeled
+later filings (it does not fail --check until flipped to "fail"). Severity "info" or "warn" is audit-only
+(never fails the gate).
 """
 import argparse
 import csv
@@ -24,6 +28,15 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FIXTURE = REPO / "tests" / "fixtures" / "source_dates_db.json"
+FEE_INDEX = REPO / "tests" / "fixtures" / "fee_filings_index.json"
+CURRENCY_FORMS = ("485BPOS", "497", "497K")
+# Unlabeled later filings in current published data are reported as warn until
+# a publish go decides whether to update the figures or add a row label.
+FEE_CURRENCY_SEVERITY = "warn"
+CURRENCY_LABEL_RE = re.compile(
+    r"later filing has no fee table|later filing|fee update pending|fee-update-pending",
+    re.I,
+)
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 LINK_ACC = re.compile(r"/data/\d+/(\d{18})/")
 ACC_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
@@ -426,13 +439,217 @@ def banner_findings(root=None, root_load=None):
     return out
 
 
-def run_checks(root_load=_load, fx=None, root=None):
+def _currency_labeled(*parts):
+    return bool(CURRENCY_LABEL_RE.search(" ".join(p for p in parts if p)))
+
+
+def _displayed_fee(c):
+    """True when the row shows a fee, waiver, or expense cap figure."""
+    return (
+        c.get("expense_total") is not None
+        or c.get("expense_net") is not None
+        or c.get("expense_net_cap") is not None
+        or c.get("fee_basis") == "cap"
+        or c.get("waiver_amount") is not None
+    )
+
+
+def _later_than(latest, accession, date):
+    """Return the index record if it is a newer 485BPOS/497/497K than accession/date."""
+    if not latest or not accession or not date:
+        return None
+    if latest.get("accession") == accession:
+        return None
+    if (latest.get("date") or "", latest.get("accession") or "") > (date, accession):
+        return latest
+    return None
+
+
+def _latest_from_index(index, series_id=None, class_id=None):
+    if not index:
+        return None
+    if class_id and (index.get("by_class") or {}).get(class_id):
+        return index["by_class"][class_id]
+    if series_id and (index.get("by_series") or {}).get(series_id):
+        return index["by_series"][series_id]
+    return None
+
+
+def load_fee_index(path=None):
+    p = Path(path) if path else FEE_INDEX
+    if not p.is_file():
+        return {"by_class": {}, "by_series": {}, "forms": list(CURRENCY_FORMS)}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def build_fee_filings_index(db_path=None, root_load=_load):
+    """Latest 485BPOS/497/497K per series and class for published Fee Changes and ETF rows.
+
+    Read-only (mode=ro, PRAGMA query_only=ON). Uses filing_classes (indexed by
+    class_contract_id) plus a funds→filings join so a later filing mapped only
+    at series level is still visible. Only identifiers that appear in the
+    published JSON, plus share classes of those series, are queried.
+    """
+    path = Path(db_path or DB_DEFAULT)
+    fees = root_load("fee_changes.json")
+    etf = root_load("etf_lineage.json")
+    series_ids = sorted({r["series_id"] for r in fees["rows"] if r.get("series_id")}
+                        | {r["series_id"] for r in etf["rows"] if r.get("series_id")})
+    class_ids = {c["class_id"] for r in etf["rows"] for c in r.get("classes") or [] if c.get("class_id")}
+    con = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
+    con.execute("PRAGMA query_only=ON")
+    try:
+        if series_ids:
+            ph = ",".join("?" * len(series_ids))
+            for _sid, cid in con.execute(
+                f"""SELECT fu.series_id, sc.class_contract_id
+                    FROM funds fu
+                    JOIN share_classes sc ON sc.fund_id = fu.fund_id
+                    WHERE fu.series_id IN ({ph})""",
+                series_ids,
+            ):
+                if cid:
+                    class_ids.add(cid)
+        by_class, by_series = {}, {}
+
+        def consider(sid, cid, acc, date, form):
+            rec = {"accession": acc, "date": date, "form": form}
+            if sid:
+                rec["series_id"] = sid
+            if cid:
+                rec["class_id"] = cid
+            def newer(old):
+                return old is None or (date, acc) > (old.get("date") or "", old.get("accession") or "")
+            if cid and newer(by_class.get(cid)):
+                by_class[cid] = rec
+            if sid and newer(by_series.get(sid)):
+                by_series[sid] = rec
+
+        cids = sorted(class_ids)
+        for i in range(0, len(cids), 200):
+            chunk = cids[i:i + 200]
+            ph = ",".join("?" * len(chunk))
+            q = f"""
+                SELECT fc.series_id, fc.class_contract_id, f.accession, f.filing_date, f.form_type
+                FROM filing_classes fc
+                JOIN filings f ON f.filing_id = fc.filing_id
+                WHERE fc.class_contract_id IN ({ph})
+                  AND f.form_type IN ({",".join("?" * len(CURRENCY_FORMS))})
+                  AND f.accession IS NOT NULL AND f.filing_date IS NOT NULL
+            """
+            for sid, cid, acc, date, form in con.execute(q, (*chunk, *CURRENCY_FORMS)):
+                consider(sid, cid, acc, date, form)
+        if series_ids:
+            ph = ",".join("?" * len(series_ids))
+            q = f"""
+                SELECT fu.series_id, sc.class_contract_id, f.accession, f.filing_date, f.form_type
+                FROM funds fu
+                JOIN filings f ON f.fund_id = fu.fund_id
+                LEFT JOIN share_classes sc ON sc.class_id = f.class_id
+                WHERE fu.series_id IN ({ph})
+                  AND f.form_type IN ({",".join("?" * len(CURRENCY_FORMS))})
+                  AND f.accession IS NOT NULL AND f.filing_date IS NOT NULL
+            """
+            for sid, cid, acc, date, form in con.execute(q, (*series_ids, *CURRENCY_FORMS)):
+                consider(sid, cid, acc, date, form)
+    finally:
+        con.close()
+    return {
+        "forms": list(CURRENCY_FORMS),
+        "by_class": dict(sorted(by_class.items())),
+        "by_series": dict(sorted(by_series.items())),
+    }
+
+
+def fee_currency_findings(root_load=_load, index=None, severity=None):
+    """Flag a displayed fee/waiver/cap sourced from a filing that a newer stored filing replaces.
+
+    A later 485BPOS/497/497K for the same class (or series, when no class id is
+    on the row) in the stored filings index is a hit, unless the row is
+    explicitly labeled (for example 'later filing has no fee table' or a
+    fee-update-pending note). Fee Changes are checked on the 'new' side only;
+    the prior figure is historical by design. Dimensional rows are included.
+    """
+    index = index if index is not None else load_fee_index()
+    sev = severity or FEE_CURRENCY_SEVERITY
+    out = []
+
+    def hit(tab, item, shown, expected):
+        out.append(F(tab, "fee_source_not_current", item, shown, expected, sev))
+
+    for r in root_load("fee_changes.json")["rows"]:
+        acc, date = r.get("filing_accession_new"), r.get("filing_date_new")
+        latest = _later_than(_latest_from_index(index, r.get("series_id"), r.get("class_id")), acc, date)
+        label = " ".join(filter(None, [r.get("note"), r.get("currency_note"), r.get("field_label")]))
+        if latest and not _currency_labeled(label):
+            item = f'{r.get("fund_name")} {r.get("field")} (new) {r.get("series_id")}'
+            shown = f'{acc} {date} {r.get("form_new") or ""}'.strip()
+            expected = (
+                f'current filing, or a label; later {latest["form"]} {latest["accession"]} '
+                f'filed {latest["date"]} is in the stored index'
+            )
+            hit("Fee Changes", item, shown, expected)
+
+    for r in root_load("etf_lineage.json")["rows"]:
+        for c in r.get("classes") or []:
+            if not _displayed_fee(c):
+                continue
+            acc, date = c.get("accession"), c.get("filing_date")
+            latest = _later_than(
+                _latest_from_index(index, r.get("series_id"), c.get("class_id")), acc, date
+            )
+            if latest and not _currency_labeled(
+                c.get("fee_pending_note"), c.get("reason"), r.get("filing_note"), c.get("fee_label")
+            ):
+                item = f'{r.get("fund_name")} / {c.get("ticker") or c.get("name")} {c.get("class_id") or ""}'.strip()
+                shown = f'{acc} {date} {c.get("form") or ""}'.strip()
+                expected = (
+                    f'current filing, or a label; later {latest["form"]} {latest["accession"]} '
+                    f'filed {latest["date"]} is in the stored index'
+                )
+                hit("ETF", item, shown, expected)
+    return out
+
+
+def fee_source_date_findings(root_load=_load):
+    """Fail when a fee or prospectus source link is shown without its filing date."""
+    out = []
+
+    def miss(tab, item, shown):
+        out.append(F(tab, "fee_source_date_not_shown", item, shown,
+                     "filing date next to the source link"))
+
+    for r in root_load("fee_changes.json")["rows"]:
+        for side, label in (("new", "New fee appeared in"), ("prior", "Compared against prior")):
+            link = r.get(f"filing_url_{side}") or r.get(f"doc_url_{side}")
+            date = r.get(f"filing_date_{side}")
+            acc = r.get(f"filing_accession_{side}")
+            if link and not date:
+                miss("Fee Changes",
+                     f'{r.get("fund_name")} {r.get("field")} ({side}) {label}',
+                     acc or link)
+
+    for r in root_load("etf_lineage.json")["rows"]:
+        f = r.get("filing") or {}
+        if f.get("url") and not f.get("date"):
+            miss("ETF", f'{r.get("fund_name")} prospectus', f.get("accession") or f.get("url"))
+        for c in r.get("classes") or []:
+            if c.get("filing_url") and not c.get("filing_date"):
+                miss("ETF",
+                     f'{r.get("fund_name")} / {c.get("ticker") or c.get("name")} fee source',
+                     c.get("accession") or c.get("filing_url"))
+    return out
+
+
+def run_checks(root_load=_load, fx=None, root=None, fee_index=None):
     fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
     triples = all_triples(root_load)
     root = Path(root) if root else REPO
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
             + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
-            + names_name_findings(root_load) + banner_findings(root, root_load)), triples
+            + names_name_findings(root_load) + banner_findings(root, root_load)
+            + fee_currency_findings(root_load, fee_index)
+            + fee_source_date_findings(root_load)), triples
 
 
 def fixture_vs_db_findings(fx, db_path=None):
@@ -460,6 +677,8 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--audit-out")
     ap.add_argument("--refresh-fixture", action="store_true")
+    ap.add_argument("--refresh-fee-index", action="store_true",
+                    help="rebuild tests/fixtures/fee_filings_index.json from the DB (read-only)")
     ap.add_argument("--verify-db", action="store_true", help="also check the fixture against the live DB (read-only)")
     ap.add_argument("--db", default=str(DB_DEFAULT))
     ap.add_argument("--root", help="directory with the published JSON files (default: this repo)")
@@ -467,6 +686,16 @@ def main(argv=None):
     if a.refresh_fixture:
         FIXTURE.write_text(json.dumps(build_fixture(a.db), indent=0, sort_keys=True) + "\n", encoding="utf-8")
         print("fixture written:", FIXTURE); return 0
+    if a.refresh_fee_index:
+        root = Path(a.root) if a.root else REPO
+        def loader(name, root=root):
+            return json.loads((root / name).read_text(encoding="utf-8"))
+        idx = build_fee_filings_index(a.db, loader)
+        FEE_INDEX.write_text(json.dumps(idx, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+        print("fee index written:", FEE_INDEX,
+              "classes:", len(idx.get("by_class") or {}),
+              "series:", len(idx.get("by_series") or {}))
+        return 0
     root = Path(a.root) if a.root else REPO
     def loader(name, root=root):
         return json.loads((root / name).read_text(encoding="utf-8"))
@@ -476,10 +705,11 @@ def main(argv=None):
     if a.audit_out:
         write_audit(findings, triples, a.audit_out)
     fails = [f for f in findings if f["severity"] == "fail"]
+    warns = [f for f in findings if f["severity"] == "warn"]
     by = {}
     for f in findings:
         by.setdefault((f["tab"], f["check"], f["severity"]), []).append(f)
-    print(f"{len(triples)} displayed (item, link, date, accession) triples; {len(fails)} failures, {len(findings) - len(fails)} info")
+    print(f"{len(triples)} displayed (item, link, date, accession) triples; {len(fails)} failures, {len(warns)} warn, {len(findings) - len(fails) - len(warns)} info")
     for (tab, chk, sev), v in sorted(by.items()):
         print(f"  [{sev}] {tab}: {chk} x{len(v)} e.g. {v[0]['item'][:60]!r} shown={str(v[0]['shown'])[:50]!r} expected={str(v[0]['expected'])[:60]!r}")
     return 1 if (a.check and fails) else 0
