@@ -3,10 +3,17 @@
 
 DB-first and read-only (mode=ro, PRAGMA query_only=ON). For each Names row, the
 displayed fund_name is the name the stored filing uses for that Series ID
-(iXBRL / SGML SERIES-NAME, else a unique document match). SEC header fetches
-are used only for remaining gaps and are labeled by source; if the fetch fails,
-the gap is reported and the list name is kept with an unconfirmed label (never
-guessed).
+(iXBRL / SGML SERIES-NAME, else a unique document match), cleaned of ticker
+and share-class tails and supplement/overview prefixes, and bound to that
+fund's own section in a multi-fund filing. SEC header fetches are used only
+for remaining gaps, only when --no-fetch is not set, and are labeled
+fund_name_source=sec_header. If the fetch is skipped or fails, the gap is
+reported and the list name is kept with an unconfirmed label (never guessed).
+
+Weekly --no-fetch runs may not use labeled header fills. There is no local
+header cache, and weekly refresh is not allowed to call EDGAR, so unconfirmed
+rows keep the SEC series-list name until a separately approved fetch run
+labels them sec_header. Do not invent a fill from an unlabeled source.
 
 Typography differences (registered marks, TM, /MA/, punctuation, spacing, &/and)
 keep the filing's spelling and get no rename note. Real mismatches show the
@@ -160,13 +167,16 @@ def find_near_name(raw: str, list_name: str, max_extra: int = 2) -> str | None:
                 ti += 1
                 j += 1
             elif extras < max_extra and keys[j] not in want:
+                # A class ticker sitting in the heading is not part of the name.
+                if re.fullmatch(r"[A-Z]{2,5}", words[j] or ""):
+                    break
                 extras += 1
                 j += 1
             else:
                 break
         if ti == m and (j - i) <= m + max_extra:
             parts = [re.escape(w) for w in words[i:j]]
-            gap = r"[\s\-/,]*"
+            gap = SURFACE_GAP
             m2 = re.search(gap.join(parts), text, flags=re.I)
             span = m2.group(0) if m2 else " ".join(words[i:j])
             span = re.sub(r"\s+", " ", span).strip()
@@ -205,19 +215,27 @@ def read_filing(path: str, cap: int = 12_000_000) -> str:
     return data.decode("utf-8", errors="replace")
 
 
+SURFACE_GAP = r"(?:[\s\-/,®™©.'’&()\[\]\u2010-\u2015\u2212]|\(\s*(?:R|TM|SM)\s*\))*"
+
+
 def surface_form(raw: str, name: str, text: str | None = None) -> str | None:
     """Return the filing's own spelling of name, or None if not present."""
     toks = tokens(name)
     if not toks:
         return None
     text = text if text is not None else visible_text(raw)
-    gap = r"[\s\-/,®™©.'’]*"
+    gap = SURFACE_GAP
     pat = re.compile(gap.join(re.escape(tok) for tok in toks), re.I)
-    match = pat.search(text)
-    if not match:
-        return None
-    surface = re.sub(r"\s+", " ", match.group(0)).strip()
-    return surface or None
+    best = None
+    best_score = -1
+    for match in pat.finditer(text):
+        surface = re.sub(r"\s+", " ", match.group(0)).strip()
+        if not surface:
+            continue
+        score = _punct_score(surface)
+        if score > best_score or (score == best_score and best is not None and len(surface) > len(best)):
+            best, best_score = surface, score
+    return best
 
 
 GENERIC_HEADINGS = {
@@ -227,21 +245,45 @@ GENERIC_HEADINGS = {
 }
 
 PREFIX_STRIP_RE = re.compile(
-    r"^(?:fund\s+summary|summary(?:\s+(?:section|information))?|supplement(?:\s+dated)?|"
-    r"prospectus|important information(?:\s+about\s+the\s+fund)?)(?:\s*[:.—–-]*)\s*",
+    r"^(?:"
+    r"fund\s+summary|"
+    r"summary(?:\s+(?:section|information|of\s+key\s+information))?|"
+    r"supplement(?:\s+dated)?(?:\s+as\s+of)?(?:\s+[A-Za-z]+(?:\s+\d{1,2},?\s+\d{4})?)?|"
+    r"prospectus|"
+    r"important information(?:\s+about\s+the\s+fund)?|"
+    r"fund\s+overview(?:\s+key\s+facts(?:\s+about)?)?|"
+    r"key\s+facts(?:\s+about)?|"
+    r"(?:shares\s+)?of(?=\s)"
+    r")(?:\s*[:.—–-]*)\s+",
     re.I,
 )
 SUFFIX_STRIP_RE = re.compile(
-    r"\s*(?:[—–-]\s*)?(?:fund\s+summary|"
+    r"\s*(?:[—–-]\s*)?(?:"
+    r"fund\s+summary|"
+    r"summary(?:\s+of\s+key\s+information)?|"
     r"class\s+[A-Z0-9]+(?:\s*\([^)]*\))?\s+shares|"
-    r"\(the\s+.{0,3}fund.{0,3}\)|"
-    r"ticker:\s*[A-Z]{2,5}|"
+    r"(?:institutional|investor|advisor|retail)\s+shares|"
+    r"\(\s*the\s+.{0,8}fund.{0,8}\)|"
+    r"\(\s*ticker:\s*[A-Z]{2,5}\s*\)|"
+    r"ticker:\s*[A-Z]{2,5}\b.*|"
     r"(?:class\s+)?ticker\s*/\s*(?:stock\s+)?exchange\b.*|"
-    r"ticker\s*/\s*exchange\b.*)\s*$",
+    r"ticker\s*/\s*exchange\b.*|"
+    r"\([A-Z]{2,5}\)|"
+    r"(?:(?:investor|advisor|institutional|retail|class|etf\s+shares|shares)\s*:\s*[A-Z]{2,5}\s*(?:\|\s*)?)+"
+    r"(?:[A-Za-z][A-Za-z /]*:\s*[A-Z]{2,5}\s*(?:\|\s*)?)*|"
+    r"[A-Z]{2,5}\s*\|"
+    r")\s*$",
     re.I,
 )
+ALIAS_PAREN_RE = re.compile(
+    r"\s*\(\s*[\u201c\u201d\"\'][^\u201c\u201d\"\')]{1,80}[\u201c\u201d\"\']\s*\)\s*$",
+)
 FORMERLY_PAREN_RE = re.compile(
-    r"\s*\(\s*(?:formerly|prior\s+to)\b[^)]*\)\s*$",
+    r"\s*\(\s*(?:formerly|f/?k/?a|prior\s+to)\b[^)]*\)\s*$",
+    re.I,
+)
+THE_FUND_ALIAS_RE = re.compile(
+    r"\s*\(\s*the\s+.{0,80}\bfund\b.{0,40}\)\s*$",
     re.I,
 )
 EXCHANGE_TAIL_RE = re.compile(
@@ -252,7 +294,13 @@ EXCHANGE_TAIL_RE = re.compile(
 
 
 def clean_fund_name(value: str) -> str | None:
-    """Strip heading junk and reject generic or overlong strings."""
+    """Strip heading junk and reject generic or overlong strings.
+
+    Ticker and share-class tails, supplement dates, "Fund Overview / Key Facts
+    About" wrappers, and a leading "of [the]" from a mid-sentence heading are
+    removed. The loop reapplies prefix and suffix rules so a name can shed
+    more than one wrapper (for example "—Summary Ticker: ABCD …").
+    """
     text = visible_text(value)
     if not text:
         return None
@@ -262,14 +310,29 @@ def clean_fund_name(value: str) -> str | None:
         maxsplit=1,
         flags=re.I,
     )[0]
-    text = PREFIX_STRIP_RE.sub("", cut).strip(" :-—–")
-    text = re.sub(r"(?i)^(?:risk/?return\s+summary(?:\s+information)?|summary(?:\s+section)?)\s*[:.\-—–]*\s*", "", text)
-    text = SUFFIX_STRIP_RE.sub("", text).strip(" :-—–")
-    text = re.sub(r"(?i)\s*(?:[—–-]\s*)?(?:summary(?:\s+(?:section|information))?|risk/?return\s+summary(?:\s+information)?)\s*$", "", text)
-    text = re.sub(r"(?i)\s+nasdaq\s*$", "", text)
-    text = EXCHANGE_TAIL_RE.sub("", text)
-    text = FORMERLY_PAREN_RE.sub("", text).strip(" :-—–")
-    text = re.sub(r"\s+", " ", text).strip(" :-—–")
+    text = cut.strip(" :-—–")
+    for _ in range(6):
+        prev = text
+        text = PREFIX_STRIP_RE.sub("", text).strip(" :-—–")
+        text = re.sub(
+            r"(?i)^(?:risk/?return\s+summary(?:\s+information)?|summary(?:\s+section)?)\s*[:.\-—–]*\s*",
+            "",
+            text,
+        )
+        text = SUFFIX_STRIP_RE.sub("", text).strip(" :-—–")
+        text = re.sub(
+            r"(?i)\s*(?:[—–-]\s*)?(?:summary(?:\s+(?:section|information|of\s+key\s+information))?|risk/?return\s+summary(?:\s+information)?)\s*$",
+            "",
+            text,
+        )
+        text = re.sub(r"(?i)\s+nasdaq\s*$", "", text)
+        text = EXCHANGE_TAIL_RE.sub("", text)
+        text = FORMERLY_PAREN_RE.sub("", text).strip(" :-—–(")
+        text = ALIAS_PAREN_RE.sub("", text).strip(" :-—–(")
+        text = THE_FUND_ALIAS_RE.sub("", text).strip(" :-—–(")
+        text = re.sub(r"\s+", " ", text).strip(" :-—–(")
+        if text == prev:
+            break
     if len(text) > 160 or len(text) < 8:
         return None
     key = typography_key(text)
@@ -278,6 +341,12 @@ def clean_fund_name(value: str) -> str | None:
     if key.startswith("ticker "):
         return None
     return text
+
+
+def _cleaned(value: str | None) -> str | None:
+    if not value:
+        return None
+    return clean_fund_name(value) or value
 
 
 def follow_ix_continuation(raw: str, attrs: str, body: str) -> str:
@@ -307,8 +376,8 @@ def follow_ix_continuation(raw: str, attrs: str, body: str) -> str:
     return " ".join(parts)
 
 
-def ixbrl_series_names(raw: str) -> dict[str, str]:
-    """Map series_id -> RiskReturnHeading text bound to that series, following ix:continuation."""
+def ixbrl_series_name_lists(raw: str) -> dict[str, list[str]]:
+    """Map series_id -> cleaned RiskReturnHeading texts bound to that series."""
     ctx_series: dict[str, set[str]] = defaultdict(set)
     for cid, body in CONTEXT_RE.findall(raw):
         for sid in SID_RE.findall(body):
@@ -328,14 +397,87 @@ def ixbrl_series_names(raw: str) -> dict[str, str]:
         for sid in sids:
             if heading not in found[sid]:
                 found[sid].append(heading)
+    return found
+
+
+def ixbrl_series_names(raw: str) -> dict[str, str]:
+    """Map series_id -> one RiskReturnHeading, following ix:continuation.
+
+    When a series has several headings, prefer a name that is unique to that
+    series over a longer heading that also appears on another series (a
+    typical multi-fund filing mistake). Callers that know the list name
+    should use pick_series_heading on ixbrl_series_name_lists instead.
+    """
+    found = ixbrl_series_name_lists(raw)
+    heading_sids: dict[str, set[str]] = defaultdict(set)
+    for sid, names in found.items():
+        for n in names:
+            heading_sids[n].add(sid)
     picked: dict[str, str] = {}
     for sid, names in found.items():
         named = [n for n in names if re.search(r"\b(Funds?|ETFs?|Portfolios?|Trust)\b", n, re.I) and len(n) <= 120]
         pool = named or [n for n in names if len(n) <= 120]
         if not pool:
             continue
-        picked[sid] = max(pool, key=len)
+        unique = [n for n in pool if heading_sids[n] == {sid}]
+        use = unique or pool
+        picked[sid] = max(use, key=len)
     return picked
+
+
+def token_suffix(short: str, full: str) -> bool:
+    """True when short's tokens are a proper trailing slice of full's tokens."""
+    a, b = tokens(short), tokens(full)
+    return bool(a) and len(b) > len(a) and b[-len(a):] == a
+
+
+def heading_overlap_ok(list_name: str, heading: str) -> bool:
+    """Reject another fund's heading even when a few tokens are shared."""
+    if essentially_same(heading, list_name):
+        return True
+    want, have = set(tokens(list_name)), set(tokens(heading))
+    if not want or not have:
+        return False
+    overlap = len(want & have)
+    union = len(want | have)
+    if overlap < 0.7 * len(want):
+        return False
+    if union and (overlap / union) < 0.5:
+        return False
+    return True
+
+
+def unique_headings_for_series(ix_lists: dict[str, list[str]], sid: str) -> set[str]:
+    mine = set(ix_lists.get(sid, []))
+    others: set[str] = set()
+    for other, names in ix_lists.items():
+        if other != sid:
+            others.update(names)
+    return mine - others
+
+
+def pick_series_heading(list_name: str, headings: list[str], unique: set[str] | None = None) -> str | None:
+    """Pick the heading that belongs to this fund, not merely the longest one."""
+    unique = unique or set()
+    scored: list[tuple] = []
+    for name in headings:
+        if not name or not is_plausible_fund_name(name, list_name):
+            continue
+        want, have = set(tokens(list_name)), set(tokens(name))
+        overlap = len(want & have)
+        extra = len(have - want)
+        scored.append((overlap, 1 if name in unique else 0, -extra, -abs(len(name) - len(list_name or "")), name))
+    if not scored:
+        return None
+    scored.sort(reverse=True)
+    best = scored[0][-1]
+    if heading_overlap_ok(list_name, best) or token_suffix(best, list_name):
+        return best
+    # A heading uniquely bound to this series is this fund's own name, even
+    # when a rename shares few tokens with the lagged series-list name.
+    if best in unique:
+        return best
+    return None
 
 
 def sgml_series_names(raw: str) -> dict[str, str]:
@@ -689,6 +831,45 @@ def classify_and_pick(list_name: str, filing_name: str | None, source: str | Non
     }
 
 
+
+def _is_all_caps_name(value: str) -> bool:
+    letters = [c for c in value if c.isalpha()]
+    return bool(letters) and all(c.isupper() for c in letters)
+
+
+def _punct_score(value: str) -> int:
+    return sum(value.count(ch) for ch in "&®™©./-—–’'")
+
+
+def prefer_same_fund_spelling(bound: str, in_filing: str) -> str:
+    """Choose typography when a series heading and a document surface are the same fund.
+
+    Prefer the surface form when the heading is all caps. Prefer the heading
+    when the surface looks like an HTML artifact (S&P split into "S P",
+    missing marks, or letter-spaced).
+    """
+    if spacing_is_broken(in_filing, bound):
+        return bound
+    singles_in = sum(1 for w in in_filing.split() if len(w) == 1)
+    singles_bound = sum(1 for w in bound.split() if len(w) == 1)
+    if singles_in >= singles_bound + 2:
+        return bound
+    if _punct_score(bound) >= _punct_score(in_filing) + 2 and singles_in > singles_bound:
+        return bound
+    if _punct_score(in_filing) >= _punct_score(bound) + 2 and singles_bound > singles_in:
+        return in_filing
+    if _is_all_caps_name(bound) and not _is_all_caps_name(in_filing):
+        return in_filing
+    if _is_all_caps_name(in_filing) and not _is_all_caps_name(bound):
+        return bound
+    # Keep richer punctuation (U.S., S&P, en dashes, registered marks).
+    if _punct_score(bound) > _punct_score(in_filing):
+        return bound
+    if _punct_score(in_filing) > _punct_score(bound):
+        return in_filing
+    return in_filing
+
+
 def extract_for_row(row: dict, raw: str, tickers: list[str]) -> tuple[str | None, str | None]:
     """Resolve the filing name for this series.
 
@@ -702,41 +883,48 @@ def extract_for_row(row: dict, raw: str, tickers: list[str]) -> tuple[str | None
     list_name = row["fund_name"]
     bound = None
     bound_src = None
-    ix = ixbrl_series_names(raw)
-    if sid in ix and is_plausible_fund_name(ix[sid], list_name):
-        bound, bound_src = ix[sid], "filing_ixbrl"
+    ix_lists = ixbrl_series_name_lists(raw)
+    picked = pick_series_heading(
+        list_name, ix_lists.get(sid, []), unique_headings_for_series(ix_lists, sid)
+    )
+    if picked:
+        bound, bound_src = picked, "filing_ixbrl"
     if bound is None:
         sg = sgml_series_names(raw)
-        if sid in sg and is_plausible_fund_name(sg[sid], list_name):
+        if sid in sg and is_plausible_fund_name(sg[sid], list_name) and (
+            heading_overlap_ok(list_name, sg[sid]) or token_suffix(sg[sid], list_name)
+        ):
             bound, bound_src = sg[sid], "filing_sgml"
 
     text = visible_text(raw)
     surface = surface_form(raw, list_name, text=text)
     near = None if surface else find_near_name(raw, list_name)
-    in_filing = surface or near
+    in_filing = _cleaned(surface or near)
 
     if bound and in_filing:
         if essentially_same(bound, list_name) or essentially_same(bound, in_filing):
-            return bound, bound_src
-        # If the list name itself appears, only keep a bound heading that still
-        # shares most of the list tokens (a real rename, not a wrong series).
-        want, have = set(tokens(list_name)), set(tokens(bound))
-        overlap = len(want & have)
-        if overlap >= max(3, int(0.7 * len(want))):
+            return prefer_same_fund_spelling(bound, in_filing), bound_src
+        # A short section heading ("Global Value Fund") should not drop a family
+        # prefix that the filing itself uses for this series.
+        if token_suffix(bound, in_filing) or token_suffix(bound, list_name):
+            if essentially_same(in_filing, list_name) or token_suffix(bound, in_filing):
+                return in_filing, "filing_text"
+        # Keep a bound heading only when it is this fund, not a sibling series.
+        if heading_overlap_ok(list_name, bound):
             return bound, bound_src
         return in_filing, "filing_text"
     if bound:
         return bound, bound_src
     if in_filing:
         return in_filing, "filing_text"
-    candidates = candidate_names(raw)
-    tmatch = ticker_name_match(raw, tickers, candidates)
+    candidates = [_cleaned(c) or c for c in candidate_names(raw)]
+    tmatch = _cleaned(ticker_name_match(raw, tickers, candidates))
     if tmatch and is_plausible_fund_name(tmatch, list_name):
         return tmatch, "filing_text"
-    geo = geography_or_name_tiebreak(list_name, candidates)
+    geo = _cleaned(geography_or_name_tiebreak(list_name, candidates))
     if geo:
         return geo, "filing_text"
-    umatch = unique_document_match(list_name, candidates)
+    umatch = _cleaned(unique_document_match(list_name, candidates))
     if umatch and is_plausible_fund_name(umatch, list_name):
         return umatch, "filing_text"
     return None, None
@@ -890,7 +1078,16 @@ def main(argv=None) -> int:
     ap.add_argument("--report", default="")
     ap.add_argument("--db", default=str(DB_DEFAULT))
     ap.add_argument("--cache-dir", default=str(CACHE_DEFAULT))
-    ap.add_argument("--no-fetch", action="store_true", help="do not attempt SEC header fetches for gaps")
+    ap.add_argument(
+        "--no-fetch",
+        action="store_true",
+        help=(
+            "do not attempt SEC header fetches for gaps; weekly refresh must "
+            "pass this flag. Unconfirmed rows keep the series-list name. "
+            "Weekly --no-fetch runs may not apply labeled header fills "
+            "(no local header cache; no EDGAR)."
+        ),
+    )
     ap.add_argument(
         "--relabel-formerly",
         action="store_true",
