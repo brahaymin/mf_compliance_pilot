@@ -9,10 +9,11 @@ and records per-document parse timing.
 Locators implemented now:
   - names_policy: highlight the 80% investment-policy sentence
   - fee_schedule: this fund or class's own fee table, ending at its Total line
-  - waiver: the fee-waiver / reimbursement line for that table
+  - waiver: the fee-waiver / reimbursement line, or a published cap line
+  - etf_prospectus: the card's Latest prospectus link, on that class's fee table
 
 Locators reserved for later steps (raise NotImplementedError if called):
-  - rule_row, etf_prospectus
+  - rule_row
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -25,7 +26,7 @@ import re
 import time
 from dataclasses import dataclass, field
 from typing import Callable
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 LABEL = (
     "No exact-spot anchor is possible; this link opens the primary document "
@@ -33,6 +34,17 @@ LABEL = (
 )
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
+# Block-level tags (and br) become whitespace, matching Chrome innerText.
+# Inline tags (sup, sub, span, b, i, font, a, …) are stripped with no space,
+# so Reimbursement<sup>(2)</sup> becomes Reimbursement(2), not "Reimbursement (2)".
+BLOCK_TAGS = (
+    "address", "article", "aside", "blockquote", "br", "caption", "center",
+    "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer",
+    "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
+    "nav", "ol", "p", "pre", "section", "table", "tbody", "td", "tfoot", "th",
+    "thead", "tr", "ul",
+)
+BLOCK_RE = re.compile(r"(?is)</?(?:address|article|aside|blockquote|br|caption|center|dd|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>")
 HIDDEN_RE = re.compile(r"(?is)<ix:hidden\b[^>]*>.*?</ix:hidden>")
 SCRIPT_RE = re.compile(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1>")
 COMMENT_RE = re.compile(r"(?is)<!--.*?-->")
@@ -42,8 +54,8 @@ MIN_START = 24
 MAX_START = 280
 MAX_RANGE_WINDOW = 900
 
-IMPLEMENTED_RULE_TYPES = frozenset({"names_policy"})
-RESERVED_RULE_TYPES = frozenset({"fee_schedule", "waiver", "rule_row", "etf_prospectus"})
+IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "fee_schedule", "waiver", "etf_prospectus"})
+RESERVED_RULE_TYPES = frozenset({"rule_row"})
 
 
 def norm_space(text: str) -> str:
@@ -51,10 +63,16 @@ def norm_space(text: str) -> str:
 
 
 def visible_text(html: str) -> str:
+    """Visible filing text, aligned with Chrome document.body.innerText.
+
+    Only block elements and <br> become whitespace. Inline tags are removed
+    without inserting a space.
+    """
     text = SCRIPT_RE.sub(" ", html or "")
     text = COMMENT_RE.sub(" ", text)
     text = HIDDEN_RE.sub(" ", text)
-    text = TAG_RE.sub(" ", text)
+    text = BLOCK_RE.sub(" ", text)
+    text = TAG_RE.sub("", text)
     text = htmllib.unescape(text)
     return norm_space(text)
 
@@ -89,6 +107,45 @@ def build_fragment(start: str, end: str | None = None, prefix: str | None = None
     if suffix:
         frag += ",-" + encode_token(suffix)
     return frag
+
+
+def parse_fragment(frag: str) -> dict | None:
+    """Split a #:~:text= directive into start, end, prefix, and suffix tokens."""
+    raw = (frag or "").lstrip("#")
+    if raw.startswith(":~:text="):
+        raw = raw[len(":~:text="):]
+    if not raw:
+        return None
+    parts = raw.split(",")
+    prefix = end = suffix = None
+    if parts and parts[0].endswith("-") and len(parts) > 1:
+        prefix = unquote(parts[0][:-1])
+        parts = parts[1:]
+    if parts and parts[-1].startswith("-"):
+        suffix = unquote(parts[-1][1:])
+        parts = parts[:-1]
+    if not parts:
+        return None
+    start = unquote(parts[0])
+    if len(parts) > 1:
+        end = unquote(parts[1])
+    return {"start": start, "end": end, "prefix": prefix, "suffix": suffix}
+
+
+def loose_pattern(text: str) -> re.Pattern | None:
+    """Case-insensitive pattern that allows flexible spaces, including before %."""
+    text = norm_space(text)
+    if not text:
+        return None
+    esc = re.escape(text).replace("%", r"\s*%").replace(r"\ ", r"\s+")
+    return re.compile(esc, re.I)
+
+
+def find_spans_loose(hay: str, needle: str) -> list[tuple[int, int]]:
+    pat = loose_pattern(needle)
+    if not pat:
+        return []
+    return [(m.start(), m.end()) for m in pat.finditer(hay)]
 
 
 def find_spans(hay: str, needle: str) -> list[tuple[int, int]]:
@@ -465,11 +522,11 @@ def unique_start_range_or_affix(hay: str, target: tuple[int, int], match_count: 
 _PCT = re.compile(r"[\d.]+")
 _TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
 _WAIVER_HEAD = re.compile(
-    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?))?",
+    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?)|/Expense Reimbursement)?",
     re.I,
 )
 _ONE_PCT = r"\(?\s*[\d.]+\s*(?:%\)|\)\s*%|%)"
-_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\b\d+\b(?![.\d%])))*"
+_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\d{1,2}(?![.\d%])))*"
 _TAIL_PCTS = re.compile(rf"{_FOOTNOTE}(?P<pcts>(?:\s+{_ONE_PCT})+)")
 
 
@@ -494,16 +551,30 @@ def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[i
 
 
 def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
-    spans = find_spans(hay, fund_name or "")
-    if not spans:
-        # Try a shortened name (drop leading "The ").
-        short = re.sub(r"^(The)\s+", "", fund_name or "", flags=re.I).strip()
-        spans = find_spans(hay, short) if short and short != fund_name else []
-    if not spans:
+    """Window around this fund's fee table, skipping table-of-contents mentions."""
+    names = _fund_name_variants(fund_name) or ([fund_name] if fund_name else [])
+    if not names:
         return (0, len(hay))
-    start = spans[0][0]
-    nxt = spans[1][0] if len(spans) > 1 and spans[1][0] - start > 400 else len(hay)
-    return (start, min(len(hay), max(nxt, start + 12000)))
+    candidates: list[tuple[int, int, int]] = []
+    for v in names:
+        spans = find_spans_loose(hay, v) or find_spans(hay, v)
+        for s, e in spans:
+            after = hay[e:e + 900].casefold()
+            score = 0
+            if "annual fund operating expenses" in after or "annual operating expenses" in after:
+                score += 6
+            if "fees and expenses" in after:
+                score += 3
+            if "institutional class" in after or "etf class" in after or "etf shares" in after:
+                score += 2
+            if "expense limitation" in after:
+                score += 4
+            candidates.append((score, s, e))
+    if not candidates:
+        return (0, len(hay))
+    candidates.sort(key=lambda x: (x[0], -x[1]), reverse=True)
+    start = candidates[0][1]
+    return (start, min(len(hay), start + 20000))
 
 
 def _pick_line(hay: str, head: re.Pattern, wanted: list[float], fund_name: str) -> tuple[list[tuple[int, int]], tuple[int, int] | None]:
@@ -533,10 +604,41 @@ def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
     return unique_start_range_or_affix(hay, target, len(spans))
 
 
+
+def _spans_for_trimmed_fee_line(hay: str, line: str) -> list[tuple[int, int]]:
+    """A published own-figure line may have been trimmed from a multi-class row."""
+    m = re.search(r"^(.*?)\s+(\d+(?:\.\d+)?)\s*%\s*$", norm_space(line))
+    if not m:
+        return []
+    label, fig = m.group(1), m.group(2)
+    out = []
+    for ls, le in find_spans_loose(hay, label):
+        # Look ahead on this row (~200 chars) for this class's figure.
+        window = hay[le:le + 220]
+        fm = loose_pattern(fig + "%")
+        if fm and fm.search(window):
+            end = le + fm.search(window).end()
+            out.append((ls, end))
+    return out
+
+
 def locate_waiver(doc: CachedDocument, item: dict) -> dict:
-    """Highlight the waiver / reimbursement line for this fund's fee table."""
+    """Highlight the waiver / reimbursement line, or a published cap line."""
     hay = doc.text
+    if item.get("fee_basis") == "cap" or item.get("cap_pct") is not None or item.get("expense_net_cap") is not None:
+        return locate_cap(doc, item)
+    if item.get("cap_line") and "Expense Limitation" in (item.get("cap_line") or ""):
+        return locate_cap(doc, item)
     waivers = [abs(float(x)) for x in (item.get("waivers") or [])]
+    # Prefer a stored net/waiver line when it is in the document.
+    for key in ("net_line", "waiver_line"):
+        line = (item.get(key) or "").strip()
+        if line:
+            spans = find_spans_loose(hay, line)
+            if not spans:
+                spans = _spans_for_trimmed_fee_line(hay, line)
+            if spans:
+                return unique_start_range_or_affix(hay, spans[0], len(spans))
     spans, target = _pick_line(hay, _WAIVER_HEAD, waivers, item.get("fund_name") or "")
     if not target:
         return {
@@ -550,6 +652,131 @@ def locate_waiver(doc: CachedDocument, item: dict) -> dict:
     return unique_start_range_or_affix(hay, target, len(spans))
 
 
+def _fund_name_variants(name: str) -> list[str]:
+    name = (name or "").strip()
+    if not name:
+        return []
+    variants = [name]
+    titled = name.title().replace("Etf", "ETF").replace("Us ", "U.S. ").replace("U.S. ", "U.S. ")
+    # Common SEC style: U.S. Core Equity 1 Portfolio
+    if titled != name:
+        variants.append(titled)
+    # Filing typo used in the Dimensional 000248 cap table
+    if name.upper() == "U.S. SMALL CAP VALUE PORTFOLIO":
+        variants.append("U.S Small Cap Value Portfolio")
+    # Vanguard Mega Cap filings omit the "300" used in the SEC class list name.
+    if re.search(r"\s+300\s+", name):
+        variants.append(re.sub(r"\s+300\s+", " ", name, count=1))
+    # Some Vanguard headings drop a trailing "Fund": "Vanguard FTSE All-World ex-US Index (the “Fund”)".
+    if re.search(r"\s+Fund$", name, re.I):
+        variants.append(re.sub(r"\s+Fund$", "", name, count=1, flags=re.I))
+    # Dedup preserve order
+    out, seen = [], set()
+    for v in variants:
+        k = v.casefold()
+        if k not in seen:
+            seen.add(k)
+            out.append(v)
+    return out
+
+
+def locate_cap(doc: CachedDocument, item: dict) -> dict:
+    """Pin the Nov-1 (or stored) expense-limitation cap for this fund/class."""
+    hay = doc.text
+    fund = item.get("fund_name") or ""
+    cap_pct = item.get("cap_pct")
+    if cap_pct is None:
+        cap_pct = item.get("expense_net_cap")
+    class_name = item.get("class_name") or "ETF Class"
+    if cap_pct is None:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "cap line not found for this fund",
+        }
+    pct = f"{float(cap_pct):.2f}%"
+    # Prefer a fund-name occurrence that is immediately followed by class cap figures
+    # (the cap table), not a table-of-contents mention.
+    row = None
+    for v in _fund_name_variants(fund):
+        for s, e in find_spans_loose(hay, v):
+            after = hay[e:e + 400]
+            fig_hits = []
+            for dash in ("–", "-", "—"):
+                for needle in (f"{class_name} {dash} {pct}", f"{class_name}{dash} {pct}"):
+                    fig_hits.extend(find_spans_loose(after, needle))
+            if not fig_hits:
+                continue
+            # If this window also contains "as of 11/1/26" earlier, prefer the figure after it.
+            marker = after.casefold().rfind("as of 11/1/26")
+            later = [h for h in fig_hits if marker < 0 or h[0] >= marker] or fig_hits
+            fe = e + later[-1][1]  # last matching cap figure in this row (the as-of-11/1 amount)
+            row = (s, fe)
+            break
+        if row:
+            break
+    if not row:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "cap line not found for this fund",
+        }
+    result = unique_start_range_or_affix(hay, row, 1)
+    # Keep the cap figure in the highlight when a short unique start would omit it.
+    if result.get("anchor_type") == "unique_start" and pct not in (result.get("start") or ""):
+        end = hay[row[0]:row[1]]
+        # Prefer a short end token equal to this class's cap figure.
+        for dash in ("–", "-", "—"):
+            token = f"{class_name} {dash} {pct}"
+            if token in end or find_spans_loose(end, token):
+                end = next((end[s:e] for s, e in find_spans_loose(end, token)), token)
+                break
+        result = {
+            "anchor_type": "range",
+            "start": result["start"],
+            "end": end,
+            "anchor": build_fragment(result["start"], end),
+            "match_count": 1,
+            "reason": None,
+        }
+    return result
+
+
+
+def locate_etf_prospectus(doc: CachedDocument, item: dict) -> dict:
+    """Exact spot on this class's fee table for the card-level prospectus link."""
+    reuse = (item.get("reuse_anchor") or "").strip()
+    if reuse:
+        parsed = parse_fragment(reuse)
+        if parsed:
+            n = count_directive_matches(
+                doc.text, parsed["start"], parsed["end"], parsed["prefix"], parsed["suffix"]
+            )
+            if n == 1:
+                typ = "unique_start"
+                if parsed["prefix"] or parsed["suffix"]:
+                    typ = "affix"
+                elif parsed["end"]:
+                    typ = "range"
+                return {
+                    "anchor_type": typ,
+                    "start": parsed["start"],
+                    "end": parsed["end"],
+                    "prefix": parsed["prefix"],
+                    "suffix": parsed["suffix"],
+                    "anchor": reuse if reuse.startswith("#") else "#" + reuse,
+                    "match_count": 1,
+                    "reason": None,
+                }
+    return locate_fee_schedule(doc, item)
+
+
 def _reserved(doc: CachedDocument, item: dict) -> dict:
     raise NotImplementedError("locator reserved for a later tab step")
 
@@ -559,7 +786,7 @@ LOCATORS: dict[str, Callable] = {
     "fee_schedule": locate_fee_schedule,
     "waiver": locate_waiver,
     "rule_row": _reserved,
-    "etf_prospectus": _reserved,
+    "etf_prospectus": locate_etf_prospectus,
 }
 
 

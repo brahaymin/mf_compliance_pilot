@@ -37,6 +37,7 @@ ANCHOR_FIXTURE = REPO / "tests" / "fixtures" / "names_link_anchors.json"
 ANCHOR_FIXTURES = (
     ANCHOR_FIXTURE,
     REPO / "tests" / "fixtures" / "fee_link_anchors.json",
+    REPO / "tests" / "fixtures" / "etf_link_anchors.json",
 )
 INDEX_RE = re.compile(r"-index\.html?($|[?#])", re.I)
 BROWSE_RE = re.compile(r"https?://www\.sec\.gov/cgi-bin/browse-edgar", re.I)
@@ -53,7 +54,7 @@ EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 EXACT_SPOT_TABS = {
     "Names": True,
     "Fee Changes": True,
-    "ETF": False,
+    "ETF": True,
     "Rules": False,
 }
 
@@ -173,12 +174,25 @@ def adapt_etf(root_load=_load):
         f = r.get("filing")
         grp = dict(group=r["fund_name"], group_accessions=sorted(accs), note=bool(r.get("filing_note")))
         if f:
-            out.append(trip("ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
-                            latest=True, closed=r["status"] == "closed", **grp))
+            out.append(trip(
+                "ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
+                latest=True, closed=r["status"] == "closed",
+                data_point_id=r["series_id"], rule_type="etf_prospectus", **grp,
+            ))
         for c in r["classes"]:
             if c.get("accession"):
-                out.append(trip("ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
-                                c["accession"], c.get("form"), **grp))
+                out.append(trip(
+                    "ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
+                    c["accession"], c.get("form"),
+                    data_point_id=c.get("class_id"), rule_type="fee_schedule", **grp,
+                ))
+                if c.get("waiver_url"):
+                    label = "cap" if c.get("fee_basis") == "cap" else "waiver"
+                    out.append(trip(
+                        "ETF", f'{r["fund_name"]} / {c["name"]} {label}', c.get("waiver_url"),
+                        c.get("filing_date"), c["accession"], c.get("form"),
+                        data_point_id=c.get("class_id"), rule_type="waiver", **grp,
+                    ))
     return out
 
 

@@ -89,7 +89,7 @@ def test_names_policy_labeled_when_sentence_missing(tmp_path):
 
 def test_reserved_locators_are_not_implemented(tmp_path):
     cache, doc = _doc(tmp_path, UNIQUE_DOC)
-    for rule in ("rule_row", "etf_prospectus"):
+    for rule in ("rule_row",):
         with pytest.raises(NotImplementedError):
             anchors.locate(rule, doc, {})
 
@@ -131,3 +131,15 @@ def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
     wav = anchors.locate_waiver(doc, {"fund_name": "Alpha Bond Fund", "waivers": [0.20]})
     assert wav["anchor_type"] in {"unique_start", "range", "affix"}
     assert wav["anchor"]
+
+
+def test_visible_text_inline_tags_do_not_add_spaces():
+    # Chrome innerText keeps Reimbursement<sup>(2)</sup> flush; only block tags and <br> add space.
+    assert anchors.visible_text("Fee Waiver and Reimbursement<sup>(2)</sup> (4.25)%") == (
+        "Fee Waiver and Reimbursement(2) (4.25)%"
+    )
+    assert anchors.visible_text("Reimbursement<span>s</span> 2") == "Reimbursements 2"
+    assert anchors.visible_text("A<b>B</b><i>C</i><font>D</font><a href='x'>E</a>") == "ABCDE"
+    assert anchors.visible_text("0.09<span>%</span>") == "0.09%"
+    assert anchors.visible_text("foo</p><p>bar") == "foo bar"
+    assert anchors.visible_text("Fee Waiver and Reimbursement<br>(2)") == "Fee Waiver and Reimbursement (2)"

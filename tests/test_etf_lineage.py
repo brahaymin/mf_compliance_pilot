@@ -307,7 +307,7 @@ def test_published_json_has_confirmed_allclass_fees():
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
     assert data["meta"]["fees_published"] == 289
-    assert data["meta"]["fees_blank"] == 6
+    assert data["meta"]["fees_blank"] == 13
     assert data["meta"]["fees_published_active"] == 288
     assert data["meta"]["fees_blank_active"] == 2
     assert data["meta"]["fees_capped"] == 7
@@ -360,11 +360,18 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
-                assert c.get("etf")
-                assert c["reason"] in etf.BLANK_REASONS.values()
+                if c["reason"] == etf.DEFAULT_BLANK_REASON:
+                    assert not c.get("etf")
+                    assert c.get("active") is False
+                else:
+                    assert c.get("etf")
+                    assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-    assert published == 289 and blank == 6
+            else:
+                raise AssertionError(f"class {c.get('class_id')} has no fee, cap, or reason")
+    assert published == 289 and blank == 13
+    assert sum(1 for r in reasons.values() if r == etf.DEFAULT_BLANK_REASON) == 7
     assert etf_fees == 85 and sister_fees == 204
     assert data["meta"]["fees_published_active"] == 84 + 204
     assert data["meta"]["fees_capped"] == 7
@@ -579,7 +586,9 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         c = now[cid]
         assert c["fee_pending_note"] == PENDING_NOTE
         assert "fee_basis" not in c and "fee_label" not in c and "expense_net_cap" not in c
-        for k, v in before[cid].items():  # February figures, link and date unchanged
+        for k, v in before[cid].items():  # February figures and date unchanged
+            if k in ("filing_url", "waiver_url"):
+                continue
             assert c.get(k) == v, (cid, k)
     for cid, (cap, ticker) in DIMENSIONAL15_CAP.items():
         c = now[cid]
@@ -600,6 +609,8 @@ def test_fix_changes_no_figure_and_no_fee_link():
         if cid in NEWER_VANGUARD or cid in DIMENSIONAL15:
             continue
         for k, v in b.items():
+            if k in ("filing_url", "waiver_url"):
+                continue
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0

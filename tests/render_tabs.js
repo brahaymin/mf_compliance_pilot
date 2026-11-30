@@ -88,11 +88,11 @@ async function runTab(tab) {
     });
     if (!waiverExample) errors.push(new Error("etf missing a waiver example with Total, Net, and waiver amount"));
     const reasons = window.document.querySelectorAll(".fee-reason");
-    if (reasons.length !== 6) {
-      errors.push(new Error("etf expected 6 blank reasons, got " + reasons.length));
+    if (reasons.length !== 13) {
+      errors.push(new Error("etf expected 13 blank reasons, got " + reasons.length));
     }
     const reasonText = Array.prototype.map.call(reasons, function (n) { return (n.textContent || "").trim(); });
-    ["not yet effective, no final prospectus", "older class, no usable fee table in filings"].forEach(function (r) {
+    ["not yet effective, no final prospectus", "older class, no usable fee table in filings", "no fee figure in stored filings"].forEach(function (r) {
       if (reasonText.indexOf(r) < 0) errors.push(new Error("etf missing blank reason: " + r));
     });
     window.document.querySelectorAll("td.blank").forEach(function (td) {
