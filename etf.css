@@ -20,3 +20,5 @@
 .etf-classes td.blank { font-style: italic; color: var(--muted, #555); }
 
 .filing-stale { color: #8a4b00; font-weight: 600; }
+
+.fee-label { display: block; color: #8a4b00; font-weight: 600; font-size: 0.85rem; margin-top: 0.15rem; }

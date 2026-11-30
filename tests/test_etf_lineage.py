@@ -123,7 +123,7 @@ def test_published_json_omits_live_official_file_error_series():
     assert data["meta"]["links_from_fee"] == 94
     assert data["meta"]["links_from_db"] == 0
     assert data["meta"]["links_none"] == 4
-    assert data["meta"]["links_mixed"] == 85
+    assert data["meta"]["links_mixed"] == 80
     assert data["meta"]["link_source"] == etf.LINK_SOURCE
     assert sum(1 for r in data["rows"] if r["link_status"] == "fee" and r["filing"]) == 94
     assert sum(r["filing"] is None for r in data["rows"]) == 4
@@ -306,10 +306,12 @@ def test_published_json_has_confirmed_allclass_fees():
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
-    assert data["meta"]["fees_published"] == 296
+    assert data["meta"]["fees_published"] == 284
     assert data["meta"]["fees_blank"] == 6
-    assert data["meta"]["fees_published_active"] == 295
+    assert data["meta"]["fees_published_active"] == 283
     assert data["meta"]["fees_blank_active"] == 2
+    assert data["meta"]["fees_capped"] == 12
+    assert data["meta"]["fees_capped_active"] == 12
     assert data["meta"]["active_series"] == 93
     assert data["meta"]["fee_source"] == etf.FEE_SOURCE_META
     published = blank = etf_fees = sister_fees = waivers = inactive = 0
@@ -345,15 +347,27 @@ def test_published_json_has_confirmed_allclass_fees():
                     assert round(c["expense_total"] - c["expense_net"], 2) == 0
                     # Shared tables may still include an after-waiver line when this class's
                     # net equals its total; never invent a waiver amount in that case.
+            elif c.get("fee_basis") == "cap" or "expense_net_cap" in c:
+                assert c["fee_basis"] == "cap"
+                assert "expense_total" not in c and "expense_net" not in c
+                assert "reason" not in c and "waiver_amount" not in c
+                assert isinstance(c["expense_net_cap"], (int, float))
+                assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(c["expense_net_cap"])
+                assert c["source"] == etf.FEE_SOURCE
+                assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
+                assert c["accession"].replace("-", "") in c["filing_url"]
+                assert "#:~:text=" in c["filing_url"]
+                assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
                 assert c.get("etf")
                 assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-    assert published == 296 and blank == 6
-    assert etf_fees == 92 and sister_fees == 204
-    assert data["meta"]["fees_published_active"] == 91 + 204
+    assert published == 284 and blank == 6
+    assert etf_fees == 87 and sister_fees == 197
+    assert data["meta"]["fees_published_active"] == 86 + 197
+    assert data["meta"]["fees_capped"] == 12
     assert reasons["C000275281"] == "not yet effective, no final prospectus"
     assert reasons["C000275282"] == "not yet effective, no final prospectus"
     for cid in ("C000092028", "C000092030", "C000092032", "C000109507"):
@@ -367,7 +381,7 @@ def test_published_json_has_confirmed_allclass_fees():
             key = (c["accession"], url.split("#", 1)[1])
             by_frag.setdefault(key, []).append(c)
     for _, group in by_frag.items():
-        assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line")) for c in group}) == 1
+        assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line") or c.get("cap_line") or "") for c in group}) == 1
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
                  if c.get("etf") and c.get("filing_url")]
@@ -378,8 +392,7 @@ FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/fi
 SHARED_DIM = "0000355437-26-000120"
 SHARED_N1A = "0002109839-26-000013"
 DIM_CLASSES = [
-    "C000268961", "C000268962", "C000268963", "C000268964", "C000268965", "C000268966",
-    "C000268967", "C000268968", "C000268969", "C000268970", "C000268971", "C000268972",
+    "C000268961", "C000268969", "C000268970", "C000268971",
 ]
 
 
@@ -495,7 +508,7 @@ def test_every_prospectus_link_is_a_fee_source_accession():
         mixed += "filing_note" in r
         if "filing_note" in r:
             assert r["filing_note"] == etf.MIXED_NOTE
-    assert (checked, mixed) == (94, 85)
+    assert (checked, mixed) == (94, 80)
 
 
 def test_source_lines_show_only_the_class_own_figure():
@@ -528,6 +541,64 @@ NEWER_VANGUARD = {
 MEGA_CAP_497 = {"C000055215", "C000055216", "C000055209", "C000055210", "C000055212", "C000055213"}
 
 
+
+DIMENSIONAL15_PRO = {
+    "C000268965": (0.14, 0.14, "0002071844-26-001054", "2026-08-17"),  # Core Equity 1 ETF
+    "C000268966": (0.17, 0.17, "0002071844-26-001054", "2026-08-17"),  # Core Equity 2 ETF
+    "C000268962": (0.19, 0.18, "0002071844-26-001054", "2026-08-17"),  # Real Estate ETF
+}
+DIMENSIONAL15_CAP = {
+    "C000002730": (0.14, "0000355437-26-000248", "2026-09-25"),  # DFEOX
+    "C000002731": (0.17, "0000355437-26-000248", "2026-09-25"),  # DFQTX
+    "C000182415": (0.17, "0000355437-26-000248", "2026-09-25"),  # DURPX
+    "C000002722": (0.25, "0000355437-26-000248", "2026-09-25"),  # DFSTX
+    "C000002738": (0.27, "0000355437-26-000248", "2026-09-25"),  # DFSVX
+    "C000002721": (0.26, "0000355437-26-000248", "2026-09-25"),  # DFFVX
+    "C000002733": (0.22, "0000355437-26-000248", "2026-09-25"),  # DFVEX
+    "C000268972": (0.17, "0000355437-26-000248", "2026-09-25"),  # High Rel ETF DUHP
+    "C000268964": (0.25, "0000355437-26-000248", "2026-09-25"),  # Small Cap ETF DFAS
+    "C000268968": (0.27, "0000355437-26-000248", "2026-09-25"),  # Small Cap Value ETF DFSV
+    "C000268963": (0.26, "0000355437-26-000248", "2026-09-25"),  # Targeted Value ETF DFAT
+    "C000268967": (0.22, "0000355437-26-000248", "2026-09-25"),  # Vector ETF DXUV
+}
+DIMENSIONAL15 = set(DIMENSIONAL15_PRO) | set(DIMENSIONAL15_CAP)
+
+
+def test_dimensional15_pro_forma_and_caps():
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    assert etf.shape_errors(data) == []
+    now = {c["class_id"]: c for r in data["rows"] for c in r["classes"] if c.get("class_id")}
+    for cid, (tot, net, acc, date) in DIMENSIONAL15_PRO.items():
+        c = now[cid]
+        assert (c["expense_total"], c["expense_net"], c["accession"], c["filing_date"]) == (tot, net, acc, date), cid
+        assert c["fee_basis"] == "pro_forma"
+        assert c["fee_label"] == "pro forma (reorganization)"
+        assert "#:~:text=" in c["filing_url"] and acc.replace("-", "") in c["filing_url"]
+        if tot == net:
+            assert "waiver_amount" not in c
+        else:
+            assert c["waiver_amount"] == round(tot - net, 2)
+        # A cap is not stored as an exact Net on these pro forma rows.
+        assert "expense_net_cap" not in c
+    for cid, (cap, acc, date) in DIMENSIONAL15_CAP.items():
+        c = now[cid]
+        assert "expense_total" not in c and "expense_net" not in c, cid
+        assert c["expense_net_cap"] == cap and c["accession"] == acc and c["filing_date"] == date, cid
+        assert c["fee_basis"] == "cap"
+        assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(cap)
+        assert "#:~:text=" in c["filing_url"] and acc.replace("-", "") in c["filing_url"]
+        assert "waiver_amount" not in c
+    # Tickers from the same 000248 filing only; the three 001054 pro forma ETFs have no ticker in that filing.
+    assert now["C000268967"]["ticker"] == "DXUV"
+    assert now["C000268972"]["ticker"] == "DUHP"
+    assert now["C000268964"]["ticker"] == "DFAS"
+    assert now["C000268963"]["ticker"] == "DFAT"
+    assert now["C000268968"]["ticker"] == "DFSV"
+    assert now["C000268965"]["ticker"] == ""
+    assert now["C000268966"]["ticker"] == ""
+    assert now["C000268962"]["ticker"] == ""
+
+
 def test_fix_changes_no_figure_and_no_fee_link():
     before = json.loads((ROOT / "tests" / "fixtures" / "etf_fees_before_fix.json").read_text())
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
@@ -535,13 +606,13 @@ def test_fix_changes_no_figure_and_no_fee_link():
     assert set(before) == set(now)
     changes = 0
     for cid, b in before.items():
-        if cid in NEWER_VANGUARD:
+        if cid in NEWER_VANGUARD or cid in DIMENSIONAL15:
             continue
         for k, v in b.items():
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0
-    # Only the 10 Vanguard classes moved to a newer stored filing; each is checked individually.
+    # Only the 10 Vanguard classes and the 15 Dimensional classes moved; each is checked individually.
     for cid, (tot, net, acc, date) in NEWER_VANGUARD.items():
         c = now[cid]
         assert (c["expense_total"], c["expense_net"], c["accession"], c["filing_date"]) == (tot, net, acc, date), cid
@@ -565,7 +636,7 @@ def test_every_displayed_filing_date_matches_the_db_date():
         if r["filing"]:
             assert r["filing"]["date"] == fx[r["filing"]["accession"]], r["fund_name"]
             n += 1
-        for _, c in [(r, c) for c in r["classes"] if "expense_total" in c]:
+        for _, c in [(r, c) for c in r["classes"] if c.get("accession") and ("expense_total" in c or c.get("fee_basis") == "cap")]:
             assert c["filing_date"] == fx[c["accession"]], c["name"]
             n += 1
     assert n == 94 + 296

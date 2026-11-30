@@ -6,7 +6,7 @@
   <meta name="description" content="Supervised pilot: mutual funds that share one portfolio with an ETF share class, from public SEC EDGAR data. Not legal advice.">
   <title>MF to ETF share classes (supervised pilot) — MF Feedback Pilot</title>
   <link rel="stylesheet" href="pilot.css?v=20261125-launch">
-  <link rel="stylesheet" href="etf.css?v=20261126-feelinedeep">
+  <link rel="stylesheet" href="etf.css?v=20261130-dfa15">
   <link rel="stylesheet" href="site.css?v=20261125-fees">
 </head>
 <body>
@@ -37,8 +37,10 @@
           Vanguard 500 Index Fund Admiral Shares and its ETF Shares (VOO). Only the same portfolio is
           shown, never "similar" funds. Expense ratios for each active share class (ETF and sister
           classes) show Total (before waiver) and Net (after waiver); the waiver amount is shown only
-          when it is above 0. Two active ETF classes that are not yet effective, and four closed-series
-          older classes, have no usable fee table (reason shown). Inactive classes are hidden. Each
+          when it is above 0. A labeled net cap is shown instead of an exact Net when the filing states
+          a cap and has no restated fee table; a pro forma (reorganization) label marks figures from a
+          reorganization fee table. Don't read a cap as an exact Net. Two active ETF classes that are
+          not yet effective, and four closed-series older classes, have no usable fee table (reason shown). Inactive classes are hidden. Each
           published figure shows the exact filing line, and each filing link opens that class's fee table.
           Read the full filing and check each item against the linked SEC document.
         </p>
@@ -46,7 +48,7 @@
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<p class="accuracy-status" data-accuracy="supervised">Accuracy: lineage: unreviewed; fees: 295 of 297 active share classes published on CEO go 2026-11-26 11:36 AM CT (Total and Net for ETF and sister classes; waiver shown when above 0). Two active ETF classes that are not yet effective, and four closed-series older classes, have no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full filing; check each item against the linked SEC document.</p>
+<p class="accuracy-status" data-accuracy="supervised">Accuracy: lineage: unreviewed; fees: 283 of 297 active share classes with Total and Net; 12 active Dimensional classes with a labeled net cap (not an exact Net); 3 Dimensional ETF classes with labeled pro forma reorganization figures (included in the 283). Two active ETF classes that are not yet effective, and four closed-series older classes, have no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full filing; check each item against the linked SEC document.</p>
 <!-- /site-chrome:accuracy -->
 
     <p id="status" class="notice info" role="status">Loading funds…</p>
@@ -62,6 +64,6 @@
 <footer class="site-footer"><p>MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p></footer>
 <script src="site.js?v=20261125-links" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="etf.js?v=20261126-feelinedeep" defer></script>
+  <script src="etf.js?v=20261130-dfa15" defer></script>
 </body>
 </html>

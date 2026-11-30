@@ -50,8 +50,9 @@ FEES = (
 )
 
 ETF = (
-    "Accuracy: lineage: unreviewed; fees: 295 of 297 active share classes published on CEO go "
-    "2026-11-26 11:36 AM CT (Total and Net for ETF and sister classes; waiver shown when above 0). "
+    "Accuracy: lineage: unreviewed; fees: 283 of 297 active share classes with Total and Net; "
+    "12 active Dimensional classes with a labeled net cap (not an exact Net); "
+    "3 Dimensional ETF classes with labeled pro forma reorganization figures (included in the 283). "
     "Two active ETF classes that are not yet effective, and four closed-series older classes, have "
     "no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full "
     "filing; check each item against the linked SEC document."

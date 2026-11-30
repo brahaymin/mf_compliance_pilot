@@ -42,6 +42,7 @@ CLASS_OPTIONAL = {
     "class_id", "expense_total", "expense_net", "waiver_amount",
     "accession", "filing_url", "source", "form", "reason",
     "total_line", "net_line", "filing_date",
+    "fee_basis", "fee_label", "expense_net_cap", "cap_line",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
 BLANK_REASONS = {
@@ -245,14 +246,16 @@ def _keep_class(c, year, series_active, last_seen) -> bool:
 
 
 def _fee_counts(rows):
-    published = blank = 0
+    published = blank = capped = 0
     for r in rows:
         for c in r["classes"]:
             if "expense_total" in c and "expense_net" in c:
                 published += 1
+            elif c.get("fee_basis") == "cap" or "expense_net_cap" in c:
+                capped += 1
             elif c.get("reason"):
                 blank += 1
-    return published, blank
+    return published, blank, capped
 
 
 def _fee_filing(classes, fees_map):
@@ -307,8 +310,8 @@ def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=
             row["filing_note"] = note
         rows.append(row)
     rows.sort(key=lambda x: (x["fund_name"].lower(), x["series_id"]))
-    fees_published, fees_blank = _fee_counts(rows)
-    fees_published_active, fees_blank_active = _fee_counts([r for r in rows if r["status"] == "active"])
+    fees_published, fees_blank, fees_capped = _fee_counts(rows)
+    fees_published_active, fees_blank_active, fees_capped_active = _fee_counts([r for r in rows if r["status"] == "active"])
     meta = {
         "label": "supervised pilot", "source": SOURCE, "outside_sources": "none used", "fee_status": FEE_STATUS, "source_year": source_year,
         "series": len(rows), "active_series": sum(r["status"] == "active" for r in rows),
@@ -333,6 +336,8 @@ def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=
         "fees_blank": fees_blank,
         "fees_published_active": fees_published_active,
         "fees_blank_active": fees_blank_active,
+        "fees_capped": fees_capped,
+        "fees_capped_active": fees_capped_active,
         "fee_source": FEE_SOURCE_META,
     }
     return {"meta": meta, "rows": rows}
@@ -374,6 +379,45 @@ def _class_errors(i, c) -> list:
                 e.append(f"row {i} empty net_line")
         elif c.get("waiver_amount"):
             e.append(f"row {i} waiver missing net_line")
+        if c.get("fee_basis") == "pro_forma":
+            if (c.get("fee_label") or "").strip() != "pro forma (reorganization)":
+                e.append(f"row {i} pro forma label")
+        elif c.get("fee_basis") and c.get("fee_basis") != "cap":
+            e.append(f"row {i} fee_basis")
+        if "expense_net_cap" in c:
+            e.append(f"row {i} cap on published fee")
+    has_cap = c.get("fee_basis") == "cap" or "expense_net_cap" in c
+    if has_cap:
+        if has_fee or has_reason:
+            e.append(f"row {i} cap mixed with fee or reason")
+        if not isinstance(c.get("expense_net_cap"), (int, float)):
+            e.append(f"row {i} expense_net_cap")
+        # A cap is not an exact Net; never store expense_net equal to the cap.
+        if "expense_net" in c or "expense_total" in c:
+            e.append(f"row {i} cap rendered as exact fee")
+        if (c.get("fee_label") or "").strip() != (
+            "net capped at {:.2f}% from 1 Nov 2026".format(c.get("expense_net_cap"))
+            if isinstance(c.get("expense_net_cap"), (int, float)) else ""
+        ):
+            e.append(f"row {i} cap label")
+        acc = str(c.get("accession") or "")
+        url = str(c.get("filing_url") or "")
+        base = url.split("#", 1)[0]
+        if (not ACC.match(acc) or not URL.match(url) or acc.replace("-", "") not in url
+                or "#:~:text=" not in url
+                or base.lower().endswith("-index.htm") or base.lower().endswith("-index.html")):
+            e.append(f"row {i} cap filing link")
+        if c.get("source") != FEE_SOURCE:
+            e.append(f"row {i} cap source")
+        cap_line = (c.get("cap_line") or "").strip()
+        if not cap_line:
+            e.append(f"row {i} cap_line")
+        else:
+            figs = FIG.findall(cap_line)
+            if len(figs) != 1:
+                e.append(f"row {i} cap_line figures")
+            elif isinstance(c.get("expense_net_cap"), (int, float)) and abs(float(figs[0][:-1]) - c["expense_net_cap"]) > 1e-9:
+                e.append(f"row {i} cap_line mismatch")
     if has_reason:
         if not c.get("etf"):
             e.append(f"row {i} reason on mutual fund class")
@@ -396,12 +440,14 @@ def shape_errors(data) -> list:
     if m.get("links_from_db") != sum(r.get("link_status") == "db" for r in rows): e.append("meta.links_from_db")
     if m.get("links_none") != sum(r.get("link_status") == "none" for r in rows): e.append("meta.links_none")
     if m.get("links_mixed") != sum("filing_note" in r for r in rows): e.append("meta.links_mixed")
-    published, blank = _fee_counts(rows)
+    published, blank, capped = _fee_counts(rows)
     if m.get("fees_published") != published: e.append("meta.fees_published")
     if m.get("fees_blank") != blank: e.append("meta.fees_blank")
-    pub_a, blank_a = _fee_counts([r for r in rows if r.get("status") == "active"])
+    if m.get("fees_capped") not in (None, capped): e.append("meta.fees_capped")
+    pub_a, blank_a, cap_a = _fee_counts([r for r in rows if r.get("status") == "active"])
     if m.get("fees_published_active") not in (None, pub_a): e.append("meta.fees_published_active")
     if m.get("fees_blank_active") not in (None, blank_a): e.append("meta.fees_blank_active")
+    if m.get("fees_capped_active") not in (None, cap_a): e.append("meta.fees_capped_active")
     if m.get("fee_source") != FEE_SOURCE_META: e.append("meta.fee_source")
     for i, r in enumerate(rows):
         if set(r) - ROW_OPTIONAL != ROW_KEYS: e.append(f"row {i} keys {sorted((set(r) - ROW_OPTIONAL) ^ ROW_KEYS)}")

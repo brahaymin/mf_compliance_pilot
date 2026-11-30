@@ -13,7 +13,28 @@
   }
   function addMeta(t, v) { meta.appendChild(el("dt", { text: t })); meta.appendChild(el("dd", { text: v })); }
   function pct(v) { return (typeof v === "number" && isFinite(v) ? v.toFixed(2) : "—") + "%"; }
+  function feeSource(c) {
+    var srcKids = [];
+    if (c.filing_url) {
+      srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
+      srcKids.push(" ");
+      if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date + " " }));
+    }
+    srcKids.push(el("span", { cls: "fee-source", text: "source: v1 MF DB" + (c.accession ? " · " + c.accession : "") }));
+    return srcKids;
+  }
   function feeCells(c) {
+    if (c && c.fee_basis === "cap") {
+      var capKids = [el("span", { cls: "fee-label", text: c.fee_label || "net cap (see filing)" })];
+      if (c.cap_line) {
+        capKids.push(el("span", { cls: "fee-line fee-cap-line", text: c.cap_line }));
+      }
+      return [
+        el("td", { cls: "num", text: "—" }),
+        el("td", { cls: "num" }, capKids),
+        el("td", { cls: "fee-src" }, feeSource(c))
+      ];
+    }
     if (c && typeof c.expense_total === "number" && typeof c.expense_net === "number") {
       var waiver = (typeof c.waiver_amount === "number" && c.waiver_amount > 0)
         ? c.waiver_amount
@@ -27,22 +48,18 @@
         netKids.push(" ");
         netKids.push(el("span", { cls: "fee-waiver", text: "Waiver " + pct(waiver) }));
       }
+      if (c.fee_label) {
+        netKids.push(el("span", { cls: "fee-label", text: c.fee_label }));
+      }
       if (c.net_line) {
         netKids.push(el("span", { cls: "fee-line fee-net-line", text: c.net_line }));
       } else {
         netKids.push(el("span", { cls: "fee-note", text: "no waiver in filing" }));
       }
-      var srcKids = [];
-      if (c.filing_url) {
-        srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
-        srcKids.push(" ");
-        if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date + " " }));
-      }
-      srcKids.push(el("span", { cls: "fee-source", text: "source: v1 MF DB" + (c.accession ? " · " + c.accession : "") }));
       return [
         el("td", { cls: "num" }, totalKids),
         el("td", { cls: "num" }, netKids),
-        el("td", { cls: "fee-src" }, srcKids)
+        el("td", { cls: "fee-src" }, feeSource(c))
       ];
     }
     if (c && c.reason) {
@@ -65,8 +82,10 @@
       var line = m.fees_published + " with Total and Net; " + (m.fees_blank || 0) +
         " with no usable fee table (reason shown).";
       if (activeFees != null) {
-        line = activeFees + " of " + (activeFees + (activeBlank || 0)) +
-          " active share classes with Total and Net; " + (activeBlank || 0) +
+        var cap = m.fees_capped_active || 0;
+        line = activeFees + " of " + (activeFees + cap + (activeBlank || 0)) +
+          " active share classes with Total and Net; " + cap +
+          " with a labeled net cap (not an exact Net); " + (activeBlank || 0) +
           " active ETF classes with no usable fee table (reason shown). " +
           m.fees_published + " published in all, including closed series.";
       }
@@ -112,6 +131,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261130-vgnewer").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261130-dfa15").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();
