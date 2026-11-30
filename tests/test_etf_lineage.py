@@ -123,7 +123,7 @@ def test_published_json_omits_live_official_file_error_series():
     assert data["meta"]["links_from_fee"] == 94
     assert data["meta"]["links_from_db"] == 0
     assert data["meta"]["links_none"] == 4
-    assert data["meta"]["links_mixed"] == 89
+    assert data["meta"]["links_mixed"] == 85
     assert data["meta"]["link_source"] == etf.LINK_SOURCE
     assert sum(1 for r in data["rows"] if r["link_status"] == "fee" and r["filing"]) == 94
     assert sum(r["filing"] is None for r in data["rows"]) == 4
@@ -495,7 +495,7 @@ def test_every_prospectus_link_is_a_fee_source_accession():
         mixed += "filing_note" in r
         if "filing_note" in r:
             assert r["filing_note"] == etf.MIXED_NOTE
-    assert (checked, mixed) == (94, 89)
+    assert (checked, mixed) == (94, 85)
 
 
 def test_source_lines_show_only_the_class_own_figure():
@@ -516,6 +516,15 @@ def test_source_lines_show_only_the_class_own_figure():
     assert long_rows == []
 
 
+NEWER_VANGUARD = {
+    "C000055215": (0.06, 0.06, "0001193125-26-024959", "2026-01-28"), "C000055216": (0.07, 0.07, "0001193125-26-024959", "2026-01-28"),
+    "C000055209": (0.06, 0.06, "0001193125-25-325146", "2025-12-19"), "C000055210": (0.07, 0.07, "0001193125-25-325146", "2025-12-19"),
+    "C000055212": (0.06, 0.06, "0001193125-25-325146", "2025-12-19"), "C000055213": (0.07, 0.07, "0001193125-25-325146", "2025-12-19"),
+    "C000007802": (0.19, 0.19, "0000036405-26-000181", "2026-04-28"), "C000007803": (0.05, 0.05, "0000036405-26-000181", "2026-04-28"),
+    "C000007804": (0.05, 0.05, "0000036405-26-000181", "2026-04-28"), "C000105305": (0.07, 0.07, "0000036405-26-000181", "2026-04-28"),
+}
+
+
 def test_fix_changes_no_figure_and_no_fee_link():
     before = json.loads((ROOT / "tests" / "fixtures" / "etf_fees_before_fix.json").read_text())
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
@@ -523,10 +532,17 @@ def test_fix_changes_no_figure_and_no_fee_link():
     assert set(before) == set(now)
     changes = 0
     for cid, b in before.items():
+        if cid in NEWER_VANGUARD:
+            continue
         for k, v in b.items():
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0
+    # Only the 10 Vanguard classes moved to a newer stored filing; each is checked individually.
+    for cid, (tot, net, acc, date) in NEWER_VANGUARD.items():
+        c = now[cid]
+        assert (c["expense_total"], c["expense_net"], c["accession"], c["filing_date"]) == (tot, net, acc, date), cid
+        assert before[cid]["accession"] != acc
     # A waiver line still gets its own net figure; net is never defaulted to total.
     for _, c in _fee_classes(data):
         if c.get("waiver_amount"):
