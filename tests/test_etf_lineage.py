@@ -306,10 +306,12 @@ def test_published_json_has_confirmed_allclass_fees():
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
-    assert data["meta"]["fees_published"] == 296
+    assert data["meta"]["fees_published"] == 289
     assert data["meta"]["fees_blank"] == 6
-    assert data["meta"]["fees_published_active"] == 295
+    assert data["meta"]["fees_published_active"] == 288
     assert data["meta"]["fees_blank_active"] == 2
+    assert data["meta"]["fees_capped"] == 7
+    assert data["meta"]["fees_capped_active"] == 7
     assert data["meta"]["active_series"] == 93
     assert data["meta"]["fee_source"] == etf.FEE_SOURCE_META
     published = blank = etf_fees = sister_fees = waivers = inactive = 0
@@ -345,15 +347,27 @@ def test_published_json_has_confirmed_allclass_fees():
                     assert round(c["expense_total"] - c["expense_net"], 2) == 0
                     # Shared tables may still include an after-waiver line when this class's
                     # net equals its total; never invent a waiver amount in that case.
+            elif c.get("fee_basis") == "cap" or "expense_net_cap" in c:
+                assert c["fee_basis"] == "cap"
+                assert "expense_total" not in c and "expense_net" not in c
+                assert "reason" not in c and "waiver_amount" not in c
+                assert isinstance(c["expense_net_cap"], (int, float))
+                assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(c["expense_net_cap"])
+                assert c["source"] == etf.FEE_SOURCE
+                assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
+                assert c["accession"].replace("-", "") in c["filing_url"]
+                assert "#:~:text=" in c["filing_url"]
+                assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
                 assert c.get("etf")
                 assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-    assert published == 296 and blank == 6
-    assert etf_fees == 92 and sister_fees == 204
-    assert data["meta"]["fees_published_active"] == 91 + 204
+    assert published == 289 and blank == 6
+    assert etf_fees == 85 and sister_fees == 204
+    assert data["meta"]["fees_published_active"] == 84 + 204
+    assert data["meta"]["fees_capped"] == 7
     assert reasons["C000275281"] == "not yet effective, no final prospectus"
     assert reasons["C000275282"] == "not yet effective, no final prospectus"
     for cid in ("C000092028", "C000092030", "C000092032", "C000109507"):
@@ -367,7 +381,7 @@ def test_published_json_has_confirmed_allclass_fees():
             key = (c["accession"], url.split("#", 1)[1])
             by_frag.setdefault(key, []).append(c)
     for _, group in by_frag.items():
-        assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line")) for c in group}) == 1
+        assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line") or c.get("cap_line") or "") for c in group}) == 1
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
                  if c.get("etf") and c.get("filing_url")]
@@ -378,8 +392,7 @@ FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/fi
 SHARED_DIM = "0000355437-26-000120"
 SHARED_N1A = "0002109839-26-000013"
 DIM_CLASSES = [
-    "C000268961", "C000268962", "C000268963", "C000268964", "C000268965", "C000268966",
-    "C000268967", "C000268968", "C000268969", "C000268970", "C000268971", "C000268972",
+    "C000268961", "C000268962", "C000268969", "C000268970", "C000268971",
 ]
 
 
@@ -545,6 +558,38 @@ VANGUARD6 = {
 }
 
 
+
+PENDING_NOTE = "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker."
+DIMENSIONAL15_PENDING = {"C000268962", "C000002730", "C000002731", "C000182415",
+                         "C000002722", "C000002738", "C000002721", "C000002733"}
+DIMENSIONAL15_CAP = {  # ticker-tied in 0000355437-26-000248 Section II; cap from Section VI
+    "C000268972": (0.17, "DUHP"), "C000268964": (0.25, "DFAS"), "C000268968": (0.27, "DFSV"),
+    "C000268963": (0.26, "DFAT"), "C000268967": (0.22, "DXUV"),
+    "C000268965": (0.14, "DCOR"), "C000268966": (0.17, "DFAC"),
+}
+DIMENSIONAL15 = DIMENSIONAL15_PENDING | set(DIMENSIONAL15_CAP)
+
+
+def test_dimensional15_caps_ticker_tied_and_rest_pending():
+    before = json.loads((ROOT / "tests" / "fixtures" / "etf_fees_before_fix.json").read_text())
+    data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
+    assert etf.shape_errors(data) == []
+    now = {c["class_id"]: c for r in data["rows"] for c in r["classes"] if c.get("class_id")}
+    for cid in DIMENSIONAL15_PENDING:
+        c = now[cid]
+        assert c["fee_pending_note"] == PENDING_NOTE
+        assert "fee_basis" not in c and "fee_label" not in c and "expense_net_cap" not in c
+        for k, v in before[cid].items():  # February figures, link and date unchanged
+            assert c.get(k) == v, (cid, k)
+    for cid, (cap, ticker) in DIMENSIONAL15_CAP.items():
+        c = now[cid]
+        assert c["ticker"] == ticker and c["expense_net_cap"] == cap
+        assert "expense_total" not in c and "expense_net" not in c and "fee_pending_note" not in c
+        assert c["accession"] == "0000355437-26-000248" and c["filing_date"] == "2026-09-25"
+        assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(cap)
+    assert "pro forma" not in json.dumps(data) and "reorganization" not in json.dumps(data).lower()
+
+
 def test_fix_changes_no_figure_and_no_fee_link():
     before = json.loads((ROOT / "tests" / "fixtures" / "etf_fees_before_fix.json").read_text())
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
@@ -552,13 +597,13 @@ def test_fix_changes_no_figure_and_no_fee_link():
     assert set(before) == set(now)
     changes = 0
     for cid, b in before.items():
-        if cid in NEWER_VANGUARD:
+        if cid in NEWER_VANGUARD or cid in DIMENSIONAL15:
             continue
         for k, v in b.items():
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0
-    # Only the 16 Vanguard classes moved to a newer stored filing; each is checked individually.
+    # Only the 16 Vanguard classes and the 15 Dimensional classes moved; each is checked individually.
     for cid, (tot, net, acc, date) in NEWER_VANGUARD.items():
         c = now[cid]
         assert (c["expense_total"], c["expense_net"], c["accession"], c["filing_date"]) == (tot, net, acc, date), cid
@@ -587,7 +632,7 @@ def test_every_displayed_filing_date_matches_the_db_date():
         if r["filing"]:
             assert r["filing"]["date"] == fx[r["filing"]["accession"]], r["fund_name"]
             n += 1
-        for _, c in [(r, c) for c in r["classes"] if "expense_total" in c]:
+        for _, c in [(r, c) for c in r["classes"] if c.get("accession") and ("expense_total" in c or c.get("fee_basis") == "cap")]:
             assert c["filing_date"] == fx[c["accession"]], c["name"]
             n += 1
     assert n == 94 + 296
