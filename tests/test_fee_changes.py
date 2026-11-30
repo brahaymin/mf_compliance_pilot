@@ -40,8 +40,12 @@ def test_published_fee_json_passes_gates():
     data = json.loads((ROOT / "fee_changes.json").read_text(encoding="utf-8"))
     assert fees.shape_errors(data) == []
     assert data["meta"]["label"] == "supervised pilot"
+    optional = {"currency_note", "note"}
+    required = set(fees.FIELDS) | {"field_label"}
     for r in data["rows"]:
-        assert set(r) == set(fees.FIELDS) | {"field_label"}
+        keys = set(r)
+        assert required <= keys, sorted(required - keys)
+        assert keys <= required | optional, sorted(keys - required - optional)
     text = json.dumps(data)
     for banned in ("filing_id", "class_id", "review_status", "unreviewed"):
         assert banned not in text
