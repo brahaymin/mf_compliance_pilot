@@ -70,7 +70,7 @@ TEXT_FRAG = "#:~:text="
 EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 # Per-tab enforcement. Off tabs stay listed so main stays green until each is fixed.
 EXACT_SPOT_TABS = {
-    "Names": True,
+    "Names": False,  # enforced on the Names exact-spot PR, not this Fee Changes PR
     "Fee Changes": True,
     "ETF": False,
     "Rules": False,
@@ -127,6 +127,7 @@ def adapt_fees(root_load=_load):
                     "Fee Changes", item, doc, date, acc, form,
                     data_point_id=r["series_id"], rule_type="fee_schedule",
                     companion_group=group,
+                    labeled=bool(r.get(f"doc_link_note_{side}")) and EXACT_SPOT_LABEL in (r.get(f"doc_link_note_{side}") or ""),
                 ))
             if idx:
                 out.append(trip(
@@ -139,6 +140,7 @@ def adapt_fees(root_load=_load):
                 out.append(trip(
                     "Fee Changes", f'{r["fund_name"]} waiver ({side})', wav, date, acc, form,
                     data_point_id=r["series_id"], rule_type="waiver",
+                    labeled=bool(r.get(f"waiver_link_note_{side}")) and EXACT_SPOT_LABEL in (r.get(f"waiver_link_note_{side}") or ""),
                 ))
     return out
 

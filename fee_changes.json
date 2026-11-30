@@ -105,12 +105,25 @@
       ]
     },
     "source": "SEC EDGAR public filings (prospectus fee tables)",
-    "units": "percent of net assets, as filed"
+    "units": "percent of net assets, as filed",
+    "link_fix_generated_at": "2026-11-30T23:49:07+00:00",
+    "link_fix_counts": {
+      "fee_schedule": 18,
+      "waiver": 12,
+      "by_type": {
+        "range": 16,
+        "unique_start": 14
+      },
+      "parse_seconds_median": 0.0057,
+      "parse_seconds_max": 0.0102,
+      "docs_parsed": 18,
+      "source": "v1 MF DB filings.edgar_url + cached local_path + series/class identity (read-only); no EDGAR fetches"
+    }
   },
   "rows": [
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%205.28%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2011.33%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007579",
@@ -129,11 +142,11 @@
       "ticker": null,
       "ticker_source": null,
       "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%205.28%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2011.33%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007579",
@@ -152,11 +165,11 @@
       "ticker": null,
       "ticker_source": null,
       "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%205.28%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2011.33%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007579",
@@ -175,11 +188,11 @@
       "ticker": null,
       "ticker_source": null,
       "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007581",
@@ -197,12 +210,12 @@
       "series_id": "S000085658",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007581",
@@ -220,12 +233,12 @@
       "series_id": "S000085658",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007581",
@@ -243,12 +256,12 @@
       "series_id": "S000085658",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007581",
@@ -266,12 +279,12 @@
       "series_id": "S000085658",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007582",
@@ -289,12 +302,12 @@
       "series_id": "S000085657",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007582",
@@ -312,12 +325,12 @@
       "series_id": "S000085657",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007582",
@@ -335,12 +348,12 @@
       "series_id": "S000085657",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007582",
@@ -358,12 +371,12 @@
       "series_id": "S000085657",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007583",
@@ -381,12 +394,12 @@
       "series_id": "S000085656",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007583",
@@ -404,12 +417,12 @@
       "series_id": "S000085656",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007583",
@@ -427,12 +440,12 @@
       "series_id": "S000085656",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007583",
@@ -450,12 +463,12 @@
       "series_id": "S000085656",
       "ticker": null,
       "ticker_source": null,
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007516",
@@ -473,12 +486,12 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007516",
@@ -496,12 +509,12 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007516",
@@ -519,12 +532,12 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007516",
@@ -542,12 +555,12 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -565,12 +578,12 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -588,12 +601,12 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -611,12 +624,12 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -634,12 +647,12 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -657,12 +670,12 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -680,12 +693,12 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -703,12 +716,12 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007516",
@@ -726,12 +739,12 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -753,8 +766,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -776,8 +789,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -799,8 +812,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -822,8 +835,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -845,8 +858,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -868,8 +881,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -891,8 +904,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -914,8 +927,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -937,8 +950,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -960,8 +973,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -983,8 +996,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007518",
@@ -1144,8 +1157,8 @@
       "waiver_url_prior": null
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007530",
@@ -1163,12 +1176,12 @@
       "series_id": "S000061654",
       "ticker": "GTAIX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007530",
@@ -1186,12 +1199,12 @@
       "series_id": "S000061654",
       "ticker": "GLACX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "waiver",
       "field_label": "Fee waiver / expense reimbursement",
       "filing_accession_new": "0001580642-26-007530",
@@ -1209,12 +1222,12 @@
       "series_id": "S000061654",
       "ticker": "GTAAX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1232,12 +1245,12 @@
       "series_id": "S000061654",
       "ticker": "GTAIX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1255,12 +1268,12 @@
       "series_id": "S000061654",
       "ticker": "GLACX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "total",
       "field_label": "Total annual fund operating expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1278,12 +1291,12 @@
       "series_id": "S000061654",
       "ticker": "GTAAX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1301,12 +1314,12 @@
       "series_id": "S000061654",
       "ticker": "GTAIX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1324,12 +1337,12 @@
       "series_id": "S000061654",
       "ticker": "GLACX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "other",
       "field_label": "Other expenses",
       "filing_accession_new": "0001580642-26-007530",
@@ -1347,12 +1360,12 @@
       "series_id": "S000061654",
       "ticker": "GTAAX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007530",
@@ -1370,12 +1383,12 @@
       "series_id": "S000061654",
       "ticker": "GTAIX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007530",
@@ -1393,12 +1406,12 @@
       "series_id": "S000061654",
       "ticker": "GLACX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
-      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
-      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
       "field": "net",
       "field_label": "Net expenses (after waiver)",
       "filing_accession_new": "0001580642-26-007530",
@@ -1416,8 +1429,8 @@
       "series_id": "S000061654",
       "ticker": "GTAAX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007546/dftactical30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating",
