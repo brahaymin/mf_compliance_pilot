@@ -517,12 +517,15 @@ def test_source_lines_show_only_the_class_own_figure():
 
 
 NEWER_VANGUARD = {
-    "C000055215": (0.06, 0.06, "0001193125-26-024959", "2026-01-28"), "C000055216": (0.07, 0.07, "0001193125-26-024959", "2026-01-28"),
-    "C000055209": (0.06, 0.06, "0001193125-25-325146", "2025-12-19"), "C000055210": (0.07, 0.07, "0001193125-25-325146", "2025-12-19"),
-    "C000055212": (0.06, 0.06, "0001193125-25-325146", "2025-12-19"), "C000055213": (0.07, 0.07, "0001193125-25-325146", "2025-12-19"),
+    "C000055215": (0.05, 0.05, "0001193125-26-032831", "2026-02-02"), "C000055216": (0.05, 0.05, "0001193125-26-032831", "2026-02-02"),
+    "C000055209": (0.05, 0.05, "0000052848-26-000628", "2026-06-30"), "C000055210": (0.05, 0.05, "0000052848-26-000628", "2026-06-30"),
+    "C000055212": (0.05, 0.05, "0000052848-26-000628", "2026-06-30"), "C000055213": (0.05, 0.05, "0000052848-26-000628", "2026-06-30"),
     "C000007802": (0.19, 0.19, "0000036405-26-000181", "2026-04-28"), "C000007803": (0.05, 0.05, "0000036405-26-000181", "2026-04-28"),
     "C000007804": (0.05, 0.05, "0000036405-26-000181", "2026-04-28"), "C000105305": (0.07, 0.07, "0000036405-26-000181", "2026-04-28"),
 }
+
+
+MEGA_CAP_497 = {"C000055215", "C000055216", "C000055209", "C000055210", "C000055212", "C000055213"}
 
 
 def test_fix_changes_no_figure_and_no_fee_link():
@@ -543,6 +546,11 @@ def test_fix_changes_no_figure_and_no_fee_link():
         c = now[cid]
         assert (c["expense_total"], c["expense_net"], c["accession"], c["filing_date"]) == (tot, net, acc, date), cid
         assert before[cid]["accession"] != acc
+        if cid in MEGA_CAP_497:  # the six Mega Cap rows must not come out as before
+            assert (before[cid]["expense_total"], before[cid]["accession"]) != (c["expense_total"], c["accession"])
+            assert c["expense_total"] == 0.05 and c["total_line"] == "Total Annual Fund Operating Expenses 1 0.05%"
+            assert c["expense_net"] == c["expense_total"] and "net_line" not in c and "waiver_amount" not in c
+            assert c["filing_url"].split("#")[0].count(acc.replace("-", "")) == 1
     # A waiver line still gets its own net figure; net is never defaulted to total.
     for _, c in _fee_classes(data):
         if c.get("waiver_amount"):

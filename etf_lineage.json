@@ -4098,14 +4098,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055215",
-     "expense_total": 0.06,
-     "expense_net": 0.06,
-     "accession": "0001193125-26-024959",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526024959/f43826d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0001193125-26-032831",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm#:~:text=Text%20Changes%20for%20Vanguard%20Mega%20Cap%20Growth%20Index%20Fund%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-01-28"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-02-02"
     },
     {
      "name": "ETF Shares",
@@ -4114,21 +4114,21 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055216",
-     "expense_total": 0.07,
-     "expense_net": 0.07,
-     "accession": "0001193125-26-024959",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526024959/f43826d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0001193125-26-032831",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm#:~:text=Text%20Changes%20for%20Vanguard%20Mega%20Cap%20Growth%20ETF%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-01-28"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-02-02"
     }
    ],
    "filing": {
-    "form": "485BPOS",
-    "date": "2026-01-28",
-    "accession": "0001193125-26-024959",
-    "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526024959/f43826d1.htm"
+    "form": "497",
+    "date": "2026-02-02",
+    "accession": "0001193125-26-032831",
+    "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
    "link_status": "fee"
@@ -4147,14 +4147,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055209",
-     "expense_total": 0.06,
-     "expense_net": 0.06,
-     "accession": "0001193125-25-325146",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm#:~:text=0.05%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000052848-26-000628",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=on%20Reinvested%20Dividends%20None%20Redemption%20Fee%20None%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2025-12-19"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4163,21 +4163,21 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055210",
-     "expense_total": 0.07,
-     "expense_net": 0.07,
-     "accession": "0001193125-25-325146",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm#:~:text=Mega%20Cap%20ETF%20Investment%20Objective%20Vanguard%20Mega%20Cap%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20Mega%20Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20large-capitalization%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.06%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000052848-26-000628",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Mega%20Cap%20ETF%20Investment%20Objective%20Vanguard%20Mega%20Cap%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20Mega%20Cap%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20large-capitalization%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2025-12-19"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
-    "form": "485BPOS",
-    "date": "2025-12-19",
-    "accession": "0001193125-25-325146",
-    "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm"
+    "form": "497",
+    "date": "2026-06-30",
+    "accession": "0000052848-26-000628",
+    "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
    "link_status": "fee"
@@ -4196,14 +4196,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055212",
-     "expense_total": 0.06,
-     "expense_net": 0.06,
-     "accession": "0001193125-25-325146",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm#:~:text=Fee%20None%20Other%20Expenses%200.02%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000052848-26-000628",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Fee%20None%20Other%20Expenses%200.02%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2025-12-19"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     },
     {
      "name": "ETF Shares",
@@ -4212,21 +4212,21 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000055213",
-     "expense_total": 0.07,
-     "expense_net": 0.07,
-     "accession": "0001193125-25-325146",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm#:~:text=Investment%20Objective%20Vanguard%20Mega%20Cap%20Value%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20Mega%20Cap%20Value%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20large-capitalization%20value%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.06%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000052848-26-000628",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Investment%20Objective%20Vanguard%20Mega%20Cap%20Value%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20Mega%20Cap%20Value%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20large-capitalization%20value%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
-     "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2025-12-19"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
-    "form": "485BPOS",
-    "date": "2025-12-19",
-    "accession": "0001193125-25-325146",
-    "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312525325146/f43650d1.htm"
+    "form": "497",
+    "date": "2026-06-30",
+    "accession": "0000052848-26-000628",
+    "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
    "link_status": "fee"

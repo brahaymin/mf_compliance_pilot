@@ -253,27 +253,26 @@ async function runTab(tab) {
       });
     });
     if (dateChecked !== 94 + 296) errors.push(new Error("etf expected 390 displayed dates checked, got " + dateChecked));
-    // Growth and Small-Cap Value now link a 2026 filing, so their older-year label is gone. Mega Cap Index and Value
-    // link the newest stored filing, dated 2025-12-19 (earlier year), so they keep the label with the new date.
-    const newer = { "Vanguard Mega Cap 300 Growth Index Fund": "2026-01-28", "Vanguard Mega Cap 300 Index Fund": "2025-12-19",
-      "Vanguard Mega Cap 300 Value Index Fund": "2025-12-19", "Vanguard Small-Cap Value Index Fund": "2026-04-28" };
-    let newerSeen = 0, staleLabels = 0;
+    // The four Vanguard cards now link their newest stored fee filing, all dated 2026: Growth 2026-02-02 (497 supplement),
+    // Mega Cap Index and Value 2026-06-30 (497), Small-Cap Value 2026-04-28 (485BPOS). No older-year label remains.
+    const newer = { "Vanguard Mega Cap 300 Growth Index Fund": ["497", "2026-02-02"], "Vanguard Mega Cap 300 Index Fund": ["497", "2026-06-30"],
+      "Vanguard Mega Cap 300 Value Index Fund": ["497", "2026-06-30"], "Vanguard Small-Cap Value Index Fund": ["485BPOS", "2026-04-28"] };
+    let newerSeen = 0;
     window.document.querySelectorAll("#etf .fund-card").forEach(function (card) {
       const name = card.querySelector("h2").textContent.replace(/\s+(Active|Closed.*)$/, "").trim();
-      const lab = card.querySelector(".filing-stale");
-      if (lab) {
-        staleLabels++;
-        if (!/Mega Cap 300 (Index|Value Index) Fund$/.test(name) || lab.textContent.indexOf("dated 2025-12-19,") < 0)
-          errors.push(new Error("etf unexpected older-year label: " + name + " " + lab.textContent));
-      }
+      if (card.querySelector(".filing-stale")) errors.push(new Error("etf older-year label still shown: " + name));
       if (newer[name]) {
         newerSeen++;
         const t = card.querySelector("p.filing").textContent;
-        if (t.indexOf("filed " + newer[name]) < 0) errors.push(new Error("etf newer Vanguard filing date wrong: " + name + " " + t));
+        if (t.indexOf(newer[name][0] + " ") < 0 || t.indexOf("filed " + newer[name][1]) < 0)
+          errors.push(new Error("etf newer Vanguard filing wrong: " + name + " " + t));
+        if (newer[name][0] === "497") card.querySelectorAll("td.fee-src").forEach(function (td) {
+          if (td.textContent.indexOf("filed " + newer[name][1]) < 0) errors.push(new Error("etf Mega Cap fee source date wrong: " + name));
+        });
+        if (newer[name][0] === "497" && card.querySelector(".fee-total").textContent !== "0.05%") errors.push(new Error("etf Mega Cap total not 0.05%: " + name));
       }
     });
     if (newerSeen !== 4) errors.push(new Error("etf expected 4 newer Vanguard cards, got " + newerSeen));
-    if (staleLabels !== 2) errors.push(new Error("etf expected 2 older-year labels, got " + staleLabels));
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
     if (fimuRow && fimuRow.querySelector("a.fee-filing")) {
