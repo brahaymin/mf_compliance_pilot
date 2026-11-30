@@ -112,10 +112,6 @@ def test_adapters_cover_all_seven_tabs_on_real_json():
     assert all(n > 0 for n in tabs.values())
 
 
-def test_fixture_matches_live_db_when_present():
-    fx = json.loads(g.FIXTURE.read_text())
-    if g.DB_DEFAULT.is_file():
-        assert g.fixture_vs_db_findings(fx) == []
 
 
 def test_fixture_contains_every_displayed_accession():
@@ -155,3 +151,278 @@ def test_names_unlabeled_missing_name_fails(tmp_path, monkeypatch):
     rows["rows"][0]["name_note"] = "SEC series list shows: Old Name"
     out2 = sg.names_name_findings(load)
     assert not any(f["check"] == "name_not_in_filing_unlabeled" for f in out2)
+
+
+OLD_REVIEW_BANNER = (
+    "Review score 0.90. Gate result: not met; published on CEO go 2026-11-18 10:55 AM CT."
+)
+CURRENT_ACCURACY = (
+    "Fund names are taken from the linked filing. Where the SEC yearly series list "
+    "still differs, that list name is noted on the row. Earlier series-list names "
+    "are shown as \u201cformerly named.\u201d Policy sentences were graded 1.00 on a 20-row "
+    "sample (Nov 18). A new 20-row sample of the changed names is being graded and "
+    "is not yet published as a score."
+)
+CURRENT_BANNER = (
+    "Not legal advice. Public SEC EDGAR data only. "
+    "v1 covers filings from 2020 onward only. "
+    "Built automatically from filings; check the linked SEC document."
+)
+OLD_NAMES_JS = """
+    var review = meta.review_score || {};
+    addMeta("Review score", formatScore(review.score_both_correct));
+    if (review.gate_result) addMeta("Gate result", review.gate_result);
+"""
+CURRENT_NAMES_JS = """
+    var review = meta.review_score || {};
+    // Do not present score_both_correct (Nov 18 names grade 0.90) or the
+    // Nov 18 gate result as current. Match the accuracy-bar wording.
+    var policy = "";
+    if (typeof review.policy_sentence_score === "number") {
+      var n = review.n != null ? String(review.n) : "20";
+      policy = "Policy sentences were graded " + formatScore(review.policy_sentence_score) +
+        " on a " + n + "-row sample (Nov 18). ";
+    }
+    addMeta(
+      "Accuracy",
+      "Fund names are taken from the linked filing." + policy
+    );
+"""
+
+
+def _banner_root(tmp_path, accuracy, names_js, banner=CURRENT_BANNER, review=None):
+    review = review or {
+        "n": 20,
+        "score_both_correct": 0.9,
+        "policy_sentence_score": 1.0,
+        "gate_result": "not met; published on CEO go 2026-11-18 10:55 AM CT",
+    }
+    (tmp_path / "names_policy80.json").write_text(
+        json.dumps({"meta": {"review_score": review}}), encoding="utf-8"
+    )
+    (tmp_path / "index.html").write_text(
+        f'<p class="site-banner" role="note">{banner}</p>'
+        f'<p class="accuracy-status" data-accuracy="graded">{accuracy}</p>',
+        encoding="utf-8",
+    )
+    (tmp_path / "names.js").write_text(names_js, encoding="utf-8")
+    return tmp_path
+
+
+def test_banner_stale_fails_on_old_090_nov18_banner(tmp_path):
+    root = _banner_root(tmp_path, OLD_REVIEW_BANNER, OLD_NAMES_JS)
+    findings = g.banner_findings(root)
+    assert any(f["check"] == "banner_stale" and f["severity"] == "fail" for f in findings)
+    joined = " ".join(str(f["shown"]) + " " + str(f["item"]) for f in findings)
+    assert "Review score" in joined or "0.90" in joined
+
+
+def test_banner_stale_passes_on_current_banner(tmp_path):
+    root = _banner_root(tmp_path, CURRENT_ACCURACY, CURRENT_NAMES_JS)
+    assert g.banner_findings(root) == []
+
+
+def test_banner_stale_fails_on_hardcoded_score_in_site_banner(tmp_path):
+    root = _banner_root(
+        tmp_path,
+        CURRENT_ACCURACY,
+        CURRENT_NAMES_JS,
+        banner=CURRENT_BANNER + " Review score 0.90 as of Nov 18.",
+    )
+    findings = g.banner_findings(root)
+    assert any(f["check"] == "banner_stale" and "site-banner" in f["item"] for f in findings)
+
+
+def test_current_main_has_no_banner_stale_failures():
+    assert [f for f in g.banner_findings(ROOT) if f["severity"] == "fail"] == []
+
+
+# ---- fee/waiver currency -------------------------------------------------------
+SHOWN_ACC = "0000000001-26-000001"
+LATER_ACC = "0000000001-26-000099"
+CUR_INDEX = {
+    "forms": ["485BPOS", "497", "497K"],
+    "by_class": {
+        "C000000001": {
+            "accession": LATER_ACC, "date": "2026-06-01", "form": "497",
+            "class_id": "C000000001", "series_id": "S000000001",
+        }
+    },
+    "by_series": {
+        "S000000001": {
+            "accession": LATER_ACC, "date": "2026-06-01", "form": "497",
+            "series_id": "S000000001",
+        }
+    },
+}
+CURRENT_INDEX = {
+    "forms": ["485BPOS", "497", "497K"],
+    "by_class": {
+        "C000000001": {
+            "accession": SHOWN_ACC, "date": "2026-01-15", "form": "497K",
+            "class_id": "C000000001", "series_id": "S000000001",
+        }
+    },
+    "by_series": {
+        "S000000001": {
+            "accession": SHOWN_ACC, "date": "2026-01-15", "form": "497K",
+            "series_id": "S000000001",
+        }
+    },
+}
+
+
+def _fee_load(fee_rows, etf_rows):
+    files = {
+        "fee_changes.json": {"rows": fee_rows},
+        "etf_lineage.json": {"rows": etf_rows},
+    }
+    return lambda name: files[name]
+
+
+def _fee_row(**kw):
+    row = {
+        "fund_name": "Example Fee Fund",
+        "field": "waiver",
+        "field_label": "Fee waiver / expense reimbursement",
+        "series_id": "S000000001",
+        "filing_accession_new": SHOWN_ACC,
+        "filing_date_new": "2026-01-15",
+        "form_new": "497K",
+        "filing_url_new": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/d.htm",
+        "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/d.htm",
+        "filing_accession_prior": "0000000001-25-000001",
+        "filing_date_prior": "2025-01-15",
+        "form_prior": "497K",
+        "filing_url_prior": "https://www.sec.gov/Archives/edgar/data/1/000000000125000001/d.htm",
+        "doc_url_prior": "https://www.sec.gov/Archives/edgar/data/1/000000000125000001/d.htm",
+    }
+    row.update(kw)
+    return row
+
+
+def _etf_row(pending=None, date="2026-01-15", url=True, **class_kw):
+    c = {
+        "name": "Example ETF Class",
+        "ticker": "EXMP",
+        "class_id": "C000000001",
+        "expense_total": 0.50,
+        "expense_net": 0.40,
+        "waiver_amount": 0.10,
+        "accession": SHOWN_ACC,
+        "filing_date": date,
+        "form": "497K",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/d.htm" if url else None,
+    }
+    if pending:
+        c["fee_pending_note"] = pending
+    c.update(class_kw)
+    return {
+        "fund_name": "Example ETF",
+        "series_id": "S000000001",
+        "filing_note": "",
+        "filing": {"accession": SHOWN_ACC, "date": date, "form": "497K",
+                   "url": "https://www.sec.gov/Archives/edgar/data/1/000000000126000001/d.htm"},
+        "classes": [c],
+    }
+
+
+def test_fee_source_not_current_fails_when_later_497_supersedes():
+    load = _fee_load([_fee_row()], [_etf_row()])
+    fee_hits = g.fee_currency_findings(load, CUR_INDEX, severity="fail")
+    assert any(f["check"] == "fee_source_not_current" and f["tab"] == "Fee Changes"
+               and f["severity"] == "fail" for f in fee_hits)
+    assert any(f["check"] == "fee_source_not_current" and f["tab"] == "ETF"
+               and LATER_ACC in str(f["expected"]) for f in fee_hits)
+
+
+def test_fee_source_not_current_passes_when_source_is_latest():
+    load = _fee_load([_fee_row()], [_etf_row()])
+    assert g.fee_currency_findings(load, CURRENT_INDEX, severity="fail") == []
+
+
+def test_fee_source_not_current_passes_when_later_filing_is_labeled():
+    load = _fee_load(
+        [_fee_row(currency_note="later filing has no fee table")],
+        [_etf_row(pending="Fee update pending: a later filing may change this fee")],
+    )
+    assert g.fee_currency_findings(load, CUR_INDEX, severity="fail") == []
+
+
+def test_review_file_labels_are_info_and_absent_file_is_ok(tmp_path):
+    load = _fee_load([_fee_row()], [_etf_row()])
+    # No review file: hits stay at the requested severity; a missing path does not fail.
+    missing = tmp_path / "no-such-review.json"
+    assert not missing.exists()
+    unlabeled = g.fee_currency_findings(load, CUR_INDEX, severity="warn", review=missing)
+    assert unlabeled and all(f["severity"] == "warn" for f in unlabeled)
+    rows = [
+        {"tab": "Fee Changes", "field": "waiver", "class_id": None,
+         "newer_accession": LATER_ACC, "result": "a",
+         "label": "Later filing has no fee table for this class: 497 " + LATER_ACC},
+        {"tab": "ETF", "field": None, "class_id": "C000000001",
+         "newer_accession": LATER_ACC, "result": "b",
+         "label": "Fees confirmed in later filing 497 " + LATER_ACC},
+    ]
+    labeled = g.fee_currency_findings(load, CUR_INDEX, severity="warn", review=rows)
+    assert labeled and all(f["severity"] == "info" and f["check"] == "fee_source_not_current" for f in labeled)
+    assert all("review:" in str(f["expected"]) for f in labeled)
+    assert g.FEE_CURRENCY_SEVERITY == "warn"
+
+
+def test_filing_mentions_class_uses_fee_table_not_header():
+    header_only = """
+    <SERIES-AND-CLASSES-CONTRACTS><SERIES><SERIES-ID>S000000001</SERIES-ID>
+    <CLASS-CONTRACT><CLASS-CONTRACT-ID>C000000001</CLASS-CONTRACT-ID>
+    </CLASS-CONTRACT></SERIES></SERIES-AND-CLASSES-CONTRACTS>
+    <p>A 497 supplement with no fee table.</p>
+    """
+    assert g.fee_table_region(header_only) is None
+    assert not g.filing_mentions_class(header_only, class_id="C000000001", series_id="S000000001", tickers=["EXMP"])
+
+    other_fund = """
+    <SERIES-AND-CLASSES-CONTRACTS><SERIES><SERIES-ID>S000000001</SERIES-ID>
+    <CLASS-CONTRACT><CLASS-CONTRACT-ID>C000000001</CLASS-CONTRACT-ID>
+    </CLASS-CONTRACT></SERIES></SERIES-AND-CLASSES-CONTRACTS>
+    <h2>Annual Fund Operating Expenses</h2>
+    <table><tr><td>WXYZ</td><td contextRef="C000099999">0.50%</td></tr></table>
+    """
+    assert not g.filing_mentions_class(other_fund, class_id="C000000001", series_id="S000000001", tickers=["EXMP"])
+    assert g.filing_mentions_class(other_fund, class_id="C000099999", tickers=["WXYZ"])
+
+    in_table = """
+    <h2>Fees and Expenses of the Fund</h2>
+    <table><tr><td>EXMP</td><td contextRef="C000000001">Annual Fund Operating Expenses 0.40%</td></tr></table>
+    """
+    assert g.filing_mentions_class(in_table, class_id="C000000001", series_id="S000000001", tickers=["EXMP"])
+
+
+def test_fee_source_date_not_shown_fails_without_date_next_to_link():
+    load = _fee_load(
+        [_fee_row(filing_date_new=None)],
+        [_etf_row(date=None)],
+    )
+    hits = g.fee_source_date_findings(load)
+    assert any(f["check"] == "fee_source_date_not_shown" and f["tab"] == "Fee Changes" for f in hits)
+    assert any(f["check"] == "fee_source_date_not_shown" and f["tab"] == "ETF" for f in hits)
+
+
+def test_fee_source_date_not_shown_passes_when_dates_present():
+    load = _fee_load([_fee_row()], [_etf_row()])
+    assert g.fee_source_date_findings(load) == []
+
+
+def test_current_published_rows_have_dates_and_currency_hits_are_warn_only():
+    """Live figures are not changed here. Date-next-to-link is clean; unlabeled later filings are warn."""
+    dates = g.fee_source_date_findings(g._load)
+    assert dates == []
+    hits = g.fee_currency_findings(g._load, g.load_fee_index(), review=[])
+    assert all(f["check"] == "fee_source_not_current" for f in hits)
+    assert all(f["severity"] == "warn" for f in hits)
+    assert g.FEE_CURRENCY_SEVERITY == "warn"
+
+
+def test_fixture_matches_live_db_when_present():
+    fx = json.loads(g.FIXTURE.read_text())
+    if g.DB_DEFAULT.is_file():
+        assert g.fixture_vs_db_findings(fx) == []

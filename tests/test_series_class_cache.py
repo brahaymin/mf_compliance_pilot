@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from apply_names_filing_names import (  # noqa: E402
     CACHE_DEFAULT,
+    EXPECTED_SERIES_CLASS_YEARS,
+    MissingSeriesClassYear,
+    assert_expected_series_class_years,
     cache_year_row_counts,
     clean_fund_name,
     find_csv_header_index,
@@ -48,27 +51,89 @@ def test_fixture_years_each_load_with_nonzero_rows():
     assert cache["S000000003"][2012] == "Example Gamma Fund"
 
 
-def test_every_yearly_series_class_file_loads_with_nonzero_rows():
-    if not CACHE_DEFAULT.is_dir():
-        pytest.skip("series-class cache not present")
-    counts = cache_year_row_counts(CACHE_DEFAULT)
-    files = sorted(CACHE_DEFAULT.glob("series_class_*.csv"))
-    assert files, "cache directory has no yearly files"
-    years = set(counts)
-    file_years = set()
-    for path in files:
-        import re
+def _write_year_csv(directory: Path, year: int, *, preamble: bool = False, rows: bool = True) -> Path:
+    """Synthetic yearly file; preamble=True matches the 2012/2015/2017 shape."""
+    path = directory / f"series_class_{year}.csv"
+    lines = []
+    if preamble:
+        lines.append("Request for Series & Class Report with Address Data,,,,,,,,,,,,,")
+        if year == 2012:
+            # 2012 also has a dash underline row after the header
+            header = (
+                "Reporting File Number,CIK Number,Name of Registered Investment Company ,"
+                "Entity Org Type,Series ID,Series Name,Class ID,Class Name,Class Ticker,"
+                "Address_1,Address_2,City,State ,Zip Code"
+            )
+            lines.append(header)
+            lines.append("-------------------------,----------,----,---------------,----------,"
+                         "------------------------,----------,----------------,------------,----,----,----,----,--------")
+        else:
+            lines.append(
+                "Reporting File Number,CIK,Name of Registrant,Org Type,Series ID,Series Name,"
+                "Class ID,Class Name,Class Ticker, Address_1,Address_2,City,State,Zip Code"
+            )
+    else:
+        lines.append(
+            "Reporting File Number,CIK,Name of Registrant,Org Type,Series ID,Series Name,"
+            "Class ID,Class Name,Class Ticker,Address_1,Address_2,City,State,Zip Code"
+        )
+    if rows:
+        lines.append(
+            f"811-00001,0000000001,Example Trust,30,S000000001,Example Alpha Fund {year},"
+            "C000000001,Class A,NULL,1 MAIN,,NEW YORK,NY,10001"
+        )
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
 
-        m = re.search(r"(20\d{2})", path.name)
-        if m:
-            file_years.add(int(m.group(1)))
-    assert years == file_years
-    for year, n in counts.items():
-        assert n > 0, f"{year} loaded 0 series"
-    # The three preamble years that previously dropped out
-    for year in (2012, 2015, 2017):
-        if year in file_years:
-            assert counts[year] > 0
+
+def test_loader_raises_if_expected_year_is_missing(tmp_path):
+    # A complete 2010-2026 set minus 2011 must fail the hard assert.
+    for year in EXPECTED_SERIES_CLASS_YEARS:
+        if year == 2011:
+            continue
+        _write_year_csv(tmp_path, year, preamble=year in (2012, 2015, 2017))
+    with pytest.raises(MissingSeriesClassYear, match="2011"):
+        load_cache(tmp_path, require_expected_years=True)
+    # Partial fixture directories still load when the flag is off.
+    cache = load_cache(tmp_path)
+    assert 2010 in cache["S000000001"]
+    assert 2011 not in cache["S000000001"]
+
+
+def test_loader_raises_if_expected_year_file_is_skipped(tmp_path):
+    # 2015 has the preamble+header shape but no valid series rows, so it loads zero.
+    for year in EXPECTED_SERIES_CLASS_YEARS:
+        _write_year_csv(tmp_path, year, preamble=year in (2012, 2015, 2017), rows=(year != 2015))
+    with pytest.raises(MissingSeriesClassYear, match="2015"):
+        load_cache(tmp_path, require_expected_years=True)
+
+
+def test_loader_accepts_full_2010_2026_set_with_preamble_years(tmp_path):
+    for year in EXPECTED_SERIES_CLASS_YEARS:
+        _write_year_csv(tmp_path, year, preamble=year in (2012, 2015, 2017))
+    cache = load_cache(tmp_path, require_expected_years=True)
+    assert set(EXPECTED_SERIES_CLASS_YEARS) == {2010 + i for i in range(17)}
+    for year in EXPECTED_SERIES_CLASS_YEARS:
+        assert cache["S000000001"][year] == f"Example Alpha Fund {year}"
+
+
+def test_real_loader_loads_all_17_years():
+    if not CACHE_DEFAULT.is_dir():
+        pytest.skip(
+            f"series-class cache not present locally at {CACHE_DEFAULT}"
+        )
+    files = sorted(CACHE_DEFAULT.glob("series_class_*.csv"))
+    if not files:
+        pytest.skip(
+            f"series-class cache directory is empty at {CACHE_DEFAULT}"
+        )
+    counts = cache_year_row_counts(CACHE_DEFAULT)
+    assert_expected_series_class_years(counts)
+    cache = load_cache(CACHE_DEFAULT, require_expected_years=True)
+    assert len(EXPECTED_SERIES_CLASS_YEARS) == 17
+    for year in EXPECTED_SERIES_CLASS_YEARS:
+        assert counts.get(year, 0) > 0, f"{year} loaded 0 series"
+        assert any(year in hist for hist in cache.values()), year
 
 
 def test_clean_fund_name_strips_formerly_paren_and_exchange_tail():

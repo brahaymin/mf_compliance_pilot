@@ -586,6 +586,8 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         c = now[cid]
         assert c["fee_pending_note"] == PENDING_NOTE
         assert "fee_basis" not in c and "fee_label" not in c and "expense_net_cap" not in c
+        # Optional currency_note is a review/gate field, not a visible cap/pending swap.
+        # Exact-spot fragments on filing_url / waiver_url are allowed to change.
         for k, v in before[cid].items():  # February figures and date unchanged
             if k in ("filing_url", "waiver_url"):
                 continue
@@ -596,6 +598,7 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         assert "expense_total" not in c and "expense_net" not in c and "fee_pending_note" not in c
         assert c["accession"] == "0000355437-26-000248" and c["filing_date"] == "2026-09-25"
         assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(cap)
+        assert not (c.get("currency_note") and "net capped at" in str(c.get("currency_note")))
     assert "pro forma" not in json.dumps(data) and "reorganization" not in json.dumps(data).lower()
 
 

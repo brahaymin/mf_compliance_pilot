@@ -195,8 +195,15 @@ async function runTab(tab) {
       }
     });
     if (proForma !== 0) errors.push(new Error("etf expected no pro forma labels, got " + proForma));
-    const pend = window.document.querySelectorAll(".fee-pending").length;
-    if (pend !== 8) errors.push(new Error("etf expected 8 fee-pending notes, got " + pend));
+    // Count the existing Dimensional pending wording exactly (8). Extra currency
+    // labels, if a later publish go adds them, may use other text and must not
+    // break this check. The 7 cap labels stay an exact count of that wording.
+    const DIMENSIONAL_PENDING = "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker.";
+    let dimensionalPend = 0;
+    window.document.querySelectorAll(".fee-pending").forEach(function (n) {
+      if ((n.textContent || "").trim() === DIMENSIONAL_PENDING) dimensionalPend++;
+    });
+    if (dimensionalPend !== 8) errors.push(new Error("etf expected 8 Dimensional fee-pending notes, got " + dimensionalPend));
     if (capLabels !== 7) errors.push(new Error("etf expected 7 cap labels, got " + capLabels));
     if (capAsNet) errors.push(new Error("etf rendered a cap as an exact Net"));
     const frifx = rowByTicker("FRIFX");
