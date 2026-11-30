@@ -3,10 +3,10 @@
   "review": "ETF 37 rows / 11 filings left by gate #43; CEO go 2026-11-30 16:01 CT; staged only",
   "match": "ticker/class/series ID only",
   "counts": {
-   "a": 12,
-   "b": 6,
-   "c": 0,
-   "unsettled": 19
+   "a": 18,
+   "b": 7,
+   "c": 2,
+   "unsettled": 10
   },
   "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied"
  },
@@ -26,7 +26,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FZICX",
@@ -43,7 +43,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FZIIX",
@@ -60,7 +60,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FZITX",
@@ -77,7 +77,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FIQZX",
@@ -94,7 +94,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FLTMX",
@@ -111,7 +111,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0000215829-26-000051, filed 2026-06-11",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "chunk A fund-title check: only fee table is the fund ETF Class table (0.31%); no table for this class; settled"
   },
   {
    "ticker": "FREI",
@@ -448,9 +448,12 @@
    "old_net": 0.14,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "unsettled",
+   "result": "c",
    "how": "no ticker/class/series ID in document",
-   "note": "chunk5: tables for U.S. Large Cap Equity read 0.13% and 0.16% vs shown 0.14%; possible (c), class column not confirmed"
+   "note": "chunk A: fund's own Institutional Class table, Total 0.13% (no waiver); shown 0.14%",
+   "new_total": 0.13,
+   "new_net": 0.13,
+   "label": "Updated from later filing 485BPOS 0000355437-26-000120, filed 2026-02-27"
   },
   {
    "ticker": "",
@@ -464,9 +467,10 @@
    "old_net": 0.18,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "unsettled",
+   "result": "b",
    "how": "no ticker/class/series ID in document",
-   "note": "chunk5: first table set for U.S. Large Cap Growth Portfolio reads 0.18% = shown; class column not yet confirmed as Institutional"
+   "note": "chunk A: Institutional Class table Total 0.18% = shown",
+   "label": "Fees confirmed in later filing 485BPOS 0000355437-26-000120, filed 2026-02-27"
   },
   {
    "ticker": "",
@@ -480,9 +484,12 @@
    "old_net": 0.32,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "unsettled",
+   "result": "c",
    "how": "no ticker/class/series ID in document",
-   "note": "chunk5: tables for U.S. Small Cap Growth read 0.31% and 0.33% vs shown 0.32%; possible (c), class column not confirmed"
+   "note": "chunk A: fund's own Institutional Class table, Total 0.31% (no waiver); shown 0.32%",
+   "new_total": 0.31,
+   "new_net": 0.31,
+   "label": "Updated from later filing 485BPOS 0000355437-26-000120, filed 2026-02-27"
   },
   {
    "ticker": "VSEMX",
@@ -496,9 +503,10 @@
    "old_net": 0.02,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "unsettled",
+   "result": "a",
    "how": "no ticker/class/series ID in document",
-   "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
+   "note": "chunk A: fund tables cover Investor/Admiral/Institutional/Inst Plus/ETF only; no Institutional Select Shares table",
+   "label": "Later filing has no fee table for this class: 485BPOS 0000036405-26-000181, filed 2026-04-28"
   },
   {
    "ticker": "VMGAX",
@@ -567,8 +575,10 @@
    "ids_found": [
     "VTAPX"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "a",
+   "how": "ID found; no matching column",
+   "label": "Later filing has no fee table for this class: 485BPOS 0000836906-26-000557, filed 2026-11-10",
+   "note": "chunk A: document is another fund summary prospectus; fund name appears once, no fee table titled for this fund"
   },
   {
    "ticker": "VTSPX",
@@ -584,8 +594,10 @@
    "ids_found": [
     "VTSPX"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "a",
+   "how": "ID found; no matching column",
+   "label": "Later filing has no fee table for this class: 485BPOS 0000836906-26-000557, filed 2026-11-10",
+   "note": "chunk A: document is another fund summary prospectus; fund name appears once, no fee table titled for this fund"
   },
   {
    "ticker": "VTIPX",
@@ -601,8 +613,10 @@
    "ids_found": [
     "VTIPX"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "a",
+   "how": "ID found; no matching column",
+   "label": "Later filing has no fee table for this class: 485BPOS 0000836906-26-000557, filed 2026-11-10",
+   "note": "chunk A: document is another fund summary prospectus; fund name appears once, no fee table titled for this fund"
   },
   {
    "ticker": "VTIP",
@@ -618,8 +632,10 @@
    "ids_found": [
     "VTIP"
    ],
-   "result": "unsettled",
-   "how": "ID found; no matching column"
+   "result": "a",
+   "how": "ID found; no matching column",
+   "label": "Later filing has no fee table for this class: 485BPOS 0000836906-26-000557, filed 2026-11-10",
+   "note": "chunk A: document is another fund summary prospectus; fund name appears once, no fee table titled for this fund"
   },
   {
    "ticker": "VSIBX",
@@ -633,9 +649,10 @@
    "old_net": 0.025,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "unsettled",
+   "result": "a",
    "how": "no ticker/class/series ID in document",
-   "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
+   "note": "chunk A: fund tables cover Investor/Admiral/Institutional/Inst Plus/ETF only; no Institutional Select Shares table",
+   "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-077489, filed 2026-02-27"
   }
  ]
 }
