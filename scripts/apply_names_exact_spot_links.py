@@ -54,9 +54,15 @@ def primary_url(filing: dict | None) -> str | None:
     return url
 
 
-def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
+def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | None = None) -> dict:
     data = json.loads(names_path.read_text(encoding="utf-8"))
     rows = data["rows"]
+    existing_by_key = {}
+    if only_keys is not None and fixture_path.is_file():
+        prev = json.loads(fixture_path.read_text(encoding="utf-8"))
+        for rec in prev.get("rows") or []:
+            k = rec.get("key") or {}
+            existing_by_key[(k.get("accession"), k.get("data_point_id"))] = rec
     siblings = {}
     for r in rows:
         acc = r["accession"]
@@ -71,6 +77,14 @@ def run(names_path: Path, db_path: Path, fixture_path: Path) -> dict:
 
     for i, row in enumerate(rows):
         acc = row["accession"]
+        key2 = (acc, row.get("series_id") or "")
+        if only_keys is not None and key2 not in only_keys:
+            rec = existing_by_key.get(key2)
+            if rec:
+                results.append(rec)
+                typ = rec.get("anchor_type") or "labeled"
+                counts[typ] = counts.get(typ, 0) + 1
+                continue
         filing = filings.get(acc)
         url = primary_url(filing)
         rel = (filing or {}).get("local_path") or ""
@@ -169,9 +183,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", default=str(REPO))
     ap.add_argument("--db", default=str(DB_DEFAULT))
+    ap.add_argument("--only-keys", type=Path, default=None,
+                    help="JSON list of {accession, data_point_id} to re-locate")
     args = ap.parse_args(argv)
     root = Path(args.root)
-    out = run(root / NAMES_FILE, Path(args.db), root / FIXTURE_FILE)
+    only = None
+    if args.only_keys:
+        raw = json.loads(Path(args.only_keys).read_text(encoding="utf-8"))
+        only = {(r["accession"], r.get("data_point_id") or r.get("series_id") or "") for r in raw}
+        print(f"re-locating {len(only)} rows", flush=True)
+    out = run(root / NAMES_FILE, Path(args.db), root / FIXTURE_FILE, only_keys=only)
     print(json.dumps({"counts": out["counts"], "timing": out["timing"]}, indent=2))
     return 0
 

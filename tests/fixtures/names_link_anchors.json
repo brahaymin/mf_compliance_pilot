@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-30T22:04:46+00:00",
+  "generated_at": "2026-11-30T22:38:03+00:00",
   "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches",
   "timing": {
-    "docs": 1397,
-    "parse_seconds_median": 0.1689,
-    "parse_seconds_max": 6.0426
+    "docs": 232,
+    "parse_seconds_median": 0.4715,
+    "parse_seconds_max": 4.8701
   },
   "counts": {
     "rows": 1397,
-    "unique_start": 691,
-    "range": 508,
-    "context": 6,
-    "labeled": 192
+    "unique_start": 690,
+    "range": 540,
+    "context": 10,
+    "labeled": 157
   },
   "rows": [
     {
@@ -60,11 +60,11 @@
         "data_point_id": "S000028207",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Artisan%20Global%20Equity%20Fund%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20no%20less%20than%2080%25%20of%20its%20net%20assets%20plus%20any%20borrowings%20for%20investment%20purposes%20at%20market%20value%20at%20the%20time%20of%20purchase%20in%20equity%20securities%20or",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "752f79adb59cfb5e5afad50b517fedfbbc40324b759296941a216be8c00eb7ba",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -99,9 +99,9 @@
         "data_point_id": "S000105497",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%27s%20investment%20objective",
+      "anchor": "#:~:text=day.-,The%20Fund%27s%20investment%20objective",
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "context",
       "doc_sha256": "997fc605ce9179c3d9b879c065e051fab82c2ef83ae1f6beb55b51ed5090a829",
       "reason": null
     },
@@ -736,7 +736,7 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes",
+      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "4a14319c0b338348b050711034bde34a188a806b8c92496afc8339ced887ef8c",
@@ -788,11 +788,11 @@
         "data_point_id": "S000061589",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Ask%20your%20salesperson%20or%20visit%20your%20financial%20intermediary%E2%80%99s%20website%20for%20more%20information.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20investable%20assets%20in%20bonds",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "421355b13a707b5cfe9ccbb219065b8e71a90f5d6c0b7a89459e4c0298da8ef5",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -1035,7 +1035,7 @@
         "data_point_id": "S000009235",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover,Normally%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20that%20are%20guaranteed",
+      "anchor": "#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20fund%E2%80%99s%20investment%20results.,Normally%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20that%20are%20guaranteed",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "d224b5c2bace4b2e1dfc041834db3bc34a52adc9f95337337cbf521e385ca1b3",
@@ -1074,7 +1074,7 @@
         "data_point_id": "S000087820",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20common",
+      "anchor": "#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20fund%E2%80%99s%20investment%20results.,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20common",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "28bd175604560f72d8e600912b7ddcfbb046bf2938341d2222043eab06df4755",
@@ -1451,11 +1451,11 @@
         "data_point_id": "S000096492",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Simplify%20US%20Equity%20PLUS%20Managed%20Futures%20Strategy%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%20or%20%E2%80%9CCTAP%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20appreciation.,The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20policy%20that%2C%20under%20normal%20circumstances%2C%20the",
       "match_count": 1,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "ce50945cb564d0b7b9c81ca577ad749de641762fa2f66ce7f25f68744b5fc276",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -1503,11 +1503,11 @@
         "data_point_id": "S000104602",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=EA%20Bridgeway%20Select%20Small%2DCap%20Value%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20long%2Dterm%20total%20return%20on%20capital%2C%20primarily%20through%20capital%20appreciation.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "283e593868d08525dbaab0a9e8bde4ac03dc37aa75144abc701c51ee00cf81fe",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -1620,11 +1620,11 @@
         "data_point_id": "S000086441",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=GraniteShares%20YIELDBOOST%20NVDA%20ETF%20%E2%80%93%20Summary,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "match_count": 71,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "055d349e578dcb9ee8e3e3191e88287d7700555c2433b264522ed8df7ea65439",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (71 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -1633,11 +1633,11 @@
         "data_point_id": "S000086441",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=GraniteShares%20YIELDBOOST%20NVDA%20ETF%20%E2%80%93%20Summary,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "match_count": 71,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "3f7278377c3adf71ec48d5b4a9bd684a7c2fc562fa648d8416da65fd7c29f641",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (71 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -1828,9 +1828,9 @@
         "data_point_id": "S000093541",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=portfolio%20turnover%20rate%20was%20377,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20value%20of%20its%20total%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20securities",
+      "anchor": "#:~:text=377-,%25%20of%20the%20average%20value%20of",
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "context",
       "doc_sha256": "9a5a4305ceca746349e87bcfc334f6943671120e201ab69cb1dbc2b4864dd48f",
       "reason": null
     },
@@ -2283,7 +2283,7 @@
         "data_point_id": "S000086056",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Indexing%20seeks%20to%20achieve%20lower%20costs%20and%20better%20after%2Dtax%20performance%20by%20aiming%20to%20keep%20portfolio%20turnover%20low%20in%20comparison%20to%20actively%20managed%20funds.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20total%20assets%20%28exclusive%20of%20collateral",
+      "anchor": "#:~:text=Research%20Affiliates%20Deletions%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20total%20return%20performance%2C%20before%20fees%20and%20expenses%2C%20of%20the%20Research%20Affiliates%20Deletions%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20total%20assets%20%28exclusive",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "ebe319cfc559a7704c2d507822a3773b01b340da8b8ce304dc633db1cc3fe3fd",
@@ -3076,7 +3076,7 @@
         "data_point_id": "S000093516",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%20109%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes",
+      "anchor": "#:~:text=Allspring%20Ultra%20Short%20Municipal%20ETF,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "1b4b70c6627b2eeff17fe9487ac3c5765ff5e864457358a6ab07aac5e773cf33",
@@ -3141,11 +3141,11 @@
         "data_point_id": "S000105992",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Tema%20Commodity%20Infrastructure%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20long%2Dterm%20growth.,1",
       "match_count": 1,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "c8687dc3be330f75d672d455b88d65543acf47e7552592e5ee946d5a14a8b13f",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -3401,11 +3401,11 @@
         "data_point_id": "S000107688",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=ProShares%20Ultra%20Oura,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "91818f62c7c7f70838a4cd6eb04a0b9ff393b7c9940af0555932570e24d326b9",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -3414,7 +3414,7 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in",
+      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "cdf111ade929112b4edefe589ff03641dd11be7be0e3d412c2d8cb3c2f45dd43",
@@ -3479,11 +3479,11 @@
         "data_point_id": "S000083416",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Eaton%20Vance%20Short%20Duration%20Municipal%20Income%20ETF%20%E2%80%93%20September%2030%2C%202025,the%20Acquired%20Fund%E2%80%99s%2080%25%20policy%20states%20that%20%28differences%20are%20underlined%29%20%2C%20%E2%80%9CUnder",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "21b5afd67275d544dd78fb593f0c50f40d23b61c1eb4af4ecf3f71d14a02b1b7",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -3518,7 +3518,7 @@
         "data_point_id": "S000107587",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=There%20has%20been%20no%20portfolio%20turnover%20because%20the%20Fund%20has%20not%20commenced%20operations%20as%20of%20the%20date%20of%20this%20prospectus%20%28the%20%E2%80%9CProspectus%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
+      "anchor": "#:~:text=iShares%20Future%20Robotics%20and%20Related%20Technologies%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20maximize%20total%20return.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "e0c6963989c2c470630affceb5bdd8901d1969afeaf0c91513da53c8081993cc",
@@ -3531,7 +3531,7 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in",
+      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund%20%2D%20ETF%20Class,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "017cf424aa732bd89917c1fbdefff2c69f438ef93aa15daec7f462c65c549436",
@@ -3583,11 +3583,11 @@
         "data_point_id": "S000107688",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=ProShares%20Ultra%20Oura%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20investment%20results%2C%20before%20fees%20and%20expenses%2C%20that%20correspond%20to%20two%20times%20%282x%29%20the%20daily%20performance%20of%20the%20common%20stock%20of%20Oura%20Inc.%20%28NASDAQ%3A%20OURA%29.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "4c7374f9040a7054ca59805472ec13b29965731181d02814d875670689934ca6",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -3648,11 +3648,11 @@
         "data_point_id": "S000109419",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=State%20Street%C2%AE%20S%26P%20500%C2%AE%20Consumer%20Discretionary%20Market%20Sector%20SPDR%20ETF,%28the%20%E2%80%9CAdviser%E2%80%9D%20or%20%E2%80%9CSSGA%20FM%E2%80%9D%29%20invests%2C%20under%20normal%20market%20circumstances%2C%20at%20least",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "df02e8cb292fa5c2c382fc56f7ab381ff690c96a698e08329a508071559d13e7",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -3778,11 +3778,11 @@
         "data_point_id": "S000102918",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Avantis%C2%AE%20U.S.%20Core%20Equity%20ETF,Under%20normal%20market%20conditions%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "9890d3ebfffc359db21da7c1ff35a091c3d8f2478cf6b45213313c2933a0a89f",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -4467,11 +4467,11 @@
         "data_point_id": "S000009229",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=American%20High%2DIncome%20Municipal%20Bond%20Fund%2016,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "match_count": 8,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "4f716bd6000119aaa1164bd520354803f77dd2dfc53844f137796a3ee4d7d0db",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -4480,11 +4480,11 @@
         "data_point_id": "S000009238",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Tax%2DExempt%20Bond%20Fund%20of%20America%2011,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "match_count": 8,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "1dde1b69c76b3d5fdcb060d9fee4b9854c4d0be454804ff085af9f756ba77689",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -4883,11 +4883,11 @@
         "data_point_id": "S000069818",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Foreign%20Investment%20Risk%2C%20Interest%20Rate%20Risk%2C%20Fund%2Dof%2DFunds%20Risk%2C%20Underlying%20Funds%20Risk%2C%20Junk%20Bond%20Risk%2C%20Large%2DCap%20Companies%20Risk%2C%20Market%20Risk%2C%20Asset%20Allocation%20Risk%2C%20Mid%2DCap%20Company%20Risk%2C%20Small%2DCap%20Company%20Risk%20and%20Underlying%20Fund%20Securities%20Lending%20Risk,The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20in%20fixed%2Dincome",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "764978b2156c7d42eb61eca05af7230d3ff915e44f2a96a67adf2b47485f7d01",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -5260,11 +5260,11 @@
         "data_point_id": "S000087807",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=ProShares%20Ultra%20MSTR,Under%20normal%20circumstances%2C%20the%20Fund%20will%20obtain%20inverse%20exposure%20to%20at%20least",
       "match_count": 16,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "640e207a0895b312b8f806d49fef0bcea7ba4f35f827bb3d2d0599d6d79bce9a",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (16 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -5377,11 +5377,11 @@
         "data_point_id": "S000057022",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Virtus%20Ceredex%20Large%2DCap%20Value%20Equity%20Fund,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "721316d35b11904f5636b84debba4349ad2538af00caa3514f167dda955d77b5",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -6391,11 +6391,11 @@
         "data_point_id": "S000102917",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Avantis%C2%AE%20All%20International%20Core%20Equity%20ETF,Under%20normal%20market%20conditions%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "b01977f0598dfe47f6df19da7b4d9554acbc0d2920fbe8ef4e1c9c95689d49e5",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -6573,11 +6573,11 @@
         "data_point_id": "S000089870",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Grayscale%20Bitcoin%20Miners%20ETF%29%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20track%20the%20performance%20%28before%20fees%20and%20expenses%29%20of%20the%20Indxx%20High%20Performance%20Computing%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "25a82b6304aee34bdff788f42e4377805b962bcd15d6df7fb3de56d1a3574194",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -6586,11 +6586,11 @@
         "data_point_id": "S000026025",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=International%20Small%2DCap%20Portfolio%2C%20may%20begin%20this%20transitioning%20prior%20to%20November%201%2C%202026%20utilizing%20the%20principal%20investment%20strategies%20described%20below.,Under%20normal%20circumstances%2C%20this%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "82cda51ac690bea632fa1561c24949cd72bd2bdf3a4d4a9f4a3bc3ca51b409f7",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -6911,7 +6911,7 @@
         "data_point_id": "S000106037",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20turnover%20rate%20of%20the,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": "#:~:text=The%20turnover%20rate%20of%20the%20Predecessor%20Fund%20%28as%20defined%20below%29%20in%20the%20fiscal%20year%20ended%20August%2031%2C%202025%20was%2031%25.,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "f3ded24bad523e03c27b529d3f676ab413e79c61d5d6ee6d3f6b2a5af8abf317",
@@ -7951,7 +7951,7 @@
         "data_point_id": "S000037634",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=%25%20of%20the%20average%20value%20of%20its%20portfolio.,The%20Fund%20is%20actively%20managed%20and%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20market%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity%20securities%2C%20including%20common%20stock%2C",
+      "anchor": "#:~:text=%25%20of%20the%20average%20value%20of,The%20Fund%20is%20actively%20managed%20and%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20market%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity%20securities%2C%20including%20common%20stock%2C",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "15f5fe7753410d2ff8f4dcff5d16ba6a798499941975b9f34a888babdcc3a80d",
@@ -8562,11 +8562,11 @@
         "data_point_id": "S000091502",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Defiance%20Daily%20Target%202X%20Short%20RIOT%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20inverse%20investment%20results%20of%20%2D2%20times%20%28%2D200%25%29%20the%20daily%20percentage%20change%20of%20the%20common%20stock%20of%20Riot%20Platforms%2C%20Inc.%20%28Nasdaq%3A%20RIOT%29%20%28the%20%E2%80%9CUnderlying%20Security%E2%80%9D%29.%20Because%20the%20Fund%20seeks%20daily%20200%25%20inverse%20investment,The%20Fund%20has%20adopted%20a%20policy%20to%20have%20at%20least%2080%25%20of",
       "match_count": 7,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "0a1b9bbfd3d25bebd7921e15914b9d3ba3e588039fdb0c004ce9d703b825954b",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (7 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -8757,7 +8757,7 @@
         "data_point_id": "S000007367",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2058%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20equity%20securities%20of%20growth",
+      "anchor": "#:~:text=Allspring%20Small%20Company%20Value%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20equity%20securities%20of",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "18e423d55e459168c2074783735ffd5bae363d07135433fc71871c497692b4f2",
@@ -8770,7 +8770,7 @@
         "data_point_id": "S000007410",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%20363%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20debt%20obligations%20%28this%20strategy",
+      "anchor": "#:~:text=Allspring%20Core%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20debt%20obligations%20%28this",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "04f2b6ba1f2868f58e1a7f9a9994d4b9bdf7038c74c8e921784e5b455ab1a98a",
@@ -9316,11 +9316,11 @@
         "data_point_id": "S000106498",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Pacer%20Metaurus%20High%20Income%20Autocallable%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20generate%20monthly%20income%20and%20provide%20reduced%20downside%20risk%20through%20exposure%20to%20the%20Metaurus%20High%20Income%20Autocallable%20Total%20Return%20Index%20%28the%20%E2%80%9CAutocallable%20Index%E2%80%9D%29.,The%20Fund%20is%20a%20non%2Ddiversified%2C%20actively%20managed%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%2C%20under",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "d3d36b7a11e77084de18e1726ef1432beff2858fb3a96617873975b08dd38df3",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -9381,7 +9381,7 @@
         "data_point_id": "S000101612",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20investment%20strategy%20is%20expected%20to%20result%20in%20high%20portfolio%20turnover%20on%20an%20annual%20basis.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value",
+      "anchor": "#:~:text=Additional%20Fund%20Attributes,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "0ddc201e52a1055cf7791e9b92878d081d739099b67532b07fe0c13ee4329352",
@@ -9758,11 +9758,11 @@
         "data_point_id": "S000000980",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=U.S.%20Core%20Equity%202%20Portfolio%20employ%20substantially%20similar%20principal%20investment%20strategies%20in%20seeking%20to%20achieve%20their%20respective%20objectives%2C%20except%20that%20the%20Dimensional%20U.S.%20Core%20Equity%202%20ETF%20includes%20disclosure%20regarding%20the%20Advisor%E2%80%99s%20tax%20management%20strategies%20for%20the%20Fund.%20The,As%20a%20non%2Dfundamental%20policy%2C",
       "match_count": 5,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "d08c75bfd5af18a8e2fe064f708bd2c6303b88263325d6ae26b11f30b1c5f49a",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (5 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -9810,11 +9810,11 @@
         "data_point_id": "S000107649",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Sequoia%20Select%20Equity%20Income%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20income%20and%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "e959eb0ac6dbc7365d7cdacecd925334cb942944aaa027be28349440dab30c89",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -9823,11 +9823,11 @@
         "data_point_id": "S000101713",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Global%20X%20PureCap%E2%84%A0%20MSCI%20Financials%20ETF%20%28%22Fund%22%29%20seeks%20to%20provide%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20performance%2C%20before%20fees%20and%20expenses%2C%20of%20the%20MSCI%20USA%20Financials%20Index%20%28%22Underlying%20Index%22%29.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "e96b1744dc48e66b89643f7182d73d654513bc67b674bbada9460e4319db1a15",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -10135,11 +10135,11 @@
         "data_point_id": "S000107649",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Sequoia%20Select%20Equity%20Income%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20income%20and%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "9cd19bbcd2d72025effa58880c83c92d0327a47a3f177e058060ba5ef3bb2482",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -10343,11 +10343,11 @@
         "data_point_id": "S000103539",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=m%2B%20Income%20Momentum%20Autocall%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20seek%20to%20generate%20high%20monthly%20income%20while%20seeking%20to%20provide%20reduced%20downside%20risk%20through%20exposure%20to%20S%26P%20U.S.%20Equity%20Momentum%2040%25%20VT%204%25%20Decrement%20Autocall%20Index%20%28USD%29%20ER%20%28the%20%E2%80%9CAutocall%20Index%E2%80%9D%29.,The%20Fund%20is%20a%20non%2Ddiversified%2C%20actively%20managed%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%2C%20under",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "370d00a41e606f8c571ffec64076a079a33265bff4d4d2369709a9e6e35e9e1b",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -10759,11 +10759,11 @@
         "data_point_id": "S000107423",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Leverage%20Shares%202X%20Long%20LITE%20Daily%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings",
       "match_count": 18,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "46c19e5f871060d5e6b0cb8d7780903abf4cb4469a78479e1a0546438983813c",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (18 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -11006,7 +11006,7 @@
         "data_point_id": "S000040498",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Implementing%20the%20fund%E2%80%99s%20new%20investment%20policies%20following%20the%20date%20of%20this%20prospectus%20is%20expected%20to%20result%20in%20significant%20portfolio%20turnover%20which%20would%20result%20in%20higher%20transaction%20costs.,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C",
+      "anchor": "#:~:text=These%20costs%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20expense%20example%2C%20and%20can%20affect%20the%20fund%27s%20performance.,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C",
       "match_count": 3,
       "anchor_type": "range",
       "doc_sha256": "84ca188f18830a99a2465f40437ec231cfc2706d9f6dd2742f3cb3fce295b132",
@@ -11071,7 +11071,7 @@
         "data_point_id": "S000002162",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": "#:~:text=T.%20Rowe%20Price%20Tax%2DFree%20High%20Yield%20Fund%29,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "c0c2ac4f6ce2b81584f3ec4cc81a5b855accfb711b180258b053ecf21ad9e2d7",
@@ -11084,7 +11084,7 @@
         "data_point_id": "S000002145",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": "#:~:text=T.%20Rowe%20Price%20Virginia%20Tax%2DFree%20Bond%20Fund%29,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "8c0d77bf9a9b3b43fd5afd25e1e0bd951bc5fecbb3585a95a00b81237c03d1f6",
@@ -11565,9 +11565,9 @@
         "data_point_id": "S000000374",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=appreciation.-,To%20pursue%20its%20goal%2C%20the%20fund",
+      "anchor": "#:~:text=BNY%20Mellon%20Asset%20Allocation%20Fund%20Investment%20Objective,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity",
       "match_count": 2,
-      "anchor_type": "context",
+      "anchor_type": "range",
       "doc_sha256": "8824e3887928bb42bf28870be7cc2a3286401f281bc374e655ae115984d1d581",
       "reason": null
     },
@@ -12215,11 +12215,11 @@
         "data_point_id": "S000102085",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=34%25%20of%20the%20average%20value%20of%20its%20portfolio.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "758cb224fd0d00843849976b14adcdb2c81199f3036701f2f1802577ac41078c",
-      "reason": null
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -12332,11 +12332,11 @@
         "data_point_id": "S000006189",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=GuideMark%C2%AE%20Core%20Fixed%20Income%20Fund%20%28Service%20Shares%20Ticker%3A%20GMCOX%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "d0a24a31e5fd811bcb6686f2e873bd50eb8042793aedd307fc7dd19089b122c7",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -12345,9 +12345,9 @@
         "data_point_id": "S000005966",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=portfolio%20turnover%20rate%20was%20138,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in",
+      "anchor": "#:~:text=138-,%25%20of%20the%20average%20value%20of",
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "context",
       "doc_sha256": "c68ed05d56aef6a015167ad0d54f534cc0a6bb48165bf3eb0b17f907a620d0f3",
       "reason": null
     },
@@ -13281,9 +13281,9 @@
         "data_point_id": "S000022452",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=portfolio%20turnover%20rate%20was%2052,The%20Blue%20Chip%20Growth%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for",
+      "anchor": "#:~:text=52-,%25%20of%20the%20average%20value%20of",
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "context",
       "doc_sha256": "3adc767b4ce4a8800a1c1c0ca1034725ca69e0311ec4e5a6b659d8c6d9742687",
       "reason": null
     },
@@ -13476,9 +13476,9 @@
         "data_point_id": "S000071703",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=portfolio%20turnover%20rate%20was%20158,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20total",
+      "anchor": "#:~:text=158-,%25%20of%20the%20average%20value%20of",
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "context",
       "doc_sha256": "3da74121d58e48eb14963361a7e3ac9ecfa44e33e7d5fcc90f73e33a603e035f",
       "reason": null
     },
@@ -13606,7 +13606,7 @@
         "data_point_id": "S000106314",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20has%20no%20operational%20history%20and%20therefore%20no%20historical%20turnover%20rate.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net",
+      "anchor": "#:~:text=First%20Trust%20Indxx%20Quality%20Precious%20Metals%20Miners%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20%28before%20the%20Fund%E2%80%99s%20fees%20and%20expenses%29%20of%20an%20index%20called%20the%20Indxx%20Quality%20Precious%20Metals%20Miners%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "8bc8a922ef3e9c421a9262b6c6559b118f1dbd79fa99a0dfaff8bc093c8b7b69",
@@ -13710,11 +13710,11 @@
         "data_point_id": "S000106592",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=T%2DREX%202X%20Long%20SIVE%20Daily%20Target%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28200%25%29,The%20Fund%2C%20under%20normal%20circumstances%2C%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 7,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "338ffa332bd9dcac5e1535ab5b14388ae229e435a2583c900a9047f75d6243bd",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (7 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -13736,7 +13736,7 @@
         "data_point_id": "S000106509",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20fund%20is%20new%20and%20does%20not%20yet%20have%20a%20portfolio%20turnover%20rate%20to%20disclose.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
+      "anchor": "#:~:text=BNY%20Mellon%20Emerging%20Markets%20Debt%20ETF%20Ticker%3A%20BEMD,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "4d40d61a065b2871425a23e3637a34a854de3965ab1032e254744d7ab3e78b77",
@@ -13996,7 +13996,7 @@
         "data_point_id": "S000106314",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20has%20no%20operational%20history%20and%20therefore%20no%20historical%20turnover%20rate.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net",
+      "anchor": "#:~:text=First%20Trust%20Indxx%20Quality%20Precious%20Metals%20Miners%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20%28before%20the%20Fund%E2%80%99s%20fees%20and%20expenses%29%20of%20an%20index%20called%20the%20Indxx%20Quality%20Precious%20Metals%20Miners%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "470fa998f53e6229d0846d6bc84b3a4ca16b78470c81de42559b1291e43cd003",
@@ -14204,11 +14204,11 @@
         "data_point_id": "S000106421",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=iShares%20Enhanced%20Large%20Cap%20Value%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "7d8df1c1f60d1036b56800c78c2653b643662795b1cd4e438e46184ba89acc9b",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -14321,11 +14321,11 @@
         "data_point_id": "S000106421",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=iShares%20Enhanced%20Large%20Cap%20Value%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "491c249dbe148fb216a34b7f6784e99b14d1e06d813ab03b910f0f696a1b1e94",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -14594,7 +14594,7 @@
         "data_point_id": "S000080645",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20did%20not%20report%20a%20portfolio%20turnover%20rate%20for%20its%20most%20recent%20fiscal%20year%2C%20as%20the%20types%20of%20investments%20held%20by%20the%20Fund%20are%20not%20included%20in%20portfolio%20turnover%20rate%20calculations.,capitalization%20companies%20or%20instruments%20with%20similar%20economic%20characteristics.",
+      "anchor": "#:~:text=iShares%20Large%20Cap%20Moderate%20Quarterly%20Laddered%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20%28formerly%2C%20iShares%20Large%20Cap%20Moderate%20Buffer%20ETF%29%20seeks%20to%20track%20the%20share%20price%20return%20of%20the%20iShares%20Core%20S%26P%20500%20ETF%20%28the%20%E2%80%9CUnderlying%20ETF%E2%80%9D%29%20up%20to%20an%20approximate%20upside%20limit%2C%20while%20seeking%20to%20provide%20downside,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "5f44990c808919bd5c28e9dcb7b75862357e54d4c40da1ca8dbc9a4ea39b3cb6",
@@ -15036,11 +15036,11 @@
         "data_point_id": "S000006212",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "9152e93bcf84e8f5714ef3795a0e508aa76ae3b4fb536fe2e68ddc52cadb11f2",
-      "reason": null
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -15569,11 +15569,11 @@
         "data_point_id": "S000106073",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=First%20Eagle%20Core%20Municipal%20ETF%20%28NYSE%20Arca%2C%20Inc.%20%E2%80%93%20FECM%29,Normally%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "4d7c7f9a913c9418dc1bb703e990f544f63038077229a40795f28b30d4aad370",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -15582,11 +15582,11 @@
         "data_point_id": "S000039502",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "b0a64304ae3bbb093fa1dc0fb0111f344231810afed889c113f10d2a22e72aa3",
-      "reason": null
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -15881,11 +15881,11 @@
         "data_point_id": "S000086644",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Leverage%20Shares%202X%20Long%20META%20Daily%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "8cbcf95f96248b56e512989d67fdc7e683aa6a19a46822dc80b3d43bdc2173e0",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -16167,11 +16167,11 @@
         "data_point_id": "S000090687",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=VistaShares%20Target%2015%20Berkshire%20Select%20Income%20ETF%20primarily%20seeks%20income%2C%20and%20secondarily%2C%20long%20term%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "a2c6dc0f2163658addbe767078c0f84839697dbee762703a7111214c7e9ff40b",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -16635,11 +16635,11 @@
         "data_point_id": "S000039502",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "3946cd89f81ca5c836f017373dde95d058fbddbe3f74afddd18c93bc969e7554",
-      "reason": null
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -16661,11 +16661,11 @@
         "data_point_id": "S000065255",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=For%20every%20%2410%2C000%20you%20invested%2C%20here%27s%20how%20much%20you%20would%20pay%20in%20total%20expenses%20if%20you%20sell%20all%20of%20your%20shares%20at%20the%20end%20of%20each%20time%20period%20indicated%3A,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20equity%20securities%20of%20companies%20that%20prioritize",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "7752d13131a064b7aa6d714a1823a9e5aaa555c23641d352de9cbc3d0786a0c7",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -16817,11 +16817,11 @@
         "data_point_id": "S000003910",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=T,As%20a%20fundamental%20policy%2C%20under%20normal%20circumstances%2C%20the%20Fund",
       "match_count": 8,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "41f193decb897a3abf187fdab591eac059ead7fa37285447febae9e93fb0612e",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -16843,11 +16843,11 @@
         "data_point_id": "S000002970",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=T,As%20a%20fundamental%20policy%2C%20under%20normal%20circumstances%2C%20the%20Fund",
       "match_count": 8,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "9ae5da83c4acc585a94fc3f32c3b066deefd4656ccbcf5cf190031b1e7c63ab2",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -17454,11 +17454,11 @@
         "data_point_id": "S000013697",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=iShares%201%2D5%20Year%20Investment%20Grade%20Corporate%20Bond%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20investment%20results%20of%20an%20index%20composed%20of%20U.S.%20dollar%2Ddenominated%2C%20investment%2Dgrade%20corporate%20bonds%20with%20remaining%20maturities%20between%20one%20and%20five%20years.,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20the",
       "match_count": 17,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "1ec84df5e92ab368b00f9633ccc37df57c81e8cfef43bcacfaedc963f88b8840",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (17 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -17467,7 +17467,7 @@
         "data_point_id": "S000105822",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20portfolio%20turnover%20rate%20of%20the%20Calamos%20Timpani%20SMID%20Growth%20Fund%20%28the%20%E2%80%9CPredecessor%20Fund%E2%80%9D%29%20was%20192%25%20for%20the%20fiscal%20year%20ended%20October%2031%2C%202025.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": "#:~:text=Calamos%20Timpani%20Active%20SMID%20Growth%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 3,
       "anchor_type": "range",
       "doc_sha256": "0f775fa19c212ad0435dddd21d77c4fe7d5bbbd2f9470ea45d5d1ed5463213b1",
@@ -17610,11 +17610,11 @@
         "data_point_id": "S000104606",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=360%20ONE%20India%20Conviction%20ETF%20seeks%20long%2Dterm%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "ffa774a21d308189349b7aa00190b43ea0f5f71f474da7624be605bbc7b4457a",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null
     },
     {
       "key": {
@@ -18091,11 +18091,11 @@
         "data_point_id": "S000104922",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=No%20portfolio%20turnover%20rate,Under%20normal%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "3e75896ee67aa847710cf1284a60ab0c92637c74b037d7d3001a380b8f47990c",
-      "reason": null
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
     },
     {
       "key": {

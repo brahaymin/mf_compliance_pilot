@@ -68,10 +68,10 @@ def test_names_policy_range_when_sentence_repeats(tmp_path):
     assert rec["anchor_type"] == "range"
     assert rec["anchor"].startswith("#:~:text=")
     assert "," in rec["anchor"]  # start,end (end may be percent-encoded)
-    # start context should point at Beta, not Alpha
-    assert "another mandate" in anchors.norm_space(
-        __import__("urllib.parse").parse.unquote(rec["anchor"].split("text=", 1)[1].split(",", 1)[0])
-    )
+    # Prefer a range from this fund's heading to the 80% sentence.
+    start = anchors.norm_space(rec["start"] or "")
+    assert "Beta Bond Fund" in start or "another mandate" in start
+    assert "Alpha" not in start
 
 
 def test_names_policy_labeled_when_sentence_missing(tmp_path):
@@ -175,6 +175,8 @@ def test_names_policy_context_prefix_pins_repeated_boilerplate(tmp_path):
 
 
 def test_context_window_labels_when_short_prefix_is_not_unique(tmp_path):
+    # Same-block 8-word context cannot pin this, but a range from the fund's
+    # own heading to the 80% sentence can (CEO bar: exact spot in multi-fund filings).
     cache, _ = _doc(tmp_path, CONTEXT_DOC_NO_CUE)
     rec = anchors.anchor_for(
         cache, tmp_path / "filing.htm", "0000000000-26-000004", "Names",
@@ -182,8 +184,15 @@ def test_context_window_labels_when_short_prefix_is_not_unique(tmp_path):
         {"policy_sentence": POLICY, "fund_name": "Beta Bond Fund", "other_funds_count": 1,
          "sibling_fund_names": ["Alpha Bond Fund"]},
     )
-    assert rec["anchor_type"] == "labeled"
-    assert rec["reason"]
+    assert rec["anchor_type"] == "range"
+    assert rec["start"] and "Beta Bond Fund" in rec["start"]
+    assert rec["end"]
+    hay = anchors.visible_text(CONTEXT_DOC_NO_CUE)
+    hits = anchors.fragment_matches(hay, rec["start"], end=rec["end"], blocks=anchors.visible_document(CONTEXT_DOC_NO_CUE)[1])
+    assert len(hits) == 1
+    mid = hay.lower().index("beta bond fund")
+    assert hits[0][0] >= mid
+    assert "turnover" not in (rec["start"] or "").lower()
 
 
 SECTION_DOC = (
@@ -253,3 +262,57 @@ def test_visible_text_and_find_spans_honor_flush_registered_mark(tmp_path):
     assert rec["anchor_type"] in {"unique_start", "range", "context"}
     assert rec["match_count"] == 1
     assert rec["anchor"]
+
+
+TURNOVER_MULTI = (
+    "<html><body>"
+    "<h1>Alpha Bond Fund</h1>"
+    "<p>During the most recent fiscal year, the Fund’s portfolio turnover rate was 35% of the average value of its portfolio.</p>"
+    f"<p>{POLICY}</p>"
+    "<h1>Beta Bond Fund</h1>"
+    "<p>During the most recent fiscal year, the Fund’s portfolio turnover rate was 99% of the average value of its portfolio.</p>"
+    f"<p>{POLICY}</p>"
+    "</body></html>"
+)
+
+
+def test_names_policy_skips_turnover_and_uses_fund_heading(tmp_path):
+    cache, _ = _doc(tmp_path, TURNOVER_MULTI)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000010", "Names",
+        "S000000002", "names_policy",
+        {"policy_sentence": POLICY, "fund_name": "Beta Bond Fund", "other_funds_count": 1,
+         "sibling_fund_names": ["Alpha Bond Fund"]},
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["anchor"]
+    assert "turnover" not in (rec.get("start") or "").lower()
+    hay, blocks = anchors.visible_document(TURNOVER_MULTI)
+    hits = anchors.fragment_matches(
+        hay, rec["start"], end=rec.get("end"),
+        prefix=rec.get("prefix"), suffix=rec.get("suffix"), blocks=blocks,
+    )
+    assert len(hits) == 1
+    assert hits[0][0] >= hay.lower().index("beta bond fund")
+
+
+def test_generic_unique_start_gets_in_block_suffix(tmp_path):
+    html = (
+        "<html><body><h1>Solo Fund</h1>"
+        "<p>The Fund's investment objective is long-term capital appreciation. "
+        f"{POLICY}</p></body></html>"
+    )
+    cache, _ = _doc(tmp_path, html)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0000000000-26-000011", "Names",
+        "S000000003", "names_policy",
+        {"policy_sentence": POLICY, "fund_name": "Solo Fund", "other_funds_count": 0},
+    )
+    # Either a longer unique start, or the generic lead-in pinned with a suffix/prefix.
+    assert rec["anchor_type"] in {"unique_start", "context", "range"}
+    start = rec.get("start") or ""
+    if rec["anchor_type"] == "unique_start" and start.lower().startswith("the fund"):
+        assert len(start.split()) > 6 or rec.get("suffix") or rec.get("prefix")
+    if rec["anchor_type"] == "context":
+        assert rec.get("prefix") or rec.get("suffix")
+

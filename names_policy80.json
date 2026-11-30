@@ -98,16 +98,16 @@
         }
       ]
     },
-    "link_fix_generated_at": "2026-11-30T22:04:46+00:00",
+    "link_fix_generated_at": "2026-11-30T22:38:03+00:00",
     "link_fix_counts": {
       "rows": 1397,
-      "unique_start": 691,
-      "range": 508,
-      "context": 6,
-      "labeled": 192,
-      "parse_seconds_median": 0.1689,
-      "parse_seconds_max": 6.0426,
-      "docs_parsed": 1397,
+      "unique_start": 690,
+      "range": 540,
+      "context": 10,
+      "labeled": 157,
+      "parse_seconds_median": 0.4715,
+      "parse_seconds_max": 4.8701,
+      "docs_parsed": 232,
       "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches"
     }
   },
@@ -171,16 +171,14 @@
       "filing_date": "2026-11-13",
       "form": "485BPOS",
       "accession": "0001193125-26-460957",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/935015/000119312526460957/d179241d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/935015/000119312526460957/d179241d485bpos.htm#:~:text=Artisan%20Global%20Equity%20Fund%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20no%20less%20than%2080%25%20of%20its%20net%20assets%20plus%20any%20borrowings%20for%20investment%20purposes%20at%20market%20value%20at%20the%20time%20of%20purchase%20in%20equity%20securities%20or",
       "policy_sentence": "Under normal circumstances, the Fund invests no less than 80% of its net assets plus any borrowings for investment purposes at market value at the time of purchase in equity securities or instruments that have similar economic characteristics.",
       "status": "pilot",
       "sec_list_name": "Artisan Global Equity Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Oakmark Bond Fund",
@@ -237,7 +235,7 @@
       "filing_date": "2026-11-12",
       "form": "485BPOS",
       "accession": "0001771146-26-002283",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002283/ck0001771146-20261112.htm#:~:text=The%20Fund%27s%20investment%20objective",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002283/ck0001771146-20261112.htm#:~:text=day.-,The%20Fund%27s%20investment%20objective",
       "policy_sentence": "The Fund, under normal circumstances, invests at least 80% of its net assets (plus any borrowings for investment purposes) in financial instruments that are designed to provide, in the aggregate, 200% exposure to the price performance of Anthropic on a daily basis.",
       "status": "pilot",
       "sec_list_name": "T-REX 2X Long Anthropic Daily Target ETF",
@@ -1171,7 +1169,7 @@
       "filing_date": "2026-11-02",
       "form": "497",
       "accession": "0001081400-26-000562",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000562/munietf.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000562/munietf.htm#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "policy_sentence": "at least 80% of the Fund’s net assets plus borrowings for investment purposes in municipal securities whose interest is exempt from federal income tax, but not necessarily federal alternative minimum tax (“AMT”) (this strategy may only be changed with the approval of shareholders);",
       "status": "pilot",
       "sec_list_name": "Allspring Strategic Municipal Bond Fund",
@@ -1248,16 +1246,14 @@
       "filing_date": "2026-10-30",
       "form": "485BPOS",
       "accession": "0001727074-26-000183",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1727074/000172707426000183/f46534d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1727074/000172707426000183/f46534d1.htm#:~:text=Ask%20your%20salesperson%20or%20visit%20your%20financial%20intermediary%E2%80%99s%20website%20for%20more%20information.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20investable%20assets%20in%20bonds",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its investable assets in bonds with varying maturities.",
       "status": "pilot",
       "sec_list_name": "PGIM Ultra Short Bond ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Davis Select U.S. Equity ETF",
@@ -1645,7 +1641,7 @@
       "filing_date": "2026-10-30",
       "form": "485BPOS",
       "accession": "0000051931-26-001101",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/770161/000005193126001101/ck0000770161-20261030.htm#:~:text=A%20higher%20portfolio%20turnover,Normally%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20that%20are%20guaranteed",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/770161/000005193126001101/ck0000770161-20261030.htm#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20fund%E2%80%99s%20investment%20results.,Normally%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20assets%20will%20be%20invested%20in%20securities%20that%20are%20guaranteed",
       "policy_sentence": "Normally at least 80% of the fund’s assets will be invested in securities that are guaranteed or sponsored by the U.S. government, its agencies and instrumentalities, including bonds and other debt securities denominated in U.S. dollars.",
       "status": "pilot",
       "sec_list_name": "U.S. Government Securities Fund",
@@ -1696,7 +1692,7 @@
       "filing_date": "2026-10-30",
       "form": "485BPOS",
       "accession": "0000051931-26-001093",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2026099/000005193126001093/ck0002026099-20261030.htm#:~:text=A%20higher%20portfolio%20turnover,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20common",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2026099/000005193126001093/ck0002026099-20261030.htm#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20fund%E2%80%99s%20investment%20results.,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20common",
       "policy_sentence": "Under normal market conditions, the fund invests at least 80% of its net assets in common stocks and other equity-type securities of small and mid-capitalization companies in the United States.",
       "status": "pilot",
       "sec_list_name": "American Funds U.S. Small & Mid Cap Equity Fund",
@@ -2286,16 +2282,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001829126-26-011648",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1810747/000182912626011648/simplifyetf_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1810747/000182912626011648/simplifyetf_485bpos.htm#:~:text=Simplify%20US%20Equity%20PLUS%20Managed%20Futures%20Strategy%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%20or%20%E2%80%9CCTAP%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20appreciation.,The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20policy%20that%2C%20under%20normal%20circumstances%2C%20the",
       "policy_sentence": "The Adviser seeks to achieve the Fund’s investment objective by investing in investment grade bonds primarily by purchasing exchange traded funds and applying derivative overlays intended to hedge risk or generate income. 1 Bond Strategy The Fund has adopted a non-fundamental investment policy that, under normal circumstances, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in U.S. investment grade bonds primarily by purchasing exchange traded funds (“ETFs”).",
       "status": "pilot",
       "sec_list_name": "Simplify US Equity PLUS Managed Futures Strategy ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "T-REX 2X LONG TESLA DAILY TARGET ETF",
@@ -2367,16 +2361,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001592900-26-004922",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026004922/ck0001592900-20261028.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026004922/ck0001592900-20261028.htm#:~:text=EA%20Bridgeway%20Select%20Small%2DCap%20Value%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20long%2Dterm%20total%20return%20on%20capital%2C%20primarily%20through%20capital%20appreciation.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus",
       "policy_sentence": "Under normal circumstances, at least 80% of the Fund’s net assets, plus any borrowings for investment purposes, will be invested in equity securities of small-cap companies with value characteristics.",
       "status": "pilot",
       "sec_list_name": "EA Bridgeway Select Small-Cap Value ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "STRIVE EMERGING MARKETS EX-CHINA ETF",
@@ -2534,16 +2526,14 @@
       "filing_date": "2026-10-28",
       "form": "497",
       "accession": "0001493152-26-048931",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048931/form497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048931/form497.htm#:~:text=GraniteShares%20YIELDBOOST%20NVDA%20ETF%20%E2%80%93%20Summary,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in derivatives contracts that utilize the Underlying Leveraged ETF as their reference asset.",
       "status": "pilot",
       "sec_list_name": "GraniteShares YieldBOOST NVDA ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (71 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "GraniteShares YieldBOOST NVDA ETF",
@@ -2553,16 +2543,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001493152-26-048928",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048928/form485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1689873/000149315226048928/form485bpos.htm#:~:text=GraniteShares%20YIELDBOOST%20NVDA%20ETF%20%E2%80%93%20Summary,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in derivatives contracts that utilize the Underlying Leveraged ETF as their reference asset.",
       "status": "pilot",
       "sec_list_name": "GraniteShares YieldBOOST NVDA ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (71 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "GraniteShares HIPS US High Income ETF",
@@ -2819,7 +2807,7 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001193125-26-435832",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1354917/000119312526435832/d141069d485bpos.htm#:~:text=portfolio%20turnover%20rate%20was%20377,The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20value%20of%20its%20total%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20securities",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1354917/000119312526435832/d141069d485bpos.htm#:~:text=377-,%25%20of%20the%20average%20value%20of",
       "policy_sentence": "% of the average value of its portfolio. 11 Principal Investment Strategies The Fund seeks to achieve its investment objective by investing, under normal circumstances, at least 80% of the value of its total assets (net assets plus the amount of any borrowings for investment purposes) in securities of companies that are involved in publicly-announced mergers (including mergers through takeovers and tender offers, so long as tender offers are being used to effect a merger) (“Merger Transactions”) or companies that the Adviser believes may be involved in Merger Transactions.",
       "status": "pilot",
       "sec_list_name": "NexPoint Credit Catalyst Fund",
@@ -3573,7 +3561,7 @@
       "filing_date": "2026-10-27",
       "form": "485BPOS",
       "accession": "0001592900-26-004806",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026004806/ck0001592900-20261027.htm#:~:text=Indexing%20seeks%20to%20achieve%20lower%20costs%20and%20better%20after%2Dtax%20performance%20by%20aiming%20to%20keep%20portfolio%20turnover%20low%20in%20comparison%20to%20actively%20managed%20funds.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20total%20assets%20%28exclusive%20of%20collateral",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026004806/ck0001592900-20261027.htm#:~:text=Research%20Affiliates%20Deletions%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20total%20return%20performance%2C%20before%20fees%20and%20expenses%2C%20of%20the%20Research%20Affiliates%20Deletions%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20total%20assets%20%28exclusive",
       "policy_sentence": "Under normal circumstances, at least 80% of the Fund’s total assets (exclusive of collateral held from securities lending) will be invested in the component securities of the Index, which consists of U.S. equity securities of micro-, small- ,and mid-capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Research Affiliates Deletions ETF",
@@ -4794,7 +4782,7 @@
       "filing_date": "2026-10-22",
       "form": "485BPOS",
       "accession": "0001611331-26-000030",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1611331/000161133126000030/allspring-20261101.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%20109%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1611331/000161133126000030/allspring-20261101.htm#:~:text=Allspring%20Ultra%20Short%20Municipal%20ETF,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "policy_sentence": "at least 80% of the Fund’s net assets plus borrowings for investment purposes in municipal securities whose interest is exempt from federal income tax, but not necessarily federal alternative minimum tax (“AMT”) (this strategy may only be changed with the approval of shareholders);",
       "status": "pilot",
       "sec_list_name": "Allspring Ultra Short Municipal ETF",
@@ -4907,16 +4895,14 @@
       "filing_date": "2026-10-21",
       "form": "497",
       "accession": "0001829126-26-011382",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1944285/000182912626011382/temaetftrust_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1944285/000182912626011382/temaetftrust_497.htm#:~:text=Tema%20Commodity%20Infrastructure%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20long%2Dterm%20growth.,1",
       "policy_sentence": "The Fund is an actively managed exchange-traded fund (“ETF”) that under normal circumstances seeks to achieve its investment objective by investing at least 80% of its net assets, which include borrowings for investment purposes, in dividend-paying domestic and foreign, common and preferred stocks and American Depositary Receipts (“ADRs”) and Global Depositary Receipts (“GDRs”) of publicly listed companies and royalty trusts interests, and Master Limited Partnership (“MLP”) interests the Adviser determines are “commodity-related businesses.",
       "status": "pilot",
       "sec_list_name": "Tema Commodity Infrastructure ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "FT Vest DJIA ® Dogs 10 Target Income ETF",
@@ -5289,16 +5275,14 @@
       "filing_date": "2026-10-19",
       "form": "497",
       "accession": "0001174610-26-001166",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001166/f46395d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001166/f46395d1.htm#:~:text=ProShares%20Ultra%20Oura,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the Fund’s assets in, or provide exposure to, financial instruments that ProShare Advisors believes, in combination, should produce daily returns consistent with the Daily Target.",
       "status": "pilot",
       "sec_list_name": "ProShares Ultra Oura",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Allspring Strategic Municipal Bond Fund",
@@ -5308,7 +5292,7 @@
       "filing_date": "2026-10-19",
       "form": "497",
       "accession": "0001081400-26-000515",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000515/allspring-20261019.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000515/allspring-20261019.htm#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "policy_sentence": "at least 80% of the Fund’s net assets plus borrowings for investment purposes in municipal securities whose interest is exempt from federal income tax, but not necessarily federal alternative minimum tax (“AMT”);",
       "status": "pilot",
       "sec_list_name": "Allspring Strategic Municipal Bond Fund",
@@ -5402,16 +5386,14 @@
       "filing_date": "2026-10-16",
       "form": "485BPOS",
       "accession": "0001133228-26-013315",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1676326/000113322826013315/mset-efp28098_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1676326/000113322826013315/mset-efp28098_485bpos.htm#:~:text=Eaton%20Vance%20Short%20Duration%20Municipal%20Income%20ETF%20%E2%80%93%20September%2030%2C%202025,the%20Acquired%20Fund%E2%80%99s%2080%25%20policy%20states%20that%20%28differences%20are%20underlined%29%20%2C%20%E2%80%9CUnder",
       "policy_sentence": "the Acquired Fund’s 80% policy states that (differences are underlined) , “Under normal market circumstances, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in municipal obligations, the interest on which is exempt from regular federal income tax (the ‘80% Policy’).",
       "status": "pilot",
       "sec_list_name": "Eaton Vance Short Duration Municipal Income ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Eventide Large Cap Focus Fund",
@@ -5455,7 +5437,7 @@
       "filing_date": "2026-10-14",
       "form": "485BPOS",
       "accession": "0001193125-26-421822",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526421822/d228087d485bpos.htm#:~:text=There%20has%20been%20no%20portfolio%20turnover%20because%20the%20Fund%20has%20not%20commenced%20operations%20as%20of%20the%20date%20of%20this%20prospectus%20%28the%20%E2%80%9CProspectus%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526421822/d228087d485bpos.htm#:~:text=iShares%20Future%20Robotics%20and%20Related%20Technologies%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20maximize%20total%20return.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities issued by robotics companies and related technology companies and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "iShares Future Robotics and Related Technologies Active ETF",
@@ -5472,7 +5454,7 @@
       "filing_date": "2026-10-14",
       "form": "485BPOS",
       "accession": "0001081400-26-000500",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000500/allspring-20261019.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2035%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000500/allspring-20261019.htm#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund%20%2D%20ETF%20Class,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
       "policy_sentence": "at least 80% of the Fund’s net assets plus borrowings for investment purposes in municipal securities whose interest is exempt from federal income tax, but not necessarily federal alternative minimum tax (“AMT”);",
       "status": "pilot",
       "sec_list_name": "Allspring Strategic Municipal Bond Fund",
@@ -5554,16 +5536,14 @@
       "filing_date": "2026-10-13",
       "form": "485BPOS",
       "accession": "0001174610-26-001101",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001101/f46381d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001101/f46381d1.htm#:~:text=ProShares%20Ultra%20Oura%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20investment%20results%2C%20before%20fees%20and%20expenses%2C%20that%20correspond%20to%20two%20times%20%282x%29%20the%20daily%20performance%20of%20the%20common%20stock%20of%20Oura%20Inc.%20%28NASDAQ%3A%20OURA%29.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the Fund’s assets in, or provide exposure to, financial instruments that ProShare Advisors believes, in combination, should produce daily returns consistent with the Daily Target.",
       "status": "pilot",
       "sec_list_name": "ProShares Ultra Oura",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "American Beacon Aberdeen Municipal High Income ETF",
@@ -5641,16 +5621,14 @@
       "filing_date": "2026-10-09",
       "form": "485BPOS",
       "accession": "0001193125-26-419006",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064641/000119312526419006/d60763d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064641/000119312526419006/d60763d485bpos.htm#:~:text=State%20Street%C2%AE%20S%26P%20500%C2%AE%20Consumer%20Discretionary%20Market%20Sector%20SPDR%20ETF,%28the%20%E2%80%9CAdviser%E2%80%9D%20or%20%E2%80%9CSSGA%20FM%E2%80%9D%29%20invests%2C%20under%20normal%20market%20circumstances%2C%20at%20least",
       "policy_sentence": "(the “Adviser” or “SSGA FM”) invests, under normal market circumstances, at least 80% of the Fund's net assets (plus any borrowings for investment purposes) in securities comprising the index the Fund seeks to track, either directly or indirectly through underlying exchange-traded funds ( “ETFs”), and derivatives that provide exposure to such securities.",
       "status": "pilot",
       "sec_list_name": "State Street(R) S&P 500(R) Consumer Discretionary Market Sector SPDR ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "FlexShares ® Credit-Scored US Corporate Bond Index Fund",
@@ -5839,16 +5817,14 @@
       "filing_date": "2026-10-06",
       "form": "497",
       "accession": "0001710607-26-000295",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1710607/000171060726000295/ck0001710607-20261006.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1710607/000171060726000295/ck0001710607-20261006.htm#:~:text=Avantis%C2%AE%20U.S.%20Core%20Equity%20ETF,Under%20normal%20market%20conditions%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal market conditions, the fund will invest at least 80% of its assets in equity securities of U.S. companies.",
       "status": "pilot",
       "sec_list_name": "Avantis U.S. Core Equity ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Hull Tactical US ETF",
@@ -6886,16 +6862,14 @@
       "filing_date": "2026-09-30",
       "form": "485BPOS",
       "accession": "0000051931-26-000973",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/925950/000005193126000973/ck0000925950-20260930.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/925950/000005193126000973/ck0000925950-20260930.htm#:~:text=American%20High%2DIncome%20Municipal%20Bond%20Fund%2016,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its assets in, or derive at least 80% of its income from, securities that are exempt from regular federal income tax and that do not subject you to federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "AMERICAN HIGH-INCOME MUNICIPAL BOND FUND",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "TAX-EXEMPT BOND FUND OF AMERICA",
@@ -6905,16 +6879,14 @@
       "filing_date": "2026-09-30",
       "form": "485BPOS",
       "accession": "0000051931-26-000969",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/50142/000005193126000969/ck0000050142-20260930.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/50142/000005193126000969/ck0000050142-20260930.htm#:~:text=Tax%2DExempt%20Bond%20Fund%20of%20America%2011,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its assets in, or derive at least 80% of its income from, securities that are exempt from regular federal income tax and that do not subject you to federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "TAX EXEMPT BOND FUND OF AMERICA",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "LIMITED TERM TAX-EXEMPT BOND FUND OF AMERICA",
@@ -7525,16 +7497,14 @@
       "filing_date": "2026-09-28",
       "form": "485BPOS",
       "accession": "0001193125-26-405535",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/719423/000119312526405535/d118106d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/719423/000119312526405535/d118106d485bpos.htm#:~:text=Foreign%20Investment%20Risk%2C%20Interest%20Rate%20Risk%2C%20Fund%2Dof%2DFunds%20Risk%2C%20Underlying%20Funds%20Risk%2C%20Junk%20Bond%20Risk%2C%20Large%2DCap%20Companies%20Risk%2C%20Market%20Risk%2C%20Asset%20Allocation%20Risk%2C%20Mid%2DCap%20Company%20Risk%2C%20Small%2DCap%20Company%20Risk%20and%20Underlying%20Fund%20Securities%20Lending%20Risk,The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20in%20fixed%2Dincome",
       "policy_sentence": "The Fund invests, under normal circumstances, at least 80% of its net assets in fixed-income securities.",
       "status": "pilot",
       "sec_list_name": "Core Bond Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Nuveen Maryland Municipal Bond Fund",
@@ -8111,7 +8081,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0001174610-26-000755",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026000755/f46020d1.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026000755/f46020d1.htm#:~:text=ProShares%20Ultra%20MSTR,Under%20normal%20circumstances%2C%20the%20Fund%20will%20obtain%20inverse%20exposure%20to%20at%20least",
       "policy_sentence": "Under normal circumstances, the Fund will obtain inverse exposure to at least 80% of its total assets in components of the Index or in instruments with similar economic characteristics.",
       "status": "pilot",
       "sec_list_name": "ProShares Ultra MSTR",
@@ -8123,9 +8093,7 @@
           "name": "Proshares Ultra MSTR ETF",
           "years": "2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (16 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "WATER ISLAND CREDIT OPPORTUNITIES FUND",
@@ -8305,16 +8273,14 @@
       "filing_date": "2026-09-25",
       "form": "497",
       "accession": "0000930413-26-002987",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1018593/000093041326002987/c117818_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1018593/000093041326002987/c117818_497.htm#:~:text=Virtus%20Ceredex%20Large%2DCap%20Value%20Equity%20Fund,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets in U.S.-traded equity securities of large-capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Virtus Ceredex Large-Cap Value Equity Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "AB Virginia Portfolio",
@@ -9946,16 +9912,14 @@
       "filing_date": "2026-09-21",
       "form": "497",
       "accession": "0001710607-26-000276",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1710607/000171060726000276/ck0001710607-20260921.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1710607/000171060726000276/ck0001710607-20260921.htm#:~:text=Avantis%C2%AE%20All%20International%20Core%20Equity%20ETF,Under%20normal%20market%20conditions%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal market conditions, the fund will invest at least 80% of its assets in equity securities.",
       "status": "pilot",
       "sec_list_name": "Avantis All International Core Equity ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "BASTION ENERGY ETF",
@@ -10224,16 +10188,14 @@
       "filing_date": "2026-09-21",
       "form": "485BPOS",
       "accession": "0001213900-26-101722",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976672/000121390026101722/ea0305757-01_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976672/000121390026101722/ea0305757-01_485bpos.htm#:~:text=Grayscale%20Bitcoin%20Miners%20ETF%29%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20track%20the%20performance%20%28before%20fees%20and%20expenses%29%20of%20the%20Indxx%20High%20Performance%20Computing%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, including investment borrowings, in the constituents that comprise the Index and in other instruments that have economic characteristics and provide investment exposure similar to the component securities of the Index.",
       "status": "pilot",
       "sec_list_name": "Grayscale Bitcoin Miners ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "rename",
       "name_note": "SEC series list shows: Grayscale Bitcoin Miners ETF",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "International Small-Cap Portfolio",
@@ -10243,16 +10205,14 @@
       "filing_date": "2026-09-21",
       "form": "497",
       "accession": "0001104659-26-108994",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/813900/000110465926108994/tm2625040d1_497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/813900/000110465926108994/tm2625040d1_497.htm#:~:text=International%20Small%2DCap%20Portfolio%2C%20may%20begin%20this%20transitioning%20prior%20to%20November%201%2C%202026%20utilizing%20the%20principal%20investment%20strategies%20described%20below.,Under%20normal%20circumstances%2C%20this%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets",
       "policy_sentence": "Under normal circumstances, this Fund invests at least 80% of its assets in securities of companies with small market capitalizations.",
       "status": "pilot",
       "sec_list_name": "International Small-Cap Portfolio",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "First Trust Flexible Municipal High Income ETF",
@@ -10719,7 +10679,7 @@
       "filing_date": "2026-09-11",
       "form": "485BPOS",
       "accession": "0001193125-26-389413",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1845809/000119312526389413/d137531d485bpos.htm#:~:text=The%20turnover%20rate%20of%20the,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1845809/000119312526389413/d137531d485bpos.htm#:~:text=The%20turnover%20rate%20of%20the%20Predecessor%20Fund%20%28as%20defined%20below%29%20in%20the%20fiscal%20year%20ended%20August%2031%2C%202025%20was%2031%25.,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets (plus the amount of borrowings for investment purposes, if any) in equity securities of companies located in the United States.",
       "status": "pilot",
       "sec_list_name": "Putnam Focused U.S. Research ETF",
@@ -12258,7 +12218,7 @@
       "filing_date": "2026-08-28",
       "form": "485BPOS",
       "accession": "0001213900-26-095008",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1529390/000121390026095008/ea0302112-01_485bpos.htm#:~:text=%25%20of%20the%20average%20value%20of%20its%20portfolio.,The%20Fund%20is%20actively%20managed%20and%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20market%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity%20securities%2C%20including%20common%20stock%2C",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1529390/000121390026095008/ea0302112-01_485bpos.htm#:~:text=%25%20of%20the%20average%20value%20of,The%20Fund%20is%20actively%20managed%20and%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20market%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity%20securities%2C%20including%20common%20stock%2C",
       "policy_sentence": "% of the average value of its portfolio. 2 Principal Investment Strategies The Fund is actively managed and seeks to achieve its investment objective by investing, under normal market circumstances, at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities, including common stock, issued by U.S. -based publicly listed companies that provide high “shareholder yield.",
       "status": "pilot",
       "sec_list_name": "Cambria Shareholder Yield ETF",
@@ -13230,16 +13190,14 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001999371-26-018760",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126018760/defiance-485bpos_082626.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126018760/defiance-485bpos_082626.htm#:~:text=Defiance%20Daily%20Target%202X%20Short%20RIOT%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20inverse%20investment%20results%20of%20%2D2%20times%20%28%2D200%25%29%20the%20daily%20percentage%20change%20of%20the%20common%20stock%20of%20Riot%20Platforms%2C%20Inc.%20%28Nasdaq%3A%20RIOT%29%20%28the%20%E2%80%9CUnderlying%20Security%E2%80%9D%29.%20Because%20the%20Fund%20seeks%20daily%20200%25%20inverse%20investment,The%20Fund%20has%20adopted%20a%20policy%20to%20have%20at%20least%2080%25%20of",
       "policy_sentence": "The Fund has adopted a policy to have at least 80% of its net assets, plus borrowings for investment purposes, in financial instruments with economic characteristics that should provide 2 times the inverse exposure to the daily performance of the Underlying Security.",
       "status": "pilot",
       "sec_list_name": "Defiance Daily Target 2X Short RIOT ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (7 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Federated Hermes Total Return Bond ETF",
@@ -13549,7 +13507,7 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001081400-26-000412",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000412/ausef-efp27082_485bpos.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2058%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20equity%20securities%20of%20growth",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000412/ausef-efp27082_485bpos.htm#:~:text=Allspring%20Small%20Company%20Value%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20equity%20securities%20of",
       "policy_sentence": "at least 80% of the Fund’s net assets in equity securities of growth companies (this strategy may only be changed upon 60 days’ prior notice to shareholders);",
       "status": "pilot",
       "sec_list_name": "Allspring Small Company Value Fund",
@@ -13579,7 +13537,7 @@
       "filing_date": "2026-08-26",
       "form": "485BPOS",
       "accession": "0001081400-26-000409",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000409/atfif-efp27078_485bpos.htm#:~:text=During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%20363%25%20of%20the%20average%20value%20of%20its%20portfolio.,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20debt%20obligations%20%28this%20strategy",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000409/atfif-efp27078_485bpos.htm#:~:text=Allspring%20Core%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20debt%20obligations%20%28this",
       "policy_sentence": "at least 80% of the Fund’s net assets in debt obligations (this strategy may only be changed upon 60 days’ prior notice to shareholders);",
       "status": "pilot",
       "sec_list_name": "Allspring Core Bond Fund",
@@ -14457,16 +14415,14 @@
       "filing_date": "2026-08-24",
       "form": "485BPOS",
       "accession": "0000894189-26-022947",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1616668/000089418926022947/ck0001616668-20260824.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1616668/000089418926022947/ck0001616668-20260824.htm#:~:text=Pacer%20Metaurus%20High%20Income%20Autocallable%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20generate%20monthly%20income%20and%20provide%20reduced%20downside%20risk%20through%20exposure%20to%20the%20Metaurus%20High%20Income%20Autocallable%20Total%20Return%20Index%20%28the%20%E2%80%9CAutocallable%20Index%E2%80%9D%29.,The%20Fund%20is%20a%20non%2Ddiversified%2C%20actively%20managed%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%2C%20under",
       "policy_sentence": "The Fund is a non-diversified, actively managed exchange-traded fund (“ETF”) that, under normal market conditions, will invest at least 80% of its net assets (plus any borrowings for investment purposes) in unfunded total return swaps (“Swap Agreements”) that provide exposure to the Autocallable Index (the “80% Policy”).",
       "status": "pilot",
       "sec_list_name": "Pacer Metaurus High Income Autocallable ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Thornburg Investment Income Builder Fund",
@@ -14546,7 +14502,7 @@
       "filing_date": "2026-08-21",
       "form": "485BPOS",
       "accession": "0001999371-26-018332",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126018332/yram-485bpos_082126.htm#:~:text=The%20Fund%E2%80%99s%20investment%20strategy%20is%20expected%20to%20result%20in%20high%20portfolio%20turnover%20on%20an%20annual%20basis.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126018332/yram-485bpos_082126.htm#:~:text=Additional%20Fund%20Attributes,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its assets, plus borrowings for investment purposes, in the equity securities of Memory and Storage Device Companies, in Memory and Storage Device ETFs, and in options contracts on Memory and Storage Device Companies and on Memory and Storage Device ETFs.",
       "status": "pilot",
       "sec_list_name": "YieldMax(R) WarTech & Cyber Defense Portfolio Option Income ETF",
@@ -15091,16 +15047,14 @@
       "filing_date": "2026-08-17",
       "form": "497",
       "accession": "0002071844-26-001054",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000207184426001054/dfaidg497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000207184426001054/dfaidg497.htm#:~:text=U.S.%20Core%20Equity%202%20Portfolio%20employ%20substantially%20similar%20principal%20investment%20strategies%20in%20seeking%20to%20achieve%20their%20respective%20objectives%2C%20except%20that%20the%20Dimensional%20U.S.%20Core%20Equity%202%20ETF%20includes%20disclosure%20regarding%20the%20Advisor%E2%80%99s%20tax%20management%20strategies%20for%20the%20Fund.%20The,As%20a%20non%2Dfundamental%20policy%2C",
       "policy_sentence": "As a non-fundamental policy, under normal circumstances, each Fund will invest at least 80% of its net assets in equity securities of U.S. companies.",
       "status": "pilot",
       "sec_list_name": "U.S. CORE EQUITY 2 PORTFOLIO",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (5 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Indexperts Quality Earnings Focused ETF",
@@ -15161,16 +15115,14 @@
       "filing_date": "2026-08-17",
       "form": "497",
       "accession": "0001592900-26-003907",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026003907/ck0001592900-20260817.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026003907/ck0001592900-20260817.htm#:~:text=Sequoia%20Select%20Equity%20Income%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20income%20and%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities.",
       "status": "pilot",
       "sec_list_name": "Sequoia Select Equity Income ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Global X PureCap℠ MSCI Financials ETF",
@@ -15180,16 +15132,14 @@
       "filing_date": "2026-08-17",
       "form": "485BPOS",
       "accession": "0001432353-26-000644",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1432353/000143235326000644/glx-20260817.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1432353/000143235326000644/glx-20260817.htm#:~:text=Global%20X%20PureCap%E2%84%A0%20MSCI%20Financials%20ETF%20%28%22Fund%22%29%20seeks%20to%20provide%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20performance%2C%20before%20fees%20and%20expenses%2C%20of%20the%20MSCI%20USA%20Financials%20Index%20%28%22Underlying%20Index%22%29.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes (if any), in the Financials sector.",
       "status": "pilot",
       "sec_list_name": "Global X PureCap MSCI Financials ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "AMPLIFY TOP 10™ ROBOTICS ETF",
@@ -15634,16 +15584,14 @@
       "filing_date": "2026-08-12",
       "form": "485BPOS",
       "accession": "0001592900-26-003866",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026003866/ck0001592900-20260812.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026003866/ck0001592900-20260812.htm#:~:text=Sequoia%20Select%20Equity%20Income%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20provide%20income%20and%20capital%20appreciation.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities.",
       "status": "pilot",
       "sec_list_name": "Sequoia Select Equity Income ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "FT Vest TSLA & Target Income ETF",
@@ -15913,16 +15861,14 @@
       "filing_date": "2026-08-07",
       "form": "485BPOS",
       "accession": "0001580642-26-005024",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1437249/000158064226005024/vat_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1437249/000158064226005024/vat_485bpos.htm#:~:text=m%2B%20Income%20Momentum%20Autocall%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20to%20seek%20to%20generate%20high%20monthly%20income%20while%20seeking%20to%20provide%20reduced%20downside%20risk%20through%20exposure%20to%20S%26P%20U.S.%20Equity%20Momentum%2040%25%20VT%204%25%20Decrement%20Autocall%20Index%20%28USD%29%20ER%20%28the%20%E2%80%9CAutocall%20Index%E2%80%9D%29.,The%20Fund%20is%20a%20non%2Ddiversified%2C%20actively%20managed%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%2C%20under",
       "policy_sentence": "The Fund is a non-diversified, actively managed exchange-traded fund (“ETF”) that, under normal market conditions, seeks to invest at least 80% of its net assets plus any borrowings for investment purposes in unfunded total return swaps (based on their notional value) that provide exposure to the S&P U.S.",
       "status": "pilot",
       "sec_list_name": "m+ Income Momentum Autocall ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "HCM Hedged Equity ETF",
@@ -16501,16 +16447,14 @@
       "filing_date": "2026-08-03",
       "form": "485BPOS",
       "accession": "0001829126-26-008272",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976322/000182912626008272/themesetftrust_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976322/000182912626008272/themesetftrust_485bpos.htm#:~:text=Leverage%20Shares%202X%20Long%20LITE%20Daily%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings",
       "policy_sentence": "The Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in the Underlying Security and financial instruments with economic characteristics that, in combination, provide 200% leveraged exposure to the price of the Underlying Security, on a daily basis, consistent with the Fund’s investment objective.",
       "status": "pilot",
       "sec_list_name": "Leverage Shares 2X Long LITE Daily ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (18 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "USA Mutuals All Seasons Fund",
@@ -16879,7 +16823,7 @@
       "filing_date": "2026-08-03",
       "form": "485BPOS",
       "accession": "0000088053-26-000596",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1503123/000008805326000596/dbxetf-20260531.htm#:~:text=Implementing%20the%20fund%E2%80%99s%20new%20investment%20policies%20following%20the%20date%20of%20this%20prospectus%20is%20expected%20to%20result%20in%20significant%20portfolio%20turnover%20which%20would%20result%20in%20higher%20transaction%20costs.,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1503123/000008805326000596/dbxetf-20260531.htm#:~:text=These%20costs%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20expense%20example%2C%20and%20can%20affect%20the%20fund%27s%20performance.,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in securities issued by municipalities across the United States and its territories that are classified as “municipal infrastructure revenue” bonds whose income is free from regular federal income tax.",
       "status": "pilot",
       "sec_list_name": "Xtrackers Municipal Infrastructure Revenue Bond ETF",
@@ -17011,7 +16955,7 @@
       "filing_date": "2026-07-31",
       "form": "497",
       "accession": "0001999371-26-016620",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/758003/000199937126016620/tfh-497_080126.htm#:~:text=A%20higher%20portfolio%20turnover,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/758003/000199937126016620/tfh-497_080126.htm#:~:text=T.%20Rowe%20Price%20Tax%2DFree%20High%20Yield%20Fund%29,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The fund normally invests at least 80% of its net assets (plus any borrowings for investment purposes) in municipal bonds whose income is exempt from regular federal income taxes.",
       "status": "pilot",
       "sec_list_name": "T. Rowe Price Tax-Free High Yield Fund",
@@ -17028,7 +16972,7 @@
       "filing_date": "2026-07-31",
       "form": "497",
       "accession": "0001999371-26-016619",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/795384/000199937126016619/vab-497_080126.htm#:~:text=A%20higher%20portfolio%20turnover,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/795384/000199937126016619/vab-497_080126.htm#:~:text=T.%20Rowe%20Price%20Virginia%20Tax%2DFree%20Bond%20Fund%29,The%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "The fund normally invests at least 80% of its net assets (plus any borrowings for investment purposes) in municipal bonds whose income is exempt from regular federal and Virginia state income taxes.",
       "status": "pilot",
       "sec_list_name": "T. Rowe Price Virginia Tax-Free Bond Fund",
@@ -17717,7 +17661,7 @@
       "filing_date": "2026-07-31",
       "form": "497",
       "accession": "0000030146-26-000342",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1111565/000003014626000342/c497.htm#:~:text=appreciation.-,To%20pursue%20its%20goal%2C%20the%20fund",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1111565/000003014626000342/c497.htm#:~:text=BNY%20Mellon%20Asset%20Allocation%20Fund%20Investment%20Objective,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in equity securities of small cap companies.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon Asset Allocation Fund",
@@ -18709,14 +18653,16 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0001104659-26-088223",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1888997/000110465926088223/tm2617692d1_485bpos.htm#:~:text=34%25%20of%20the%20average%20value%20of%20its%20portfolio.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1888997/000110465926088223/tm2617692d1_485bpos.htm",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in equity and equity-related securities (such as convertible bonds, convertible preferred stock, depositary receipts, warrants and rights) issued by large U.S. companies.",
       "status": "pilot",
       "sec_list_name": "SEI QIM U.S. Equity Factor Allocation Active ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
     },
     {
       "fund_name": "SAAT AGGRESSIVE STRATEGY FUND",
@@ -18881,7 +18827,7 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0000894189-26-021669",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1131042/000089418926021669/ck0001131042-20260729.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1131042/000089418926021669/ck0001131042-20260729.htm#:~:text=GuideMark%C2%AE%20Core%20Fixed%20Income%20Fund%20%28Service%20Shares%20Ticker%3A%20GMCOX%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its assets in the securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "GuideMark(R) Core Fixed Income Fund",
@@ -18893,9 +18839,7 @@
           "name": "AssetMark Core Plus Fixed Income Fund",
           "years": "2010"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Ginnie Mae Fund",
@@ -18905,7 +18849,7 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0000773674-26-000007",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/773674/000077367426000007/ck0000773674-20260729.htm#:~:text=portfolio%20turnover%20rate%20was%20138,Under%20normal%20market%20conditions%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/773674/000077367426000007/ck0000773674-20260729.htm#:~:text=138-,%25%20of%20the%20average%20value%20of",
       "policy_sentence": "% of the average value of its portfolio. 5 Principal Investment Strategies Under normal market conditions, the fund invests at least 80% of its net assets in securities issued by the Government National Mortgage Association (GNMA).",
       "status": "pilot",
       "sec_list_name": "GINNIE MAE FUND",
@@ -20363,7 +20307,7 @@
       "filing_date": "2026-07-27",
       "form": "485BPOS",
       "accession": "0000894189-26-021441",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1135300/000089418926021441/ck0001135300-20260727.htm#:~:text=portfolio%20turnover%20rate%20was%2052,The%20Blue%20Chip%20Growth%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1135300/000089418926021441/ck0001135300-20260727.htm#:~:text=52-,%25%20of%20the%20average%20value%20of",
       "policy_sentence": "% of the average value of its portfolio. 2 PRINCIPAL INVESTMENT STRATEGIES The Blue Chip Growth Fund invests at least 80% of its net assets, plus any borrowings for investment purposes, in equity securities, consisting of common stocks, preferred stocks, convertible securities, warrants, and rights of “blue chip growth companies.",
       "status": "pilot",
       "sec_list_name": "Buffalo Blue Chip Growth Fund",
@@ -20682,7 +20626,7 @@
       "filing_date": "2026-07-24",
       "form": "485BPOS",
       "accession": "0001193125-26-315454",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1221845/000119312526315454/d137086d485bpos.htm#:~:text=portfolio%20turnover%20rate%20was%20158,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20total",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1221845/000119312526315454/d137086d485bpos.htm#:~:text=158-,%25%20of%20the%20average%20value%20of",
       "policy_sentence": "% of the average value of its portfolio. 3 Principal Investment Strategies of the Fund Under normal circumstances, the Fund invests at least 80% of its total assets in corporate fixed-income instruments and derivatives that provide investment exposure to such instruments or to one or more market risk factors associated with such instruments.",
       "status": "pilot",
       "sec_list_name": "BATS: Short Term Municipal Income Series",
@@ -20889,7 +20833,7 @@
       "filing_date": "2026-07-23",
       "form": "497",
       "accession": "0001445546-26-005314",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364608/000144554626005314/ftetfii-20260722.htm#:~:text=The%20Fund%20has%20no%20operational%20history%20and%20therefore%20no%20historical%20turnover%20rate.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364608/000144554626005314/ftetfii-20260722.htm#:~:text=First%20Trust%20Indxx%20Quality%20Precious%20Metals%20Miners%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20%28before%20the%20Fund%E2%80%99s%20fees%20and%20expenses%29%20of%20an%20index%20called%20the%20Indxx%20Quality%20Precious%20Metals%20Miners%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any investment borrowings) in the securities that comprise the Index.",
       "status": "pilot",
       "sec_list_name": "First Trust Indxx Quality Precious Metals Miners ETF",
@@ -21045,16 +20989,14 @@
       "filing_date": "2026-07-22",
       "form": "485BPOS",
       "accession": "0001771146-26-001470",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001470/ck0001771146-20260722.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001470/ck0001771146-20260722.htm#:~:text=T%2DREX%202X%20Long%20SIVE%20Daily%20Target%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28200%25%29,The%20Fund%2C%20under%20normal%20circumstances%2C%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "The Fund, under normal circumstances, invests at least 80% of its net assets (plus any borrowings for investment purposes) in financial instruments that are designed to provide, in the aggregate, 200% exposure to the price performance of the Reference Asset on a daily basis.",
       "status": "pilot",
       "sec_list_name": "T-REX 2X LONG SIVE DAILY TARGET ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (7 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Fidelity Total International Equity K6 Fund",
@@ -21081,7 +21023,7 @@
       "filing_date": "2026-07-22",
       "form": "485BPOS",
       "accession": "0000030146-26-000310",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2025968/000003014626000310/c485bpos.htm#:~:text=The%20fund%20is%20new%20and%20does%20not%20yet%20have%20a%20portfolio%20turnover%20rate%20to%20disclose.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2025968/000003014626000310/c485bpos.htm#:~:text=BNY%20Mellon%20Emerging%20Markets%20Debt%20ETF%20Ticker%3A%20BEMD,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in fixed-income securities of emerging markets issuers.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon Emerging Markets Debt ETF",
@@ -21448,7 +21390,7 @@
       "filing_date": "2026-07-17",
       "form": "485BPOS",
       "accession": "0001445546-26-005216",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364608/000144554626005216/ftetfii-20260717.htm#:~:text=The%20Fund%20has%20no%20operational%20history%20and%20therefore%20no%20historical%20turnover%20rate.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364608/000144554626005216/ftetfii-20260717.htm#:~:text=First%20Trust%20Indxx%20Quality%20Precious%20Metals%20Miners%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20investment%20results%20that%20correspond%20generally%20to%20the%20price%20and%20yield%20%28before%20the%20Fund%E2%80%99s%20fees%20and%20expenses%29%20of%20an%20index%20called%20the%20Indxx%20Quality%20Precious%20Metals%20Miners%20Index%20%28the%20%E2%80%9CIndex%E2%80%9D%29.,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any investment borrowings) in the securities that comprise the Index.",
       "status": "pilot",
       "sec_list_name": "First Trust Indxx Quality Precious Metals Miners ETF",
@@ -21753,16 +21695,14 @@
       "filing_date": "2026-07-15",
       "form": "497",
       "accession": "0001193125-26-304492",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526304492/d143231d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526304492/d143231d497.htm#:~:text=iShares%20Enhanced%20Large%20Cap%20Value%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in large cap value equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "iShares Enhanced Large Cap Value Active ETF",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Wasatch Small/Mid Cap ETF ™",
@@ -21918,16 +21858,14 @@
       "filing_date": "2026-07-14",
       "form": "485BPOS",
       "accession": "0001193125-26-303384",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526303384/d143216d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526303384/d143216d485bpos.htm#:~:text=iShares%20Enhanced%20Large%20Cap%20Value%20Active%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20capital%20growth.,Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of",
       "policy_sentence": "Under normal circumstances, the Fund seeks to invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in large cap value equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
       "status": "pilot",
       "sec_list_name": "iShares Enhanced Large Cap Value Active ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "PUTNAM DIVERSIFIED INCOME TRUST",
@@ -22301,7 +22239,7 @@
       "filing_date": "2026-07-09",
       "form": "497",
       "accession": "0001193125-26-299149",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1804196/000119312526299149/d114887d497.htm#:~:text=The%20Fund%20did%20not%20report%20a%20portfolio%20turnover%20rate%20for%20its%20most%20recent%20fiscal%20year%2C%20as%20the%20types%20of%20investments%20held%20by%20the%20Fund%20are%20not%20included%20in%20portfolio%20turnover%20rate%20calculations.,capitalization%20companies%20or%20instruments%20with%20similar%20economic%20characteristics.",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1804196/000119312526299149/d114887d497.htm#:~:text=iShares%20Large%20Cap%20Moderate%20Quarterly%20Laddered%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20%28formerly%2C%20iShares%20Large%20Cap%20Moderate%20Buffer%20ETF%29%20seeks%20to%20track%20the%20share%20price%20return%20of%20the%20iShares%20Core%20S%26P%20500%20ETF%20%28the%20%E2%80%9CUnderlying%20ETF%E2%80%9D%29%20up%20to%20an%20approximate%20upside%20limit%2C%20while%20seeking%20to%20provide%20downside,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities of large S-1 capitalization companies or instruments with similar economic characteristics.",
       "status": "pilot",
       "sec_list_name": "iShares Large Cap Moderate Quarterly Laddered ETF",
@@ -22949,7 +22887,7 @@
       "filing_date": "2026-07-02",
       "form": "497",
       "accession": "0000894189-26-020967",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020967/hwnamesruleandetfclassshar.htm#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020967/hwnamesruleandetfclassshar.htm",
       "policy_sentence": "Currently, the Fund normally invests at least 80% of its net assets plus borrowings for investment purposes in equity securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Hotchkis & Wiley Large Cap Disciplined Value Fund",
@@ -22961,7 +22899,9 @@
           "name": "Hotchkis & Wiley Diversified Value Fund",
           "years": "2010–2024"
         }
-      ]
+      ],
+      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "KURV U.S. LARGE CAP TAXOPTIMIZED ETF",
@@ -23708,16 +23648,14 @@
       "filing_date": "2026-06-30",
       "form": "485BPOS",
       "accession": "0000930413-26-001988",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2083193/000093041326001988/c116097_485bpos-ixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2083193/000093041326001988/c116097_485bpos-ixbrl.htm#:~:text=First%20Eagle%20Core%20Municipal%20ETF%20%28NYSE%20Arca%2C%20Inc.%20%E2%80%93%20FECM%29,Normally%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
       "policy_sentence": "Normally, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in the equity securities of U.S. small-cap companies.",
       "status": "pilot",
       "sec_list_name": "First Eagle Core Municipal ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Hotchkis & Wiley Global Value Fund",
@@ -23727,14 +23665,16 @@
       "filing_date": "2026-06-30",
       "form": "485BPOS",
       "accession": "0000894189-26-020843",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020843/ck0001145022-20260630.htm#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020843/ck0001145022-20260630.htm",
       "policy_sentence": "Currently, the Fund normally invests at least 80% of its net assets plus borrowings for investment purposes in equity securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Hotchkis & Wiley Global Value Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "Colterpoint Net Lease Real Estate ETF",
@@ -24179,16 +24119,14 @@
       "filing_date": "2026-06-26",
       "form": "485BPOS",
       "accession": "0001829126-26-006913",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976322/000182912626006913/themesetftrust_485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976322/000182912626006913/themesetftrust_485bpos.htm#:~:text=Leverage%20Shares%202X%20Long%20META%20Daily%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20daily%20leveraged%20investment%20results%20and%20is%20very%20different%20from%20most%20other%20exchange%2Dtraded%20funds.%20As%20a%20result%2C%20the%20Fund%20may%20be%20riskier%20than%20alternatives%20that%20do%20not%20use%20leverage%20because%20the%20Fund%E2%80%99s%20objective%20is%20to%20magnify%20%28,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings",
       "policy_sentence": "The Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in the Underlying Security and financial instruments with economic characteristics that, in combination, provide 200% daily leveraged exposure to the price of the Underlying Security, on a daily basis, consistent with the Fund’s investment objective.",
       "status": "pilot",
       "sec_list_name": "Leverage Shares 2X Long META Daily ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "HVIA EQUITY FUND",
@@ -24614,16 +24552,14 @@
       "filing_date": "2026-06-25",
       "form": "485BPOS",
       "accession": "0001999371-26-013466",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126013466/vistashares-485bpos_062526.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126013466/vistashares-485bpos_062526.htm#:~:text=VistaShares%20Target%2015%20Berkshire%20Select%20Income%20ETF%20primarily%20seeks%20income%2C%20and%20secondarily%2C%20long%20term%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its net assets, plus borrowings for investment purposes, in equity securities exhibiting high quality characteristics as selected via the Fund’s Equity Strategy or options contracts that provide exposure to those securities.",
       "status": "pilot",
       "sec_list_name": "VistaShares Target 15 Berkshire Select Income ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "FRANKLIN NEW YORK TAX-FREE INCOME FUND",
@@ -25292,14 +25228,16 @@
       "filing_date": "2026-06-24",
       "form": "485BPOS",
       "accession": "0000894189-26-018071",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926018071/ck0001145022-20260623.htm#:~:text=A%20higher%20portfolio%20turnover%20rate%20may%20indicate%20higher%20transaction%20costs%20and%20may%20result%20in%20higher%20taxes%20when%20Fund%20shares%20are%20held%20in%20a%20taxable%20account.%20These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20example%2C%20affect%20the%20Fund%E2%80%99s%20performance.%20During%20the%20most%20recent%20fiscal%20year%2C%20the%20Fund%E2%80%99s%20portfolio%20turnover%20rate%20was%2034%25,Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926018071/ck0001145022-20260623.htm",
       "policy_sentence": "Currently, the Fund normally invests at least 80% of its net assets plus borrowings for investment purposes in equity securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Hotchkis & Wiley Global Value Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "Fidelity Small Cap Stock K6 Fund",
@@ -25326,16 +25264,14 @@
       "filing_date": "2026-06-24",
       "form": "485BPOS",
       "accession": "0000225322-26-000117",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/225322/000022532226000117/filing12079.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/225322/000022532226000117/filing12079.htm#:~:text=For%20every%20%2410%2C000%20you%20invested%2C%20here%27s%20how%20much%20you%20would%20pay%20in%20total%20expenses%20if%20you%20sell%20all%20of%20your%20shares%20at%20the%20end%20of%20each%20time%20period%20indicated%3A,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20equity%20securities%20of%20companies%20that%20prioritize",
       "policy_sentence": "Normally investing at least 80% of assets in equity securities of companies that prioritize and advance women's leadership and development.",
       "status": "pilot",
       "sec_list_name": "Fidelity Women's Leadership Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Fidelity Series Large Cap Growth Index Fund",
@@ -25549,16 +25485,14 @@
       "filing_date": "2026-06-23",
       "form": "485BPOS",
       "accession": "0001193125-26-277772",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526277772/d139095d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/763852/000119312526277772/d139095d485bpos.htm#:~:text=T,As%20a%20fundamental%20policy%2C%20under%20normal%20circumstances%2C%20the%20Fund",
       "policy_sentence": "As a fundamental policy, under normal circumstances, the Fund will invest at least 80% of the value of its Assets in municipal obligations.",
       "status": "pilot",
       "sec_list_name": "JPMorgan U.S. Treasury Plus Money Market Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "State Street SPDR Portfolio Nasdaq 100 ETF",
@@ -25585,16 +25519,14 @@
       "filing_date": "2026-06-23",
       "form": "485BPOS",
       "accession": "0001193125-26-277765",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526277765/d144058d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1217286/000119312526277765/d144058d485bpos.htm#:~:text=T,As%20a%20fundamental%20policy%2C%20under%20normal%20circumstances%2C%20the%20Fund",
       "policy_sentence": "As a fundamental policy, under normal circumstances, the Fund will invest at least 80% of the value of its Assets in municipal obligations.",
       "status": "pilot",
       "sec_list_name": "JPMorgan Tax Free Money Market Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (8 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "JPMorgan Flexible Debt ETF",
@@ -26460,7 +26392,7 @@
       "filing_date": "2026-06-18",
       "form": "485BPOS",
       "accession": "0001193125-26-275730",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526275730/d124972d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526275730/d124972d485bpos.htm#:~:text=iShares%201%2D5%20Year%20Investment%20Grade%20Corporate%20Bond%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20to%20track%20the%20investment%20results%20of%20an%20index%20composed%20of%20U.S.%20dollar%2Ddenominated%2C%20investment%2Dgrade%20corporate%20bonds%20with%20remaining%20maturities%20between%20one%20and%20five%20years.,The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20the",
       "policy_sentence": "The Fund will invest at least 80% of its assets in the component securities of the Underlying Index, and the Fund will invest at least 90% of its assets in fixed income securities of the types included in the Underlying Index that BFA believes will help the Fund track the Underlying Index.",
       "status": "pilot",
       "sec_list_name": "iShares 1-5 Year Investment Grade Corporate Bond ETF",
@@ -26480,9 +26412,7 @@
           "name": "iShares Short-Term Corporate Bond ETF",
           "years": "2019–2020"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (17 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Calamos Timpani Active SMID Growth ETF",
@@ -26492,7 +26422,7 @@
       "filing_date": "2026-06-18",
       "form": "485BPOS",
       "accession": "0001104659-26-075875",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1579881/000110465926075875/tm269126d2_485bpos.htm#:~:text=The%20portfolio%20turnover%20rate%20of%20the%20Calamos%20Timpani%20SMID%20Growth%20Fund%20%28the%20%E2%80%9CPredecessor%20Fund%E2%80%9D%29%20was%20192%25%20for%20the%20fiscal%20year%20ended%20October%2031%2C%202025.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1579881/000110465926075875/tm269126d2_485bpos.htm#:~:text=Calamos%20Timpani%20Active%20SMID%20Growth%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in growth equity securities of small and mid-capitalization companies of issuers primarily located in the United States.",
       "status": "pilot",
       "sec_list_name": "Calamos Timpani Active Growth Opportunities ETF",
@@ -26711,16 +26641,14 @@
       "filing_date": "2026-06-17",
       "form": "485BPOS",
       "accession": "0001398344-26-010951",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1558107/000139834426010951/fp0098889-1_485bposixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1558107/000139834426010951/fp0098889-1_485bposixbrl.htm#:~:text=360%20ONE%20India%20Conviction%20ETF%20seeks%20long%2Dterm%20capital%20appreciation.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets (plus amounts borrowed for investment purposes) in Indian companies (“Indian companies”).",
       "status": "pilot",
       "sec_list_name": "360 ONE India Conviction ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Saba Closed-End Funds ETF",
@@ -27422,14 +27350,16 @@
       "filing_date": "2026-06-11",
       "form": "485BPOS",
       "accession": "0001398344-26-010749",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1618627/000139834426010749/fp0099219-1_485bposixbrl.htm#:~:text=No%20portfolio%20turnover%20rate,Under%20normal%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1618627/000139834426010749/fp0099219-1_485bposixbrl.htm",
       "policy_sentence": "The Fund has adopted a policy of investing under normal conditions, at least 80% of its net assets (plus any borrowings for investment purposes) in Japanese equity and equity-related securities.",
       "status": "pilot",
       "sec_list_name": "Synera Funds Japan Active+ ETF",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
     },
     {
       "fund_name": "WisdomTree U.S. Multifactor Fund",
