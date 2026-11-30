@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-asset-version="20261118-names-refresh">
+<html lang="en" data-asset-version="20261130-names-filing">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pilot extract of 80% investment policy sentences from public SEC EDGAR filings. Pilot data, not legal advice.">
   <title>Names Rule (80% policy) — MF Feedback Pilot</title>
   <link rel="stylesheet" href="pilot.css?v=20261125-launch">
-  <link rel="stylesheet" href="names.css?v=20261118-names-refresh">
+  <link rel="stylesheet" href="names.css?v=20261130-names-filing">
   <script>
     (function () {
       var q = window.location.search;
@@ -52,7 +52,7 @@
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<p class="accuracy-status" data-accuracy="graded">Accuracy: graded 0.90 (fund name and policy sentence both correct) on a random sample of 20 rows; policy sentence alone 1.00. Quality gate (&lt;=1 error): not met; published on CEO go 2026-11-18 10:55 AM CT. Known limitation: Fund names come from the SEC yearly series list and can lag fund renames.</p>
+<p class="accuracy-status" data-accuracy="graded">Fund names are taken from the linked filing. Where the SEC yearly series list still differs, that list name is noted on the row. Earlier series-list names are shown as “formerly named.” Policy sentences were graded 1.00 on a 20-row sample (Nov 18). A new 20-row sample of the changed names is being graded and is not yet published as a score.</p>
 <!-- /site-chrome:accuracy -->
 
     <section class="explainer" aria-labelledby="explainer-title">
@@ -81,7 +81,7 @@
     </section>
 
     <form id="namesSearchForm" class="names-search" role="search">
-      <label for="namesSearch">Search fund name, series ID, filing date, form, or policy sentence</label>
+      <label for="namesSearch">Search fund name, former name, series ID, filing date, form, or policy sentence</label>
       <input id="namesSearch" type="search" autocomplete="off">
     </form>
 
@@ -99,6 +99,6 @@
 <footer class="site-footer"><p>MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p></footer>
 <script src="site.js?v=20261125-links" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="names.js?v=20261118-names-refresh" defer></script>
+  <script src="names.js?v=20261130-names-filing" defer></script>
 </body>
 </html>
