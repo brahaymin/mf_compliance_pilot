@@ -670,6 +670,32 @@ def iter_series_class_rows(path: Path | str):
         yield sid.strip(), name
 
 
+# Every Names refresh must load each yearly SEC series-class file 2010-2026.
+# Older code skipped 2012/2015/2017 when those files had preamble rows above
+# the header; a missing or zero-row year is now a hard error on the production
+# load path.
+EXPECTED_SERIES_CLASS_YEARS = tuple(range(2010, 2027))
+
+
+class MissingSeriesClassYear(RuntimeError):
+    """Raised when an expected yearly series-class file is missing or loads no series."""
+
+
+def assert_expected_series_class_years(
+    counts: dict[int, int],
+    expected: tuple[int, ...] = EXPECTED_SERIES_CLASS_YEARS,
+) -> None:
+    """Raise if any expected year is absent from counts or loaded zero series."""
+    missing = [year for year in expected if counts.get(year, 0) <= 0]
+    if missing:
+        raise MissingSeriesClassYear(
+            "series-class cache is missing or skipped years "
+            + ", ".join(str(year) for year in missing)
+            + f"; expected every year {expected[0]}-{expected[-1]} "
+            "to load with at least one series"
+        )
+
+
 def cache_year_row_counts(cache_dir: Path) -> dict[int, int]:
     """Unique series counts per yearly file (after header-offset load)."""
     counts: dict[int, int] = {}
@@ -682,21 +708,32 @@ def cache_year_row_counts(cache_dir: Path) -> dict[int, int]:
     return counts
 
 
-def load_cache(cache_dir: Path) -> dict[str, dict[int, str]]:
+def load_cache(cache_dir: Path, *, require_expected_years: bool = False) -> dict[str, dict[int, str]]:
     """Load series_id -> {year: series_name} from every yearly cache file.
 
     Some SEC yearly files (2012, 2015, 2017) have a title or blank row above
     the header, and 2012 also has a dash underline row. Find the header in
     each file rather than assuming it is on line 1.
+
+    When require_expected_years is True (the production Names path), raise
+    MissingSeriesClassYear if any year in EXPECTED_SERIES_CLASS_YEARS is
+    missing or loaded with zero series. Fixture and unit tests leave the
+    flag off so a partial sample directory can still load.
     """
     sn: dict[str, dict[int, str]] = defaultdict(dict)
+    loaded_years: dict[int, int] = {}
     for path in sorted(Path(cache_dir).glob("series_class_*.csv")):
         m = re.search(r"(20\d{2})", path.name)
         if not m:
             continue
         year = int(m.group(1))
+        n = 0
         for sid, name in iter_series_class_rows(path):
             sn[sid][year] = name
+            n += 1
+        loaded_years[year] = loaded_years.get(year, 0) + n
+    if require_expected_years:
+        assert_expected_series_class_years(loaded_years)
     return sn
 
 
@@ -979,7 +1016,7 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True, g
     accessions = sorted({r["accession"] for r in extract_rows})
     series_ids = sorted({r["series_id"] for r in extract_rows})
     paths, urls, tickers = {}, {}, {}
-    cache = load_cache(cache_dir)
+    cache = load_cache(cache_dir, require_expected_years=True)
     if extract_rows:
         con = open_db(db_path)
         try:
@@ -1119,7 +1156,7 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True, g
 
 def relabel_formerly(data: dict, cache_dir: Path) -> tuple[dict, dict]:
     """Rebuild formerly_named from the cache without re-extracting fund names."""
-    cache = load_cache(cache_dir)
+    cache = load_cache(cache_dir, require_expected_years=True)
     changed = 0
     new_rows = []
     for row in data["rows"]:
