@@ -64,249 +64,138 @@ def rec(accession, data_point_id, rule_type, located, sha, url):
     }
 
 
-def loose_pair(hay, start, end=None, prefix=None, suffix=None):
-    """Return exact hay slices for a loosely matched directive, or None if not unique."""
-    starts = anchors.find_spans_loose(hay, start)
-    if prefix:
-        starts = [
-            sp for sp in starts
-            if anchors.find_spans_loose(hay[max(0, sp[0] - 400):sp[0]], prefix)
-            and anchors.norm_space(hay[max(0, sp[0] - 400):sp[0]]).casefold().endswith(
-                anchors.norm_space(prefix).casefold()
-            )
-        ]
-    hits = []
-    for ts, te in starts:
-        if end:
-            ends = anchors.find_spans_loose(hay[te:], end)
-            if not ends:
-                continue
-            ee = te + ends[0][1]
-            es = te + ends[0][0]
-            if suffix:
-                after = hay[ee:ee + 400]
-                if not anchors.norm_space(after).casefold().startswith(anchors.norm_space(suffix).casefold()):
-                    continue
-            hits.append((ts, te, es, ee))
-        else:
-            if suffix:
-                after = hay[te:te + 400]
-                if not anchors.norm_space(after).casefold().startswith(anchors.norm_space(suffix).casefold()):
-                    continue
-            hits.append((ts, te, None, te))
-    if len(hits) != 1:
-        return None
-    ts, te, es, ee = hits[0]
-    return {
-        "start": hay[ts:te],
-        "end": hay[es:ee] if es is not None else None,
-        "prefix": prefix,
-        "suffix": suffix,
-        "match_count": 1,
+
+def sibling_names(data) -> dict:
+    """accession -> fund names that share the filing (excluding later per-row filter)."""
+    by_acc = {}
+    for r in data["rows"]:
+        accs = set()
+        if r.get("filing") and r["filing"].get("accession"):
+            accs.add(r["filing"]["accession"])
+        for c in r["classes"]:
+            if c.get("accession"):
+                accs.add(c["accession"])
+        for acc in accs:
+            by_acc.setdefault(acc, [])
+            name = r.get("fund_name") or ""
+            if name and name not in by_acc[acc]:
+                by_acc[acc].append(name)
+    return by_acc
+
+
+def class_item(row, cls, siblings, extra=None):
+    acc = cls.get("accession") or ((row.get("filing") or {}).get("accession"))
+    others = [
+        n for n in siblings.get(acc, [])
+        if (n or "").casefold() != (row.get("fund_name") or "").casefold()
+    ]
+    totals = []
+    if isinstance(cls.get("expense_total"), (int, float)):
+        totals.append(cls["expense_total"])
+    if isinstance(cls.get("expense_net_cap"), (int, float)):
+        totals.append(cls["expense_net_cap"])
+    item = {
+        "fund_name": row["fund_name"],
+        "class_name": cls.get("name") or "ETF Class",
+        "ticker": cls.get("ticker"),
+        "tickers": [cls["ticker"]] if cls.get("ticker") else [],
+        "series_id": row.get("series_id"),
+        "class_id": cls.get("class_id"),
+        "class_ids": [cls["class_id"]] if cls.get("class_id") else [],
+        "sibling_fund_names": others,
+        "totals": totals,
+        "total_line": cls.get("total_line"),
+        "cap_line": cls.get("cap_line"),
+        "net_line": cls.get("net_line"),
+        "waiver_line": cls.get("waiver_line"),
+        "fee_basis": cls.get("fee_basis"),
+        "cap_pct": cls.get("expense_net_cap"),
+        "expense_net_cap": cls.get("expense_net_cap"),
+        "waivers": [cls["waiver_amount"]] if cls.get("waiver_amount") else [],
     }
+    if extra:
+        item.update(extra)
+    return item
 
 
-def located_from_existing(hay, url):
+def located_from_existing(doc, url):
+    """Reuse a stored fragment only when it uniquely matches with block-aware terms."""
     if "#:~:text=" not in (url or ""):
         return None
-    parsed = anchors.parse_fragment("#" + url.split("#", 1)[1])
-    if not parsed or not parsed["start"]:
+    frag = "#" + url.split("#", 1)[1]
+    parsed = anchors.parse_text_fragment(frag)
+    if not parsed.get("start"):
         return None
-    # Exact first
-    n = anchors.count_directive_matches(
-        hay, parsed["start"], parsed["end"], parsed["prefix"], parsed["suffix"]
-    )
-    if n == 1:
-        typ = "unique_start"
-        if parsed["prefix"] or parsed["suffix"]:
-            typ = "affix"
-        elif parsed["end"]:
-            typ = "range"
-        return {
-            "anchor_type": typ,
-            "start": parsed["start"],
-            "end": parsed["end"],
-            "prefix": parsed["prefix"],
-            "suffix": parsed["suffix"],
-            "anchor": "#" + url.split("#", 1)[1],
-            "match_count": 1,
-            "reason": None,
-            "kept": True,
-        }
-    # Loose unique: rewrite tokens to the exact visible slice
-    got = loose_pair(hay, parsed["start"], parsed["end"], parsed["prefix"], parsed["suffix"])
-    if not got:
+    hits = anchors.fragment_matches(doc.text, frag, blocks=doc.blocks)
+    if len(hits) != 1:
         return None
     typ = "unique_start"
-    if got["prefix"] or got["suffix"]:
+    if parsed.get("prefix") or parsed.get("suffix"):
         typ = "affix"
-    elif got["end"]:
+    elif parsed.get("end"):
         typ = "range"
     return {
         "anchor_type": typ,
-        "start": got["start"],
-        "end": got["end"],
-        "prefix": got["prefix"],
-        "suffix": got["suffix"],
-        "anchor": anchors.build_fragment(got["start"], got["end"], got["prefix"], got["suffix"]),
+        "start": parsed["start"],
+        "end": parsed["end"],
+        "prefix": parsed["prefix"],
+        "suffix": parsed["suffix"],
+        "anchor": frag,
         "match_count": 1,
         "reason": None,
-        "kept": False,
-        "rewritten": True,
+        "kept": True,
     }
 
 
-def fragment_in_fund_window(hay, parsed, fund_name) -> bool:
-    if not parsed or not parsed.get("start"):
-        return False
-    lo, hi = anchors._fund_window(hay, fund_name)
-    # Also try title-case / typo variants when the first window is the whole doc.
-    starts = anchors.find_spans_loose(hay, parsed["start"]) or anchors.find_spans(hay, parsed["start"])
-    if not starts:
-        return False
-    in_sec = [s for s in starts if lo <= s[0] < hi]
-    if in_sec:
-        return True
-    # If the only match is outside this fund's section, it is the wrong table.
-    return False
-
-
-def finalize(hay, loc, fund_name):
-    """Record actual fragment uniqueness. Rebuild when the constructed start is not unique."""
+def finalize(doc, loc):
+    """Record actual fragment uniqueness using the shared block-aware matcher."""
     if not loc or loc.get("anchor_type") == "labeled" or not loc.get("anchor"):
         return loc
-    parsed = anchors.parse_fragment(loc["anchor"])
-    if not parsed:
-        return loc
-    n = anchors.count_directive_matches(
-        hay, parsed["start"], parsed["end"], parsed.get("prefix"), parsed.get("suffix")
-    )
-    loc["match_count"] = n
-    loc["unique"] = n == 1
-    if n != 1:
-        return None
-    if loc.get("anchor_type") == "unique_start":
-        loc["match_count"] = 1
-    return loc
+    kept = anchors.directive_unique(doc, loc)
+    return kept
 
 
-def pin_total_line(hay, c, fund_name):
-    line = (c.get("total_line") or c.get("cap_line") or "").strip()
+def pin_total_line(doc, item):
+    hay = doc.text
+    line = (item.get("total_line") or item.get("cap_line") or "").strip()
     if line:
         spans = anchors.find_spans_loose(hay, line)
         if spans:
-            # Prefer a span in the fund's section
-            lo, hi = anchors._fund_window(hay, fund_name)
-            in_sec = [s for s in spans if s[0] >= lo and s[1] <= hi] or spans
-            return anchors.unique_start_range_or_affix(hay, in_sec[0], len(spans))
-    totals = []
-    if isinstance(c.get("expense_total"), (int, float)):
-        totals.append(c["expense_total"])
-    if isinstance(c.get("expense_net_cap"), (int, float)):
-        totals.append(c["expense_net_cap"])
-    return anchors.locate_fee_schedule(
-        anchors.CachedDocument(path="x", sha256="0", text=hay, parse_seconds=0, nbytes=len(hay)),
-        {"fund_name": fund_name, "totals": totals},
-    )
+            lo, hi = anchors.fund_section_window(hay, item)
+            in_sec = [s for s in spans if lo <= s[0] < hi] or spans
+            return anchors.unique_start_range_or_affix(
+                hay, in_sec[0], len(spans), blocks=doc.blocks, item=item,
+            )
+    return anchors.locate_fee_schedule(doc, item)
 
 
-def _class_header_bonus(header, c):
-    """Prefer the fee table whose lead-in names this share class."""
-    name = (c.get("name") or "").lower()
-    ticker = (c.get("ticker") or "")
-    h = header.lower()
-    bonus = 0
-    if ticker and ticker in header:
-        bonus -= 20000
-    if "institutional plus" in name and "institutional plus" in h:
-        bonus -= 8000
-    elif "institutional" in name and "institutional" in h and "etf" not in h:
-        bonus -= 4000
-    if "etf" in name.split() and "etf" in h:
-        bonus -= 8000
-    if "admiral" in name and "admiral" in h:
-        bonus -= 8000
-    if "investor" in name and "investor" in h:
-        bonus -= 8000
-    return bonus
+def force_fund_range(doc, item, cls):
+    """Pin this fund's own section when several series share a filing.
 
-
-def force_fund_range(hay, fund_name, c):
-    """Range from this fund's fee-section heading to its Total line.
-
-    A fund can have several fee tables in one filing (Institutional vs ETF).
-    Walk every heading of this fund that is followed shortly by "Fees and
-    Expenses", then pick the Total line in that section that matches this
-    class's expense figure, preferring a lead-in that names the share class.
+    Build a heading-to-Total range whose terms each stay in one block, or
+    fall back to the block-aware fee locator.
     """
-    import re as _re
-    wanted = [float(c["expense_total"])] if c.get("expense_total") is not None else []
-    line = (c.get("total_line") or "").strip()
-    variants = anchors._fund_name_variants(fund_name)
-    sections = []
-    for v in variants:
-        hits = anchors.find_spans_loose(hay, v) or anchors.find_spans(hay, v)
-        for s, e in hits:
-            m = _re.search(r"Fees and Expenses", hay[e:e + 4000], _re.I)
-            if not m:
-                continue
-            fee_at = e + m.start()
-            after = hay[e:e + 80]
-            # Keep only the fund's own section heading, not cover or contents
-            # listings that later reach another fund's "Fees and Expenses".
-            if not _re.search(
-                r"^\s*(Investment Objective(?!\s+and)|\(the\s+.Fund.|Fees and Expenses|,\s*seeks)",
-                after,
-                _re.I,
-            ):
-                continue
-            sections.append((s, e, fee_at))
-    candidates = []
-    seen = set()
-    for s, e, fee_at in sections:
-        region_end = min(len(hay), fee_at + 6000)
-        region = hay[s:region_end]
-        spans = []
-        if line:
-            spans.extend(anchors.find_spans_loose(region, line))
-        if wanted:
-            spans.extend(anchors._line_spans(region, anchors._TOTAL_HEAD, wanted))
-        for a, b in spans:
-            ts, te = s + a, s + b
-            if ts <= fee_at or (ts, te) in seen:
-                continue
-            seen.add((ts, te))
-            candidates.append((s, e, ts, te, fee_at))
-    if not candidates:
-        return None
-    def score(x):
-        s, e, ts, te, fee_at = x
-        return _class_header_bonus(hay[s:ts], c) + (ts - s)
-    best = min(candidates, key=score)
-    s, e, ts, te, _fee = best
-    start_tok = hay[s:e]
-    end_tok = hay[ts:te]
-    if anchors.count_directive_matches(hay, start_tok, end_tok) == 1:
-        return {
-            "anchor_type": "range",
-            "start": start_tok,
-            "end": end_tok,
-            "anchor": anchors.build_fragment(start_tok, end_tok),
-            "match_count": 1,
-            "reason": None,
-            "unique": True,
-        }
-    loc = anchors.unique_start_range_or_affix(hay, (ts, te), 1)
-    if loc.get("anchor"):
-        parsed = anchors.parse_fragment(loc["anchor"])
-        n = anchors.count_directive_matches(
-            hay, parsed["start"], parsed.get("end"), parsed.get("prefix"), parsed.get("suffix")
-        ) if parsed else 0
-        loc["match_count"] = n
-        loc["unique"] = n == 1
-        if n == 1:
+    loc = anchors.locate_fee_schedule(doc, item)
+    if loc and loc.get("anchor_type") != "labeled" and loc.get("anchor"):
+        if finalize(doc, loc):
             return loc
-    return None
+    hay = doc.text
+    wanted = [float(cls["expense_total"])] if cls.get("expense_total") is not None else []
+    line = (cls.get("total_line") or "").strip()
+    lo, hi = anchors.fund_section_window(hay, item)
+    target = None
+    if line:
+        spans = [s for s in (anchors.find_spans_loose(hay, line) or []) if lo <= s[0] < hi]
+        if spans:
+            target = spans[0]
+    if target is None and wanted:
+        _, target = anchors._pick_line(hay, anchors._TOTAL_HEAD, wanted, item)
+    if target is None:
+        return loc
+    headed = anchors.range_from_fund_heading_to_line(
+        hay, target, item, 1, doc.blocks,
+    )
+    return headed or loc
 
 
 
@@ -327,11 +216,11 @@ def apply():
     kept = rewritten = rebuilt = labeled = 0
     blanked = 0
     waivers = 0
+    siblings = sibling_names(data)
 
     # 1) Fix / verify class fee links, attach blank reasons
     class_frag = {}  # (accession, class_id) -> fragment including #
     for r in data["rows"]:
-        fund = r["fund_name"]
         for c in r["classes"]:
             has_fee = "expense_total" in c or c.get("fee_basis") == "cap"
             if not has_fee and not c.get("reason"):
@@ -342,20 +231,14 @@ def apply():
                 continue
             acc = c["accession"]
             doc = cache.get(fmap[acc]["path"])
-            hay = doc.text
             base = c["filing_url"].split("#", 1)[0]
-            loc = finalize(hay, located_from_existing(hay, c["filing_url"]), fund)
+            item = class_item(r, c, siblings)
+            loc = finalize(doc, located_from_existing(doc, c["filing_url"]))
             if loc is None and c.get("fee_basis") == "cap":
-                loc = finalize(hay, anchors.locate_cap(doc, {
-                    "fund_name": fund,
-                    "class_name": c.get("name") or "ETF Class",
-                    "expense_net_cap": c.get("expense_net_cap"),
-                    "cap_pct": c.get("expense_net_cap"),
-                    "cap_line": c.get("cap_line"),
-                }), fund)
+                loc = finalize(doc, anchors.locate_cap(doc, item))
                 rebuilt += 1
             elif loc is None:
-                loc = finalize(hay, pin_total_line(hay, c, fund), fund)
+                loc = finalize(doc, pin_total_line(doc, item))
                 rebuilt += 1
             elif loc is not None and loc.get("kept"):
                 kept += 1
@@ -370,9 +253,12 @@ def apply():
                     "reason": "could not pin a unique fee-table spot in this fund's section",
                 }
                 c["filing_url"] = base
+                if loc.get("reason"):
+                    c["link_reason"] = loc["reason"]
             else:
                 frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]
                 c["filing_url"] = base + frag
+                c.pop("link_reason", None)
                 class_frag[(acc, c["class_id"])] = frag
             fixture.append(rec(acc, c["class_id"], "fee_schedule", loc, doc.sha256, c["filing_url"]))
 
@@ -381,24 +267,15 @@ def apply():
                 isinstance(c.get("waiver_amount"), (int, float)) and c["waiver_amount"] > 0
             )
             if need_w:
-                item = {
-                    "fund_name": fund,
-                    "class_name": c.get("name") or "ETF Class",
-                    "fee_basis": c.get("fee_basis"),
-                    "cap_line": c.get("cap_line"),
-                    "cap_pct": c.get("expense_net_cap"),
-                    "expense_net_cap": c.get("expense_net_cap"),
-                    "net_line": c.get("net_line"),
-                    "waivers": [c["waiver_amount"]] if c.get("waiver_amount") else [],
-                }
-                wav = finalize(hay, anchors.locate_waiver(doc, item), fund) or anchors.locate_waiver(doc, item)
+                wav = finalize(doc, anchors.locate_waiver(doc, item)) or anchors.locate_waiver(doc, item)
                 if wav and wav.get("anchor_type") != "labeled" and wav.get("anchor"):
                     c["waiver_url"] = base + (wav["anchor"] if wav["anchor"].startswith("#") else "#" + wav["anchor"])
                     waivers += 1
                 else:
-                    # still record; no URL if we couldn't pin
                     c.pop("waiver_url", None)
                     labeled += 1
+                    if wav and wav.get("reason"):
+                        c["waiver_link_reason"] = wav["reason"]
                 fixture.append(rec(acc, c["class_id"], "waiver", wav, doc.sha256, c.get("waiver_url") or base))
 
     # 1b) Rebuild fragments shared by more than one series on the same accession.
@@ -414,16 +291,15 @@ def apply():
         if len(series) < 2:
             continue
         doc = cache.get(fmap[acc]["path"])
-        hay = doc.text
         base = group[0][1]["filing_url"].split("#", 1)[0]
         for r, c in group:
-            loc = force_fund_range(hay, r["fund_name"], c)
-            if not loc or not loc.get("anchor"):
+            item = class_item(r, c, siblings)
+            loc = finalize(doc, force_fund_range(doc, item, c))
+            if not loc or not loc.get("anchor") or loc.get("anchor_type") == "labeled":
                 continue
             frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]
             c["filing_url"] = base + frag
             class_frag[(acc, c["class_id"])] = frag
-            # replace fixture row
             fixture[:] = [row for row in fixture if not (
                 row["key"]["accession"] == acc and row["key"]["data_point_id"] == c["class_id"]
                 and row["key"]["rule_type"] == "fee_schedule"
@@ -451,16 +327,19 @@ def apply():
             elif fallback is None:
                 fallback = (c, frag)
         chosen = preferred or fallback
-        item = {"fund_name": r["fund_name"], "reuse_anchor": chosen[1] if chosen else None}
-        if chosen and isinstance(chosen[0].get("expense_total"), (int, float)):
-            item["totals"] = [chosen[0]["expense_total"]]
-        loc = finalize(hay, anchors.locate_etf_prospectus(doc, item), r["fund_name"]) or anchors.locate_etf_prospectus(doc, item)
+        # Identities from the preferred class, plus the series itself.
+        seed = chosen[0] if chosen else (r["classes"][0] if r["classes"] else {})
+        item = class_item(r, seed, siblings, extra={"reuse_anchor": chosen[1] if chosen else None})
+        loc = finalize(doc, anchors.locate_etf_prospectus(doc, item)) or anchors.locate_etf_prospectus(doc, item)
         if loc.get("anchor_type") == "labeled" or not loc.get("anchor"):
             labeled += 1
             f["url"] = base
+            if loc.get("reason"):
+                f["link_reason"] = loc["reason"]
         else:
             frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]
             f["url"] = base + frag
+            f.pop("link_reason", None)
         fixture.append(rec(acc, r["series_id"], "etf_prospectus", loc, doc.sha256, f["url"]))
 
     # meta blank counts

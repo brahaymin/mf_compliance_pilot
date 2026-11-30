@@ -602,6 +602,11 @@ def exact_spot_findings(items, fixture_index=None, tab_enforced=None) -> list:
             out.append(F(tab, "exact_spot_anchor_missing", item, url,
                          "a visible no-anchor label (fixture marks this row labeled)"))
             continue
+        landing = rec.get("landing") or {}
+        if "landed" in landing and landing.get("landed") is not True:
+            out.append(F(tab, "exact_spot_anchor_missing", item, url,
+                         "landing.landed must be true (real-Chrome landing test)"))
+            continue
     return out
 
 
