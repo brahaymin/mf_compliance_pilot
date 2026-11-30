@@ -1,0 +1,466 @@
+{
+  "rows": [
+    {
+      "key": {
+        "accession": "0001580642-26-007579",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%205.28%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "79970b6d35d2e61fe4ab52ea1ea66fa8528fcd04e6883a57c9e138dfc4f73995",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%205.28%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007579",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "79970b6d35d2e61fe4ab52ea1ea66fa8528fcd04e6883a57c9e138dfc4f73995",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006849",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2011.33%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "8eb6709ee920af68ef56db98215c1cd044f5be6fdfcc55628786c24997839781",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2011.33%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006849",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "8eb6709ee920af68ef56db98215c1cd044f5be6fdfcc55628786c24997839781",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007581",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "bce85391869dfe00f0a14cd68c697b644debf450b9b076fce0464fcc25c52d0e",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.24%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007581",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "bce85391869dfe00f0a14cd68c697b644debf450b9b076fce0464fcc25c52d0e",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006855",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "f3d869290008f7d4f0276799b155f32ebdecaa91224ee49f7e80843d7fc759df",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%204.01%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006855",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "f3d869290008f7d4f0276799b155f32ebdecaa91224ee49f7e80843d7fc759df",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007582",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "3862d3c8f0825fcfb89b327ffad3a667f8dac1fb917bf2e0d8f34963066595ee",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.06%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007582",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "3862d3c8f0825fcfb89b327ffad3a667f8dac1fb917bf2e0d8f34963066595ee",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006848",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "bd028db3c72b102579f8b9059d1a13f0d02fcade47a4d26e3d9198d1a38f6549",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.96%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006848",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "bd028db3c72b102579f8b9059d1a13f0d02fcade47a4d26e3d9198d1a38f6549",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007583",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "f0aa55398b519cc6a08d1e68c0f67dbec8e554c7a1a32ba965cdd629bb7c3e8e",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.58%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007583",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "f0aa55398b519cc6a08d1e68c0f67dbec8e554c7a1a32ba965cdd629bb7c3e8e",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006847",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "3e6511d97076585600687620625ca53076e120debacd8deb52d414327fe82a54",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%203.47%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006847",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "3e6511d97076585600687620625ca53076e120debacd8deb52d414327fe82a54",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007516",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "55d35a530dc939302509826cb371bd6d654e7c7bf1eb07f0f649b19f4420ce6b",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.93%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007516",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "55d35a530dc939302509826cb371bd6d654e7c7bf1eb07f0f649b19f4420ce6b",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%280.98%25%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006960",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "1777e3a774368528fd21f88cf3decb653cbdbbccd4de6b77d76140dd9f481c04",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%2021.52%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006960",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "1777e3a774368528fd21f88cf3decb653cbdbbccd4de6b77d76140dd9f481c04",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements%202%20%2820.57%25%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007518",
+        "tab": "Fee Changes",
+        "data_point_id": "S000071589",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "9d8a559a1563fcf0b1a798fc8dde965173d0ddbd4ea56d28f1eda057f50742b8",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006959",
+        "tab": "Fee Changes",
+        "data_point_id": "S000071589",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "fc25d621d15a2864653f095aee3a5c414b89068e6fd4723b56162b780b54dc49",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.45%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007535",
+        "tab": "Fee Changes",
+        "data_point_id": "S000059058",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "84666cd0bd8139b845b470d6c400804c7b0ddd3f0110a2170649413be19e7697",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007535/dftacticalyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006894",
+        "tab": "Fee Changes",
+        "data_point_id": "S000059058",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "be001a6bc645fc0bdb6d2c1a821dde0345bc7d28dc7b0f8590533e330d0c2014",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006894/dftactyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007530",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "0878442942ccc0ead6487b37485588f6f5d0cb0ae8a7da3a3c8541d341b95cc8",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.81%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007530",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "0878442942ccc0ead6487b37485588f6f5d0cb0ae8a7da3a3c8541d341b95cc8",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006887",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "a47a13fabbb5d8026d5c0248b58713e89dede34f7ad7486c1bf18ad4fba01177",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%202.74%25"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-006887",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "waiver"
+      },
+      "anchor": "#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "a47a13fabbb5d8026d5c0248b58713e89dede34f7ad7486c1bf18ad4fba01177",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%20%282%29%283%29"
+    },
+    {
+      "key": {
+        "accession": "0001580642-26-007546",
+        "tab": "Fee Changes",
+        "data_point_id": "S000093518",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "a25a17d250fe5eccd8a883b438585a4571e01d8aedce5600f5fa729795c68103",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007546/dftactical30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
+    },
+    {
+      "key": {
+        "accession": "0001580642-25-007353",
+        "tab": "Fee Changes",
+        "data_point_id": "S000093518",
+        "rule_type": "fee_schedule"
+      },
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "match_count": 1,
+      "anchor_type": "unique_start",
+      "doc_sha256": "b0e82a268d8f766bc10b8eeff6ec46e05f8cdfa5e99ef7c04c032fdace8c2c02",
+      "reason": null,
+      "unique": true,
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225007353/donforlinestact30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
+    }
+  ],
+  "parse_timing": {
+    "docs": 18,
+    "parse_seconds_median": 0.0011,
+    "parse_seconds_max": 0.0022
+  },
+  "counts": {
+    "fee_schedule": 18,
+    "waiver": 12,
+    "by_type": {
+      "unique_start": 30
+    }
+  }
+}

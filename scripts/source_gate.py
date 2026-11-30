@@ -34,6 +34,10 @@ DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 LINK_ACC = re.compile(r"/data/\d+/(\d{18})/")
 ACC_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
 ANCHOR_FIXTURE = REPO / "tests" / "fixtures" / "names_link_anchors.json"
+ANCHOR_FIXTURES = (
+    ANCHOR_FIXTURE,
+    REPO / "tests" / "fixtures" / "fee_link_anchors.json",
+)
 INDEX_RE = re.compile(r"-index\.html?($|[?#])", re.I)
 BROWSE_RE = re.compile(r"https?://www\.sec\.gov/cgi-bin/browse-edgar", re.I)
 ARCHIVES_RE = re.compile(r"https?://www\.sec\.gov/Archives/edgar/", re.I)
@@ -48,7 +52,7 @@ EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 # Per-tab enforcement. Off tabs stay listed so main stays green until each is fixed.
 EXACT_SPOT_TABS = {
     "Names": True,
-    "Fee Changes": False,
+    "Fee Changes": True,
     "ETF": False,
     "Rules": False,
 }
@@ -83,12 +87,40 @@ def adapt_names(root_load=_load):
 
 def adapt_fees(root_load=_load):
     out = []
+    seen = set()
     for r in root_load("fee_changes.json")["rows"]:
         for side in ("new", "prior"):
-            item = f'{r["fund_name"]} {r.get("field")} ({side})'
-            for link in (r.get(f"filing_url_{side}"), r.get(f"doc_url_{side}")):
-                out.append(trip("Fee Changes", item, link, r.get(f"filing_date_{side}"),
-                                r.get(f"filing_accession_{side}"), r.get(f"form_{side}")))
+            acc = r.get(f"filing_accession_{side}")
+            if not acc:
+                continue
+            key = (r["series_id"], acc)
+            if key in seen:
+                continue
+            seen.add(key)
+            group = f'{r["series_id"]}|{acc}|fee'
+            date = r.get(f"filing_date_{side}")
+            form = r.get(f"form_{side}")
+            doc = r.get(f"doc_url_{side}")
+            idx = r.get(f"filing_url_{side}")
+            item = f'{r["fund_name"]} fee table ({side})'
+            if doc:
+                out.append(trip(
+                    "Fee Changes", item, doc, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="fee_schedule",
+                    companion_group=group,
+                ))
+            if idx:
+                out.append(trip(
+                    "Fee Changes", f'{r["fund_name"]} index ({side})', idx, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="fee_schedule",
+                    labeled=True, index_companion=True, companion_group=group,
+                ))
+            wav = r.get(f"waiver_url_{side}")
+            if wav:
+                out.append(trip(
+                    "Fee Changes", f'{r["fund_name"]} waiver ({side})', wav, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="waiver",
+                ))
     return out
 
 
@@ -386,16 +418,25 @@ def anchor_key(item) -> tuple:
     )
 
 
-def load_anchor_index(path=None) -> dict:
-    """Map (accession, tab, data_point_id, rule_type) -> fixture row. No EDGAR I/O."""
-    path = Path(path) if path else ANCHOR_FIXTURE
-    if not path.is_file():
-        return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
+def _index_from_payload(data) -> dict:
     out = {}
     for rec in data.get("rows") or []:
         k = rec.get("key") or {}
         out[(k.get("accession") or "", k.get("tab") or "", k.get("data_point_id") or "", k.get("rule_type") or "")] = rec
+    return out
+
+
+def load_anchor_index(path=None) -> dict:
+    """Map (accession, tab, data_point_id, rule_type) -> fixture row. No EDGAR I/O."""
+    if path is not None:
+        path = Path(path)
+        if not path.is_file():
+            return {}
+        return _index_from_payload(json.loads(path.read_text(encoding="utf-8")))
+    out = {}
+    for p in ANCHOR_FIXTURES:
+        if p.is_file():
+            out.update(_index_from_payload(json.loads(p.read_text(encoding="utf-8"))))
     return out
 
 

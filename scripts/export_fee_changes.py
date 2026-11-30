@@ -31,6 +31,7 @@ FIELDS = (
     "filing_accession_prior", "filing_date_prior",
     "form_new", "form_prior", "filing_url_new", "filing_url_prior",
     "fund_type", "ticker", "ticker_source", "doc_url_new", "doc_url_prior",
+    "waiver_url_new", "waiver_url_prior",
 )
 
 
@@ -64,6 +65,15 @@ class ExportError(SystemExit):
     pass
 
 
+def _primary_doc_ok(url: str) -> bool:
+    base, _, frag = url.partition("#")
+    if not (base.startswith(EDGAR) and base.endswith(".htm")):
+        return False
+    if frag and not frag.startswith(":~:text="):
+        return False
+    return True
+
+
 def shape_errors(data, max_errors=20):
     errors = []
     if not isinstance(data, dict) or not isinstance(data.get("meta"), dict):
@@ -95,8 +105,8 @@ def shape_errors(data, max_errors=20):
                 not ACCESSION.match(r["filing_accession_prior"])
                 or r["filing_url_prior"] != filing_index_url(r["filing_accession_prior"])):
             errors.append(f"row {i} bad prior accession or link")
-        for k in ("doc_url_new", "doc_url_prior"):
-            if r[k] is not None and not (r[k].startswith(EDGAR) and r[k].endswith(".htm")):
+        for k in ("doc_url_new", "doc_url_prior", "waiver_url_new", "waiver_url_prior"):
+            if r.get(k) is not None and not _primary_doc_ok(r[k]):
                 errors.append(f"row {i} bad {k}")
         for k in ("form_new", "form_prior"):
             if r[k] is not None and not re.match(r"^[0-9A-Z/-]{2,12}$", r[k]):
@@ -269,6 +279,8 @@ def build(feed_path, forms=None, db_path=None):
             globals()["_DOCS"] = docs
         out["doc_url_new"] = docs.get(out["filing_accession_new"] or "")
         out["doc_url_prior"] = docs.get(out["filing_accession_prior"] or "")
+        out["waiver_url_new"] = None
+        out["waiver_url_prior"] = None
         try:
             out["old"], out["new"] = float(out["old"]), float(out["new"])
         except (TypeError, ValueError):

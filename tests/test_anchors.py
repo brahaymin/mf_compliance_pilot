@@ -89,7 +89,7 @@ def test_names_policy_labeled_when_sentence_missing(tmp_path):
 
 def test_reserved_locators_are_not_implemented(tmp_path):
     cache, doc = _doc(tmp_path, UNIQUE_DOC)
-    for rule in ("fee_schedule", "waiver", "rule_row", "etf_prospectus"):
+    for rule in ("rule_row", "etf_prospectus"):
         with pytest.raises(NotImplementedError):
             anchors.locate(rule, doc, {})
 
@@ -104,3 +104,30 @@ def test_document_cache_parses_once_and_records_timing(tmp_path):
     timing = cache.timing()
     assert timing["docs"] == 1
     assert timing["parse_seconds_max"] >= timing["parse_seconds_median"] >= 0
+
+
+def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
+    # Two funds share the same Total wording; prefix-/suffix pins fund A's table.
+    hay = (
+        "Alpha Bond Fund Fees and Expenses of the Fund. "
+        "Annual Fund Operating Expenses Management Fees 0.50% "
+        "Total Annual Fund Operating Expenses 1.10% "
+        "Fee Waiver and Reimbursement (0.20)% "
+        "Total Annual Fund Operating Expenses after Fee Waiver 0.90% "
+        "Beta Equity Fund Fees and Expenses of the Fund. "
+        "Annual Fund Operating Expenses Management Fees 0.50% "
+        "Total Annual Fund Operating Expenses 1.10% "
+        "Fee Waiver and Reimbursement (0.20)% "
+        "Total Annual Fund Operating Expenses after Fee Waiver 0.90%"
+    )
+    doc = anchors.CachedDocument(path="x", sha256="0", text=hay, parse_seconds=0, nbytes=len(hay))
+    fee = anchors.locate_fee_schedule(doc, {"fund_name": "Alpha Bond Fund", "totals": [1.10]})
+    assert fee["anchor_type"] in {"range", "affix"}
+    assert fee["anchor"] and fee["anchor"].startswith("#:~:text=")
+    # The constructed directive uniquely identifies one Total line.
+    start, end, prefix, suffix = fee.get("start"), fee.get("end"), fee.get("prefix"), fee.get("suffix")
+    if fee["anchor_type"] == "affix":
+        assert anchors.count_directive_matches(hay, start, end, prefix, suffix) == 1
+    wav = anchors.locate_waiver(doc, {"fund_name": "Alpha Bond Fund", "waivers": [0.20]})
+    assert wav["anchor_type"] in {"unique_start", "range", "affix"}
+    assert wav["anchor"]

@@ -8,9 +8,11 @@ and records per-document parse timing.
 
 Locators implemented now:
   - names_policy: highlight the 80% investment-policy sentence
+  - fee_schedule: this fund or class's own fee table, ending at its Total line
+  - waiver: the fee-waiver / reimbursement line for that table
 
 Locators reserved for later steps (raise NotImplementedError if called):
-  - fee_schedule, waiver, rule_row, etf_prospectus
+  - rule_row, etf_prospectus
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -77,10 +79,15 @@ def encode_token(text: str) -> str:
     return quote(norm_space(text), safe="")
 
 
-def build_fragment(start: str, end: str | None = None) -> str:
-    frag = "#:~:text=" + encode_token(start)
+def build_fragment(start: str, end: str | None = None, prefix: str | None = None, suffix: str | None = None) -> str:
+    frag = "#:~:text="
+    if prefix:
+        frag += encode_token(prefix) + "-,"
+    frag += encode_token(start)
     if end:
         frag += "," + encode_token(end)
+    if suffix:
+        frag += ",-" + encode_token(suffix)
     return frag
 
 
@@ -354,14 +361,203 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     return unique_start_or_range(hay, policy, target, match_count)
 
 
+def _ws_only_between(a: str) -> bool:
+    return a == "" or a.isspace()
+
+
+def count_directive_matches(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    folded: str | None = None,
+) -> int:
+    """Count Chrome-like text-fragment candidates (case-insensitive, space-collapsed)."""
+    folded = hay.casefold() if folded is None else folded
+    s = norm_space(start).casefold()
+    e = norm_space(end).casefold() if end else None
+    p = norm_space(prefix).casefold() if prefix else None
+    u = norm_space(suffix).casefold() if suffix else None
+    if not s:
+        return 0
+    count = 0
+    i = 0
+    while True:
+        j = folded.find(s, i)
+        if j < 0:
+            break
+        after = j + len(s)
+        end_pos = after
+        if e:
+            k = folded.find(e, after)
+            if k < 0:
+                i = after
+                continue
+            end_pos = k + len(e)
+        if p:
+            before = folded[:j].rstrip()
+            if not before.endswith(p):
+                i = after
+                continue
+            gap = folded[len(before):j]
+            if not _ws_only_between(gap):
+                i = after
+                continue
+        if u:
+            rest = folded[end_pos:]
+            stripped = rest.lstrip()
+            if not stripped.startswith(u):
+                i = after
+                continue
+            gap = rest[: len(rest) - len(stripped)]
+            if not _ws_only_between(gap):
+                i = after
+                continue
+        count += 1
+        i = after
+    return count
+
+
+def affix_fragment(hay: str, start_off: int, end_off: int, start: str, end: str | None = None) -> dict | None:
+    """prefix-/-suffix context that uniquely pins start (and optional end)."""
+    folded = hay.casefold()
+    pre = norm_space(hay[:start_off]).split()
+    post = norm_space(hay[end_off:]).split()
+    # prefix only, suffix only, then both, shortest first
+    for plen in range(0, min(12, len(pre)) + 1):
+        prefix = " ".join(pre[-plen:]) if plen else None
+        max_s = min(12, len(post)) if plen == 0 else min(8, len(post))
+        for slen in range(0, max_s + 1):
+            if plen == 0 and slen == 0:
+                continue
+            suffix = " ".join(post[:slen]) if slen else None
+            n = count_directive_matches(hay, start, end, prefix=prefix, suffix=suffix, folded=folded)
+            if n == 1:
+                return {
+                    "anchor_type": "affix",
+                    "start": start,
+                    "end": end,
+                    "prefix": prefix,
+                    "suffix": suffix,
+                    "anchor": build_fragment(start, end, prefix=prefix, suffix=suffix),
+                    "reason": None,
+                }
+    return None
+
+
+def unique_start_range_or_affix(hay: str, target: tuple[int, int], match_count: int) -> dict:
+    """Unique start, EDV-style range to the target line, then prefix-/-suffix."""
+    result = unique_start_or_range(hay, hay[target[0]:target[1]], target, match_count)
+    if result.get("anchor_type") != "labeled":
+        return result
+    start = norm_space(hay[target[0]:target[1]])
+    words = start.split()
+    start_tok = " ".join(words[:12]) if len(words) > 12 else start
+    pinned = affix_fragment(hay, target[0], target[1], start_tok)
+    if pinned:
+        pinned["match_count"] = match_count
+        return pinned
+    result["reason"] = result.get("reason") or "no unique start, range, or affix"
+    return result
+
+
+_PCT = re.compile(r"[\d.]+")
+_TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
+_WAIVER_HEAD = re.compile(
+    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?))?",
+    re.I,
+)
+_ONE_PCT = r"\(?\s*[\d.]+\s*(?:%\)|\)\s*%|%)"
+_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\b\d+\b(?![.\d%])))*"
+_TAIL_PCTS = re.compile(rf"{_FOOTNOTE}(?P<pcts>(?:\s+{_ONE_PCT})+)")
+
+
+def _values_ok(pcts: list[float], wanted: list[float]) -> bool:
+    if not wanted:
+        return True
+    return any(any(abs(p - w) < 0.005 for w in wanted) for p in pcts)
+
+
+def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[int, int]]:
+    out = []
+    for m in head.finditer(hay):
+        tail = hay[m.end(): m.end() + 160]
+        tm = _TAIL_PCTS.match(tail)
+        if not tm:
+            continue
+        pcts = [float(x) for x in _PCT.findall(tm.group("pcts"))]
+        if not _values_ok(pcts, wanted):
+            continue
+        out.append((m.start(), m.end() + tm.end()))
+    return out
+
+
+def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
+    spans = find_spans(hay, fund_name or "")
+    if not spans:
+        # Try a shortened name (drop leading "The ").
+        short = re.sub(r"^(The)\s+", "", fund_name or "", flags=re.I).strip()
+        spans = find_spans(hay, short) if short and short != fund_name else []
+    if not spans:
+        return (0, len(hay))
+    start = spans[0][0]
+    nxt = spans[1][0] if len(spans) > 1 and spans[1][0] - start > 400 else len(hay)
+    return (start, min(len(hay), max(nxt, start + 12000)))
+
+
+def _pick_line(hay: str, head: re.Pattern, wanted: list[float], fund_name: str) -> tuple[list[tuple[int, int]], tuple[int, int] | None]:
+    lo, hi = _fund_window(hay, fund_name)
+    window_spans = _line_spans(hay[lo:hi], head, wanted)
+    window_spans = [(s + lo, e + lo) for s, e in window_spans]
+    all_spans = _line_spans(hay, head, wanted)
+    chosen = window_spans or all_spans
+    target = chosen[0] if chosen else None
+    return all_spans, target
+
+
+def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
+    """Highlight this fund/class's own fee table, ending at its Total line."""
+    hay = doc.text
+    totals = [float(x) for x in (item.get("totals") or [])]
+    spans, target = _pick_line(hay, _TOTAL_HEAD, totals, item.get("fund_name") or "")
+    if not target:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "fee table Total line not found for this fund",
+        }
+    return unique_start_range_or_affix(hay, target, len(spans))
+
+
+def locate_waiver(doc: CachedDocument, item: dict) -> dict:
+    """Highlight the waiver / reimbursement line for this fund's fee table."""
+    hay = doc.text
+    waivers = [abs(float(x)) for x in (item.get("waivers") or [])]
+    spans, target = _pick_line(hay, _WAIVER_HEAD, waivers, item.get("fund_name") or "")
+    if not target:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "waiver line not found for this fund",
+        }
+    return unique_start_range_or_affix(hay, target, len(spans))
+
+
 def _reserved(doc: CachedDocument, item: dict) -> dict:
     raise NotImplementedError("locator reserved for a later tab step")
 
 
 LOCATORS: dict[str, Callable] = {
     "names_policy": locate_names_policy,
-    "fee_schedule": _reserved,
-    "waiver": _reserved,
+    "fee_schedule": locate_fee_schedule,
+    "waiver": locate_waiver,
     "rule_row": _reserved,
     "etf_prospectus": _reserved,
 }
