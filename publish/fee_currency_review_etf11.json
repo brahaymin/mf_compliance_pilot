@@ -7,7 +7,8 @@
    "b": 5,
    "c": 0,
    "unsettled": 15
-  }
+  },
+  "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied"
  },
  "rows": [
   {
@@ -161,7 +162,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-223801, filed 2026-05-14",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "no ticker/class/series ID and no fund-name match in document (chunk 3); settled"
   },
   {
    "ticker": "FGNCX",
@@ -178,7 +179,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-223801, filed 2026-05-14",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "no ticker/class/series ID and no fund-name match in document (chunk 3); settled"
   },
   {
    "ticker": "FGIYX",
@@ -195,7 +196,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-223801, filed 2026-05-14",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "no ticker/class/series ID and no fund-name match in document (chunk 3); settled"
   },
   {
    "ticker": "FGIWX",
@@ -212,7 +213,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-223801, filed 2026-05-14",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "no ticker/class/series ID and no fund-name match in document (chunk 3); settled"
   },
   {
    "ticker": "TVCFX",
@@ -433,7 +434,7 @@
    "result": "a",
    "how": "no ticker/class/series ID in document",
    "label": "Later filing has no fee table for this class: 497 0001999371-26-007526, filed 2026-04-01",
-   "note": "no ticker/class/series ID in document; gate match was not by ID - recheck before publish"
+   "note": "no ticker/class/series ID and no fund-name match in document (chunk 3); settled"
   },
   {
    "ticker": "",
