@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Pin current Rules rows to an exact-spot highlight in the cached primary doc.
+
+Historical rules and Legacy snippets are left unchanged (STEP 6). Reads cached
+filings from the v1 DB (mode=ro, query_only=ON). No EDGAR fetches.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import anchors  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
+MF_ROOT = Path("/workspace/mf_compliance")
+RULES_FILE = REPO / "structured_rules_sample.json"
+FIXTURE_FILE = REPO / "tests" / "fixtures" / "rules_current_link_anchors.json"
+PRIMARY_RE = __import__("re").compile(
+    r"^https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9._-]+\.(?:htm|html)$",
+    __import__("re").I,
+)
+INDEX_RE = __import__("re").compile(r"-index\.html?($|[?#])", __import__("re").I)
+
+
+def open_db(path: Path = DB_DEFAULT):
+    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    con.execute("PRAGMA query_only=ON")
+    return con
+
+
+def filings_map(con, accs: list[str]) -> dict:
+    out = {}
+    accs = sorted(set(accs))
+    for i in range(0, len(accs), 400):
+        part = accs[i:i + 400]
+        q = "SELECT accession, edgar_url, local_path FROM filings WHERE accession IN ({})".format(
+            ",".join("?" * len(part))
+        )
+        for acc, url, path in con.execute(q, part):
+            out[acc] = {"edgar_url": (url or "").strip(), "local_path": path or ""}
+    return out
+
+
+def primary_url(filing: dict | None, fallback: str = "") -> str | None:
+    for raw in ((filing or {}).get("edgar_url") or "", fallback):
+        url = (raw or "").split("#", 1)[0].strip()
+        if url and not INDEX_RE.search(url) and PRIMARY_RE.match(url):
+            return url
+    return None
+
+
+def rec(acc, data_point_id, loc, sha, url):
+    return {
+        "key": anchors.make_key(acc, "Rules", data_point_id, "rule_row"),
+        "anchor": loc.get("anchor"),
+        "anchor_type": loc.get("anchor_type"),
+        "match_count": loc.get("match_count", 0),
+        "doc_sha256": sha,
+        "reason": loc.get("reason"),
+        "url": url,
+    }
+
+
+def apply() -> dict:
+    data = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+    current = [r for r in data["rules"] if r.get("status") == "current"]
+    accs = sorted({r["accession"] for r in current if r.get("accession")})
+    con = open_db()
+    try:
+        fmap = filings_map(con, accs)
+    finally:
+        con.close()
+
+    cache = anchors.DocumentCache()
+    fixture = []
+    counts = {"unique_start": 0, "range": 0, "affix": 0, "labeled": 0, "current": len(current)}
+    historical_untouched = sum(1 for r in data["rules"] if r.get("status") != "current")
+
+    by_acc: dict[str, list] = {}
+    for r in current:
+        by_acc.setdefault(r["accession"], []).append(r)
+
+    for acc, rows in by_acc.items():
+        filing = fmap.get(acc)
+        rel = (filing or {}).get("local_path") or ""
+        path = (MF_ROOT / rel) if rel else None
+        if path is not None and not path.is_file():
+            path = None
+        base = primary_url(filing, rows[0].get("edgar_url") or "")
+        if path is None or not base:
+            for r in rows:
+                reason = "cached filing missing" if path is None else "no primary document URL"
+                r["edgar_url"] = base or (r.get("edgar_url") or "").split("#", 1)[0]
+                r["link_note"] = anchors.LABEL + " " + reason
+                counts["labeled"] += 1
+                fixture.append(rec(acc, r["id"], {
+                    "anchor": None, "anchor_type": "labeled", "match_count": 0, "reason": reason,
+                }, None, r["edgar_url"]))
+            continue
+        doc = cache.get(path)
+        for r in rows:
+            loc = anchors.locate_rule_row(doc, r)
+            r.pop("link_note", None)
+            if loc.get("anchor") and loc.get("anchor_type") != "labeled":
+                frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]
+                r["edgar_url"] = base + frag
+                counts[loc["anchor_type"]] = counts.get(loc["anchor_type"], 0) + 1
+            else:
+                r["edgar_url"] = base
+                reason = loc.get("reason") or "no unique start, range, or affix for this rule row"
+                r["link_note"] = anchors.LABEL + " " + reason
+                loc = {
+                    "anchor": None,
+                    "anchor_type": "labeled",
+                    "match_count": 0,
+                    "reason": reason,
+                }
+                counts["labeled"] += 1
+            fixture.append(rec(acc, r["id"], loc, doc.sha256, r["edgar_url"]))
+        # Release this filing before opening the next (large N-1As).
+        cache.docs.pop(str(path), None)
+        anchors.clear_parse_caches()
+        print(f"  {acc} {len(rows)} rows", flush=True)
+
+    RULES_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    payload = {
+        "tab": "Rules",
+        "rule_type": "rule_row",
+        "scope": "current",
+        "rows": fixture,
+        "timing": cache.timing(),
+        "counts": counts,
+    }
+    FIXTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    FIXTURE_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out = {"shape": "ok", "counts": counts, "historical_untouched": historical_untouched, "timing": cache.timing()}
+    print(json.dumps(out, indent=2))
+    return out
+
+
+if __name__ == "__main__":
+    apply()

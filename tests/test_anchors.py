@@ -87,11 +87,63 @@ def test_names_policy_labeled_when_sentence_missing(tmp_path):
     assert rec["reason"]
 
 
+def test_rule_row_locator_pins_snippet_and_uses_range_when_shared(tmp_path):
+    html = (
+        "<p>Fund A Investment Objective Fees and Expenses</p>"
+        "<p>The Advisor has contractually agreed to waive fees for Fund A through 2027.</p>"
+        "<p>Fund B Investment Objective Fees and Expenses</p>"
+        "<p>The Advisor has contractually agreed to waive fees for Fund B through 2027.</p>"
+    )
+    _cache, doc = _doc(tmp_path, html)
+    loc = anchors.locate_rule_row(doc, {
+        "source_snippet": "The Advisor has contractually agreed to waive fees for Fund A through 2027.",
+        "tickers": ["FUNDAX"],
+    })
+    assert loc["anchor_type"] in {"unique_start", "range", "affix"}
+    assert loc.get("anchor", "").startswith("#:~:text=")
+    assert anchors.fragment_matches(
+        doc.text, loc["start"], loc.get("end"), loc.get("prefix"), loc.get("suffix")
+    ) == 1
+    # Shared wording still pins uniquely via nearby context.
+    loc2 = anchors.locate_rule_row(doc, {
+        "source_snippet": "The Advisor has contractually agreed to waive fees for Fund B through 2027.",
+    })
+    assert loc2["anchor_type"] in {"unique_start", "range", "affix"}
+    assert loc2.get("anchor") and loc2.get("anchor") != loc.get("anchor")
+
+
+
+def test_rule_row_terms_stay_inside_one_cell(tmp_path):
+    html = (
+        "<table><tr>"
+        "<td>Total Annual Fund Operating Expenses</td>"
+        "<td>0.05%</td>"
+        "</tr><tr>"
+        "<td>Total Annual Fund Operating Expenses</td>"
+        "<td>0.12%</td>"
+        "</tr></table>"
+    )
+    _cache, doc = _doc(tmp_path, html)
+    loc = anchors.locate_rule_row(doc, {
+        "source_snippet": "Total Annual Fund Operating Expenses 0.05%",
+    })
+    assert loc.get("anchor", "").startswith("#:~:text=")
+    for term in (loc.get("start"), loc.get("end"), loc.get("prefix"), loc.get("suffix")):
+        if not term:
+            continue
+        assert not (
+            "Total Annual Fund Operating Expenses" in term and "0.05%" in term
+        ), term
+    assert loc["anchor_type"] in {"range", "affix"}
+    assert "Operating Expenses" in (loc.get("start") or "")
+    assert "0.05%" in ((loc.get("end") or "") + (loc.get("suffix") or ""))
+
+
 def test_reserved_locators_are_not_implemented(tmp_path):
-    cache, doc = _doc(tmp_path, UNIQUE_DOC)
-    for rule in ("rule_row",):
-        with pytest.raises(NotImplementedError):
-            anchors.locate(rule, doc, {})
+
+    assert anchors.RESERVED_RULE_TYPES == frozenset()
+    assert "rule_row" in anchors.IMPLEMENTED_RULE_TYPES
+    assert "rule_row" in anchors.LOCATORS
 
 
 def test_document_cache_parses_once_and_records_timing(tmp_path):

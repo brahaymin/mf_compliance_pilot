@@ -12,8 +12,9 @@ Locators implemented now:
   - waiver: the fee-waiver / reimbursement line, or a published cap line
   - etf_prospectus: the card's Latest prospectus link, on that class's fee table
 
-Locators reserved for later steps (raise NotImplementedError if called):
-  - rule_row
+Locators implemented for current Rules rows:
+  - rule_row: that row's source_snippet, with range or affix
+    when many rules share a prospectus
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -25,6 +26,7 @@ import html as htmllib
 import re
 import time
 from dataclasses import dataclass, field
+from html.parser import HTMLParser
 from typing import Callable
 from urllib.parse import quote, unquote
 
@@ -54,19 +56,47 @@ MIN_START = 24
 MAX_START = 280
 MAX_RANGE_WINDOW = 900
 
-IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "fee_schedule", "waiver", "etf_prospectus"})
-RESERVED_RULE_TYPES = frozenset({"rule_row"})
+IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "fee_schedule", "waiver", "etf_prospectus", "rule_row"})
+RESERVED_RULE_TYPES = frozenset()
 
 
 def norm_space(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ").replace("\xad", "")).strip()
 
 
+# Length-preserving typography fold for snippet search only. Anchor tokens
+# are always sliced from visible_text so they match Chrome innerText.
+_TYPO_TABLE = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201b": "'",
+    "\u201c": '"', "\u201d": '"',
+    "\u2013": "-", "\u2014": "-", "\u2212": "-",
+})
+
+
+def typography_fold(text: str) -> str:
+    return (text or "").translate(_TYPO_TABLE)
+
+
+# typography-folded, case-folded visible text, keyed by id(hay). DocumentCache
+# reuses the same hay string, so this avoids rebuilding a multi-MB copy per row.
+_FOLD_CACHE: dict[int, str] = {}
+
+
+def folded_visible(hay: str) -> str:
+    key = id(hay)
+    cached = _FOLD_CACHE.get(key)
+    if cached is None:
+        cached = typography_fold(hay).casefold()
+        _FOLD_CACHE[key] = cached
+    return cached
+
+
 def visible_text(html: str) -> str:
     """Visible filing text, aligned with Chrome document.body.innerText.
 
     Only block elements and <br> become whitespace. Inline tags are removed
-    without inserting a space.
+    without inserting a space. Keep this as the single normalization entry
+    point (a later rebase may share it with fragment_matches).
     """
     text = SCRIPT_RE.sub(" ", html or "")
     text = COMMENT_RE.sub(" ", text)
@@ -75,6 +105,69 @@ def visible_text(html: str) -> str:
     text = TAG_RE.sub("", text)
     text = htmllib.unescape(text)
     return norm_space(text)
+
+
+# Block tags that start a new Chrome text-fragment block. br/hr stay whitespace
+# inside the parent block so a term can still include a line break in one cell.
+_BLOCK_SPLIT = frozenset(tag for tag in BLOCK_TAGS if tag not in {"br"})
+
+
+class _LeafBlockParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[str] = []
+        self._buf: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        tag = tag.lower()
+        if tag in {"script", "style", "noscript"} or tag == "ix:hidden" or tag.endswith(":hidden"):
+            self._skip += 1
+            return
+        if self._skip:
+            return
+        if tag in {"br", "hr"}:
+            self._buf.append(" ")
+            return
+        if tag in _BLOCK_SPLIT:
+            self._flush()
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag in {"script", "style", "noscript"} or tag == "ix:hidden" or tag.endswith(":hidden"):
+            self._skip = max(0, self._skip - 1)
+            return
+        if self._skip:
+            return
+        if tag in _BLOCK_SPLIT:
+            self._flush()
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip and data:
+            self._buf.append(data)
+
+    def _flush(self) -> None:
+        text = norm_space("".join(self._buf).replace("\xa0", " ").replace("\xad", ""))
+        self._buf = []
+        if text:
+            self.blocks.append(text)
+
+
+def leaf_blocks(html: str) -> list[str]:
+    """Visible text of each leaf block (td, div, p, li, …).
+
+    Chrome matches each text-fragment term inside a single block; a td or div
+    counts. Inline tags add no space, matching visible_text.
+    """
+    parser = _LeafBlockParser()
+    try:
+        parser.feed(html or "")
+        parser.close()
+    except Exception:
+        parser._flush()
+    else:
+        parser._flush()
+    return parser.blocks
 
 
 def decode_bytes(raw: bytes) -> str:
@@ -339,6 +432,7 @@ class CachedDocument:
     text: str
     parse_seconds: float
     nbytes: int
+    blocks: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -353,10 +447,13 @@ class DocumentCache:
             t0 = time.perf_counter()
             raw = read_cached_bytes(path)
             sha = hashlib.sha256(raw).hexdigest()
-            text = visible_text(decode_bytes(raw))
+            html = decode_bytes(raw)
+            text = visible_text(html)
+            blocks = leaf_blocks(html)
             elapsed = time.perf_counter() - t0
             self.docs[key] = CachedDocument(
-                path=key, sha256=sha, text=text, parse_seconds=elapsed, nbytes=len(raw)
+                path=key, sha256=sha, text=text, parse_seconds=elapsed, nbytes=len(raw),
+                blocks=blocks,
             )
         return self.docs[key]
 
@@ -777,15 +874,289 @@ def locate_etf_prospectus(doc: CachedDocument, item: dict) -> dict:
     return locate_fee_schedule(doc, item)
 
 
-def _reserved(doc: CachedDocument, item: dict) -> dict:
-    raise NotImplementedError("locator reserved for a later tab step")
+def fragment_matches(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+) -> int:
+    """Count browser-style text-fragment matches in already-visible text."""
+    return count_directive_matches(hay, start, end, prefix, suffix)
+
+
+def _snippet_candidates(item: dict) -> list[str]:
+    out = []
+    for key in ("source_snippet", "condition_text", "description"):
+        val = norm_space(item.get(key) or "")
+        if val and val not in out:
+            out.append(val)
+    return out
+
+
+_JOIN_CACHE: dict[int, tuple] = {}
+
+
+def clear_parse_caches() -> None:
+    _JOIN_CACHE.clear()
+    _FOLD_CACHE.clear()
+
+
+def _join_blocks(blocks: list[str]) -> tuple[str, list[tuple[int, int, int]]]:
+    """Joined typography-folded text and compact (joined_start, block_i, block_len) index."""
+    key = id(blocks)
+    cached = _JOIN_CACHE.get(key)
+    if cached is not None:
+        return cached
+    folded_blocks = [typography_fold(b).casefold() for b in blocks]
+    parts: list[str] = []
+    compact: list[tuple[int, int, int]] = []
+    pos = 0
+    for i, fb in enumerate(folded_blocks):
+        if parts:
+            parts.append(" ")
+            pos += 1
+        compact.append((pos, i, len(fb)))
+        parts.append(fb)
+        pos += len(fb)
+    joined = "".join(parts)
+    _JOIN_CACHE[key] = (joined, compact)
+    return joined, compact
+
+
+def _longest_run_in_blocks(blocks: list[str], snippet: str) -> tuple[int, int] | None:
+    hay, _index = _join_blocks(blocks)
+    words = typography_fold(norm_space(snippet)).casefold().split()
+    if not words or not hay:
+        return None
+    full = " ".join(words)
+    pos = hay.find(full)
+    if pos >= 0:
+        return pos, pos + len(full)
+    best_q = None
+    best_len = 0
+    i = 0
+    n = len(words)
+    while i < n:
+        lo, hi = 1, n - i
+        found = 0
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            q = " ".join(words[i:i + mid])
+            if hay.find(q) >= 0:
+                found = mid
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        if found > best_len:
+            best_len = found
+            best_q = " ".join(words[i:i + found])
+        i += max(1, found)
+    if not best_q or (best_len < 4 and len(best_q) < 24):
+        return None
+    pos = hay.find(best_q)
+    if pos < 0:
+        return None
+    return pos, pos + len(best_q)
+
+
+def _block_span(index, start: int, end: int) -> tuple[int, int, int, int] | None:
+    def at(pos: int):
+        lo, hi = 0, len(index) - 1
+        hit = None
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            s, bi, ln = index[mid]
+            if s <= pos:
+                hit = mid
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        if hit is None:
+            return None
+        s, bi, ln = index[hit]
+        off = pos - s
+        if 0 <= off < ln:
+            return bi, off
+        return None
+
+    first = last = None
+    p = start
+    while p < end and first is None:
+        first = at(p)
+        p += 1
+    p = end - 1
+    while p >= start and last is None:
+        last = at(p)
+        p -= 1
+    if first is None or last is None:
+        return None
+    return first[0], first[1], last[0], last[1] + 1
+
+
+def _clip_term(text: str, max_len: int = 180) -> str:
+    text = norm_space(text)
+    if len(text) <= max_len:
+        return text
+    words = text.split()
+    out: list[str] = []
+    for w in words:
+        trial = " ".join(out + [w])
+        if len(trial) > max_len and out:
+            break
+        out.append(w)
+    return " ".join(out) if out else text[:max_len]
+
+
+def _finalize_terms(hay: str, start: str, end: str | None = None,
+                    prefix: str | None = None, suffix: str | None = None) -> dict:
+    n = fragment_matches(hay, start, end, prefix, suffix)
+    if end or prefix or suffix:
+        atype = "affix" if (prefix or suffix) else "range"
+        return {
+            "anchor_type": atype,
+            "start": start,
+            "end": end,
+            "prefix": prefix,
+            "suffix": suffix,
+            "anchor": build_fragment(start, end, prefix, suffix),
+            "match_count": n,
+            "reason": None,
+            "unique": n == 1,
+        }
+    return {
+        "anchor_type": "unique_start",
+        "start": start,
+        "end": None,
+        "prefix": None,
+        "suffix": None,
+        "anchor": build_fragment(start),
+        "match_count": n,
+        "reason": None,
+        "unique": n == 1,
+    }
+
+
+def _fragment_in_blocks(hay: str, blocks: list[str], span: tuple[int, int, int, int]) -> dict:
+    """Build a fragment whose every term sits inside one block.
+
+    A row or multi-cell passage is a range from the label cell to the value cell.
+    Prefix and suffix, when used, also come from a single neighboring block.
+    """
+    bi, b_off, bj, e_off = span
+    first = blocks[bi]
+    last = blocks[bj]
+    if bi == bj:
+        raw = first[b_off:e_off] or first
+        start = _clip_term(raw)
+        loc = _finalize_terms(hay, start)
+        if loc["anchor_type"] == "unique_start" and loc["match_count"] == 1:
+            return loc
+        words = norm_space(raw).split()
+        if len(words) >= 6:
+            mid = max(2, len(words) // 2)
+            s = _clip_term(" ".join(words[:mid]))
+            e = _clip_term(" ".join(words[mid:]))
+            if s and e and typography_fold(s).casefold() != typography_fold(e).casefold():
+                loc2 = _finalize_terms(hay, s, e)
+                if loc2["match_count"] >= 1:
+                    return loc2
+        if bi > 0:
+            prefix = _clip_term(blocks[bi - 1], 80)
+            if prefix:
+                loc2 = _finalize_terms(hay, start, prefix=prefix)
+                if loc2["match_count"] >= 1:
+                    return loc2
+        if bj + 1 < len(blocks):
+            suffix = _clip_term(blocks[bj + 1], 80)
+            if suffix:
+                loc2 = _finalize_terms(hay, start, suffix=suffix)
+                if loc2["match_count"] >= 1:
+                    return loc2
+        if loc.get("anchor") and loc["anchor_type"] == "unique_start" and loc["match_count"] == 1:
+            return loc
+        return {
+            "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
+            "match_count": 0, "reason": "no unique single-block start for this rule row",
+        }
+
+    start = _clip_term(first[b_off:] or first)
+    end = _clip_term(last[:e_off] or last)
+    if not start or not end or typography_fold(start).casefold() == typography_fold(end).casefold():
+        start = _clip_term(first)
+        end = _clip_term(last)
+    loc = _finalize_terms(hay, start, end)
+    if loc["match_count"] >= 1:
+        return loc
+    if bi > 0:
+        prefix = _clip_term(blocks[bi - 1], 80)
+        if prefix:
+            loc = _finalize_terms(hay, start, end, prefix=prefix)
+            if loc["match_count"] >= 1:
+                return loc
+    return {
+        "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
+        "match_count": 0, "reason": "no unique single-block range for this rule row",
+    }
+
+
+def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
+    """Pin a current Rules row to its source passage, with each term in one block."""
+    hay = doc.text
+    blocks = doc.blocks or ([hay] if hay else [])
+    used_span = None
+    for cand in _snippet_candidates(item):
+        run = _longest_run_in_blocks(blocks, cand)
+        if not run:
+            continue
+        _joined, index = _join_blocks(blocks)
+        span = _block_span(index, run[0], run[1])
+        if span:
+            used_span = span
+            break
+    if used_span is None:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "source snippet not found in the cached filing text",
+        }
+    loc = _fragment_in_blocks(hay, blocks, used_span)
+    if not loc.get("anchor") or loc.get("match_count", 0) == 0:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": loc.get("reason") or "no unique start, range, or affix for this rule row",
+        }
+    terms = [loc.get("start"), loc.get("end"), loc.get("prefix"), loc.get("suffix")]
+    folded_blocks = [typography_fold(b).casefold() for b in blocks]
+    for term in terms:
+        if not term:
+            continue
+        ft = typography_fold(term).casefold()
+        if not any(ft in fb for fb in folded_blocks):
+            return {
+                "anchor_type": "labeled",
+                "start": None,
+                "end": None,
+                "anchor": None,
+                "match_count": 0,
+                "reason": "a fragment term would cross a block or cell boundary",
+            }
+    loc["reason"] = None
+    return loc
 
 
 LOCATORS: dict[str, Callable] = {
     "names_policy": locate_names_policy,
     "fee_schedule": locate_fee_schedule,
     "waiver": locate_waiver,
-    "rule_row": _reserved,
+    "rule_row": locate_rule_row,
     "etf_prospectus": locate_etf_prospectus,
 }
 
