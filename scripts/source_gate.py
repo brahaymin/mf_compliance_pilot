@@ -11,7 +11,8 @@ refresh step (and tests when the DB exists) check the fixture against the live D
   python scripts/source_gate.py --refresh-fixture  # rebuild the fixture from the DB (read-only)
 Failures (severity "fail"): link/accession mismatch, date != DB date, form != DB form, accession not in DB,
 mixed filings on one card without a note, a "latest" item from an older year, derived-snapshot mismatch,
-coverage counts/date != DB. Severity "info" is audit-only (never fails the gate).
+coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
+Names Review score / Gate result (score_both_correct) as current. Severity "info" is audit-only (never fails the gate).
 """
 import argparse
 import csv
@@ -321,12 +322,117 @@ def names_name_findings(root_load=_load, filings_root=None):
     return out
 
 
-def run_checks(root_load=_load, fx=None):
+
+_SCORE_LIT = re.compile(r"\b\d\.\d{2}\b")
+_BANNER_DATE = re.compile(
+    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
+    r"Dec(?:ember)?)\s+\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b",
+    re.I,
+)
+_JS_COMMENT = re.compile(r"//.*?$|/\*.*?\*/", re.S | re.M)
+_ADD_META_REVIEW = re.compile(r"""addMeta\(\s*['"]Review score['"]""", re.I)
+_ADD_META_GATE = re.compile(r"""addMeta\(\s*['"]Gate result['"]""", re.I)
+_BANNER_TAG = re.compile(r'<p class="site-banner"[^>]*>(.*?)</p>', re.S | re.I)
+_ACCURACY_TAG = re.compile(r'<p class="accuracy-status"[^>]*>(.*?)</p>', re.S | re.I)
+
+
+def _fmt_score(value):
+    return f"{value:.2f}" if isinstance(value, (int, float)) else None
+
+
+def _plain(markup):
+    text = re.sub(r"<[^>]+>", " ", markup or "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _load_site_chrome():
+    try:
+        import site_chrome
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import site_chrome
+    return site_chrome
+
+
+def banner_findings(root=None, root_load=None):
+    """Fail if a page banner or status line shows a stale or hardcoded score/date.
+
+    The shared site-banner may not contain a score or calendar-date literal.
+    Names accuracy and the Names hero meta may only present values injected from
+    names_policy80.json, and must not show meta.review_score.score_both_correct
+    or gate_result as the current Review score / Gate result (the Nov 18 0.90
+    banner that PR #31 removed by hand). The Names accuracy HTML must match
+    the generator output from the shipped JSON. This does not police fee-note
+    month-years on other tabs, and it does not prove the JSON grade is fresh.
+    """
+    root = Path(root) if root else REPO
+    out = []
+    review = {}
+    names_data = None
+    try:
+        if root_load is not None:
+            names_data = root_load("names_policy80.json")
+        else:
+            names_data = json.loads((root / "names_policy80.json").read_text(encoding="utf-8"))
+        review = (names_data.get("meta") or {}).get("review_score") or {}
+    except (OSError, json.JSONDecodeError, KeyError, TypeError):
+        review = {}
+    stale_score = _fmt_score(review.get("score_both_correct"))
+    published_score = _fmt_score(review.get("policy_sentence_score"))
+
+    def add(item, shown, expected="values injected from current names_policy80.json; no hardcoded score/date"):
+        out.append(F("Names", "banner_stale", item, shown, expected))
+
+    for path in sorted(root.glob("*.html")):
+        raw = path.read_text(encoding="utf-8")
+        for banner in _BANNER_TAG.findall(raw):
+            text = _plain(banner)
+            hit = _SCORE_LIT.search(text) or _BANNER_DATE.search(text)
+            if hit:
+                add(f"{path.name} site-banner", text)
+        for acc in _ACCURACY_TAG.findall(raw):
+            text = _plain(acc)
+            low = text.lower()
+            if "review score" in low or "gate result" in low:
+                add(f"{path.name} accuracy-status", text)
+            elif stale_score and stale_score != published_score and stale_score in text:
+                add(f"{path.name} accuracy-status", text,
+                    f"do not present score_both_correct ({stale_score}) as current")
+        if path.name == "index.html":
+            blocks = _ACCURACY_TAG.findall(raw)
+            if blocks:
+                try:
+                    expected = _load_site_chrome().names_accuracy(root / "names_policy80.json")
+                except Exception as exc:  # noqa: BLE001 — surface a missing/invalid score as a gate fail
+                    add("index.html accuracy-status", f"generator error: {exc}",
+                        "meta.review_score.score_both_correct and policy_sentence_score present")
+                else:
+                    shown = _plain(blocks[0])
+                    if shown != expected:
+                        add("index.html accuracy-status", shown, expected)
+
+    js_path = root / "names.js"
+    if js_path.is_file():
+        js = _JS_COMMENT.sub("", js_path.read_text(encoding="utf-8"))
+        if _ADD_META_REVIEW.search(js) or _ADD_META_GATE.search(js):
+            snippet = "addMeta(Review score / Gate result) in names.js"
+            if _ADD_META_REVIEW.search(js):
+                snippet = _ADD_META_REVIEW.search(js).group(0)
+            elif _ADD_META_GATE.search(js):
+                snippet = _ADD_META_GATE.search(js).group(0)
+            add("names.js", snippet,
+                "Accuracy wording from current data; do not addMeta Review score or Gate result")
+    return out
+
+
+def run_checks(root_load=_load, fx=None, root=None):
     fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
     triples = all_triples(root_load)
+    root = Path(root) if root else REPO
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
             + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
-            + names_name_findings(root_load)), triples
+            + names_name_findings(root_load) + banner_findings(root, root_load)), triples
 
 
 def fixture_vs_db_findings(fx, db_path=None):
@@ -361,9 +467,10 @@ def main(argv=None):
     if a.refresh_fixture:
         FIXTURE.write_text(json.dumps(build_fixture(a.db), indent=0, sort_keys=True) + "\n", encoding="utf-8")
         print("fixture written:", FIXTURE); return 0
-    def loader(name, root=Path(a.root) if a.root else REPO):
+    root = Path(a.root) if a.root else REPO
+    def loader(name, root=root):
         return json.loads((root / name).read_text(encoding="utf-8"))
-    findings, triples = run_checks(root_load=loader)
+    findings, triples = run_checks(root_load=loader, root=root)
     if a.verify_db:
         findings += fixture_vs_db_findings(json.loads(FIXTURE.read_text(encoding="utf-8")), a.db)
     if a.audit_out:

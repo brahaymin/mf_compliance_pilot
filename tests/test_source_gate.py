@@ -155,3 +155,87 @@ def test_names_unlabeled_missing_name_fails(tmp_path, monkeypatch):
     rows["rows"][0]["name_note"] = "SEC series list shows: Old Name"
     out2 = sg.names_name_findings(load)
     assert not any(f["check"] == "name_not_in_filing_unlabeled" for f in out2)
+
+
+OLD_REVIEW_BANNER = (
+    "Review score 0.90. Gate result: not met; published on CEO go 2026-11-18 10:55 AM CT."
+)
+CURRENT_ACCURACY = (
+    "Fund names are taken from the linked filing. Where the SEC yearly series list "
+    "still differs, that list name is noted on the row. Earlier series-list names "
+    "are shown as \u201cformerly named.\u201d Policy sentences were graded 1.00 on a 20-row "
+    "sample (Nov 18). A new 20-row sample of the changed names is being graded and "
+    "is not yet published as a score."
+)
+CURRENT_BANNER = (
+    "Not legal advice. Public SEC EDGAR data only. "
+    "v1 covers filings from 2020 onward only. "
+    "Built automatically from filings; check the linked SEC document."
+)
+OLD_NAMES_JS = """
+    var review = meta.review_score || {};
+    addMeta("Review score", formatScore(review.score_both_correct));
+    if (review.gate_result) addMeta("Gate result", review.gate_result);
+"""
+CURRENT_NAMES_JS = """
+    var review = meta.review_score || {};
+    // Do not present score_both_correct (Nov 18 names grade 0.90) or the
+    // Nov 18 gate result as current. Match the accuracy-bar wording.
+    var policy = "";
+    if (typeof review.policy_sentence_score === "number") {
+      var n = review.n != null ? String(review.n) : "20";
+      policy = "Policy sentences were graded " + formatScore(review.policy_sentence_score) +
+        " on a " + n + "-row sample (Nov 18). ";
+    }
+    addMeta(
+      "Accuracy",
+      "Fund names are taken from the linked filing." + policy
+    );
+"""
+
+
+def _banner_root(tmp_path, accuracy, names_js, banner=CURRENT_BANNER, review=None):
+    review = review or {
+        "n": 20,
+        "score_both_correct": 0.9,
+        "policy_sentence_score": 1.0,
+        "gate_result": "not met; published on CEO go 2026-11-18 10:55 AM CT",
+    }
+    (tmp_path / "names_policy80.json").write_text(
+        json.dumps({"meta": {"review_score": review}}), encoding="utf-8"
+    )
+    (tmp_path / "index.html").write_text(
+        f'<p class="site-banner" role="note">{banner}</p>'
+        f'<p class="accuracy-status" data-accuracy="graded">{accuracy}</p>',
+        encoding="utf-8",
+    )
+    (tmp_path / "names.js").write_text(names_js, encoding="utf-8")
+    return tmp_path
+
+
+def test_banner_stale_fails_on_old_090_nov18_banner(tmp_path):
+    root = _banner_root(tmp_path, OLD_REVIEW_BANNER, OLD_NAMES_JS)
+    findings = g.banner_findings(root)
+    assert any(f["check"] == "banner_stale" and f["severity"] == "fail" for f in findings)
+    joined = " ".join(str(f["shown"]) + " " + str(f["item"]) for f in findings)
+    assert "Review score" in joined or "0.90" in joined
+
+
+def test_banner_stale_passes_on_current_banner(tmp_path):
+    root = _banner_root(tmp_path, CURRENT_ACCURACY, CURRENT_NAMES_JS)
+    assert g.banner_findings(root) == []
+
+
+def test_banner_stale_fails_on_hardcoded_score_in_site_banner(tmp_path):
+    root = _banner_root(
+        tmp_path,
+        CURRENT_ACCURACY,
+        CURRENT_NAMES_JS,
+        banner=CURRENT_BANNER + " Review score 0.90 as of Nov 18.",
+    )
+    findings = g.banner_findings(root)
+    assert any(f["check"] == "banner_stale" and "site-banner" in f["item"] for f in findings)
+
+
+def test_current_main_has_no_banner_stale_failures():
+    assert [f for f in g.banner_findings(ROOT) if f["severity"] == "fail"] == []
