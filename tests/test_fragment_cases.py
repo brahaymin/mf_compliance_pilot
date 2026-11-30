@@ -52,3 +52,68 @@ def test_visible_text_joins_inline_sup_and_breaks_on_block_and_nbsp():
     assert anchors.visible_text("<p>Fee</p><p>Waiver</p>") == "Fee Waiver"
     assert anchors.visible_text("A<br>B") == "A B"
     assert anchors.visible_text("A<span>B</span>C") == "ABC"
+
+
+def test_visible_text_omits_display_none_and_hidden_wrappers():
+    html = (
+        '<div class="ix_hid_content" style="display:none;">'
+        "$1,712 Portfolio Turnover</div>"
+        "<p>Under normal circumstances, the Fund will invest at least "
+        "80% of its net assets.</p>"
+    )
+    text = anchors.visible_text(html)
+    assert "Portfolio Turnover" not in text
+    assert "Under normal circumstances" in text
+    assert anchors.visible_text('<div hidden>drop me</div><p>keep me</p>') == "keep me"
+    assert anchors.visible_text(
+        '<div aria-hidden="false">keep me</div><div aria-hidden="true">drop me</div>'
+    ) == "keep me"
+
+
+# Modeled on Vanguard EDV fee-table rows (nested divs inside each td).
+ETF_FEE_ROW_HTML = """
+<table>
+<tr>
+<td><div><div><span>Total Annual Fund Operating Expenses</span></div></div></td>
+<td><div><div><span>0.05%</span></div></div></td>
+</tr>
+<tr>
+<td><div><div><span>Total Annual Fund Operating Expenses</span></div></div></td>
+<td><div><div><span>0.07%</span></div></div></td>
+</tr>
+</table>
+"""
+
+
+def test_etf_table_row_terms_do_not_cross_cells():
+    text, blocks = anchors.visible_document(ETF_FEE_ROW_HTML)
+    assert [text[s:e] for s, e in blocks] == [
+        "Total Annual Fund Operating Expenses",
+        "0.05%",
+        "Total Annual Fund Operating Expenses",
+        "0.07%",
+    ]
+    crossing = "Total Annual Fund Operating Expenses 0.05%"
+    assert len(anchors.fragment_matches(text, crossing)) == 1
+    assert len(anchors.fragment_matches(text, crossing, blocks=blocks)) == 0
+    rng = anchors.build_fragment("Total Annual Fund Operating Expenses", "0.05%")
+    hits = anchors.fragment_matches(text, rng, blocks=blocks)
+    assert len(hits) == 1
+    assert text[hits[0][0]:hits[0][1]] == crossing
+    assert len(anchors.fragment_matches(
+        text, "Total Annual Fund Operating Expenses", blocks=blocks,
+    )) == 2
+
+
+def test_unique_start_or_range_emits_label_then_amount_for_table_row():
+    text, blocks = anchors.visible_document(ETF_FEE_ROW_HTML)
+    rec = anchors.unique_start_or_range(
+        text, "Total Annual Fund Operating Expenses 0.05%", (0, 42), 1, blocks=blocks,
+    )
+    assert rec["anchor_type"] == "range"
+    assert rec["start"] == "Total Annual Fund Operating Expenses"
+    assert rec["end"] == "0.05%"
+    assert rec["anchor"] == anchors.build_fragment(
+        "Total Annual Fund Operating Expenses", "0.05%",
+    )
+

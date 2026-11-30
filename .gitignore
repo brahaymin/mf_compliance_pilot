@@ -11,3 +11,4 @@ review_*.csv
 
 # Local jsdom install for render tests
 tests/.jsdom/
+scripts/node_modules

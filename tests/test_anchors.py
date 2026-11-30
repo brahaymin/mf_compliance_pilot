@@ -137,6 +137,14 @@ IDENTICAL_BOILER = (
 )
 CONTEXT_DOC = (
     "<html><body>"
+    f"<h1>Alpha Bond Fund</h1><p>{IDENTICAL_BOILER}</p>"
+    f"<p>The Alpha summary ends here. {POLICY}</p>"
+    f"<h1>Beta Bond Fund</h1><p>{IDENTICAL_BOILER}</p>"
+    f"<p>The Beta summary ends here. {POLICY}</p>"
+    "</body></html>"
+)
+CONTEXT_DOC_NO_CUE = (
+    "<html><body>"
     f"<h1>Alpha Bond Fund</h1><p>{IDENTICAL_BOILER}</p><p>{POLICY}</p>"
     f"<h1>Beta Bond Fund</h1><p>{IDENTICAL_BOILER}</p><p>{POLICY}</p>"
     "</body></html>"
@@ -144,27 +152,38 @@ CONTEXT_DOC = (
 
 
 def test_names_policy_context_prefix_pins_repeated_boilerplate(tmp_path):
+    # pin_with_context is tested directly: unique_start_or_range would
+    # already turn a short distinctive cue into a range. Context is the
+    # fallback that must stay inside the 3-8 word, same-block window.
     assert len(IDENTICAL_BOILER) > 900
-    cache, _ = _doc(tmp_path, CONTEXT_DOC)
+    hay = anchors.visible_text(CONTEXT_DOC)
+    spans = anchors.find_spans(hay, POLICY)
+    assert len(spans) == 2
+    ts, te = spans[1]
+    rec = anchors.pin_with_context(hay, (ts, te), match_count=2)
+    assert rec["anchor_type"] == "context"
+    assert rec["anchor"].startswith("#:~:text=")
+    assert "-," in rec["anchor"]
+    assert rec["prefix"]
+    assert "Beta summary" in rec["prefix"]
+    assert len(rec["prefix"].split()) <= anchors.MAX_CONTEXT_WORDS
+    assert len(rec["prefix"]) <= anchors.MAX_CONTEXT_CHARS
+    hits = anchors.fragment_matches(
+        hay, rec["start"], prefix=rec["prefix"], suffix=rec["suffix"],
+    )
+    assert len(hits) == 1 and hits[0][0] == ts
+
+
+def test_context_window_labels_when_short_prefix_is_not_unique(tmp_path):
+    cache, _ = _doc(tmp_path, CONTEXT_DOC_NO_CUE)
     rec = anchors.anchor_for(
-        cache, tmp_path / "filing.htm", "0000000000-26-000003", "Names",
+        cache, tmp_path / "filing.htm", "0000000000-26-000004", "Names",
         "S000000002", "names_policy",
         {"policy_sentence": POLICY, "fund_name": "Beta Bond Fund", "other_funds_count": 1,
          "sibling_fund_names": ["Alpha Bond Fund"]},
     )
-    assert rec["anchor_type"] == "context"
-    assert rec["match_count"] == 2
-    assert rec["anchor"].startswith("#:~:text=")
-    assert "-," in rec["anchor"]  # prefix-,
-    from urllib.parse import unquote
-    body = rec["anchor"].split("text=", 1)[1]
-    prefix = unquote(body.split("-,", 1)[0])
-    assert "Beta Bond Fund" in prefix
-    hits = anchors.fragment_matches(
-        anchors.visible_text(CONTEXT_DOC), rec["start"],
-        prefix=rec["prefix"], suffix=rec["suffix"],
-    )
-    assert len(hits) == 1
+    assert rec["anchor_type"] == "labeled"
+    assert rec["reason"]
 
 
 SECTION_DOC = (

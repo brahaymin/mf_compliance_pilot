@@ -48,13 +48,21 @@ BLOCK_TAGS = frozenset({
     "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th",
     "thead", "title", "tr", "ul", "details", "dialog",
 })
+# Chrome matches each text-fragment term inside one block-level box.
+# <td> and <div> count; <br> is a line break, not a term boundary.
+FRAGMENT_BLOCK_TAGS = frozenset(BLOCK_TAGS - {"br", "col", "colgroup"})
+_INLINE_DISPLAY_RE = re.compile(r"(?i)display\s*:\s*inline\b(?!\s*-)")
+_BLOCK_SEP = "\x1e"
 SENT_RE = re.compile(r"(?<=[.?!])\s+(?=[A-Z0-9“\"'(\[])")
 
 MIN_START = 24
 MAX_START = 280
 MAX_RANGE_WINDOW = 900
-MAX_CONTEXT = 2000
-MIN_CONTEXT = 4
+# Context prefixes/suffixes stay in a short distinctive window (about 3-8
+# words, immediately before/after the start, same block). Grow only as far
+# as uniqueness needs; never emit 1000+ character prefixes.
+MAX_CONTEXT_WORDS = 8
+MAX_CONTEXT_CHARS = 160
 
 # A names-rule 80% policy mentions a share of assets, not mere "80% exposure".
 POLICY_ASSET_RE = re.compile(
@@ -94,19 +102,162 @@ def _tag_to_space_or_empty(match: re.Match) -> str:
     return " " if name in BLOCK_TAGS else ""
 
 
+# Elements Chrome omits from innerText: display:none, visibility:hidden,
+# the hidden attribute, aria-hidden="true", and ixbrl hidden wrappers.
+# The `hidden` alternative must not match the suffix of aria-hidden.
+_HIDDEN_ATTR_RE = re.compile(
+    "|".join(
+        [
+            r"""(?:(?:^|[\s"'])hidden(?:\s*=\s*(?:['"][^'"]*['"]|[^\s>]*))?(?:\s|/|$))""",
+            r"""(?:style\s*=\s*['"][^'"]*?(?:display\s*:\s*none|visibility\s*:\s*hidden))""",
+            r"""(?:aria-hidden\s*=\s*['"]true['"])""",
+            r"""(?:class\s*=\s*['"][^'"]*\bix_hid_content\b)""",
+        ]
+    ),
+    re.I | re.S,
+)
+_VOID_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+_TAG_STREAM_RE = re.compile(
+    r"(?is)<(/)?([a-z][a-z0-9:-]*)\b([^>]*?)(/?)>"
+    r"|<!--.*?-->"
+    r"|<!DOCTYPE[^>]*>"
+)
+
+
+def _strip_hidden_trees(html: str) -> str:
+    """Drop hidden elements and their descendants before visible-text extraction."""
+    out: list[str] = []
+    pos = 0
+    depth = 0
+    stack: list[str] = []
+    for m in _TAG_STREAM_RE.finditer(html):
+        if depth == 0:
+            out.append(html[pos:m.start()])
+        pos = m.end()
+        raw = m.group(0)
+        if raw.startswith("<!"):
+            if depth == 0:
+                out.append(raw)
+            continue
+        closing = bool(m.group(1))
+        name = (m.group(2) or "").lower()
+        attrs = m.group(3) or ""
+        selfclose = bool(m.group(4)) or name in _VOID_TAGS
+        if depth:
+            if selfclose and not closing:
+                continue
+            if closing:
+                if stack and stack[-1] == name:
+                    stack.pop()
+                    depth -= 1
+                elif name in stack:
+                    while stack and stack[-1] != name:
+                        stack.pop()
+                        depth -= 1
+                    if stack:
+                        stack.pop()
+                        depth -= 1
+            else:
+                stack.append(name)
+                depth += 1
+            continue
+        if not closing and _HIDDEN_ATTR_RE.search(attrs):
+            if selfclose:
+                continue
+            stack.append(name)
+            depth = 1
+            continue
+        out.append(raw)
+    if depth == 0:
+        out.append(html[pos:])
+    return "".join(out)
+
+
+def _is_fragment_block_tag(raw: str, name: str) -> bool:
+    if name not in FRAGMENT_BLOCK_TAGS:
+        return False
+    low = raw.lower()
+    if _INLINE_DISPLAY_RE.search(raw) and "inline-block" not in low and "inline-flex" not in low:
+        return False
+    return True
+
+
+def _tag_to_sep_or_space(match: re.Match) -> str:
+    raw = match.group(0)
+    name_m = TAG_NAME_RE.match(raw)
+    if not name_m:
+        return " "
+    name = name_m.group(1).split(":", 1)[-1].lower()
+    if _is_fragment_block_tag(raw, name):
+        return _BLOCK_SEP
+    return " " if name in BLOCK_TAGS else ""
+
+
+def visible_document(html: str) -> tuple[str, list[tuple[int, int]]]:
+    """Visible text plus per-block spans into that text.
+
+    Each span is one Chrome text-fragment block (a td, div, p, ...). Terms
+    that would cross a span do not land in Chromium, even if unique in the
+    concatenated innerText. Hidden subtrees are omitted. Inline tags add no
+    space; <br> and other non-fragment block tags become whitespace.
+    """
+    text = SCRIPT_RE.sub(" ", html or "")
+    text = COMMENT_RE.sub(" ", text)
+    text = _strip_hidden_trees(text)
+    text = HIDDEN_RE.sub(" ", text)
+    text = TAG_RE.sub(_tag_to_sep_or_space, text)
+    text = htmllib.unescape(text)
+    blocks: list[tuple[int, int]] = []
+    parts: list[str] = []
+    size = 0
+    for piece in text.split(_BLOCK_SEP):
+        piece = norm_space(piece)
+        if not piece:
+            continue
+        start = size + (1 if parts else 0)
+        parts.append(piece)
+        blocks.append((start, start + len(piece)))
+        size = start + len(piece)
+    return " ".join(parts), blocks
+
+
 def visible_text(html: str) -> str:
     """Browser-faithful visible text for text-fragment matching.
 
     Block-level elements and <br> become whitespace; inline tags (including
-    SUP/SUB footnote markers) add none. Entities, including nbsp, are decoded
-    and whitespace is collapsed. Generation and the source gate both use this.
+    SUP/SUB footnote markers) add none. Hidden subtrees (display:none,
+    visibility:hidden, hidden, aria-hidden, ix_hid_content) are omitted so
+    running headers inside ixbrl wrappers do not leak into prefixes.
+    Entities, including nbsp, are decoded and whitespace is collapsed.
+    Generation and the source gate both use this. Prefer visible_document
+    when block spans are needed.
     """
-    text = SCRIPT_RE.sub(" ", html or "")
-    text = COMMENT_RE.sub(" ", text)
-    text = HIDDEN_RE.sub(" ", text)
-    text = TAG_RE.sub(_tag_to_space_or_empty, text)
-    text = htmllib.unescape(text)
-    return norm_space(text)
+    return visible_document(html)[0]
+
+
+def block_containing(blocks: list[tuple[int, int]] | None, pos: int) -> tuple[int, int] | None:
+    if not blocks:
+        return None
+    for s, e in blocks:
+        if s <= pos < e:
+            return (s, e)
+    for s, e in blocks:
+        if pos == e:
+            return (s, e)
+    return None
+
+
+def term_in_one_block(blocks: list[tuple[int, int]] | None, start: int, end: int) -> bool:
+    """True if [start, end) sits inside a single block, or no blocks were given."""
+    if not blocks:
+        return True
+    if start >= end:
+        return False
+    box = block_containing(blocks, start)
+    return box is not None and start >= box[0] and end <= box[1]
 
 
 def decode_bytes(raw: bytes) -> str:
@@ -171,6 +322,10 @@ def trim_end_to_boundary(hay: str, pos: int, token: str) -> str:
     if pos + len(token) <= len(hay) and hay[pos:pos + len(token)].lower() != token.lower():
         token = hay[pos:pos + len(token)]
     while token and not at_word_boundary(hay, pos + len(token)):
+        # Keep a trailing non-word query character (e.g. "0.05%"); Chrome
+        # waives the word-boundary check on that side, same as fragment_matches.
+        if not is_word_char(token[-1]):
+            break
         token = token[:-1]
     return token
 
@@ -300,12 +455,17 @@ def fragment_matches(
     end: str | None = None,
     prefix: str | None = None,
     suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
 ) -> list[tuple[int, int]]:
     """Spans matching a text fragment (case-insensitive, whitespace-normalized, word-bounded).
 
     `fragment` may be a full #:~:text=[prefix-,]start[,end][,-suffix] directive,
     or a bare start token (with optional end/prefix/suffix kwargs). Apply
-    visible_text() to HTML before calling; this matcher does not re-parse tags.
+    visible_text() or visible_document() to HTML before calling; this matcher
+    does not re-parse tags. When `blocks` is provided, each term (prefix,
+    textStart, textEnd, suffix) must sit inside a single block; a term that
+    crosses a td or div is rejected even if it is unique in the concatenated
+    text. A range may still start in one block and end in a later one.
     """
     start = fragment
     if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
@@ -318,19 +478,39 @@ def fragment_matches(
     folded = hay.lower()
     hits = []
     for s, e in word_bounded_finds(folded, start):
-        if prefix and not _immediate_prefix_ok(folded, s, prefix):
+        if not term_in_one_block(blocks, s, e):
             continue
+        if prefix:
+            if not _immediate_prefix_ok(folded, s, prefix):
+                continue
+            pre = norm_space(prefix).lower()
+            i = s
+            while i > 0 and folded[i - 1].isspace():
+                i -= 1
+            if not term_in_one_block(blocks, i - len(pre), i):
+                continue
+            if not term_in_one_block(blocks, i - len(pre), e):
+                continue
         end_at = e
         if end:
             found_end = None
             for es, ee in word_bounded_finds(folded[e:], end):
-                found_end = e + ee
-                break
+                abs_s, abs_e = e + es, e + ee
+                if term_in_one_block(blocks, abs_s, abs_e):
+                    found_end = abs_e
+                    break
             if found_end is None:
                 continue
             end_at = found_end
-        if suffix and not _immediate_suffix_ok(folded, end_at, suffix):
-            continue
+        if suffix:
+            if not _immediate_suffix_ok(folded, end_at, suffix):
+                continue
+            suf = norm_space(suffix).lower()
+            i = end_at
+            while i < len(folded) and folded[i].isspace():
+                i += 1
+            if not term_in_one_block(blocks, i, i + len(suf)):
+                continue
         hits.append((s, end_at))
     return hits
 
@@ -615,15 +795,28 @@ def pick_section_target(
     return None, match_count, "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)"
 
 
-def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_count: int) -> dict:
-    """unique start, then an EDV-style range from a unique nearby sentence, else labeled."""
+def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_count: int, blocks: list[tuple[int, int]] | None = None) -> dict:
+    """unique start, then an EDV-style range from a unique nearby sentence, else labeled.
+
+    Each emitted term stays inside one block. A target that spans table cells
+    or line-divs becomes a range (first-block label, then a later-block end).
+    """
     ts, te = target
+    first = block_containing(blocks, ts)
+    last = block_containing(blocks, te - 1) if te > ts else first
+    start_limit = min(te, first[1]) if first else te
     policy_slice = hay[ts:te]
+    first_slice = hay[ts:start_limit]
     folded = hay.casefold()
-    start = unique_prefix(hay, policy_slice, folded=folded)
+    start = unique_prefix(hay, first_slice, folded=folded)
     if start:
         start = trim_end_to_boundary(hay, ts, start)
-        if start and unique_in(hay, start, folded) and at_word_boundary(hay, ts):
+        if (
+            start
+            and unique_in(hay, start, folded)
+            and at_word_boundary(hay, ts)
+            and term_in_one_block(blocks, ts, ts + len(start))
+        ):
             return {
             "anchor_type": "unique_start",
             "start": start,
@@ -634,9 +827,55 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
             "match_count": match_count,
             "reason": None,
         }
+    def emit_range(start_term: str, end_term: str | None) -> dict | None:
+        if not start_term or not end_term:
+            return None
+        start_term = start_term.strip()
+        end_term = end_term.strip()
+        if not start_term or not end_term:
+            return None
+        hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+        if len(hits) != 1:
+            return None
+        return {
+            "anchor_type": "range",
+            "start": start_term,
+            "end": end_term,
+            "prefix": None,
+            "suffix": None,
+            "anchor": build_fragment(start_term, end_term),
+            "match_count": match_count,
+            "reason": None,
+        }
+
+    if last:
+        end_slice = hay[max(ts, last[0]):min(te, last[1])]
+        end_pos = max(ts, last[0])
+    else:
+        end_slice = policy_slice
+        end_pos = ts
+    end_token = unique_prefix(hay[end_pos:], end_slice, folded=folded[end_pos:]) or " ".join(end_slice.split()[-12:] or policy_slice.split()[:12])
+    if end_token:
+        end_token = trim_end_to_boundary(hay, end_pos, end_token) or end_token
+        if blocks and not term_in_one_block(blocks, end_pos, end_pos + len(end_token)):
+            end_token = trim_end_to_boundary(hay, end_pos, end_slice) or end_slice
+
+    if first and last and first != last and end_token:
+        label = trim_end_to_boundary(hay, ts, first_slice) or first_slice
+        rec = emit_range(label, end_token)
+        if rec:
+            return rec
+        words = first_slice.split()
+        for i in range(1, len(words) + 1):
+            cand = " ".join(words[:i])
+            if len(cand) < min(MIN_START, len(first_slice)) and i < len(words):
+                continue
+            rec = emit_range(cand, end_token)
+            if rec:
+                return rec
+
     sents = sentence_spans(hay)
     si = nearest_sentence_index(sents, ts)
-    end_token = unique_prefix(hay[ts:], policy_slice, folded=folded[ts:]) or " ".join(policy_slice.split()[:12])
     for back in range(1, 12):
         idx = si - back
         if idx < 0:
@@ -650,17 +889,9 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
             continue
         if len(cand) > MAX_START:
             cand = unique_prefix(hay, cand, folded=folded) or cand[:MAX_START].rsplit(" ", 1)[0]
-        if unique_in(hay, cand, folded):
-            return {
-                "anchor_type": "range",
-                "start": cand,
-                "end": end_token,
-                "prefix": None,
-                "suffix": None,
-                "anchor": build_fragment(cand, end_token),
-                "match_count": match_count,
-                "reason": None,
-            }
+        rec = emit_range(cand, end_token)
+        if rec:
+            return rec
     if si > 0:
         prev = sents[si - 1][2]
         words = prev.split()
@@ -668,36 +899,18 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
             cand = " ".join(words[-i:])
             if len(cand) < MIN_START:
                 continue
-            if unique_in(hay, cand, folded):
-                return {
-                    "anchor_type": "range",
-                    "start": cand,
-                    "end": end_token,
-                    "prefix": None,
-                    "suffix": None,
-                    "anchor": build_fragment(cand, end_token),
-                    "match_count": match_count,
-                    "reason": None,
-                }
-    # Walk backward word-by-word from the policy; a unique nearby phrase is
-    # an EDV-style range start even when sentence splits fail.
+            rec = emit_range(cand, end_token)
+            if rec:
+                return rec
     before = hay[max(0, ts - MAX_RANGE_WINDOW):ts].strip()
     words = before.split()
     for i in range(1, len(words) + 1):
         cand = " ".join(words[-i:])
         if len(cand) < MIN_START:
             continue
-        if unique_in(hay, cand, folded):
-            return {
-                "anchor_type": "range",
-                "start": cand,
-                "end": end_token,
-                "prefix": None,
-                "suffix": None,
-                "anchor": build_fragment(cand, end_token),
-                "match_count": match_count,
-                "reason": None,
-            }
+        rec = emit_range(cand, end_token)
+        if rec:
+            return rec
     return {
         "anchor_type": "labeled",
         "start": None,
@@ -740,25 +953,36 @@ def _words_after(hay: str, pos: int) -> list[str]:
     return hay[pos:].split()
 
 
-def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dict:
-    """Pin a non-unique passage with #:~:text=[prefix-,]start[,-suffix]."""
+def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks: list[tuple[int, int]] | None = None) -> dict:
+    """Pin a non-unique passage with #:~:text=[prefix-,]start[,-suffix].
+
+    Prefix and suffix stay in the same block as the start term (3-8 words,
+    immediately before/after). Chrome will not highlight a prefix that
+    crosses a div or paragraph.
+    """
     ts, te = target
-    start = _start_token(hay, ts, te)
-    # Re-align start length to the exact slice at ts.
+    box = block_containing(blocks, ts)
+    te_clip = min(te, box[1]) if box else te
+    start = _start_token(hay, ts, te_clip)
     if hay[ts:ts + len(start)].lower() != start.lower():
-        # Use a character prefix that definitely starts at ts.
-        start = hay[ts:min(te, ts + max(MIN_START, min(MAX_START, te - ts)))]
+        start = hay[ts:min(te_clip, ts + max(MIN_START, min(MAX_START, te_clip - ts)))]
+    if box and not term_in_one_block(blocks, ts, ts + len(start)):
+        start = trim_end_to_boundary(hay, ts, hay[ts:box[1]]) or hay[ts:box[1]]
     start_end = ts + len(start)
-    before = _words_before(hay, ts)
-    after = _words_after(hay, start_end)
+    if box:
+        before = hay[box[0]:ts].split() if ts > box[0] else []
+        after = hay[start_end:box[1]].split() if start_end < box[1] else []
+    else:
+        before = _words_before(hay, ts)
+        after = _words_after(hay, start_end)
 
     def prefix_of(n: int) -> str | None:
         if n <= 0 or not before:
             return None
         words = before[-n:]
         text = " ".join(words)
-        while words and len(text) > MAX_CONTEXT:
-            words = words[1:]  # drop the far side; keep text immediately before start
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[1:]
             text = " ".join(words)
         return text or None
 
@@ -767,15 +991,15 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dic
             return None
         words = after[:n]
         text = " ".join(words)
-        while words and len(text) > MAX_CONTEXT:
-            words = words[:-1]  # keep text immediately after start
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[:-1]
             text = " ".join(words)
         return text or None
 
     def try_combo(prefix: str | None, suffix: str | None) -> dict | None:
         if not prefix and not suffix:
             return None
-        hits = fragment_matches(hay, start, prefix=prefix, suffix=suffix)
+        hits = fragment_matches(hay, start, prefix=prefix, suffix=suffix, blocks=blocks)
         if len(hits) != 1:
             return None
         hs, he = hits[0]
@@ -792,26 +1016,17 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dic
             "reason": None,
         }
 
-    # Grow prefix, then suffix, then both, stopping at the first unique match.
-    max_p = len(before)
-    max_s = len(after)
-    # Cap word counts by MAX_CONTEXT roughly (avg 5 chars/word).
-    max_p = min(max_p, 400)
-    max_s = min(max_s, 400)
+    max_p = min(len(before), MAX_CONTEXT_WORDS)
+    max_s = min(len(after), MAX_CONTEXT_WORDS)
 
     for n in range(1, max_p + 1):
         rec = try_combo(prefix_of(n), None)
         if rec:
             return rec
-        if prefix_of(n) and len(prefix_of(n) or "") >= MAX_CONTEXT:
-            break
     for n in range(1, max_s + 1):
         rec = try_combo(None, suffix_of(n))
         if rec:
             return rec
-        if suffix_of(n) and len(suffix_of(n) or "") >= MAX_CONTEXT:
-            break
-    # Combined, growing the shorter side first in lockstep.
     limit = max(max_p, max_s)
     for n in range(1, limit + 1):
         p = prefix_of(min(n, max_p)) if max_p else None
@@ -819,8 +1034,6 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dic
         rec = try_combo(p, s)
         if rec:
             return rec
-        if (p and len(p) >= MAX_CONTEXT) and (s and len(s) >= MAX_CONTEXT):
-            break
 
     return {
         "anchor_type": "labeled",
@@ -831,9 +1044,9 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int) -> dic
         "anchor": None,
         "match_count": match_count,
         "reason": (
-            f"surrounding text is not unique; could not build a context anchor that "
-            f"matches once ({match_count} occurrences share the same nearby text "
-            f"within {MAX_CONTEXT} characters)"
+            f"surrounding text is not unique within a short "
+            f"{MAX_CONTEXT_WORDS}-word prefix or suffix window "
+            f"({match_count} occurrences share the same nearby text)"
         ),
     }
 
@@ -845,6 +1058,7 @@ class CachedDocument:
     text: str
     parse_seconds: float
     nbytes: int
+    blocks: list[tuple[int, int]] = field(default_factory=list)
 
 
 @dataclass
@@ -859,10 +1073,11 @@ class DocumentCache:
             t0 = time.perf_counter()
             raw = read_cached_bytes(path)
             sha = hashlib.sha256(raw).hexdigest()
-            text = visible_text(decode_bytes(raw))
+            text, blocks = visible_document(decode_bytes(raw))
             elapsed = time.perf_counter() - t0
             self.docs[key] = CachedDocument(
-                path=key, sha256=sha, text=text, parse_seconds=elapsed, nbytes=len(raw)
+                path=key, sha256=sha, text=text, parse_seconds=elapsed, nbytes=len(raw),
+                blocks=blocks,
             )
         return self.docs[key]
 
@@ -932,10 +1147,10 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
             "match_count": match_count,
             "reason": miss_reason or "policy sentence not found",
         }
-    rec = unique_start_or_range(hay, policy, target, match_count)
+    rec = unique_start_or_range(hay, policy, target, match_count, blocks=doc.blocks)
     if rec["anchor_type"] != "labeled":
         return rec
-    return pin_with_context(hay, target, match_count)
+    return pin_with_context(hay, target, match_count, blocks=doc.blocks)
 
 
 def _reserved(doc: CachedDocument, item: dict) -> dict:
