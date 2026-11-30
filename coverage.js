@@ -82,7 +82,10 @@
 
     var intro = card("Snapshot", function (article) {
       var p = el("p", { className: "coverage-meta" });
-      text(p, (filings.count != null ? fmt(filings.count) + " filings" : "Filings unavailable") +
+      var snap = meta.snapshot_date_america_chicago
+        ? "Library snapshot " + meta.snapshot_date_america_chicago + ". "
+        : "";
+      text(p, snap + (filings.count != null ? fmt(filings.count) + " filings" : "Filings unavailable") +
         (filings.filing_date_min && filings.filing_date_max
           ? " dated " + filings.filing_date_min + " to " + filings.filing_date_max
           : "") +
