@@ -3,10 +3,10 @@
   "review": "ETF 37 rows / 11 filings left by gate #43; CEO go 2026-11-30 16:01 CT; staged only",
   "match": "ticker/class/series ID only",
   "counts": {
-   "a": 17,
+   "a": 12,
    "b": 6,
    "c": 0,
-   "unsettled": 14
+   "unsettled": 19
   },
   "chunk3": "class-name check settled 5 (a); parser reads for remaining rows unreliable, not applied"
  },
@@ -448,9 +448,8 @@
    "old_net": 0.14,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "a",
+   "result": "unsettled",
    "how": "no ticker/class/series ID in document",
-   "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
    "note": "chunk5: tables for U.S. Large Cap Equity read 0.13% and 0.16% vs shown 0.14%; possible (c), class column not confirmed"
   },
   {
@@ -465,9 +464,8 @@
    "old_net": 0.18,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "a",
+   "result": "unsettled",
    "how": "no ticker/class/series ID in document",
-   "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
    "note": "chunk5: first table set for U.S. Large Cap Growth Portfolio reads 0.18% = shown; class column not yet confirmed as Institutional"
   },
   {
@@ -482,9 +480,8 @@
    "old_net": 0.32,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "a",
+   "result": "unsettled",
    "how": "no ticker/class/series ID in document",
-   "label": "Later filing has no fee table for this class: 485BPOS 0000355437-26-000120, filed 2026-02-27",
    "note": "chunk5: tables for U.S. Small Cap Growth read 0.31% and 0.33% vs shown 0.32%; possible (c), class column not confirmed"
   },
   {
@@ -499,9 +496,8 @@
    "old_net": 0.02,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "a",
+   "result": "unsettled",
    "how": "no ticker/class/series ID in document",
-   "label": "Later filing has no fee table for this class: 485BPOS 0000036405-26-000181, filed 2026-04-28",
    "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
   },
   {
@@ -637,9 +633,8 @@
    "old_net": 0.025,
    "source": "v1_db_cache",
    "ids_found": [],
-   "result": "a",
+   "result": "unsettled",
    "how": "no ticker/class/series ID in document",
-   "label": "Later filing has no fee table for this class: 485BPOS 0001193125-26-077489, filed 2026-02-27",
    "note": "chunk5: fund tables found, Institutional Select column not located; no 0.02/0.025 read"
   }
  ]
