@@ -15,7 +15,7 @@
   "links_from_fee": 94,
   "links_from_db": 0,
   "links_none": 4,
-  "links_mixed": 85,
+  "links_mixed": 84,
   "link_source": "v1 MF DB (read-only): series_primary_document",
   "link_rule": "Latest prospectus = the most recent filing the fees on that card were read from (run11 fee accession); series_primary_document only when no class on the card has a published fee.",
   "scope": "Same portfolio only: a series whose SEC class list has a class named 'ETF Class' or 'ETF Shares' alongside mutual fund classes. No 'similar' funds.",
@@ -2673,14 +2673,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000051981",
-     "expense_total": 0.06,
-     "expense_net": 0.06,
-     "accession": "0001683863-21-007313",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000168386321007313/f10559d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000052848-26-000628",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Vanguard%20Extended%20Duration%20Treasury%20ETF%2C%20an%20exchange-traded%20share%20class,Total%20Annual%20Fund%20Operating%20Expenses",
      "source": "v1 MF DB",
-     "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2021-12-17"
+     "form": "497",
+     "total_line": "Total Annual Fund Operating Expenses 0.05%",
+     "filing_date": "2026-06-30"
     }
    ],
    "filing": {
@@ -2690,8 +2690,7 @@
     "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
-   "link_status": "fee",
-   "filing_note": "Some classes' fees come from other filings, linked per class."
+   "link_status": "fee"
   },
   {
    "status": "active",
@@ -3133,14 +3132,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000007786",
-     "expense_total": 0.04,
-     "expense_net": 0.04,
-     "accession": "0001683863-24-003041",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003041/f38349d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+     "expense_total": 0.03,
+     "expense_net": 0.03,
+     "accession": "0000036405-26-000198",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000198/f44858d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2024-04-26"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -3774,14 +3773,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000007790",
-     "expense_total": 0.04,
-     "expense_net": 0.04,
-     "accession": "0001683863-24-003037",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003037/f38352d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+     "expense_total": 0.03,
+     "expense_net": 0.03,
+     "accession": "0000036405-26-000195",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000195/f44852d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2024-04-26"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -4280,14 +4279,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000034428",
-     "expense_total": 0.07,
-     "expense_net": 0.07,
-     "accession": "0001683863-24-003005",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003005/f38304d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000036405-26-000200",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000200/f44859d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2024-04-26"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -4444,14 +4443,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000034430",
-     "expense_total": 0.07,
-     "expense_net": 0.07,
-     "accession": "0001683863-24-003077",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386324003077/f38306d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.07%25",
+     "expense_total": 0.05,
+     "expense_net": 0.05,
+     "accession": "0000036405-26-000196",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000196/f44856d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2024-04-26"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
@@ -6705,14 +6704,14 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000007778",
-     "expense_total": 0.04,
-     "expense_net": 0.04,
-     "accession": "0001683863-25-004110",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004110/f41676d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.04%25",
+     "expense_total": 0.03,
+     "expense_net": 0.03,
+     "accession": "0000036405-26-000203",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000203/f44855d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.03%25",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2025-04-29"
+     "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
+     "filing_date": "2026-04-28"
     }
    ],
    "filing": {
