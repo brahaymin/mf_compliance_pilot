@@ -121,3 +121,37 @@ def test_fixture_matches_live_db_when_present():
 def test_fixture_contains_every_displayed_accession():
     fx = json.loads(g.FIXTURE.read_text())
     assert {x["accession"] for x in g.all_triples()} <= set(fx["filings"])
+
+
+def test_names_unlabeled_missing_name_fails(tmp_path, monkeypatch):
+    import source_gate as sg
+    rows = {
+        "rows": [{
+            "fund_name": "Not In The Filing Fund",
+            "series_id": "S000000001",
+            "filing_date": "2026-01-01",
+            "form": "497",
+            "accession": "0000000000-26-000001",
+            "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1/000000000026000001/0000000000-26-000001-index.htm",
+            "name_note": "",
+            "note": "",
+            "name_class": "rename",
+        }]
+    }
+    # Pretend the filing text is available and does not contain the name.
+    sg.names_name_findings.__defaults__
+    findings = []
+    # Use the unlabeled + name_class rename path when no filing body is found.
+    class Dummy:
+        def __getitem__(self, k):
+            return rows if k.endswith("names_policy80.json") or k == "names_policy80.json" else {}
+    def load(name):
+        if name == "names_policy80.json":
+            return rows
+        raise AssertionError(name)
+    # No DB / no body: rename without a label must fail.
+    out = sg.names_name_findings(load)
+    assert any(f["check"] == "name_not_in_filing_unlabeled" for f in out)
+    rows["rows"][0]["name_note"] = "SEC series list shows: Old Name"
+    out2 = sg.names_name_findings(load)
+    assert not any(f["check"] == "name_not_in_filing_unlabeled" for f in out2)

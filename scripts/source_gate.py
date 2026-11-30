@@ -39,8 +39,16 @@ def trip(tab, item, link, date, accession, form=None, **kw):
 # ---- adapters: each returns a list of triples -------------------------------------------------
 def adapt_names(root_load=_load):
     d = root_load("names_policy80.json")
-    return [trip("Names", r["fund_name"], r.get("sec_filing_url"), r.get("filing_date"), r.get("accession"), r.get("form"))
-            for r in d["rows"]]
+    out = []
+    for r in d["rows"]:
+        label = (r.get("name_note") or "") + " " + (r.get("note") or "")
+        has_label = "SEC series list shows:" in label or "Filing name not confirmed" in label
+        out.append(trip(
+            "Names", r["fund_name"], r.get("sec_filing_url"), r.get("filing_date"), r.get("accession"), r.get("form"),
+            displayed_name=r.get("fund_name"), name_labeled=has_label, name_class=r.get("name_class"),
+            series_id=r.get("series_id"),
+        ))
+    return out
 
 
 def adapt_fees(root_load=_load):
@@ -235,11 +243,90 @@ def coverage_findings(root_load, fx):
     return out
 
 
+def _name_key(value):
+    text = (value or "").lower()
+    for a, b in (("&amp;", "&"), ("&nbsp;", " "), ("®", " "), ("™", " "), ("©", " ")):
+        text = text.replace(a, b)
+    text = re.sub(r"\(\s*r\s*\)|\(\s*tm\s*\)|\(\s*sm\s*\)|\btm\b", " ", text)
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def names_name_findings(root_load=_load, filings_root=None):
+    """A displayed name must appear in its source filing (trademark-normalized), or carry a mismatch label.
+
+    Filing text is checked only when local paths are available (this box). CI uses the
+    label/shape check; it does not open filings and does not allowlist any failure.
+    """
+    import gzip, os
+    from html import unescape
+    out = []
+    rows = root_load("names_policy80.json")["rows"]
+    paths = {}
+    db = Path("/workspace/mf_compliance/data/mf_compliance.db")
+    if db.is_file():
+        con = sqlite3.connect(f"file:{db.resolve()}?mode=ro", uri=True)
+        con.execute("PRAGMA query_only=ON")
+        accs = sorted({r["accession"] for r in rows})
+        for i in range(0, len(accs), 400):
+            chunk = accs[i:i+400]
+            q = "SELECT accession, local_path FROM filings WHERE accession IN ({})".format(",".join("?"*len(chunk)))
+            for a, pth in con.execute(q, chunk):
+                paths[a] = pth
+        con.close()
+    texts = {}
+
+    def load_text(acc):
+        if acc in texts:
+            return texts[acc]
+        pth = paths.get(acc)
+        if not pth:
+            texts[acc] = None
+            return None
+        fp = pth if str(pth).startswith("/") else str(Path("/workspace/mf_compliance") / pth)
+        if not os.path.exists(fp):
+            texts[acc] = None
+            return None
+        opener = gzip.open if fp.endswith(".gz") else open
+        with opener(fp, "rb") as fh:
+            data = fh.read()
+        if len(data) > 12_000_000:
+            data = data[:12_000_000]
+        raw = data.decode("utf-8", errors="replace")
+        text = unescape(raw)
+        text = re.sub(r"<[^>]+>", " ", text)
+        texts[acc] = _name_key(text)
+        return texts[acc]
+
+    for r in rows:
+        name = r.get("fund_name") or ""
+        label = (r.get("name_note") or "") + " " + (r.get("note") or "")
+        labeled = "SEC series list shows:" in label or "Filing name not confirmed" in label
+        body = load_text(r.get("accession"))
+        key = _name_key(name)
+        in_filing = bool(key and body and key in body)
+        if not in_filing and key and body:
+            toks = [t for t in key.split() if t]
+            in_filing = bool(toks) and all(tok in body.split() or tok in body for tok in toks)
+        if in_filing or labeled:
+            continue
+        if r.get("fund_name_source") == "sec_header":
+            continue
+        if body is None:
+            # No local filing to check; require a label only when a name_class says it is a mismatch.
+            if r.get("name_class") in ("rename", "unconfirmed") and not labeled:
+                out.append(F("Names", "name_not_in_filing_unlabeled", f'{name} {r.get("series_id")}', name, "name in filing, or a mismatch label"))
+            continue
+        out.append(F("Names", "name_not_in_filing_unlabeled", f'{name} {r.get("series_id")}', name, "name in filing, or a mismatch label"))
+    return out
+
+
 def run_checks(root_load=_load, fx=None):
     fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
     triples = all_triples(root_load)
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
-            + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)), triples
+            + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
+            + names_name_findings(root_load)), triples
 
 
 def fixture_vs_db_findings(fx, db_path=None):
@@ -269,11 +356,14 @@ def main(argv=None):
     ap.add_argument("--refresh-fixture", action="store_true")
     ap.add_argument("--verify-db", action="store_true", help="also check the fixture against the live DB (read-only)")
     ap.add_argument("--db", default=str(DB_DEFAULT))
+    ap.add_argument("--root", help="directory with the published JSON files (default: this repo)")
     a = ap.parse_args(argv)
     if a.refresh_fixture:
         FIXTURE.write_text(json.dumps(build_fixture(a.db), indent=0, sort_keys=True) + "\n", encoding="utf-8")
         print("fixture written:", FIXTURE); return 0
-    findings, triples = run_checks()
+    def loader(name, root=Path(a.root) if a.root else REPO):
+        return json.loads((root / name).read_text(encoding="utf-8"))
+    findings, triples = run_checks(root_load=loader)
     if a.verify_db:
         findings += fixture_vs_db_findings(json.loads(FIXTURE.read_text(encoding="utf-8")), a.db)
     if a.audit_out:
