@@ -135,7 +135,8 @@
         "form": "N-1A/A",
         "date": "2026-11-13",
         "accession": "0002109839-26-000013",
-        "url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -1353,7 +1354,8 @@
         "form": "497K",
         "date": "2026-04-01",
         "accession": "0001999371-26-007521",
-        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -1579,7 +1581,8 @@
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -1636,7 +1639,8 @@
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -1809,7 +1813,8 @@
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -1865,7 +1870,8 @@
         "form": "497",
         "date": "2026-09-25",
         "accession": "0000355437-26-000248",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -4403,7 +4409,8 @@
         "form": "497",
         "date": "2026-02-02",
         "accession": "0001193125-26-032831",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -4456,7 +4463,8 @@
         "form": "497",
         "date": "2026-06-30",
         "accession": "0000052848-26-000628",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -4509,7 +4517,8 @@
         "form": "497",
         "date": "2026-06-30",
         "accession": "0000052848-26-000628",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -6103,7 +6112,8 @@
         "form": "497",
         "date": "2026-02-02",
         "accession": "0001193125-26-032830",
-        "url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -6414,7 +6424,8 @@
         "form": "485BPOS",
         "date": "2026-04-28",
         "accession": "0000036405-26-000181",
-        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm",
+        "link_label": "exact-spot link pending verified landing check"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"

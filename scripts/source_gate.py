@@ -207,7 +207,9 @@ def adapt_etf(root_load=_load):
             out.append(trip(
                 "ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
                 latest=True, closed=r["status"] == "closed",
-                data_point_id=r["series_id"], rule_type="etf_prospectus", **grp,
+                data_point_id=r["series_id"], rule_type="etf_prospectus",
+                labeled=bool(f.get("link_label")),
+                **grp,
             ))
         for c in r["classes"]:
             if c.get("accession"):

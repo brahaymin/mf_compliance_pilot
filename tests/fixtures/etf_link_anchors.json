@@ -4913,7 +4913,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 2,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "6806292265fd3a4385be03a50049a4cce8c224cdff694eb887fe47a3db7884c4",
       "reason": "no unique nearby sentence",
@@ -5123,7 +5123,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 1,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "89cfaccf1b663ad914e61a999b8b2a519677ec75782dcfc7d1c9ea41de6fbc30",
       "reason": "no unique nearby sentence",
@@ -5138,7 +5138,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 8,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "89cfaccf1b663ad914e61a999b8b2a519677ec75782dcfc7d1c9ea41de6fbc30",
       "reason": "no unique nearby sentence",
@@ -5183,7 +5183,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 3,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "89cfaccf1b663ad914e61a999b8b2a519677ec75782dcfc7d1c9ea41de6fbc30",
       "reason": "no unique nearby sentence",
@@ -5723,7 +5723,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 2,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "5b7ed0bf0dafb060a466674623bdf74f6bb6832bc3998671488bf66e0586e227",
       "reason": "no unique nearby sentence",
@@ -5738,7 +5738,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 6,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "303e42042f606725c534282726fe94248268f4826859188582d2f9a4b92bd35b",
       "reason": "no unique nearby sentence",
@@ -5753,7 +5753,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 6,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "303e42042f606725c534282726fe94248268f4826859188582d2f9a4b92bd35b",
       "reason": "no unique nearby sentence",
@@ -6173,7 +6173,7 @@
         "rule_type": "etf_prospectus"
       },
       "anchor": null,
-      "match_count": 4,
+      "match_count": 0,
       "anchor_type": "labeled",
       "doc_sha256": "a3ff37c27c3e754e3ec20182ba62ed802aedbbfb7faddc7dd23febfb3356c9ec",
       "reason": "no unique nearby sentence",
