@@ -627,6 +627,421 @@ def intended_passage(
     }
 
 
+
+# Reason codes for check_passage_ownership. A landing pass is not enough:
+# every exact-spot link must also pass this fund-ownership and full-sentence
+# gate before publishing.
+REASON_WRONG_FUND = "wrong_fund"
+REASON_OWNERSHIP_UNDETERMINED = "ownership_undetermined"
+REASON_POLICY_SENTENCE_INCOMPLETE = "policy_sentence_incomplete"
+REASON_COVER_OR_TOC = "cover_or_toc"
+REASON_RESTRICTIONS_SECTION = "restrictions_section"
+REASON_PASSAGE_NOT_FOUND = "passage_not_found"
+
+PASSAGE_OWNERSHIP_REASONS = (
+    REASON_WRONG_FUND,
+    REASON_OWNERSHIP_UNDETERMINED,
+    REASON_POLICY_SENTENCE_INCOMPLETE,
+    REASON_COVER_OR_TOC,
+    REASON_RESTRICTIONS_SECTION,
+    REASON_PASSAGE_NOT_FOUND,
+)
+
+_RESTRICTIONS_HEADING_RE = re.compile(
+    r"(?i)\b(?:(?:fundamental|non-?fundamental)\s+(?:investment\s+)?"
+    r"(?:polic(?:y|ies)|restrictions?|limitations?)|"
+    r"(?:investment|operating)\s+(?:restrictions?|limitations?))\b"
+)
+_RESTRICTIONS_START_RE = re.compile(
+    r"(?i)^(these restrictions can be changed|the fund may not\b|"
+    r"the following (?:are|is) (?:the |this )?(?:fund['’]?s )?"
+    r"(?:fundamental |non-?fundamental )?(?:investment )?restrictions)"
+)
+_BODY_CUE_RE = re.compile(
+    r"(?i)principal investment strateg|investment objective|"
+    r"under normal (?:circumstances|market conditions|conditions)"
+)
+_TOC_LABEL_RE = re.compile(r"(?i)\btable of contents\b")
+_TOC_START_RE = re.compile(
+    r"(?i)(?:^|[\n\x1e]|(?<=[\.\?!;:]))\s*((?:table of )?contents)\b"
+)
+_TOC_ENTRY_RE = re.compile(
+    r"(?:[.]{2,}|[·•⋯…]{2,})\s*\d*[ivxlcdmIVXLCDM]*\s*$"
+    r"|.+\s+\d{1,4}[a-zA-Z]?\s*$"
+)
+_FUND_TITLE_TAIL_RE = re.compile(
+    r"(?i)\b(?:fund|etf|portfolio|trust)\b(?:\s*\(\s*[A-Z]{2,5}\s*\))?\s*$"
+)
+_GATE_HEAD_FOLLOW_RE = re.compile(
+    r"(?is)^\s*(?:\(the\s+[“\"']Fund[”\"']\)|Supplement\b|Summary\b|"
+    r"Ticker\b|seeks\b|Investment Objective|Principal Investment|"
+    r"Class [A-Z]\b|\([A-Z]{2,5}\)|NYSE|Nasdaq|Cboe|"
+    r"has adopted a policy|will invest at least|"
+    r"under normal (?:circumstances|market conditions|conditions))"
+)
+# No comma in the name class, so mid-sentence "circumstances, the Fund" cannot match.
+_GATE_HEAD_NAME_RE = re.compile(
+    r"(?<![A-Za-z])((?:[A-Z][A-Za-z0-9 /®™&'’.()-]{4,90}?)"
+    r"(?:\s(?:Fund|ETF|Portfolio|Trust)))"
+)
+_BAD_TITLE_RE = re.compile(
+    r"(?i)^(under|to pursue|to provide|the fund|this fund|each fund|"
+    r"the series|in accordance|these|a higher|shares|during the|"
+    r"principal investment|operating expenses|the following|"
+    r"if the fund|although|for more|see back|appendix|financial highlights|"
+    r"portfolio turnover|the undersigned)"
+)
+
+
+def _iter_lines(hay: str):
+    """Yield (start, end, text) for lines split on newlines or block separators."""
+    pos = 0
+    for m in re.finditer(r"[\n\x1e]", hay):
+        yield pos, m.start(), hay[pos:m.start()]
+        pos = m.end()
+    yield pos, len(hay), hay[pos:]
+
+
+def toc_block_ranges(hay: str) -> list[tuple[int, int]]:
+    """[start, end) ranges of detected TOC blocks, for the gate scan only.
+
+    A TOC block starts at a line reading 'Contents' or 'Table of Contents'
+    (case-insensitive), including a 'Contents' that follows a sentence break
+    in flattened visible text, and continues through following lines that
+    end in page numbers or dot leaders, ending at the first line that doesn't.
+    """
+    ranges: list[tuple[int, int]] = []
+    lines = list(_iter_lines(hay))
+    for m in _TOC_START_RE.finditer(hay):
+        start = m.start(1)
+        end = m.end(1)
+        # Continue with subsequent lines that look like TOC entries.
+        for ls, le, text in lines:
+            if ls < end:
+                continue
+            if _TOC_ENTRY_RE.search(text.strip()):
+                end = le
+            else:
+                break
+        ranges.append((start, max(end, m.end(1))))
+    # Merge overlaps.
+    ranges.sort()
+    merged: list[list[int]] = []
+    for s, e in ranges:
+        if merged and s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return [(s, e) for s, e in merged]
+
+
+def _in_toc_block(pos: int, blocks: list[tuple[int, int]]) -> bool:
+    return any(s <= pos < e for s, e in blocks)
+
+
+def _find_norm_span(hay: str, needle: str) -> tuple[int, int] | None:
+    """First whitespace-tolerant occurrence of needle in hay, or None."""
+    needle = norm_space(needle)
+    if not needle:
+        return None
+    hits = find_spans(hay, needle)
+    if hits:
+        return hits[0]
+    words = needle.split()
+    if len(words) >= 8:
+        hits = find_spans(hay, " ".join(words[:8]))
+        if hits:
+            return hits[0]
+    return None
+
+
+def _locate_passage_span(
+    hay: str,
+    passage: str | None,
+    start: str | None,
+    end: str | None,
+    prefix: str | None,
+    suffix: str | None,
+    fragment: str | None,
+    blocks: list[tuple[int, int]] | None,
+    intended_ordinal: int | None = None,
+) -> tuple[int, int] | None:
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"] or start
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    hits = []
+    if start:
+        hits = fragment_matches(
+            hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks
+        )
+        if not hits:
+            hits = fragment_matches(hay, start, blocks=blocks)
+        if hits:
+            if intended_ordinal and 1 <= intended_ordinal <= len(hits):
+                return hits[intended_ordinal - 1]
+            if passage:
+                pspan = _find_norm_span(hay, passage)
+                if pspan:
+                    for h in hits:
+                        if h[0] <= pspan[0] < h[1] or pspan[0] <= h[0] < pspan[1]:
+                            return h
+            return hits[0]
+    if passage:
+        found = _find_norm_span(hay, passage)
+        if found:
+            return found
+    return None
+
+
+def _start_term_end(hay: str, span_s: int, span_e: int, start: str | None) -> int:
+    """End offset of the start term only, not the whole range."""
+    if start:
+        hits = fragment_matches(hay[span_s:span_e], start)
+        if hits:
+            return span_s + hits[0][1]
+        return min(span_e, span_s + max(len(start) + 20, 80))
+    return min(span_e, span_s + 200)
+
+
+def _start_looks_like_fund_title(text: str, self_names: list[str]) -> bool:
+    t = norm_space(text)
+    if not t or len(t) > 180:
+        return False
+    if POLICY_ASSET_RE.search(t):
+        return False
+    folded = t.casefold()
+    for n in _clean_names(self_names):
+        if n.casefold() in folded or folded in n.casefold():
+            return True
+    return bool(_FUND_TITLE_TAIL_RE.search(t)) and len(t.split()) <= 16
+
+
+def _is_cover_or_toc_span(
+    hay: str, span_s: int, term_e: int, self_names: list[str]
+) -> bool:
+    """True when the START TERM is on a cover page, TOC, or fund-name listing."""
+    start_text = hay[span_s:term_e]
+    if POLICY_ASSET_RE.search(start_text):
+        return False
+    title_like = _start_looks_like_fund_title(start_text, self_names)
+    if not title_like:
+        return False
+    pre = hay[max(0, span_s - 600):span_s]
+    fol = hay[term_e:min(len(hay), term_e + 400)]
+    if _TOC_LABEL_RE.search(pre[-400:] + start_text + fol[:200]):
+        return True
+    if _in_toc_block(span_s, toc_block_ranges(hay)):
+        return True
+    if _is_toc_cluster(hay, term_e):
+        return True
+    if span_s < 8000:
+        return True
+    return False
+
+
+def _is_restrictions_span(hay: str, span_s: int, term_e: int) -> bool:
+    start_text = norm_space(hay[span_s:term_e])
+    if _RESTRICTIONS_START_RE.search(start_text):
+        return True
+    pre = hay[max(0, span_s - 3000):span_s]
+    last = None
+    for m in _RESTRICTIONS_HEADING_RE.finditer(pre):
+        last = m
+    if last is None:
+        return False
+    after = pre[last.end():]
+    if _BODY_CUE_RE.search(after):
+        return False
+    return True
+
+
+def _title_is_self(title: str, self_names: list[str]) -> bool:
+    t = norm_space(title).casefold()
+    if not t:
+        return False
+    for n in _clean_names(self_names):
+        n = n.casefold()
+        if t == n or t in n or n in t:
+            return True
+    return False
+
+
+def _usable_gate_title(title: str) -> bool:
+    title = norm_space(title)
+    if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title) or _BAD_TITLE_RE.search(title):
+        return False
+    if len(title.split()) > 12:
+        return False
+    return True
+
+
+def _gate_heading_marks(
+    hay: str,
+    self_names: list[str],
+    other_names: list[str],
+    identities: dict | None,
+) -> list[tuple[int, str, str]]:
+    """Fund-section marks as (offset, 'self'|'other', title). Locator logic is unchanged.
+
+    Heading candidates that sit inside a detected TOC block are skipped.
+    """
+    toc = toc_block_ranges(hay)
+    self_heads = heading_positions(hay, self_names, require_cue=True)
+    if not self_heads:
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+    self_heads = [p for p in self_heads if not _in_toc_block(p, toc)]
+    for p in identity_positions(hay, identities):
+        if _in_toc_block(p, toc):
+            continue
+        if not any(abs(p - h) < 80 for h in self_heads):
+            self_heads.append(p)
+    other_heads: list[int] = []
+    for p in heading_positions(hay, other_names, require_cue=True):
+        if not _in_toc_block(p, toc):
+            other_heads.append(p)
+    if other_names:
+        for p in heading_positions(hay, other_names, require_cue=False):
+            if not _in_toc_block(p, toc) and p not in other_heads:
+                other_heads.append(p)
+    for m in _GATE_HEAD_NAME_RE.finditer(hay):
+        title = norm_space(m.group(1))
+        if not _usable_gate_title(title):
+            continue
+        if _in_toc_block(m.start(), toc):
+            continue
+        if not _GATE_HEAD_FOLLOW_RE.search(hay[m.end():m.end() + 180]):
+            continue
+        pos = m.start()
+        if _title_is_self(title, self_names):
+            if not any(abs(pos - h) < 80 for h in self_heads):
+                self_heads.append(pos)
+        else:
+            if not any(abs(pos - h) < 80 for h in other_heads):
+                other_heads.append(pos)
+    for p, title in generic_heading_positions(hay, self_names):
+        if _in_toc_block(p, toc) or not _usable_gate_title(title):
+            continue
+        if _title_is_self(title, self_names):
+            if not any(abs(p - h) < 80 for h in self_heads):
+                self_heads.append(p)
+            continue
+        if not any(abs(p - h) < 80 for h in other_heads):
+            other_heads.append(p)
+    self_heads = sorted(set(self_heads))
+    other_heads = [
+        p for p in sorted(set(other_heads))
+        if not any(abs(p - h) < 200 for h in self_heads)
+    ]
+    marks = [(p, "self", "") for p in self_heads]
+    marks.extend((p, "other", "") for p in other_heads)
+    marks.sort()
+    return marks
+
+
+def _policy_sentence_complete(
+    hay: str,
+    span_s: int,
+    span_e: int,
+    policy_sentence: str | None,
+) -> bool:
+    """The full 80% / names-rule sentence must start inside the intended span.
+
+    A range whose end term is a prefix of the policy sentence passes, because
+    the sentence starts inside the match. A range that ends at a heading or
+    sentence *before* the 80% sentence fails. If a provided policy_sentence
+    is not in the span (a packet extract from another fund), a complete 80%
+    / names-rule sentence that does start in the span still satisfies (b).
+    """
+    if policy_sentence and norm_space(policy_sentence):
+        found = _find_norm_span(hay, policy_sentence)
+        if found is not None and span_s <= found[0] < span_e:
+            return True
+    region_end = min(len(hay), max(span_e, span_s) + 400)
+    for m in POLICY_ASSET_RE.finditer(hay[span_s:region_end]):
+        abs_pos = span_s + m.start()
+        if abs_pos >= span_e:
+            continue
+        _s, e = sentence_at(hay, abs_pos)
+        if e > abs_pos + 20:
+            return True
+    return False
+
+
+def check_passage_ownership(
+    hay: str,
+    passage: str | None = None,
+    *,
+    fund_name: str,
+    self_names: list[str] | None = None,
+    other_names: list[str] | None = None,
+    policy_sentence: str | None = None,
+    identities: dict | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    fragment: str | None = None,
+    intended_ordinal: int | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+    require_policy: bool = True,
+) -> dict:
+    """Correctness gate over a stored intended passage and the filing text.
+
+    Passes only when all of the following hold:
+      (a) the passage sits in the target fund's own section, tied to that
+          fund by its name or series heading. In a multi-fund filing the
+          nearest preceding fund heading must be the target fund, and no
+          other fund's heading may sit between that heading and the passage;
+      (b) the passage contains the full policy sentence (the 80% / names-rule
+          sentence from start to end, not cut off). Set require_policy=False
+          to skip (b) when the row has no 80% / names-rule sentence
+          (e.g. an ETF fee or waiver target);
+      (c) the start is not on a cover, TOC, or restrictions /
+          fundamental-policies section.
+
+    Returns {"ok": True, "reason": None} or {"ok": False, "reason": <code>}.
+    Reason codes: wrong_fund, ownership_undetermined, policy_sentence_incomplete,
+    cover_or_toc, restrictions_section, passage_not_found. If ownership cannot
+    be determined, the result is a fail with reason "ownership_undetermined"
+    (no guessing).
+
+    Ops rule: a Chrome landing pass is not enough, and every exact-spot link
+    must also pass this fund-ownership and full-sentence gate before publishing.
+    """
+    self = _clean_names(list(self_names or []) + [fund_name or ""])
+    others = _clean_names(other_names or [])
+    span = _locate_passage_span(
+        hay, passage, start, end, prefix, suffix, fragment, blocks,
+        intended_ordinal=intended_ordinal,
+    )
+    if span is None:
+        return {"ok": False, "reason": REASON_PASSAGE_NOT_FOUND}
+    span_s, span_e = span
+    term_e = _start_term_end(hay, span_s, span_e, start)
+    if _is_cover_or_toc_span(hay, span_s, term_e, self):
+        return {"ok": False, "reason": REASON_COVER_OR_TOC}
+    if _is_restrictions_span(hay, span_s, term_e):
+        return {"ok": False, "reason": REASON_RESTRICTIONS_SECTION}
+    marks = _gate_heading_marks(hay, self, others, identities)
+    # Headings inside the intended span still bind the section (e.g. a
+    # supplement that starts at a unique date, then the fund heading, then
+    # the 80% sentence).
+    preceding = [(p, k) for p, k, _t in marks if p < span_e]
+    if not preceding:
+        return {"ok": False, "reason": REASON_OWNERSHIP_UNDETERMINED}
+    nearest_pos, nearest_kind = preceding[-1]
+    if nearest_kind == "other":
+        return {"ok": False, "reason": REASON_WRONG_FUND}
+    if any(p > nearest_pos and p < span_e and k == "other" for p, k, _t in marks):
+        return {"ok": False, "reason": REASON_WRONG_FUND}
+    if require_policy and not _policy_sentence_complete(hay, span_s, span_e, policy_sentence):
+        return {"ok": False, "reason": REASON_POLICY_SENTENCE_INCOMPLETE}
+    return {"ok": True, "reason": None}
+
+
 def annotate_intended(
     rec: dict,
     hay: str,
