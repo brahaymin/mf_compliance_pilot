@@ -76,7 +76,7 @@ def test_optional_name_source_is_allowed():
 
 def test_link_note_and_link_reason_are_allowed():
     """Only these two named extra fields are allowed; nothing broader."""
-    row = _valid_row()
+    row = dict(VALID_ROW)
     row["link_note"] = "No exact-spot anchor is possible; this link opens the primary document."
     row["link_reason"] = "surrounding text is not unique"
     code, lines = check_data(_payload(row), "synthetic-link-fields.json")
@@ -85,7 +85,7 @@ def test_link_note_and_link_reason_are_allowed():
 
 
 def test_other_extra_fields_still_fail():
-    row = _valid_row()
+    row = dict(VALID_ROW)
     row["link_note"] = "ok"
     row["link_reason"] = "ok"
     row["link_debug"] = "should not be allowed"
