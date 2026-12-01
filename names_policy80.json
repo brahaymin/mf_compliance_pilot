@@ -108,7 +108,7 @@
       "parse_seconds_median": 0.6007,
       "parse_seconds_max": 4.0966,
       "docs_parsed": 95,
-      "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches"
+      "source": "v1 MF DB filings.edgar_url + cached filings (read-only); no EDGAR fetches"
     }
   },
   "rows": [

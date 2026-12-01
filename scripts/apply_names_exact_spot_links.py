@@ -215,7 +215,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
         "parse_seconds_median": timing["parse_seconds_median"],
         "parse_seconds_max": timing["parse_seconds_max"],
         "docs_parsed": timing["docs"],
-        "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches",
+        "source": "v1 MF DB filings.edgar_url + cached filings (read-only); no EDGAR fetches",
     }
     names_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
