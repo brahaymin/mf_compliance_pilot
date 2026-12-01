@@ -1,17 +1,17 @@
 {
  "counts": {
   "urls": 97,
-  "http200": 96,
-  "non200": 1,
-  "index_pass": 61,
+  "http200": 97,
+  "non200": 0,
+  "index_pass": 62,
   "norm_equal": 6,
   "boilerplate_only": 29,
   "content_change": 0,
   "anchor_missing_docs": 0,
   "no_cached_copy": 0,
-  "errors": 1,
-  "pass": 96,
-  "fail": 1
+  "errors": 0,
+  "pass": 97,
+  "fail": 0
  },
  "docs": {
   "https://www.sec.gov/Archives/edgar/data/1040674/000104067426000170/ck0001040674-20261016.htm": {
@@ -615,9 +615,16 @@
    "anchors_missing": 0
   },
   "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001848/0001771146-26-001848-index.htm": {
-   "status": null,
-   "verdict": "fail_http",
-   "error": "URLError"
+   "status": 200,
+   "verdict": "pass",
+   "live_len": 11251,
+   "cached_len": null,
+   "norm_equal": null,
+   "regions": null,
+   "content_regions": null,
+   "changed_chars": null,
+   "anchors": 0,
+   "anchors_missing": 0
   },
   "https://www.sec.gov/Archives/edgar/data/1771146/000177114626001879/0001771146-26-001879-index.htm": {
    "status": 200,
