@@ -60,10 +60,12 @@ CURRENCY_LABEL_RE = re.compile(
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 LINK_ACC = re.compile(r"/data/\d+/(\d{18})/")
 ACC_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
+
 ANCHOR_FIXTURE = REPO / "tests" / "fixtures" / "names_link_anchors.json"
 ANCHOR_FIXTURES = (
     ANCHOR_FIXTURE,
     REPO / "tests" / "fixtures" / "fee_link_anchors.json",
+    REPO / "tests" / "fixtures" / "etf_link_anchors.json",
 )
 INDEX_RE = re.compile(r"-index\.html?($|[?#])", re.I)
 BROWSE_RE = re.compile(r"https?://www\.sec\.gov/cgi-bin/browse-edgar", re.I)
@@ -81,7 +83,7 @@ EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 EXACT_SPOT_TABS = {
     "Names": False,  # enforced on the Names exact-spot PR, not this Fee Changes PR
     "Fee Changes": True,
-    "ETF": False,
+    "ETF": True,
     "Rules": False,
 }
 
@@ -202,12 +204,29 @@ def adapt_etf(root_load=_load):
         f = r.get("filing")
         grp = dict(group=r["fund_name"], group_accessions=sorted(accs), note=bool(r.get("filing_note")))
         if f:
-            out.append(trip("ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
-                            latest=True, closed=r["status"] == "closed", **grp))
+            out.append(trip(
+                "ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
+                latest=True, closed=r["status"] == "closed",
+                data_point_id=r["series_id"], rule_type="etf_prospectus",
+                labeled=bool(f.get("link_label")),
+                **grp,
+            ))
         for c in r["classes"]:
             if c.get("accession"):
-                out.append(trip("ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
-                                c["accession"], c.get("form"), **grp))
+                out.append(trip(
+                    "ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
+                    c["accession"], c.get("form"),
+                    data_point_id=c.get("class_id"), rule_type="fee_schedule",
+                    labeled=bool(c.get("link_label")),
+                    **grp,
+                ))
+                if c.get("waiver_url"):
+                    label = "cap" if c.get("fee_basis") == "cap" else "waiver"
+                    out.append(trip(
+                        "ETF", f'{r["fund_name"]} / {c["name"]} {label}', c.get("waiver_url"),
+                        c.get("filing_date"), c["accession"], c.get("form"),
+                        data_point_id=c.get("class_id"), rule_type="waiver", **grp,
+                    ))
     return out
 
 
@@ -1325,6 +1344,7 @@ def fee_parser_misread_findings(cases=None, path=None, severity="warn"):
     return out
 
 
+# ---- exact-spot anchors (no EDGAR fetch; fixture is read-only) --------------------------------
 def is_archives_filing_link(url) -> bool:
     u = (url or "").strip()
     return bool(u) and (ARCHIVES_RE.search(u) or BROWSE_RE.search(u))
@@ -1512,6 +1532,11 @@ def exact_spot_findings(items, fixture_index=None, tab_enforced=None) -> list:
             out.append(F(tab, "exact_spot_anchor_missing", item, url,
                          "a visible no-anchor label (fixture marks this row labeled)"))
             continue
+        landing = rec.get("landing") or {}
+        if "landed" in landing and landing.get("landed") is not True:
+            out.append(F(tab, "exact_spot_anchor_missing", item, url,
+                         "landing.landed must be true (real-Chrome landing test)"))
+            continue
     return out
 
 
@@ -1550,19 +1575,6 @@ def check_anchors_file(path, tab_enforced=None) -> list:
             labeled=labeled,
         ))
     return exact_spot_findings(items, index, tab_enforced=tab_enforced)
-
-_SCORE_LIT = re.compile(r"\b\d\.\d{2}\b")
-_BANNER_DATE = re.compile(
-    r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
-    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|"
-    r"Dec(?:ember)?)\s+\d{1,2}\b|\b\d{4}-\d{2}-\d{2}\b",
-    re.I,
-)
-_JS_COMMENT = re.compile(r"//.*?$|/\*.*?\*/", re.S | re.M)
-_ADD_META_REVIEW = re.compile(r"""addMeta\(\s*['"]Review score['"]""", re.I)
-_ADD_META_GATE = re.compile(r"""addMeta\(\s*['"]Gate result['"]""", re.I)
-_BANNER_TAG = re.compile(r'<p class="site-banner"[^>]*>(.*?)</p>', re.S | re.I)
-_ACCURACY_TAG = re.compile(r'<p class="accuracy-status"[^>]*>(.*?)</p>', re.S | re.I)
 
 
 def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None):

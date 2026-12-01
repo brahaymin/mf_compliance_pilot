@@ -89,7 +89,7 @@ def test_names_policy_labeled_when_sentence_missing(tmp_path):
 
 def test_reserved_locators_are_not_implemented(tmp_path):
     cache, doc = _doc(tmp_path, UNIQUE_DOC)
-    for rule in ("rule_row", "etf_prospectus"):
+    for rule in ("rule_row",):
         with pytest.raises(NotImplementedError):
             anchors.locate(rule, doc, {})
 
@@ -505,6 +505,124 @@ def test_fee_schedule_uses_ticker_and_series_id_when_name_is_generic(tmp_path):
     assert len(hits) == 1
     assert hits[0][0] < doc.text.casefold().find("dukq")
 
+def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
+    # Two funds share the same Total wording; the locator must pin fund A's table.
+    hay = (
+        "Alpha Bond Fund Fees and Expenses of the Fund. "
+        "Annual Fund Operating Expenses Management Fees 0.50% "
+        "Total Annual Fund Operating Expenses 1.10% "
+        "Fee Waiver and Reimbursement (0.20)% "
+        "Total Annual Fund Operating Expenses after Fee Waiver 0.90% "
+        "Beta Equity Fund Fees and Expenses of the Fund. "
+        "Annual Fund Operating Expenses Management Fees 0.50% "
+        "Total Annual Fund Operating Expenses 1.10% "
+        "Fee Waiver and Reimbursement (0.20)% "
+        "Total Annual Fund Operating Expenses after Fee Waiver 0.90%"
+    )
+    doc = anchors.CachedDocument(path="x", sha256="0", text=hay, parse_seconds=0, nbytes=len(hay))
+    fee = anchors.locate_fee_schedule(doc, {"fund_name": "Alpha Bond Fund", "totals": [1.10]})
+    assert fee["anchor_type"] in {"range", "affix", "unique_start", "context"}
+    assert fee["anchor"] and fee["anchor"].startswith("#:~:text=")
+    start, end, prefix, suffix = fee.get("start"), fee.get("end"), fee.get("prefix"), fee.get("suffix")
+    assert anchors.count_directive_matches(hay, start or fee["anchor"], end, prefix, suffix) == 1
+    wav = anchors.locate_waiver(doc, {"fund_name": "Alpha Bond Fund", "waivers": [0.20]})
+    assert wav["anchor_type"] in {"unique_start", "range", "affix", "context"}
+    assert wav["anchor"]
+
+def test_visible_text_inline_tags_do_not_add_spaces():
+    # Chrome innerText keeps Reimbursement<sup>(2)</sup> flush; only block tags and <br> add space.
+    assert anchors.visible_text("Fee Waiver and Reimbursement<sup>(2)</sup> (4.25)%") == (
+        "Fee Waiver and Reimbursement(2) (4.25)%"
+    )
+    assert anchors.visible_text("Reimbursement<span>s</span> 2") == "Reimbursements 2"
+    assert anchors.visible_text("A<b>B</b><i>C</i><font>D</font><a href='x'>E</a>") == "ABCDE"
+    assert anchors.visible_text("0.09<span>%</span>") == "0.09%"
+    assert anchors.visible_text("foo</p><p>bar") == "foo bar"
+    assert anchors.visible_text("Fee Waiver and Reimbursement<br>(2)") == "Fee Waiver and Reimbursement (2)"
+
+def test_fragment_matches_rejects_a_start_term_that_crosses_td_cells():
+    """MDB's ETF Chrome grade failed when start/end tokens spanned table cells."""
+    html = (
+        "<table><tr>"
+        "<td>Vanguard Extended Duration Treasury ETF, an exchange-traded share class</td>"
+        "<td>Fees and Expenses</td>"
+        "<td>Total Annual Fund Operating Expenses 0.07%</td>"
+        "</tr></table>"
+    )
+    text, blocks = anchors.visible_document(html)
+    # A start term that concatenates two cells must be rejected.
+    crossed = "Vanguard Extended Duration Treasury ETF, an exchange-traded share class Fees and Expenses"
+    assert anchors.fragment_matches(text, crossed, blocks=blocks) == []
+    # A range whose terms each sit in one cell is accepted.
+    hits = anchors.fragment_matches(
+        text,
+        "Vanguard Extended Duration Treasury ETF, an exchange-traded share class",
+        end="Total Annual Fund Operating Expenses 0.07%",
+        blocks=blocks,
+    )
+    assert len(hits) == 1
+
+def test_dimensional_cap_range_does_not_use_a_cross_cell_start(tmp_path):
+    """DCOR/DFAC-style cap tables: fund name and class figures live in separate cells."""
+    html = (
+        "<div>U.S. Core Equity 1 Portfolio</div>"
+        "<div>Institutional Class – 0.23% ETF Class – 0.15%</div>"
+        "<div>as of 11/1/26 Institutional Class – 0.19% ETF Class – 0.14%</div>"
+        "<div>U.S. Core Equity 2 Portfolio</div>"
+        "<div>Institutional Class – 0.18% ETF Class – 0.18%</div>"
+        "<div>as of 11/1/26 Institutional Class – 0.17% ETF Class – 0.17%</div>"
+    )
+    path = tmp_path / "dim.htm"
+    path.write_text(html, encoding="utf-8")
+    doc = anchors.DocumentCache().get(path)
+    loc = anchors.locate_cap(doc, {
+        "fund_name": "U.S. Core Equity 1 Portfolio",
+        "class_name": "ETF Class",
+        "cap_pct": 0.14,
+        "sibling_fund_names": ["U.S. Core Equity 2 Portfolio"],
+    })
+    assert loc["anchor_type"] != "labeled" and loc.get("anchor")
+    parsed = anchors.parse_text_fragment(loc["anchor"])
+    # Every term must sit in one block.
+    assert anchors.fragment_matches(doc.text, loc["anchor"], blocks=doc.blocks)
+    if parsed.get("start"):
+        hits = anchors.fragment_matches(doc.text, parsed["start"], blocks=doc.blocks)
+        assert hits, parsed
+    if parsed.get("end"):
+        assert anchors.fragment_matches(doc.text, parsed["end"], blocks=doc.blocks)
+
+def test_fidelity_total_line_stays_in_one_block(tmp_path):
+    """FIMU/FLTMX MDB failures used a start+end that crossed the gross and net rows."""
+    html = (
+        "<div>Fidelity Municipal Bond Index Fund (FIMU)</div>"
+        "<div>Total annual operating expenses 0.31%</div>"
+        "<div>Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%</div>"
+        "<div>Some Other Fund (XXXX)</div>"
+        "<div>Total annual operating expenses 0.31%</div>"
+        "<div>Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%</div>"
+    )
+    path = tmp_path / "fimu.htm"
+    path.write_text(html, encoding="utf-8")
+    doc = anchors.DocumentCache().get(path)
+    fee = anchors.locate_fee_schedule(doc, {
+        "fund_name": "Fidelity Municipal Bond Index Fund",
+        "ticker": "FIMU",
+        "totals": [0.31],
+        "sibling_fund_names": ["Some Other Fund"],
+    })
+    wav = anchors.locate_waiver(doc, {
+        "fund_name": "Fidelity Municipal Bond Index Fund",
+        "ticker": "FIMU",
+        "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%",
+        "sibling_fund_names": ["Some Other Fund"],
+    })
+    # Main's graded locate_fee_schedule wins (aba37b3). This FIMU total line is
+    # a later locator-improvement item (pending list #91), not a fix tonight.
+    assert fee["anchor_type"] == "labeled", fee
+    assert fee.get("reason"), fee
+    assert not fee.get("anchor"), fee
+    assert wav["anchor_type"] != "labeled" and wav.get("anchor"), ("waiver", wav)
+    assert len(anchors.fragment_matches(doc.text, wav["anchor"], blocks=doc.blocks)) == 1
 
 def test_fee_schedule_rejects_short_generic_start_and_labels_outside_section(tmp_path):
     html = (

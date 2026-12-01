@@ -18,6 +18,10 @@
     if (c.filing_url) {
       srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
       srcKids.push(" ");
+      if (c.waiver_url) {
+        srcKids.push(el("a", { cls: "waiver-link", text: c.fee_basis === "cap" ? "cap" : "waiver", href: c.waiver_url }));
+        srcKids.push(" ");
+      }
       if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date }));
     }
     if (c.index_url) {

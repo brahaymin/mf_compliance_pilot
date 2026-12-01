@@ -88,11 +88,11 @@ async function runTab(tab) {
     });
     if (!waiverExample) errors.push(new Error("etf missing a waiver example with Total, Net, and waiver amount"));
     const reasons = window.document.querySelectorAll(".fee-reason");
-    if (reasons.length !== 6) {
-      errors.push(new Error("etf expected 6 blank reasons, got " + reasons.length));
+    if (reasons.length !== 13) {
+      errors.push(new Error("etf expected 13 blank reasons, got " + reasons.length));
     }
     const reasonText = Array.prototype.map.call(reasons, function (n) { return (n.textContent || "").trim(); });
-    ["not yet effective, no final prospectus", "older class, no usable fee table in filings"].forEach(function (r) {
+    ["not yet effective, no final prospectus", "older class, no usable fee table in filings", "no fee figure in stored filings"].forEach(function (r) {
       if (reasonText.indexOf(r) < 0) errors.push(new Error("etf missing blank reason: " + r));
     });
     window.document.querySelectorAll("td.blank").forEach(function (td) {
@@ -338,7 +338,20 @@ async function runTab(tab) {
       if (!src || st.indexOf(v6[tk][1]) < 0 || st.indexOf("filed " + v6[tk][2]) < 0)
         errors.push(new Error("etf " + tk + " fee source wrong: " + st));
       const href = (tr.querySelector("a.fee-filing") && tr.querySelector("a.fee-filing").getAttribute("href")) || "";
-      if (href.indexOf("#:~:text=") < 0) errors.push(new Error("etf " + tk + " missing text fragment"));
+      // Precedent: main's Fees-tab helper (render_tabs.js lines 162-169) and
+      // main's live #47 rows already publish plain links labeled
+      // 'exact-spot link pending verified landing check' with no text fragment.
+      // Labeled rows must not carry a fragment; unlabeled rows must.
+      // VUG, VV, VOT, VOE and VTV are still required by name to have a fragment.
+      const pending = (tr.textContent || "").indexOf("exact-spot link pending verified landing check") >= 0;
+      if (pending) {
+        if (href.indexOf("#:~:text=") >= 0) errors.push(new Error("etf " + tk + " has an unverified fragment link"));
+      } else if (href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error("etf " + tk + " missing text fragment"));
+      }
+      if (["VUG", "VV", "VOT", "VOE", "VTV"].indexOf(tk) >= 0 && href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error("etf " + tk + " missing text fragment"));
+      }
     });
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");

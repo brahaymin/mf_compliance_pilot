@@ -8,12 +8,12 @@ and records per-document parse timing.
 
 Locators implemented now:
   - names_policy: highlight the 80% investment-policy sentence
+  - fee_schedule: pin this fund/class's fee-table Total line
+  - waiver: pin the waiver / reimbursement or cap line
+  - etf_prospectus: exact-spot on this fund's fee table for the card link
 
 Locators reserved for later steps (raise NotImplementedError if called):
-  - rule_row, etf_prospectus
-
-Locators implemented for Fee Changes:
-  - fee_schedule, waiver
+  - rule_row
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -103,8 +103,8 @@ GENERIC_HEADING_SKIP_RE = re.compile(
     re.I,
 )
 
-IMPLEMENTED_RULE_TYPES = frozenset({"names_policy"})
-RESERVED_RULE_TYPES = frozenset({"fee_schedule", "waiver", "rule_row", "etf_prospectus"})
+IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "fee_schedule", "waiver", "etf_prospectus"})
+RESERVED_RULE_TYPES = frozenset({"rule_row"})
 
 
 def norm_space(text: str) -> str:
@@ -371,6 +371,28 @@ def find_spans(hay: str, needle: str) -> list[tuple[int, int]]:
     if pat == re.escape(needle_n):
         return []
     return [(m.start(), m.end()) for m in re.finditer(pat, hay, flags=re.IGNORECASE)]
+
+
+def loose_pattern(text: str) -> re.Pattern | None:
+    """Case-insensitive pattern that allows flexible spaces, including before %."""
+    text = norm_space(text)
+    if not text:
+        return None
+    esc = re.escape(text).replace("%", r"\s*%").replace(r"\ ", r"\s+")
+    return re.compile(esc, re.I)
+
+
+def find_spans_loose(hay: str, needle: str) -> list[tuple[int, int]]:
+    pat = loose_pattern(needle)
+    if not pat:
+        return []
+    return [(m.start(), m.end()) for m in pat.finditer(hay)]
+
+
+def parse_fragment(frag: str) -> dict | None:
+    """Alias for parse_text_fragment; None when there is no start token."""
+    parsed = parse_text_fragment(frag)
+    return parsed if parsed.get("start") else None
 
 
 def unique_in(hay: str, snippet: str, folded: str | None = None) -> bool:
@@ -769,12 +791,12 @@ def identities_from_item(item: dict | None) -> dict:
     """Tickers and series/class IDs from the v1 DB, already attached to a Names row."""
     item = item or {}
     tickers: list[str] = []
-    for t in item.get("tickers") or []:
+    for t in list(item.get("tickers") or []) + [item.get("ticker")]:
         t = (t or "").strip().upper()
         if TICKER_TOKEN_RE.fullmatch(t) and t not in tickers:
             tickers.append(t)
     class_ids: list[str] = []
-    for c in list(item.get("class_contract_ids") or []) + list(item.get("class_ids") or []):
+    for c in list(item.get("class_contract_ids") or []) + list(item.get("class_ids") or []) + [item.get("class_id")]:
         c = (c or "").strip().upper()
         if CLASS_ID_RE.fullmatch(c) and c not in class_ids:
             class_ids.append(c)
@@ -1994,27 +2016,248 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
         return rec
     return pin_with_context(hay, target, match_count, blocks=doc.blocks)
 
+
+# ---- ETF / fee-table locators (block-aware; terms stay in one box) -----------
 _PCT = re.compile(r"[\d.]+")
 _TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
 _WAIVER_HEAD = re.compile(
-    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?))?",
+    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?)|/Expense Reimbursement)",
     re.I,
 )
 _ONE_PCT = r"\(?\s*[\d.]+\s*(?:%\)|\)\s*%|%)"
-_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\b\d+\b(?![.\d%])))*"
+_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\d{1,2}(?![.\d%])))*"
 _TAIL_PCTS = re.compile(rf"{_FOOTNOTE}(?P<pcts>(?:\s+{_ONE_PCT})+)")
+_ALT_TOTAL_HEAD = re.compile(r"Total annual operating expenses(?!\s+after)", re.I)
+
+
+def _fund_name_variants(name: str) -> list[str]:
+    name = (name or "").strip()
+    if not name:
+        return []
+    variants = [name]
+    titled = name.title().replace("Etf", "ETF").replace("Us ", "U.S. ").replace("U.S. ", "U.S. ")
+    if titled != name:
+        variants.append(titled)
+    if name.upper() == "U.S. SMALL CAP VALUE PORTFOLIO":
+        variants.append("U.S Small Cap Value Portfolio")
+    if re.search(r"\s+300\s+", name):
+        variants.append(re.sub(r"\s+300\s+", " ", name, count=1))
+    if re.search(r"\s+Fund$", name, re.I):
+        variants.append(re.sub(r"\s+Fund$", "", name, count=1, flags=re.I))
+    out, seen = [], set()
+    for v in variants:
+        k = v.casefold()
+        if k not in seen:
+            seen.add(k)
+            out.append(v)
+    return out
+
+
+def _item_names(item: dict) -> tuple[list[str], list[str], dict]:
+    self_names = _fund_name_variants(item.get("fund_name") or "")
+    other = _clean_names(item.get("sibling_fund_names") or [])
+    return self_names, other, identities_from_item(item)
+
+
+def _values_ok(pcts: list[float], wanted: list[float]) -> bool:
+    if not wanted:
+        return True
+    return any(any(abs(p - w) < 0.005 for w in wanted) for p in pcts)
+
+
+def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[int, int]]:
+    out = []
+    for m in head.finditer(hay):
+        tail = hay[m.end(): m.end() + 160]
+        tm = _TAIL_PCTS.match(tail)
+        if not tm:
+            continue
+        pcts = [float(x) for x in _PCT.findall(tm.group("pcts"))]
+        if not _values_ok(pcts, wanted):
+            continue
+        out.append((m.start(), m.end() + tm.end()))
+    return out
+
+
+def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
+    """Window around this fund's fee table, skipping table-of-contents mentions."""
+    names = _fund_name_variants(fund_name) or ([fund_name] if fund_name else [])
+    if not names:
+        return (0, len(hay))
+    candidates: list[tuple[int, int, int]] = []
+    for v in names:
+        spans = find_spans_loose(hay, v) or find_spans(hay, v)
+        for s, e in spans:
+            after = hay[e:e + 900].casefold()
+            score = 0
+            if "annual fund operating expenses" in after or "annual operating expenses" in after:
+                score += 6
+            if "fees and expenses" in after:
+                score += 3
+            if "institutional class" in after or "etf class" in after or "etf shares" in after:
+                score += 2
+            if "expense limitation" in after:
+                score += 4
+            candidates.append((score, s, e))
+    if not candidates:
+        return (0, len(hay))
+    candidates.sort(key=lambda x: (x[0], -x[1]), reverse=True)
+    start = candidates[0][1]
+    return (start, min(len(hay), start + 20000))
+
+
+def fund_section_window(hay: str, item: dict) -> tuple[int, int]:
+    """Prefer a heading- and identity-scoped section; fall back to the fee-table window."""
+    self_names, other, identities = _item_names(item)
+    bounds = section_bounds(hay, self_names, other, identities=identities)
+    if bounds:
+        scored = []
+        for s, e in bounds:
+            body = hay[s:e].casefold()
+            score = 0
+            if "annual fund operating expenses" in body or "annual operating expenses" in body:
+                score += 6
+            if "fees and expenses" in body:
+                score += 3
+            if "expense limitation" in body or "fee waiver" in body:
+                score += 2
+            scored.append((score, s, e))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        if scored[0][0] > 0:
+            return (scored[0][1], scored[0][2])
+        return (bounds[0][0], bounds[0][1])
+    return _fund_window(hay, item.get("fund_name") or "")
+
+
+def _pick_line(
+    hay: str, head: re.Pattern, wanted: list[float], item: dict | str,
+) -> tuple[list[tuple[int, int]], tuple[int, int] | None]:
+    if isinstance(item, str):
+        item = {"fund_name": item}
+    lo, hi = fund_section_window(hay, item)
+    window_spans = _line_spans(hay[lo:hi], head, wanted)
+    window_spans = [(s + lo, e + lo) for s, e in window_spans]
+    all_spans = _line_spans(hay, head, wanted)
+    chosen = window_spans or all_spans
+    target = chosen[0] if chosen else None
+    return all_spans, target
+
+
+
+def range_from_fund_heading_to_line(
+    hay: str,
+    target: tuple[int, int],
+    item: dict,
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+) -> dict | None:
+    """Range from this fund's heading (one block) to the target line (one block)."""
+    ts, te = target
+    self_names, other, identities = _item_names(item)
+    bounds = section_bounds(hay, self_names, other, identities=identities)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    heads = (
+        heading_positions(hay, self_names, require_cue=True)
+        or heading_positions(hay, self_names, require_cue=False)
+        or block_heading_positions(hay, self_names, blocks)
+    )
+    for p in identity_positions(hay, identities):
+        if p not in heads:
+            heads.append(p)
+    heads = sorted(set(heads))
+    before = [h for h in heads if h <= ts]
+    start_at = before[-1] if before else (sec[0] if sec else None)
+    if start_at is None:
+        return None
+    # A ticker or class-ID often sits in the same heading block as the fund
+    # name; start the range at the beginning of that block so the start term
+    # can be the fund name, not a mid-heading token.
+    box0 = block_containing(blocks, start_at)
+    if box0:
+        same = [h for h in before if box0[0] <= h < box0[1]]
+        if same:
+            start_at = min(same[0], box0[0]) if same[0] > box0[0] else same[0]
+            # Prefer the block start when the fund name begins the heading.
+            if hay[box0[0]:start_at].strip() == "" or any(
+                hay[box0[0]:].casefold().startswith((n or "").casefold())
+                for n in self_names if n
+            ):
+                start_at = box0[0]
+    end_term = _clip_to_block(hay, ts, te, blocks)
+    if not end_term or is_weak_start_term(end_term) and len(end_term.split()) < 2:
+        # Prefer a short in-block end such as "Total Annual Fund Operating Expenses 1.10%"
+        box = block_containing(blocks, ts)
+        end_term = trim_end_to_boundary(hay, ts, hay[ts: min(te, box[1] if box else te)]) or end_term
+    if not end_term:
+        return None
+    box = block_containing(blocks, start_at)
+    start_term = heading_start_term(hay, start_at, self_names, blocks) if box else None
+    if not start_term:
+        start_term = _clip_to_block(hay, start_at, (box[1] if box else start_at + 80), blocks)
+    if not start_term or is_weak_start_term(start_term):
+        return None
+    if start_term.casefold() in end_term.casefold() or end_term.casefold() in start_term.casefold():
+        return None
+    hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+    if len(hits) == 1 and hits[0][0] >= start_at - 5:
+        return {
+            "anchor_type": "range",
+            "start": start_term,
+            "end": end_term,
+            "prefix": None,
+            "suffix": None,
+            "anchor": build_fragment(start_term, end_term),
+            "match_count": match_count,
+            "reason": None,
+        }
+    return None
+
+
+def unique_start_range_or_affix(
+    hay: str,
+    target: tuple[int, int],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None = None,
+    item: dict | None = None,
+) -> dict:
+    """Unique start, then an in-block or heading-scoped range, then a short prefix/suffix."""
+    result = unique_start_or_range(hay, hay[target[0]:target[1]], target, match_count, blocks=blocks)
+    if result.get("anchor_type") != "labeled":
+        return result
+    if item:
+        headed = range_from_fund_heading_to_line(
+            hay, target, item, match_count, blocks,
+        )
+        if headed:
+            return headed
+    pinned = pin_with_context(hay, target, match_count, blocks=blocks)
+    if pinned.get("anchor_type") != "labeled":
+        return pinned
+    result["reason"] = result.get("reason") or "no unique start, in-block range, or affix"
+    return result
+
+
+def directive_unique(doc: CachedDocument, located: dict) -> dict | None:
+    """Keep a constructed or reused fragment only when it uniquely matches in-block."""
+    if not located or located.get("anchor_type") == "labeled" or not located.get("anchor"):
+        return located
+    hits = fragment_matches(doc.text, located["anchor"], blocks=doc.blocks)
+    located["match_count"] = len(hits)
+    located["unique"] = len(hits) == 1
+    if len(hits) != 1:
+        return None
+    return located
+
 FEE_HEAD_FOLLOW_RE = re.compile(
     r"(?is)fees and expenses|annual fund operating expenses|shareholder fees|"
     r"this table describes the fees|class/ticker|investment objective|"
     r"ticker\b|\([A-Z]{2,5}\)"
 )
 
-
 def _fee_self_names(item: dict) -> list[str]:
     names = [item.get("fund_name") or ""]
     names.extend(item.get("class_names") or [])
     return _clean_names(names)
-
 
 def _fee_tickers(item: dict) -> list[str]:
     out, seen = [], set()
@@ -2026,7 +2269,6 @@ def _fee_tickers(item: dict) -> list[str]:
         out.append(tok)
     return out
 
-
 def _fee_ids(item: dict) -> list[str]:
     out, seen = [], set()
     for raw in [item.get("series_id") or "", *(item.get("class_ids") or [])]:
@@ -2037,7 +2279,6 @@ def _fee_ids(item: dict) -> list[str]:
         out.append(tok)
     return out
 
-
 def _ticker_positions(hay: str, tickers: list[str]) -> list[int]:
     pos = []
     for tok in tickers:
@@ -2046,17 +2287,14 @@ def _ticker_positions(hay: str, tickers: list[str]) -> list[int]:
             pos.append(m.start())
     return sorted(set(pos))
 
-
 def _id_positions(hay: str, ids: list[str]) -> list[int]:
     pos = []
     for tok in ids:
         pos.extend(s for s, _e in find_spans(hay, tok))
     return sorted(set(pos))
 
-
 def _looks_like_fee_heading(hay: str, end: int) -> bool:
     return bool(FEE_HEAD_FOLLOW_RE.search(hay[end:end + 280])) or is_heading_follow(hay, end)
-
 
 def fee_heading_positions(
     hay: str,
@@ -2084,7 +2322,6 @@ def fee_heading_positions(
         if box and not hay[box[0]:p].strip():
             pos.append(p)
     return sorted(set(pos))
-
 
 def fee_section_bounds(
     hay: str,
@@ -2134,39 +2371,6 @@ def fee_section_bounds(
             merged.append((s, e))
     return merged
 
-
-def _values_ok(pcts: list[float], wanted: list[float]) -> bool:
-    if not wanted:
-        return True
-    return any(any(abs(p - w) < 0.005 for w in wanted) for p in pcts)
-
-
-def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[int, int]]:
-    out = []
-    for m in head.finditer(hay):
-        tail = hay[m.end(): m.end() + 160]
-        tm = _TAIL_PCTS.match(tail)
-        if not tm:
-            continue
-        pcts = [float(x) for x in _PCT.findall(tm.group("pcts"))]
-        if not _values_ok(pcts, wanted):
-            continue
-        out.append((m.start(), m.end() + tm.end()))
-    return out
-
-
-def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
-    spans = find_spans(hay, fund_name or "")
-    if not spans:
-        short = re.sub(r"^(The)\s+", "", fund_name or "", flags=re.I).strip()
-        spans = find_spans(hay, short) if short and short != fund_name else []
-    if not spans:
-        return (0, len(hay))
-    start = spans[0][0]
-    nxt = spans[1][0] if len(spans) > 1 and spans[1][0] - start > 400 else len(hay)
-    return (start, min(len(hay), max(nxt, start + 12000)))
-
-
 def identity_found(hay: str, item: dict) -> bool:
     if fee_heading_positions(hay, item):
         return True
@@ -2175,6 +2379,218 @@ def identity_found(hay: str, item: dict) -> bool:
     if _ticker_positions(hay, _fee_tickers(item)) or _id_positions(hay, _fee_ids(item)):
         return True
     return False
+
+REASON_NEIGHBOR_ROW_START = "neighbor_row_start"
+REASON_NEIGHBOR_ROW_END = "neighbor_row_end"
+REASON_CELL_OWNER_UNDETERMINED = "cell_owner_undetermined"
+REASON_CELL_PASSAGE_NOT_FOUND = "passage_not_found"
+
+# Common fee-table class-column / class-row labels.
+_CLASS_LABEL_RE = re.compile(
+    r"(?i)(?:institutional|investor|advisor|retail|service|administrator|"
+    r"retirement|brokerage|wealth|premium|select|r-\d+|etf)\s+class"
+    r"(?:\s+shares)?|class\s+[a-z0-9]{1,4}\b"
+)
+
+
+def _name_positions(hay: str, names: list[str]) -> list[tuple[int, int, str]]:
+    """Word-bounded hits of each name (and its variants) in hay.
+
+    Returns (start, end, original_name) sorted by start, then longer first.
+    """
+    hits: list[tuple[int, int, str]] = []
+    seen: set[tuple[int, int]] = set()
+    for name in names:
+        for variant in _fund_name_variants(name) or [name]:
+            v = (variant or "").strip()
+            if len(v) < 4:
+                continue
+            for s, e in find_spans(hay, v):
+                key = (s, e)
+                if key in seen:
+                    continue
+                seen.add(key)
+                hits.append((s, e, name))
+    hits.sort(key=lambda h: (h[0], -(h[1] - h[0])))
+    return hits
+
+
+def _row_fund_kind(
+    pos: int,
+    self_hits: list[tuple[int, int, str]],
+    other_hits: list[tuple[int, int, str]],
+) -> str | None:
+    """Nearest fund heading that begins at or before pos: 'self', 'other', or None."""
+    preceding: list[tuple[int, int, str]] = []
+    for s, e, _n in self_hits:
+        if s <= pos:
+            preceding.append((s, e, "self"))
+    for s, e, _n in other_hits:
+        if s <= pos:
+            preceding.append((s, e, "other"))
+    if not preceding:
+        return None
+    preceding.sort(key=lambda h: (h[0], h[1]))
+    return preceding[-1][2]
+
+
+def _class_label_kind(
+    hay: str,
+    pos: int,
+    fund_pos: int | None,
+    self_class_names: list[str],
+) -> str | None:
+    """Nearest class label on this row (after the fund heading, at or before pos).
+
+    Returns 'self', 'other', or None if no class label sits on the row.
+    """
+    self_fold = {norm_space(n).casefold() for n in self_class_names if n and n.strip()}
+    window_s = fund_pos if fund_pos is not None else max(0, pos - 400)
+    # Read past pos so a start that IS a class label (e.g. "ETF Class – 0.17%")
+    # can finish matching; only labels that begin at or before pos count.
+    row = hay[window_s:min(len(hay), pos + 40)]
+    last = None
+    for m in _CLASS_LABEL_RE.finditer(row):
+        if window_s + m.start() <= pos:
+            last = m
+    if last is None:
+        return None
+    label = norm_space(last.group(0)).casefold()
+    if label in self_fold:
+        return "self"
+    # "ETF Class Shares" should match a self name of "ETF Class".
+    for s in self_fold:
+        if label == s or label.startswith(s + " ") or s.startswith(label + " "):
+            return "self"
+    return "other"
+
+
+def _endpoint_owner(
+    hay: str,
+    pos: int,
+    self_hits: list[tuple[int, int, str]],
+    other_hits: list[tuple[int, int, str]],
+    self_class_names: list[str],
+) -> str:
+    """'self', 'other', or 'undetermined' for the cell at pos."""
+    kind = _row_fund_kind(pos, self_hits, other_hits)
+    if kind is None:
+        return "undetermined"
+    if kind == "other":
+        return "other"
+    # Self fund row: also reject a neighbor *class* row in the same fund.
+    fund_pos = None
+    preceding_self = [s for s, e, _n in self_hits if s <= pos]
+    if preceding_self:
+        fund_pos = max(preceding_self)
+    class_kind = _class_label_kind(hay, pos, fund_pos, self_class_names)
+    if class_kind == "other":
+        return "other"
+    if class_kind == "self":
+        return "self"
+    # Fund row is self but the class column/row is not marked: fail closed
+    # when the target named a class (we cannot confirm this cell is theirs).
+    if self_class_names:
+        return "undetermined"
+    return "self"
+
+
+def _fragment_endpoints(
+    hay: str,
+    start: str | None,
+    end: str | None,
+    prefix: str | None,
+    suffix: str | None,
+    fragment: str | None,
+    blocks: list[tuple[int, int]] | None,
+) -> tuple[int, int] | None:
+    """Start and end character offsets of the intended fragment in hay."""
+    if fragment and (":~:text=" in fragment or str(fragment).lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = start or parsed.get("start")
+        end = end or parsed.get("end")
+        prefix = prefix or parsed.get("prefix")
+        suffix = suffix or parsed.get("suffix")
+    if not start:
+        return None
+    hits = fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks)
+    if not hits:
+        return None
+    span_s, span_e = hits[0][0], hits[0][1]
+    if end:
+        end_hits = [s for s, e in find_spans(hay, end) if span_s <= s < span_e or (s < span_e <= e) or (s >= span_s and e <= span_e)]
+        if end_hits:
+            return span_s, end_hits[-1]
+        # Fall back to the start of the end term if it ends at span_e.
+        folded_end = end.casefold()
+        tail = hay[span_s:span_e].casefold()
+        at = tail.rfind(folded_end)
+        if at >= 0:
+            return span_s, span_s + at
+    return span_s, span_s
+
+
+def check_table_cell_ownership(
+    hay: str,
+    *,
+    fund_name: str,
+    class_name: str | None = None,
+    tickers: list | None = None,
+    class_ids: list | None = None,
+    other_names: list | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    fragment: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> dict:
+    """ETF / class fee-table ownership gate.
+
+    Passes only when the fragment's start AND end both sit in the target
+    class's own fee-table row or column, matched by class name, ticker, or
+    class ID. A range that starts (or ends) on a neighbor fund's or class's
+    row fails, because it would show another fund's data as this fund's.
+
+    This is the table-cell companion to Names' check_passage_ownership
+    (defined on the Names branch). Fail-closed reason codes:
+      neighbor_row_start, neighbor_row_end, cell_owner_undetermined,
+      passage_not_found.
+    """
+    ends = _fragment_endpoints(hay, start, end, prefix, suffix, fragment, blocks)
+    if ends is None:
+        return {"ok": False, "reason": REASON_CELL_PASSAGE_NOT_FOUND}
+    start_pos, end_pos = ends
+    self_names = _clean_names([fund_name or ""])
+    others = _clean_names(list(other_names or []))
+    # A self name must not also be treated as a neighbor.
+    self_fold = {n.casefold() for n in self_names}
+    others = [n for n in others if n.casefold() not in self_fold]
+    self_hits = _name_positions(hay, self_names)
+    other_hits = _name_positions(hay, others)
+    self_classes = _clean_names([class_name or ""])
+    # Tickers and class IDs can appear as row/column heads; treat them as
+    # additional self class labels when present in the item.
+    for tkr in tickers or []:
+        t = (tkr or "").strip()
+        if t:
+            self_classes.append(t)
+    for cid in class_ids or []:
+        c = (cid or "").strip()
+        if c:
+            self_classes.append(c)
+
+    start_owner = _endpoint_owner(hay, start_pos, self_hits, other_hits, self_classes)
+    if start_owner == "undetermined":
+        return {"ok": False, "reason": REASON_CELL_OWNER_UNDETERMINED}
+    if start_owner == "other":
+        return {"ok": False, "reason": REASON_NEIGHBOR_ROW_START}
+    end_owner = _endpoint_owner(hay, end_pos, self_hits, other_hits, self_classes)
+    if end_owner == "undetermined":
+        return {"ok": False, "reason": REASON_CELL_OWNER_UNDETERMINED}
+    if end_owner == "other":
+        return {"ok": False, "reason": REASON_NEIGHBOR_ROW_END}
+    return {"ok": True, "reason": None}
 
 
 def _pick_fee_line(
@@ -2221,7 +2637,6 @@ def _pick_fee_line(
         f"{label} lies outside this fund's section (after its heading and before the next fund heading)",
     )
 
-
 def fee_end_term(
     hay: str,
     ts: int,
@@ -2249,7 +2664,6 @@ def fee_end_term(
                 return cand
     cand = _clip_to_block(hay, start, limit, blocks)
     return cand or None
-
 
 def range_from_fee_heading(
     hay: str,
@@ -2316,7 +2730,6 @@ def range_from_fee_heading(
         "reason": None,
     }
 
-
 def pin_fee_line(
     doc: CachedDocument,
     target: tuple[int, int],
@@ -2343,7 +2756,6 @@ def pin_fee_line(
     pinned["reason"] = pinned.get("reason") or "start term is too short or generic to use as an exact-spot highlight"
     return pinned
 
-
 def _labeled(match_count: int, reason: str) -> dict:
     return {
         "anchor_type": "labeled",
@@ -2355,7 +2767,6 @@ def _labeled(match_count: int, reason: str) -> dict:
         "match_count": match_count,
         "reason": reason,
     }
-
 
 def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
     """Highlight this fund/class's own fee table, ending at its Total line."""
@@ -2369,16 +2780,173 @@ def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
     return pin_fee_line(doc, target, len(spans), item)
 
 
+def _spans_for_trimmed_fee_line(hay: str, line: str) -> list[tuple[int, int]]:
+    """A published own-figure line may have been trimmed from a multi-class row."""
+    m = re.search(r"^(.*?)\s+(\d+(?:\.\d+)?)\s*%\s*$", norm_space(line))
+    if not m:
+        return []
+    label, fig = m.group(1), m.group(2)
+    out = []
+    for ls, le in find_spans_loose(hay, label):
+        window = hay[le:le + 220]
+        fm = loose_pattern(fig + "%")
+        if fm and fm.search(window):
+            end = le + fm.search(window).end()
+            out.append((ls, end))
+    return out
+
+
 def locate_waiver(doc: CachedDocument, item: dict) -> dict:
-    """Highlight the waiver / reimbursement line for this fund's fee table."""
+    """Highlight the waiver / reimbursement line, or a published cap line."""
     hay = doc.text
+    if item.get("fee_basis") == "cap" or item.get("cap_pct") is not None or item.get("expense_net_cap") is not None:
+        return locate_cap(doc, item)
+    if item.get("cap_line") and "Expense Limitation" in (item.get("cap_line") or ""):
+        return locate_cap(doc, item)
     waivers = [abs(float(x)) for x in (item.get("waivers") or [])]
-    spans, target, reason = _pick_fee_line(
-        hay, _WAIVER_HEAD, waivers, item, doc.blocks, "waiver"
-    )
+    lo, hi = fund_section_window(hay, item)
+    for key in ("net_line", "waiver_line"):
+        line = (item.get(key) or "").strip()
+        if line:
+            spans = find_spans_loose(hay, line)
+            if not spans:
+                spans = _spans_for_trimmed_fee_line(hay, line)
+            in_sec = [s for s in spans if lo <= s[0] < hi] or spans
+            if in_sec:
+                return unique_start_range_or_affix(
+                    hay, in_sec[0], len(spans), blocks=doc.blocks, item=item,
+                )
+    spans, target = _pick_line(hay, _WAIVER_HEAD, waivers, item)
     if not target:
-        return _labeled(len(spans), reason or "waiver line not found for this fund")
-    return pin_fee_line(doc, target, len(spans), item)
+        # Fidelity-style "Total annual operating expenses after fee waiver..."
+        after = re.compile(
+            r"Total annual operating expenses after(?: fee waiver(?: and/or expense reimbursement)?)?",
+            re.I,
+        )
+        spans, target = _pick_line(hay, after, waivers or [], item)
+    if not target:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "waiver line not found for this fund",
+        }
+    return unique_start_range_or_affix(hay, target, len(spans) or 1, blocks=doc.blocks, item=item)
+
+
+def locate_cap(doc: CachedDocument, item: dict) -> dict:
+    """Pin the Nov-1 (or stored) expense-limitation cap for this fund/class."""
+    hay = doc.text
+    fund = item.get("fund_name") or ""
+    cap_pct = item.get("cap_pct")
+    if cap_pct is None:
+        cap_pct = item.get("expense_net_cap")
+    class_name = item.get("class_name") or "ETF Class"
+    if cap_pct is None:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "cap line not found for this fund",
+        }
+    pct = f"{float(cap_pct):.2f}%"
+    lo, hi = fund_section_window(hay, item)
+    row = None
+    for v in _fund_name_variants(fund):
+        for s, e in find_spans_loose(hay, v):
+            if not (lo <= s < hi or (lo, hi) == (0, len(hay))):
+                # Still allow a cap table just after the section heading.
+                if s < lo - 40 or s >= hi:
+                    continue
+            after = hay[e:e + 400]
+            fig_hits = []
+            for dash in ("–", "-", "—"):
+                for needle in (f"{class_name} {dash} {pct}", f"{class_name}{dash} {pct}"):
+                    fig_hits.extend(find_spans_loose(after, needle))
+            if not fig_hits:
+                continue
+            marker = after.casefold().rfind("as of 11/1/26")
+            later = [h for h in fig_hits if marker < 0 or h[0] >= marker] or fig_hits
+            fe = e + later[-1][1]
+            row = (s, fe)
+            break
+        if row:
+            break
+    if not row:
+        # Last resort: the class cap figure itself, scoped to this section.
+        fig_spans = []
+        for dash in ("–", "-", "—"):
+            fig_spans.extend(find_spans_loose(hay[lo:hi], f"{class_name} {dash} {pct}"))
+        fig_spans = [(s + lo, e + lo) for s, e in fig_spans]
+        if fig_spans:
+            row = fig_spans[0]
+    if not row:
+        return {
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "anchor": None,
+            "match_count": 0,
+            "reason": "cap line not found for this fund",
+        }
+    result = unique_start_range_or_affix(hay, row, 1, blocks=doc.blocks, item=item)
+    if result.get("anchor_type") == "unique_start" and pct not in (result.get("start") or ""):
+        # Prefer a range whose end term is the class cap figure (one block).
+        end_term = None
+        for dash in ("–", "-", "—"):
+            token = f"{class_name} {dash} {pct}"
+            hits = fragment_matches(hay, token, blocks=doc.blocks)
+            in_row = [h for h in hits if h[0] >= row[0] and h[1] <= row[1] + 5]
+            if len(in_row) == 1 or (hits and in_row):
+                end_term = token
+                break
+        if end_term and result.get("start"):
+            ranged = fragment_matches(hay, result["start"], end=end_term, blocks=doc.blocks)
+            if len(ranged) == 1:
+                result = {
+                    "anchor_type": "range",
+                    "start": result["start"],
+                    "end": end_term,
+                    "prefix": None,
+                    "suffix": None,
+                    "anchor": build_fragment(result["start"], end_term),
+                    "match_count": 1,
+                    "reason": None,
+                }
+    return result
+
+
+def locate_etf_prospectus(doc: CachedDocument, item: dict) -> dict:
+    """Exact spot on this class's fee table for the card-level prospectus link."""
+    reuse = (item.get("reuse_anchor") or "").strip()
+    if reuse:
+        kept = directive_unique(doc, {
+            "anchor_type": "range" if "text=" in reuse and "," in reuse.split("text=", 1)[-1] else "unique_start",
+            "anchor": reuse if reuse.startswith("#") else "#" + reuse,
+            "start": None,
+            "end": None,
+            "reason": None,
+        })
+        if kept:
+            parsed = parse_text_fragment(kept["anchor"])
+            typ = "unique_start"
+            if parsed.get("prefix") or parsed.get("suffix"):
+                typ = "context" if parsed.get("prefix") or parsed.get("suffix") else typ
+                typ = "affix" if typ == "context" else typ
+            elif parsed.get("end"):
+                typ = "range"
+            kept["anchor_type"] = typ
+            kept["start"] = parsed.get("start")
+            kept["end"] = parsed.get("end")
+            kept["prefix"] = parsed.get("prefix")
+            kept["suffix"] = parsed.get("suffix")
+            return kept
+    return locate_fee_schedule(doc, item)
+
 
 def _reserved(doc: CachedDocument, item: dict) -> dict:
     raise NotImplementedError("locator reserved for a later tab step")
@@ -2389,7 +2957,7 @@ LOCATORS: dict[str, Callable] = {
     "fee_schedule": locate_fee_schedule,
     "waiver": locate_waiver,
     "rule_row": _reserved,
-    "etf_prospectus": _reserved,
+    "etf_prospectus": locate_etf_prospectus,
 }
 
 

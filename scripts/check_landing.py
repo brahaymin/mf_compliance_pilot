@@ -20,7 +20,7 @@ Do not wire it into those ops scripts from this change; call it as:
     --cache /var/cache/mf_landing \\
     --out /tmp/names_landing.json
 
-Exits non-zero if any non-labeled link does not land.
+Exits non-zero if any non-labeled link does not land, or if any record is untested because of a driver or infrastructure error. A driver that fails to start, crashes, or breaks the pipe marks affected records untested, never landed or failed.
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ import argparse
 import gzip
 import json
 import os
+import shlex
 import sqlite3
 import sys
 import time
@@ -176,7 +177,47 @@ def intended_landing_ok(payload: dict, intended: dict | None) -> tuple[bool, str
     return True, None
 
 
+INFRA_ERROR_MARKERS = (
+    "landing driver exited early",
+    "broken pipe",
+    "[errno 32]",
+    "errno 32",
+)
+
+
+def is_infra_error(payload: dict) -> bool:
+    """True when the Node driver failed to start, crashed, or broke the pipe."""
+    if payload.get("infra_error"):
+        return True
+    err = str(payload.get("error") or "").lower()
+    return any(m in err for m in INFRA_ERROR_MARKERS)
+
+
 def landing_record(payload: dict, intended: dict | None = None) -> dict:
+    if is_infra_error(payload):
+        err = payload.get("error") or "driver failed"
+        rec = {
+            "landed": False,
+            "untested": True,
+            "scroll_y": None,
+            "target_y": None,
+            "in_view": None,
+            "scroll_height": None,
+            "highlights": None,
+            "ms": payload.get("ms"),
+            "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "reason": f"untested: infrastructure error: {err}",
+            "landed_ordinal": None,
+            "landed_text": None,
+            "selected_text": None,
+            "highlight_text": None,
+            "start_match_count": None,
+        }
+        if intended:
+            rec["intended_ordinal"] = intended.get("intended_ordinal")
+            rec["intended_block_index"] = intended.get("intended_block_index")
+            rec["fragment_match_count"] = intended.get("fragment_match_count")
+        return rec
     landed = bool(payload.get("landed")) and not payload.get("error") and not payload.get("navError")
     reason = None
     if payload.get("error"):
@@ -232,15 +273,22 @@ def start_server(directory: Path, port: int) -> ThreadingHTTPServer:
 def start_driver() -> Popen:
     env = os.environ.copy()
     env.setdefault("LANDING_CHROME", "/usr/bin/google-chrome-stable")
+    override = (env.get("LANDING_DRIVER") or "").strip()
+    if override:
+        cmd = shlex.split(override)
+        cwd = None
+    else:
+        cmd = ["node", str(CHROME_DRIVER)]
+        cwd = str(CHROME_DRIVER.parent)
     return Popen(
-        ["node", str(CHROME_DRIVER)],
+        cmd,
         stdin=PIPE,
         stdout=PIPE,
         stderr=PIPE,
         env=env,
         text=True,
         bufsize=1,
-        cwd=str(CHROME_DRIVER.parent),
+        cwd=cwd,
     )
 
 
@@ -305,7 +353,7 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict, fee
         land = (by_id.get(kid) or {}).get("landing") or rec.get("landing") or {}
         if rec.get("anchor_type") == "labeled":
             continue
-        if land.get("landed"):
+        if land.get("landed") or land.get("untested"):
             continue
         reason = land.get("reason") or "did not land in headless Chrome"
         rec["anchor_type"] = "labeled"
@@ -428,6 +476,17 @@ def main() -> int:
     tested = 0
     landed_n = 0
     failed_n = 0
+    untested_n = 0
+    infra_reason = None
+    if proc.poll() is not None:
+        err = ""
+        try:
+            err = proc.stderr.read() if proc.stderr else ""
+        except Exception:
+            err = ""
+        infra_reason = f"landing driver exited early: {err[-500:]}" if err else (
+            f"landing driver exited early: exit {proc.returncode}"
+        )
     try:
         for di, (acc, recs) in enumerate(todo_docs):
             src = Path(recs[0]["_src"])
@@ -457,10 +516,14 @@ def main() -> int:
                 if rec.get("intended_block_index") is not None and intended.get("intended_block_index") is None:
                     intended["intended_block_index"] = rec.get("intended_block_index")
                 job = {"id": kid, "url": url, "fragment": rec["anchor"], "start": rec.get("start") or ""}
-                try:
-                    payload = send_job(proc, job)
-                except Exception as exc:
-                    payload = {"id": kid, "landed": False, "error": str(exc)}
+                if infra_reason:
+                    payload = {"id": kid, "landed": False, "infra_error": True, "error": infra_reason}
+                else:
+                    try:
+                        payload = send_job(proc, job)
+                    except Exception as exc:
+                        infra_reason = str(exc)
+                        payload = {"id": kid, "landed": False, "infra_error": True, "error": infra_reason}
                 rec_out = {
                     "id": kid,
                     "key": rec["key"],
@@ -470,7 +533,9 @@ def main() -> int:
                 }
                 done[kid] = rec_out
                 tested += 1
-                if rec_out["landing"]["landed"]:
+                if rec_out["landing"].get("untested"):
+                    untested_n += 1
+                elif rec_out["landing"]["landed"]:
                     landed_n += 1
                 else:
                     failed_n += 1
@@ -478,6 +543,7 @@ def main() -> int:
                     elapsed = time.time() - t0
                     print(
                         f"... tested={tested} landed={landed_n} failed={failed_n} "
+                        f"untested={untested_n} "
                         f"doc={di+1}/{len(todo_docs)} acc={acc} "
                         f"{elapsed:.0f}s last_y={payload.get('scrollY')} "
                         f"landed={rec_out['landing']['landed']}",
@@ -492,12 +558,22 @@ def main() -> int:
                 break
     finally:
         try:
-            if proc.stdin:
+            if proc.stdin and proc.poll() is None:
                 proc.stdin.write(json.dumps({"cmd": "close"}) + "\n")
                 proc.stdin.flush()
-            proc.wait(timeout=15)
+            if proc.poll() is None:
+                proc.wait(timeout=15)
         except Exception:
-            proc.kill()
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        for stream in (proc.stdin, proc.stdout, proc.stderr):
+            try:
+                if stream:
+                    stream.close()
+            except Exception:
+                pass
         httpd.shutdown()
 
     elapsed = time.time() - t0
@@ -508,10 +584,16 @@ def main() -> int:
         "this_run_tested": tested,
     })
     n_done = len(done)
-    n_land = sum(1 for r in done.values() if r["landing"].get("landed"))
-    n_fail = sum(1 for r in done.values() if not r["landing"].get("landed"))
+    n_untested = sum(1 for r in done.values() if r["landing"].get("untested"))
+    n_land = sum(1 for r in done.values() if r["landing"].get("landed") and not r["landing"].get("untested"))
+    n_fail = sum(
+        1
+        for r in done.values()
+        if not r["landing"].get("landed") and not r["landing"].get("untested")
+    )
     print(
         f"DONE tab={args.tab} tested={n_done} landed={n_land} failed={n_fail} "
+        f"untested={n_untested} "
         f"rate={n_land / n_done if n_done else 0:.1%} "
         f"runtime={elapsed:.1f}s out={out_path}",
         flush=True,
@@ -522,7 +604,7 @@ def main() -> int:
     if args.label_failures:
         nlab = label_failures(input_path, args.names_json, done, fees_path=args.fees_json)
         print(f"labeled {nlab} links that did not land", flush=True)
-    return 0 if n_fail == 0 else 1
+    return 0 if n_fail == 0 and n_untested == 0 else 1
 
 
 if __name__ == "__main__":

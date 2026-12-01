@@ -1,0 +1,8 @@
+{
+  "name": "mf-compliance-landing-driver",
+  "private": true,
+  "description": "Local puppeteer-core for scripts/check_landing.mjs. Not published.",
+  "dependencies": {
+    "puppeteer-core": "24.43.1"
+  }
+}

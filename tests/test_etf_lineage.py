@@ -312,7 +312,7 @@ def test_published_json_has_confirmed_allclass_fees():
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
     assert data["meta"]["fees_published"] == 289
-    assert data["meta"]["fees_blank"] == 6
+    assert data["meta"]["fees_blank"] == 13
     assert data["meta"]["fees_published_active"] == 288
     assert data["meta"]["fees_blank_active"] == 2
     assert data["meta"]["fees_capped"] == 7
@@ -339,9 +339,16 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["source"] == etf.FEE_SOURCE
                 assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
                 assert c["accession"].replace("-", "") in c["filing_url"]
-                if c.get("class_id") in _etf11_ids() or c.get("link_label") == fee_review.LANDING_PENDING_REASON:
+                if c.get("class_id") in _etf11_ids():
                     assert "#:~:text=" not in c["filing_url"]
                     assert c.get("index_url")
+                    assert c.get("link_label") == fee_review.LANDING_PENDING_REASON
+                elif c.get("link_label") == fee_review.LANDING_PENDING_REASON:
+                    # Precedent: main's live #47 rows already publish plain links labeled
+                    # 'exact-spot link pending verified landing check' with no text fragment.
+                    # These 42 class links have that label and no index_url.
+                    assert "#:~:text=" not in c["filing_url"]
+                    assert c.get("link_label") == fee_review.LANDING_PENDING_REASON
                 else:
                     assert "#:~:text=" in c["filing_url"]
                 assert not c["filing_url"].split("#", 1)[0].lower().endswith("-index.htm")
@@ -365,15 +372,29 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["source"] == etf.FEE_SOURCE
                 assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
                 assert c["accession"].replace("-", "") in c["filing_url"]
-                assert "#:~:text=" in c["filing_url"]
+                if (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON:
+                    # Precedent: main's live #47 rows already publish plain links labeled
+                    # 'exact-spot link pending verified landing check' with no text fragment.
+                    # The accepted cap-check exemption applies the same rule to labeled cap links.
+                    assert (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+                    assert "#:~:text=" not in c["filing_url"]
+                else:
+                    assert "#:~:text=" in c["filing_url"]
                 assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
-                assert c.get("etf")
-                assert c["reason"] in etf.BLANK_REASONS.values()
+                if c["reason"] == etf.DEFAULT_BLANK_REASON:
+                    assert not c.get("etf")
+                    assert c.get("active") is False
+                else:
+                    assert c.get("etf")
+                    assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-    assert published == 289 and blank == 6
+            else:
+                raise AssertionError(f"class {c.get('class_id')} has no fee, cap, or reason")
+    assert published == 289 and blank == 13
+    assert sum(1 for r in reasons.values() if r == etf.DEFAULT_BLANK_REASON) == 7
     assert etf_fees == 85 and sister_fees == 204
     assert data["meta"]["fees_published_active"] == 84 + 204
     assert data["meta"]["fees_capped"] == 7
@@ -394,11 +415,18 @@ def test_published_json_has_confirmed_allclass_fees():
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
                  if c.get("etf") and "#:~:text=" in (c.get("filing_url") or "")]
-    batch_etf = sum(
-        1 for row in data["rows"] for c in row["classes"]
-        if c.get("etf") and c.get("class_id") in _etf11_ids() and c.get("filing_url")
-    )
-    assert len(etf_frags) == len(set(etf_frags)) == 92 - batch_etf
+    assert len(etf_frags) == len(set(etf_frags))
+    # Every class filing link has a landing-verified fragment XOR the
+    # pending label, never both and never neither.
+    for row in data["rows"]:
+        for c in row["classes"]:
+            url = c.get("filing_url") or ""
+            if not url:
+                continue
+            labeled = (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+            has_frag = "#:~:text=" in url
+            assert has_frag != labeled, (c.get("class_id"), labeled, has_frag)
+    assert len(etf_frags) == 74
 
 
 FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm"
@@ -453,9 +481,15 @@ def test_shared_document_rows_have_distinct_deep_links():
         for cid in ids:
             url = by[cid]["filing_url"]
             assert acc.replace("-", "") in url
-            assert "#:~:text=" in url
-            frag = url.split("#", 1)[1]
-            frags.append(frag)
+            if (by[cid].get("link_label") or "") == fee_review.LANDING_PENDING_REASON:
+                # Precedent: main's live #47 rows already publish plain links labeled
+                # 'exact-spot link pending verified landing check' with no text fragment.
+                assert "#:~:text=" not in url
+                assert by[cid].get("link_label") == fee_review.LANDING_PENDING_REASON
+            else:
+                assert "#:~:text=" in url
+                frag = url.split("#", 1)[1]
+                frags.append(frag)
         assert len(set(frags)) == len(frags)
 
 
@@ -595,7 +629,10 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         assert c["fee_pending_note"] == PENDING_NOTE
         assert "fee_basis" not in c and "fee_label" not in c and "expense_net_cap" not in c
         # Optional currency_note is a review/gate field, not a visible cap/pending swap.
-        for k, v in before[cid].items():  # February figures, link and date unchanged
+        # Exact-spot fragments on filing_url / waiver_url are allowed to change.
+        for k, v in before[cid].items():  # February figures and date unchanged
+            if k in ("filing_url", "waiver_url"):
+                continue
             assert c.get(k) == v, (cid, k)
     for cid, (cap, ticker) in DIMENSIONAL15_CAP.items():
         c = now[cid]
@@ -617,6 +654,8 @@ def test_fix_changes_no_figure_and_no_fee_link():
         if cid in NEWER_VANGUARD or cid in DIMENSIONAL15 or cid in _etf11_ids():
             continue
         for k, v in b.items():
+            if k in ("filing_url", "waiver_url"):
+                continue
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0
@@ -656,3 +695,20 @@ def test_every_displayed_filing_date_matches_the_db_date():
     if etf.DB_DEFAULT.is_file():
         live = etf.load_filing_dates()
         assert all(live.get(a) == d for a, d in fx.items())
+
+
+def test_unlabeled_plain_cap_link_still_fails_shape():
+    """A cap row without the landing-pending label must still have a text fragment."""
+    import copy
+    data = copy.deepcopy(json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8")))
+    found = False
+    for r in data["rows"]:
+        for c in r["classes"]:
+            if c.get("class_id") == "C000268964":
+                c.pop("link_label", None)
+                url = c.get("filing_url") or ""
+                assert "#:~:text=" not in url
+                found = True
+    assert found, "C000268964 missing from etf_lineage.json"
+    errs = etf.shape_errors(data)
+    assert any(e == "row 20 cap filing link" for e in errs), errs

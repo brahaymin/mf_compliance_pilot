@@ -1,0 +1,19 @@
+{
+  "source": "Cached excerpt of 0000355437-26-000248 (visible_document); no EDGAR.",
+  "accession": "0000355437-26-000248",
+  "excerpt": "VI. Effective November 1, 2026, the expense limitation amounts of each class of the Portfolios are reduced as follows: Portfolio Current Expense Limitation Amount Expense Limitation Amount as of 11/1/26 U.S. Core Equity 1 Portfolio Institutional Class \u2013 0.23% ETF Class \u2013 0.15% Institutional Class \u2013 0.14% ETF Class \u2013 0.14% U.S. Core Equity 2 Portfolio Institutional Class \u2013 0.18% ETF Class \u2013 0.18% Institutional Class \u2013 0.17% ETF Class \u2013 0.17% U.S. Vector Equity Portfolio Institutional Class \u2013 0.36% ETF Class \u2013 0.24% Institutional Class \u2013 0.22% ETF Class \u2013 0.22% ",
+  "target": {
+    "fund_name": "U.S. CORE EQUITY 2 PORTFOLIO",
+    "class_name": "ETF Class",
+    "tickers": [
+      "DFAC"
+    ],
+    "class_ids": [
+      "C000268966"
+    ],
+    "other_names": [
+      "U.S. Core Equity 1 Portfolio",
+      "U.S. Vector Equity Portfolio"
+    ]
+  }
+}

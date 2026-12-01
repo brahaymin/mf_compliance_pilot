@@ -44,6 +44,7 @@ CLASS_OPTIONAL = {
     "accession", "filing_url", "source", "form", "reason",
     "total_line", "net_line", "filing_date",
     "fee_basis", "fee_label", "expense_net_cap", "cap_line", "fee_pending_note",
+    "waiver_url",
     "currency_note", "index_url", "link_label", "fee_not_current_note",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
@@ -55,6 +56,9 @@ BLANK_REASONS = {
     "C000092032": "older class, no usable fee table in filings",
     "C000109507": "older class, no usable fee table in filings",
 }
+# Used only when a published class has no fee, cap, or already-known reason in the stored data.
+DEFAULT_BLANK_REASON = "no fee figure in stored filings"
+ALLOWED_REASONS = set(BLANK_REASONS.values()) | {DEFAULT_BLANK_REASON}
 SOURCE = (
     "v1 MF DB (read-only): sec_class_years classes/tickers; "
     "series_primary_document for the prospectus/primary-document link; "
@@ -422,8 +426,16 @@ def _class_errors(i, c) -> list:
         acc = str(c.get("accession") or "")
         url = str(c.get("filing_url") or "")
         base = url.split("#", 1)[0]
+        # Same exemption main already applies to fee rows with this label
+        # (export_etf_lineage.py:401-405 on aba37b3): a landing-pending label
+        # forbids a text fragment and does not require one.
+        labeled = (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+        if "link_label" in c and not labeled:
+            e.append(f"row {i} link_label")
+        if labeled and "#:~:text=" in url:
+            e.append(f"row {i} unverified fragment link")
         if (not ACC.match(acc) or not URL.match(url) or acc.replace("-", "") not in url
-                or "#:~:text=" not in url
+                or (not labeled and "#:~:text=" not in url)
                 or base.lower().endswith("-index.htm") or base.lower().endswith("-index.html")):
             e.append(f"row {i} cap filing link")
         if c.get("source") != FEE_SOURCE:
@@ -438,12 +450,20 @@ def _class_errors(i, c) -> list:
             elif isinstance(c.get("expense_net_cap"), (int, float)) and abs(float(figs[0][:-1]) - c["expense_net_cap"]) > 1e-9:
                 e.append(f"row {i} cap_line mismatch")
     if has_reason:
-        if not c.get("etf"):
+        if not c.get("etf") and c.get("reason") != DEFAULT_BLANK_REASON:
             e.append(f"row {i} reason on mutual fund class")
-        if c.get("reason") not in BLANK_REASONS.values():
+        if c.get("reason") not in ALLOWED_REASONS:
             e.append(f"row {i} reason text")
         if any(k in c for k in ("expense_total", "expense_net", "waiver_amount", "accession", "filing_url")):
             e.append(f"row {i} blank has fee fields")
+    wurl = c.get("waiver_url")
+    if wurl:
+        acc = str(c.get("accession") or "")
+        base = wurl.split("#", 1)[0]
+        if (not ACC.match(acc) or not URL.match(wurl) or acc.replace("-", "") not in wurl
+                or "#:~:text=" not in wurl
+                or base.lower().endswith("-index.htm") or base.lower().endswith("-index.html")):
+            e.append(f"row {i} waiver_url")
     return e
 
 

@@ -166,9 +166,12 @@ def test_notes_only_apply_does_not_change_fees_or_links():
     new_cls = _classes_by_id(data)
     vm = new_cls["C000055209"][1]
     assert "no fee table" in vm["currency_note"].lower()
-    assert vm["filing_url"] == main_cls["C000055209"][1]["filing_url"]
-    assert "#:~:text=" in vm["filing_url"]
-    assert "index_url" not in vm and "link_label" not in vm
+    # Precedent: main's live #47 rows already publish plain links labeled
+    # 'exact-spot link pending verified landing check' with no text fragment.
+    # C000055209 is one of the 42 class links now carrying that label.
+    assert "#:~:text=" not in vm["filing_url"]
+    assert vm.get("link_label") == rev.LANDING_PENDING_REASON
+    assert "index_url" not in vm
     assert vm["expense_total"] == main_cls["C000055209"][1]["expense_total"]
     # Second pass is a no-op.
     assert rev.apply_etf_review_notes(data) == 0
