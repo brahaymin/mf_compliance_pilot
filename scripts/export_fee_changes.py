@@ -33,9 +33,8 @@ FIELDS = (
     "filing_accession_prior", "filing_date_prior",
     "form_new", "form_prior", "filing_url_new", "filing_url_prior",
     "fund_type", "ticker", "ticker_source", "doc_url_new", "doc_url_prior",
-    "waiver_url_new", "waiver_url_prior",
 )
-OPTIONAL_FIELDS = ("currency_note", "note")
+OPTIONAL_FIELDS = ("currency_note", "note", "waiver_url_new", "waiver_url_prior")
 
 
 def fund_type(name):

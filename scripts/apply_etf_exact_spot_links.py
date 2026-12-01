@@ -229,6 +229,19 @@ def apply():
                 continue
             if not c.get("accession") or not c.get("filing_url"):
                 continue
+            # #47 labeled rows stay plain until a later verified-landing chunk.
+            if c.get("link_label"):
+                acc = c["accession"]
+                doc = cache.get(fmap[acc]["path"])
+                labeled += 1
+                loc = {
+                    "anchor_type": "labeled",
+                    "anchor": None,
+                    "match_count": 0,
+                    "reason": c.get("link_label"),
+                }
+                fixture.append(rec(acc, c["class_id"], "fee_schedule", loc, doc.sha256, c["filing_url"]))
+                continue
             acc = c["accession"]
             doc = cache.get(fmap[acc]["path"])
             base = c["filing_url"].split("#", 1)[0]

@@ -103,22 +103,54 @@ def adapt_names(root_load=_load):
     for r in d["rows"]:
         label = (r.get("name_note") or "") + " " + (r.get("note") or "")
         has_label = "SEC series list shows:" in label or "Filing name not confirmed" in label
+        link_note = r.get("link_note") or ""
         out.append(trip(
             "Names", r["fund_name"], r.get("sec_filing_url"), r.get("filing_date"), r.get("accession"), r.get("form"),
             displayed_name=r.get("fund_name"), name_labeled=has_label, name_class=r.get("name_class"),
             series_id=r.get("series_id"),
+            data_point_id=r.get("series_id"),
+            rule_type="names_policy",
+            labeled=EXACT_SPOT_LABEL in link_note,
         ))
     return out
 
 
 def adapt_fees(root_load=_load):
     out = []
+    seen = set()
     for r in root_load("fee_changes.json")["rows"]:
         for side in ("new", "prior"):
-            item = f'{r["fund_name"]} {r.get("field")} ({side})'
-            for link in (r.get(f"filing_url_{side}"), r.get(f"doc_url_{side}")):
-                out.append(trip("Fee Changes", item, link, r.get(f"filing_date_{side}"),
-                                r.get(f"filing_accession_{side}"), r.get(f"form_{side}")))
+            acc = r.get(f"filing_accession_{side}")
+            if not acc:
+                continue
+            key = (r["series_id"], acc)
+            if key in seen:
+                continue
+            seen.add(key)
+            group = f'{r["series_id"]}|{acc}|fee'
+            date = r.get(f"filing_date_{side}")
+            form = r.get(f"form_{side}")
+            doc = r.get(f"doc_url_{side}")
+            idx = r.get(f"filing_url_{side}")
+            item = f'{r["fund_name"]} fee table ({side})'
+            if doc:
+                out.append(trip(
+                    "Fee Changes", item, doc, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="fee_schedule",
+                    companion_group=group,
+                ))
+            if idx:
+                out.append(trip(
+                    "Fee Changes", f'{r["fund_name"]} index ({side})', idx, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="fee_schedule",
+                    labeled=True, index_companion=True, companion_group=group,
+                ))
+            wav = r.get(f"waiver_url_{side}")
+            if wav:
+                out.append(trip(
+                    "Fee Changes", f'{r["fund_name"]} waiver ({side})', wav, date, acc, form,
+                    data_point_id=r["series_id"], rule_type="waiver",
+                ))
     return out
 
 
@@ -171,12 +203,27 @@ def adapt_etf(root_load=_load):
         f = r.get("filing")
         grp = dict(group=r["fund_name"], group_accessions=sorted(accs), note=bool(r.get("filing_note")))
         if f:
-            out.append(trip("ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
-                            latest=True, closed=r["status"] == "closed", **grp))
+            out.append(trip(
+                "ETF", f'{r["fund_name"]} prospectus', f["url"], f.get("date"), f["accession"], f.get("form"),
+                latest=True, closed=r["status"] == "closed",
+                data_point_id=r["series_id"], rule_type="etf_prospectus", **grp,
+            ))
         for c in r["classes"]:
             if c.get("accession"):
-                out.append(trip("ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
-                                c["accession"], c.get("form"), **grp))
+                out.append(trip(
+                    "ETF", f'{r["fund_name"]} / {c["name"]}', c.get("filing_url"), c.get("filing_date"),
+                    c["accession"], c.get("form"),
+                    data_point_id=c.get("class_id"), rule_type="fee_schedule",
+                    labeled=bool(c.get("link_label")),
+                    **grp,
+                ))
+                if c.get("waiver_url"):
+                    label = "cap" if c.get("fee_basis") == "cap" else "waiver"
+                    out.append(trip(
+                        "ETF", f'{r["fund_name"]} / {c["name"]} {label}', c.get("waiver_url"),
+                        c.get("filing_date"), c["accession"], c.get("form"),
+                        data_point_id=c.get("class_id"), rule_type="waiver", **grp,
+                    ))
     return out
 
 
