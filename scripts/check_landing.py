@@ -2,9 +2,10 @@
 """Real headless-Chrome landing test for exact-spot links.
 
 Opens each cached filing once and tests every displayed fragment on it.
-Records scroll offset and whether the start term is in the viewport after
-Chromium applies #:~:text=. Results are written incrementally (resumable)
-and can be merged into the per-anchor gate fixture.
+Records scroll offset and whether Chromium applied #:~:text= to the
+INTENDED passage (block or ordinal occurrence), not merely any match of
+the start term. Results are written incrementally (resumable) and can be
+merged into the per-anchor gate fixture.
 
 This is the ongoing checker for PR CI, daily capture, and weekly_publish.sh.
 Do not wire it into those ops scripts from this change; call it as:
@@ -94,6 +95,14 @@ def parse_input(path: Path, tab: str) -> list[dict]:
                 "anchor": frag if typ != "labeled" else None,
                 "anchor_type": typ,
                 "start": start,
+                "end": rec.get("end"),
+                "prefix": rec.get("prefix"),
+                "suffix": rec.get("suffix"),
+                "intended_ordinal": rec.get("intended_ordinal"),
+                "intended_block_index": rec.get("intended_block_index"),
+                "intended_text": rec.get("intended_text"),
+                "fragment_match_count": rec.get("fragment_match_count"),
+                "start_match_count": rec.get("start_match_count"),
             })
             continue
         # Tab data JSON: Names rows carry sec_filing_url with an optional fragment.
@@ -126,7 +135,48 @@ def key_id(key: dict) -> str:
     return f"{key.get('accession')}|{key.get('tab')}|{key.get('data_point_id')}|{key.get('rule_type')}"
 
 
-def landing_record(payload: dict) -> dict:
+def _norm_passage(text: str | None) -> str:
+    return anchors.norm_space(text or "").lower()
+
+
+def intended_landing_ok(payload: dict, intended: dict | None) -> tuple[bool, str | None]:
+    """A wrong occurrence counts as failed, even if Chrome scrolled to some match.
+
+    `intended` comes from anchors.intended_passage (fragment-level counts and
+    the target block / ordinal). Compare Chrome's selected, ::target-text /
+    highlight, or scrolled-to leaf against that intended passage.
+    """
+    if payload.get("error") or payload.get("navError"):
+        return False, None
+    if not intended:
+        return True, None
+    intended_ord = intended.get("intended_ordinal")
+    intended_text = _norm_passage(intended.get("intended_text"))
+    landed_ord = payload.get("landedOrdinal")
+    if landed_ord is None:
+        landed_ord = payload.get("landed_ordinal")
+    landed_text = _norm_passage(
+        payload.get("highlightText")
+        or payload.get("selectedText")
+        or payload.get("landedText")
+        or payload.get("highlight_text")
+        or payload.get("selected_text")
+        or payload.get("landed_text")
+    )
+    if intended_ord is not None and landed_ord is not None and int(landed_ord) != int(intended_ord):
+        return False, (
+            f"wrong occurrence: Chrome landed on start #{landed_ord}, "
+            f"intended #{intended_ord}"
+        )
+    if intended_text and landed_text:
+        if intended_text not in landed_text and landed_text not in intended_text:
+            return False, (
+                "wrong occurrence: scrolled-to text is not the intended block"
+            )
+    return True, None
+
+
+def landing_record(payload: dict, intended: dict | None = None) -> dict:
     landed = bool(payload.get("landed")) and not payload.get("error") and not payload.get("navError")
     reason = None
     if payload.get("error"):
@@ -139,7 +189,11 @@ def landing_record(payload: dict) -> dict:
             f"(scrollY={payload.get('scrollY', 0)}, "
             f"targetY={payload.get('targetY')}, inView={payload.get('inView')})"
         )
-    return {
+    ok, intended_reason = intended_landing_ok(payload, intended)
+    if landed and not ok:
+        landed = False
+        reason = intended_reason or "wrong occurrence: Chrome did not land on the intended block"
+    rec = {
         "landed": landed,
         "scroll_y": payload.get("scrollY"),
         "target_y": payload.get("targetY"),
@@ -149,7 +203,17 @@ def landing_record(payload: dict) -> dict:
         "ms": payload.get("ms"),
         "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "reason": reason,
+        "landed_ordinal": payload.get("landedOrdinal", payload.get("landed_ordinal")),
+        "landed_text": payload.get("landedText") or payload.get("landed_text"),
+        "selected_text": payload.get("selectedText") or payload.get("selected_text"),
+        "highlight_text": payload.get("highlightText") or payload.get("highlight_text"),
+        "start_match_count": payload.get("startMatchCount", payload.get("start_match_count")),
     }
+    if intended:
+        rec["intended_ordinal"] = intended.get("intended_ordinal")
+        rec["intended_block_index"] = intended.get("intended_block_index")
+        rec["fragment_match_count"] = intended.get("fragment_match_count")
+    return rec
 
 
 def start_server(directory: Path, port: int) -> ThreadingHTTPServer:
@@ -252,7 +316,6 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict, fee
         rec["suffix"] = None
         rec["reason"] = reason
         rec["landing"] = land
-        rec["unique"] = False
         labeled_keys.add((
             rec["key"].get("accession"),
             rec["key"].get("data_point_id"),
@@ -297,6 +360,7 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict, fee
                     row[f"waiver_link_reason_{side}"] = "did not land in headless Chrome"
         fees_path.write_text(json.dumps(fees, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return n
+
 
 
 def main() -> int:
@@ -371,10 +435,27 @@ def main() -> int:
             if not dest.is_file() or dest.stat().st_mtime < src.stat().st_mtime:
                 decompress_to(src, dest)
             url = f"http://127.0.0.1:{args.port}/{acc}.htm"
+            html = dest.read_text(encoding="utf-8", errors="replace")
+            hay, blocks = anchors.visible_document(html)
             for rec in recs:
                 if args.limit and tested >= args.limit:
                     break
                 kid = key_id(rec["key"])
+                intended = anchors.intended_passage(
+                    hay,
+                    rec.get("start") or "",
+                    end=rec.get("end"),
+                    prefix=rec.get("prefix"),
+                    suffix=rec.get("suffix"),
+                    blocks=blocks,
+                    fragment=rec.get("anchor"),
+                )
+                if rec.get("intended_ordinal") is not None and intended.get("intended_ordinal") is None:
+                    intended["intended_ordinal"] = rec.get("intended_ordinal")
+                if rec.get("intended_text") and not intended.get("intended_text"):
+                    intended["intended_text"] = rec.get("intended_text")
+                if rec.get("intended_block_index") is not None and intended.get("intended_block_index") is None:
+                    intended["intended_block_index"] = rec.get("intended_block_index")
                 job = {"id": kid, "url": url, "fragment": rec["anchor"], "start": rec.get("start") or ""}
                 try:
                     payload = send_job(proc, job)
@@ -385,7 +466,7 @@ def main() -> int:
                     "key": rec["key"],
                     "anchor_type": rec.get("anchor_type"),
                     "anchor": rec.get("anchor"),
-                    "landing": landing_record(payload),
+                    "landing": landing_record(payload, intended=intended),
                 }
                 done[kid] = rec_out
                 tested += 1

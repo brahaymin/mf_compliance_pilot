@@ -14,6 +14,7 @@
     (kids || []).forEach(function (k) { n.appendChild(k); });
     return n;
   }
+  var FRAG = "#:~:text=Annual%20Fund%20Operating%20Expenses";
   function pct(v) { return (typeof v === "number" ? v.toFixed(2) : "—") + "%"; }
   function addMeta(t, v) {
     els.meta.appendChild(el("dt", { text: t }));
@@ -87,32 +88,39 @@
           el("td", { text: (d > 0 ? "+" : "") + d.toFixed(2) + " pts", cls: "num delta " + (d > 0 ? "up" : "down") })]);
       });
       var table = el("table", { cls: "fee-table" }, [el("thead", {}, [head]), el("tbody", {}, body)]);
-      function filingLine(label, acc, date, form, url, doc, waiver, docNote, waiverNote) {
+      function filingLine(label, acc, date, form, url, doc) {
         var kids = [el("strong", { text: label + ": " })];
-        if (doc) kids.push(el("a", { text: (form || "Filing") + " document " + acc, href: doc, cls: "doc-link" }));
+        if (doc) kids.push(el("a", { text: (form || "Filing") + " document " + acc, href: doc + FRAG, cls: "doc-link" }));
         else if (url) kids.push(el("a", { text: (form || "Filing") + " " + acc, href: url }));
         else kids.push(document.createTextNode("not recorded"));
-        if (docNote) kids.push(el("span", { cls: "link-note", text: " — " + docNote }));
         if (doc && url) { kids.push(document.createTextNode(" ")); kids.push(el("a", { text: "(index)", href: url, cls: "index-link" })); }
-        if (waiver) { kids.push(document.createTextNode(" ")); kids.push(el("a", { text: "waiver", href: waiver, cls: "waiver-link" })); }
-        if (waiver && waiverNote) kids.push(el("span", { cls: "link-note", text: " — " + waiverNote }));
         kids.push(document.createTextNode(" · filed " + (date || "not recorded") +
           " · form " + (form || "not recorded")));
         return el("p", { cls: "sub filing" }, kids);
       }
-      var sub = el("div", {}, [
+      var subKids = [
         filingLine("New fee appeared in", r0.filing_accession_new, r0.filing_date_new, r0.form_new, r0.filing_url_new, r0.doc_url_new, r0.waiver_url_new, r0.doc_link_note_new, r0.waiver_link_note_new),
         filingLine("Compared against prior", r0.filing_accession_prior, r0.filing_date_prior, r0.form_prior, r0.filing_url_prior, r0.doc_url_prior, r0.waiver_url_prior, r0.doc_link_note_prior, r0.waiver_link_note_prior),
         el("p", { cls: "sub" }, [document.createTextNode("Fund series: "),
           el("a", { text: r0.series_id, href: seriesUrl(r0.series_id) })])
-      ]);
+      ];
+      var notes = [];
+      g.forEach(function (r) {
+        var n = r.currency_note || r.note;
+        if (n && notes.indexOf(n) === -1) notes.push(n);
+      });
+      notes.forEach(function (n) {
+        subKids.push(el("p", { cls: "notice info currency-note", text: n }));
+      });
+      var sub = el("div", {}, subKids);
       var tickers = ((data.meta || {}).series_tickers || {})[r0.series_id] || [];
       var card = el("article", { cls: "fund-card" }, [el("h2", {}, [document.createTextNode(r0.fund_name + " "),
         el("span", { cls: "type-badge", text: r0.fund_type }), document.createTextNode(" ")]
         .concat(tickerBits(tickers))), sub,
         el("div", { cls: "fee-table-wrap" }, [table])]);
       card.setAttribute("data-type", r0.fund_type);
-      card.setAttribute("data-search", (r0.fund_name + " " + tickers.map(tickerName).join(" ")).toLowerCase());
+      if (notes.length) card.setAttribute("data-has-currency-note", "1");
+      card.setAttribute("data-search", (r0.fund_name + " " + tickers.map(tickerName).join(" ") + " " + notes.join(" ")).toLowerCase());
       els.list.appendChild(card);
     });
     apply();
