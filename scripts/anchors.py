@@ -1966,6 +1966,7 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
         return rec
     return pin_with_context(hay, target, match_count, blocks=doc.blocks)
 
+_PCT = re.compile(r"[\d.]+")
 _TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
 _WAIVER_HEAD = re.compile(
     r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?))?",

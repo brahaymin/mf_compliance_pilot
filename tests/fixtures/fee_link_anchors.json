@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T23:49:07+00:00",
-  "source": "v1 MF DB filings.edgar_url + cached local_path + series/class identity (read-only); no EDGAR fetches",
+  "generated_at": "2026-12-01T00:45:00+00:00",
+  "source": "v1 MF DB filings.edgar_url + cached filings + series/class identity (read-only); no EDGAR fetches",
   "timing": {
     "docs": 18,
-    "parse_seconds_median": 0.0057,
-    "parse_seconds_max": 0.0102
+    "parse_seconds_median": 0.0045,
+    "parse_seconds_max": 0.0109
   },
   "counts": {
     "rows": 30,
@@ -37,18 +37,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 63,
-        "in_view": true,
-        "scroll_height": 3236,
-        "highlights": 0,
-        "ms": 468,
-        "checked_at": "2026-11-30T23:49:23Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -67,18 +56,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 447,
-        "in_view": true,
-        "scroll_height": 3236,
-        "highlights": 0,
-        "ms": 411,
-        "checked_at": "2026-11-30T23:49:23Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007579/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29"
     },
     {
       "key": {
@@ -97,18 +75,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 33,
-        "in_view": true,
-        "scroll_height": 2825,
-        "highlights": 0,
-        "ms": 423,
-        "checked_at": "2026-11-30T23:49:24Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -127,18 +94,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 418,
-        "in_view": true,
-        "scroll_height": 2825,
-        "highlights": 0,
-        "ms": 410,
-        "checked_at": "2026-11-30T23:49:24Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006849/dukx_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -157,18 +113,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 63,
-        "in_view": true,
-        "scroll_height": 3755,
-        "highlights": 0,
-        "ms": 421,
-        "checked_at": "2026-11-30T23:49:25Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -187,18 +132,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 441,
-        "in_view": true,
-        "scroll_height": 3755,
-        "highlights": 0,
-        "ms": 411,
-        "checked_at": "2026-11-30T23:49:25Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007581/oceanparkhighinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -217,18 +151,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 33,
-        "in_view": true,
-        "scroll_height": 2858,
-        "highlights": 0,
-        "ms": 418,
-        "checked_at": "2026-11-30T23:49:25Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -247,18 +170,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 402,
-        "in_view": true,
-        "scroll_height": 2858,
-        "highlights": 0,
-        "ms": 408,
-        "checked_at": "2026-11-30T23:49:26Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006855/oceanparkhighincetf497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -277,18 +189,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 63,
-        "in_view": true,
-        "scroll_height": 3168,
-        "highlights": 0,
-        "ms": 421,
-        "checked_at": "2026-11-30T23:49:26Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -307,18 +208,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 445,
-        "in_view": true,
-        "scroll_height": 3168,
-        "highlights": 0,
-        "ms": 418,
-        "checked_at": "2026-11-30T23:49:27Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007582/nlftopdetf_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -337,18 +227,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 33,
-        "in_view": true,
-        "scroll_height": 2628,
-        "highlights": 0,
-        "ms": 421,
-        "checked_at": "2026-11-30T23:49:27Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -367,18 +246,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 402,
-        "in_view": true,
-        "scroll_height": 2628,
-        "highlights": 0,
-        "ms": 408,
-        "checked_at": "2026-11-30T23:49:27Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006848/dukq_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -397,18 +265,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 63,
-        "in_view": true,
-        "scroll_height": 3862,
-        "highlights": 0,
-        "ms": 419,
-        "checked_at": "2026-11-30T23:49:28Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -427,18 +284,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 445,
-        "in_view": true,
-        "scroll_height": 3862,
-        "highlights": 0,
-        "ms": 409,
-        "checked_at": "2026-11-30T23:49:28Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007583/oceanparkdivinc497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -457,18 +303,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 33,
-        "in_view": true,
-        "scroll_height": 3249,
-        "highlights": 0,
-        "ms": 421,
-        "checked_at": "2026-11-30T23:49:29Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -487,18 +322,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 418,
-        "in_view": true,
-        "scroll_height": 3249,
-        "highlights": 0,
-        "ms": 409,
-        "checked_at": "2026-11-30T23:49:29Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006847/dukz_497k.htm#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29"
     },
     {
       "key": {
@@ -507,28 +331,17 @@
         "data_point_id": "S000091773",
         "rule_type": "fee_schedule"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "anchor": "#:~:text=Other%20Expenses1,1.68%25",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "55d35a530dc939302509826cb371bd6d654e7c7bf1eb07f0f649b19f4420ce6b",
       "reason": null,
-      "start": "Total Annual Fund Operating Expenses",
+      "start": "Other Expenses1",
       "end": "1.68%",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
-      "landing": {
-        "landed": true,
-        "scroll_y": 271,
-        "target_y": 720,
-        "in_view": true,
-        "scroll_height": 4497,
-        "highlights": 0,
-        "ms": 442,
-        "checked_at": "2026-11-30T23:49:30Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25"
     },
     {
       "key": {
@@ -537,28 +350,17 @@
         "data_point_id": "S000091773",
         "rule_type": "waiver"
       },
-      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "anchor": "#:~:text=Other%20Expenses1,%280.73%25%29",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "55d35a530dc939302509826cb371bd6d654e7c7bf1eb07f0f649b19f4420ce6b",
       "reason": null,
-      "start": "Fee Waivers and/or Expense Reimbursements2",
+      "start": "Other Expenses1",
       "end": "(0.73%)",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 286,
-        "target_y": 735,
-        "in_view": true,
-        "scroll_height": 4497,
-        "highlights": 0,
-        "ms": 409,
-        "checked_at": "2026-11-30T23:49:30Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29"
     },
     {
       "key": {
@@ -567,28 +369,17 @@
         "data_point_id": "S000091773",
         "rule_type": "fee_schedule"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
+      "anchor": "#:~:text=Other%20Expenses1,21.27%25",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "1777e3a774368528fd21f88cf3decb653cbdbbccd4de6b77d76140dd9f481c04",
       "reason": null,
-      "start": "Total Annual Fund Operating Expenses",
+      "start": "Other Expenses1",
       "end": "21.27%",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
-      "landing": {
-        "landed": true,
-        "scroll_y": 179,
-        "target_y": 630,
-        "in_view": true,
-        "scroll_height": 3911,
-        "highlights": 0,
-        "ms": 422,
-        "checked_at": "2026-11-30T23:49:30Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,21.27%25"
     },
     {
       "key": {
@@ -597,28 +388,17 @@
         "data_point_id": "S000091773",
         "rule_type": "waiver"
       },
-      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29",
+      "anchor": "#:~:text=Other%20Expenses1,%2820.32%25%29",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "1777e3a774368528fd21f88cf3decb653cbdbbccd4de6b77d76140dd9f481c04",
       "reason": null,
-      "start": "Fee Waivers and/or Expense Reimbursements2",
+      "start": "Other Expenses1",
       "end": "(20.32%)",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 193,
-        "target_y": 642,
-        "in_view": true,
-        "scroll_height": 3911,
-        "highlights": 0,
-        "ms": 415,
-        "checked_at": "2026-11-30T23:49:31Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
     },
     {
       "key": {
@@ -627,28 +407,17 @@
         "data_point_id": "S000071589",
         "rule_type": "fee_schedule"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "anchor": "#:~:text=Acquired%20Fund%20Fees%20and%20Expenses1,1.33%25",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "9d8a559a1563fcf0b1a798fc8dde965173d0ddbd4ea56d28f1eda057f50742b8",
       "reason": null,
-      "start": "Total Annual Fund Operating Expenses",
+      "start": "Acquired Fund Fees and Expenses1",
       "end": "1.33%",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
-      "landing": {
-        "landed": true,
-        "scroll_y": 304,
-        "target_y": 753,
-        "in_view": true,
-        "scroll_height": 6930,
-        "highlights": 0,
-        "ms": 442,
-        "checked_at": "2026-11-30T23:49:31Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Acquired%20Fund%20Fees%20and%20Expenses1,1.33%25"
     },
     {
       "key": {
@@ -657,28 +426,17 @@
         "data_point_id": "S000071589",
         "rule_type": "fee_schedule"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
+      "anchor": "#:~:text=Acquired%20Fund%20Fees%20and%20Expenses1,1.45%25",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "fc25d621d15a2864653f095aee3a5c414b89068e6fd4723b56162b780b54dc49",
       "reason": null,
-      "start": "Total Annual Fund Operating Expenses",
+      "start": "Acquired Fund Fees and Expenses1",
       "end": "1.45%",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
-      "landing": {
-        "landed": true,
-        "scroll_y": 321,
-        "target_y": 770,
-        "in_view": true,
-        "scroll_height": 6265,
-        "highlights": 0,
-        "ms": 441,
-        "checked_at": "2026-11-30T23:49:32Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006959/dgibalanced_497k.htm#:~:text=Acquired%20Fund%20Fees%20and%20Expenses1,1.45%25"
     },
     {
       "key": {
@@ -697,18 +455,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007535/dftacticalyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating",
-      "landing": {
-        "landed": true,
-        "scroll_y": 246,
-        "target_y": 694,
-        "in_view": true,
-        "scroll_height": 3542,
-        "highlights": 0,
-        "ms": 435,
-        "checked_at": "2026-11-30T23:49:32Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007535/dftacticalyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
     },
     {
       "key": {
@@ -727,18 +474,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006894/dftactyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating",
-      "landing": {
-        "landed": true,
-        "scroll_y": 298,
-        "target_y": 746,
-        "in_view": true,
-        "scroll_height": 3552,
-        "highlights": 0,
-        "ms": 432,
-        "checked_at": "2026-11-30T23:49:33Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006894/dftactyield497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
     },
     {
       "key": {
@@ -757,18 +493,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 301,
-        "in_view": true,
-        "scroll_height": 4195,
-        "highlights": 0,
-        "ms": 422,
-        "checked_at": "2026-11-30T23:49:33Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -787,18 +512,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 242,
-        "target_y": 690,
-        "in_view": true,
-        "scroll_height": 4195,
-        "highlights": 0,
-        "ms": 411,
-        "checked_at": "2026-11-30T23:49:33Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007530/dftacticalallocation497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
       "key": {
@@ -817,18 +531,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 345,
-        "in_view": true,
-        "scroll_height": 4858,
-        "highlights": 0,
-        "ms": 422,
-        "checked_at": "2026-11-30T23:49:34Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses"
     },
     {
       "key": {
@@ -847,18 +550,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
-      "landing": {
-        "landed": true,
-        "scroll_y": 337,
-        "target_y": 786,
-        "in_view": true,
-        "scroll_height": 4858,
-        "highlights": 0,
-        "ms": 409,
-        "checked_at": "2026-11-30T23:49:34Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006887/dfallocation_497k.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29"
     },
     {
       "key": {
@@ -877,18 +569,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007546/dftactical30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating",
-      "landing": {
-        "landed": true,
-        "scroll_y": 218,
-        "target_y": 666,
-        "in_view": true,
-        "scroll_height": 2179,
-        "highlights": 0,
-        "ms": 417,
-        "checked_at": "2026-11-30T23:49:35Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007546/dftactical30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
     },
     {
       "key": {
@@ -907,18 +588,7 @@
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225007353/donforlinestact30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating",
-      "landing": {
-        "landed": true,
-        "scroll_y": 249,
-        "target_y": 697,
-        "in_view": true,
-        "scroll_height": 2134,
-        "highlights": 0,
-        "ms": 419,
-        "checked_at": "2026-11-30T23:49:35Z",
-        "reason": null
-      }
+      "url": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225007353/donforlinestact30etf_497k.htm#:~:text=Total%20Annual%20Fund%20Operating"
     }
   ]
 }

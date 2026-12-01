@@ -60,7 +60,20 @@ CURRENCY_LABEL_RE = re.compile(
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 LINK_ACC = re.compile(r"/data/\d+/(\d{18})/")
 ACC_RE = re.compile(r"^\d{10}-\d{2}-\d{6}$")
-
+ANCHOR_FIXTURE = REPO / "tests" / "fixtures" / "names_link_anchors.json"
+ANCHOR_FIXTURES = (
+    ANCHOR_FIXTURE,
+    REPO / "tests" / "fixtures" / "fee_link_anchors.json",
+)
+INDEX_RE = re.compile(r"-index\.html?($|[?#])", re.I)
+BROWSE_RE = re.compile(r"https?://www\.sec\.gov/cgi-bin/browse-edgar", re.I)
+ARCHIVES_RE = re.compile(r"https?://www\.sec\.gov/Archives/edgar/", re.I)
+FOLDER_RE = re.compile(r"^https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/?$", re.I)
+PRIMARY_RE = re.compile(
+    r"^https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/(?![^/]*-index\.html?$)"
+    r"[A-Za-z0-9._-]+\.(?:htm|html|txt)$",
+    re.I,
+)
 
 TEXT_FRAG = "#:~:text="
 EXACT_SPOT_LABEL = "No exact-spot anchor is possible"

@@ -266,7 +266,7 @@ def apply():
         "parse_seconds_median": timing["parse_seconds_median"],
         "parse_seconds_max": timing["parse_seconds_max"],
         "docs_parsed": timing["docs"],
-        "source": "v1 MF DB filings.edgar_url + cached local_path + series/class identity (read-only); no EDGAR fetches",
+        "source": "v1 MF DB filings.edgar_url + cached filings + series/class identity (read-only); no EDGAR fetches",
     }
     FEES.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     payload = {
