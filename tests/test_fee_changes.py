@@ -137,11 +137,26 @@ def test_rows_link_primary_documents_from_edgar_map():
     docs = json.loads((ROOT / "fee_filing_docs.json").read_text(encoding="utf-8"))
     rows = json.loads((ROOT / "fee_changes.json").read_text(encoding="utf-8"))["rows"]
     for r in rows:
-        assert r["doc_url_new"] == docs[r["filing_accession_new"]]
-        assert r["doc_url_prior"] == docs[r["filing_accession_prior"]]
-        assert r["doc_url_new"].startswith(fees.EDGAR) and r["filing_accession_new"].replace("-", "") in r["doc_url_new"]
+        for side, acc_key, url_key in (
+            ("new", "filing_accession_new", "doc_url_new"),
+            ("prior", "filing_accession_prior", "doc_url_prior"),
+        ):
+            base, _, frag = r[url_key].partition("#")
+            assert base == docs[r[acc_key]]
+            assert base.startswith(fees.EDGAR) and r[acc_key].replace("-", "") in base
+            assert frag.startswith(":~:text=")
+            assert "Annual%20Fund%20Operating%20Expenses" not in frag or "Total" in frag
     js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert "index-link" in js and "Annual%20Fund%20Operating%20Expenses" in js
+    assert "index-link" in js and "waiver-link" in js
+    assert "Annual%20Fund%20Operating%20Expenses" not in js
+    assert "doc + FRAG" not in js and "FRAG" not in js
+
+
+def test_fees_js_keeps_index_and_waiver_link_hooks():
+    """A merge that drops index-link or waiver-link from fees.js must fail CI."""
+    js = (ROOT / "fees.js").read_text(encoding="utf-8")
+    assert "index-link" in js
+    assert "waiver-link" in js
 
 
 def test_tickers_db_first_then_sec_and_labeled():
