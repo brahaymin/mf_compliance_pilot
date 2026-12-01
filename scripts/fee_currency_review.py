@@ -22,6 +22,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FEE_REVIEW = REPO / "publish" / "fee_currency_review.json"
 ETF_FEE_REVIEW = REPO / "publish" / "fee_currency_review_etf11.json"
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); import filing_cik as _filing_cik  # noqa: E402
 EDGAR = "https://www.sec.gov/Archives/edgar/data/"
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 LANDING_PENDING_REASON = "exact-spot link pending verified landing check"
@@ -255,8 +256,7 @@ def filing_index_url(accession):
     """EDGAR filing index page for an accession (public; no guessing)."""
     if not accession or not ACC_RE.match(str(accession)):
         return None
-    compact = accession.replace("-", "")
-    return f"{EDGAR}{int(accession.split('-')[0])}/{compact}/{accession}-index.htm"
+    return _filing_cik.index_url(accession)  # fund CIK from the DB map (R57); None = pending
 
 
 def strip_text_fragment(url):
