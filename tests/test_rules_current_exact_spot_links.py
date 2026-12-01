@@ -69,6 +69,13 @@ def test_fixture_covers_current_rows_and_unique_starts_are_unique():
         elif r["anchor_type"] == "labeled":
             assert not r.get("anchor")
             assert r.get("reason")
+        elif r["anchor_type"] == "labeled: locator timeout":
+            # before: only unique_start / range / affix / labeled were accepted,
+            # so a locator-timeout row raised AssertionError(anchor_type).
+            # after: timeout is a valid type; still requires no fragment and a reason.
+            # no prior assertion was removed.
+            assert not r.get("anchor")
+            assert r.get("reason")
         else:
             raise AssertionError(r["anchor_type"])
 

@@ -540,7 +540,6 @@ def fragment_matches(
     prefix: str | None = None,
     suffix: str | None = None,
     blocks: list[tuple[int, int]] | None = None,
-    limit: int | None = None,
 ) -> list[tuple[int, int]]:
     """Spans matching a text fragment (case-insensitive, whitespace-normalized, word-bounded).
 
@@ -559,16 +558,8 @@ def fragment_matches(
         end = parsed["end"] or end
         prefix = parsed["prefix"] or prefix
         suffix = parsed["suffix"] or suffix
-    if _MATCH_CACHE_ENABLED:
-        _check_deadline()
-        memo_key = (id(text), fragment, end, prefix, suffix, id(blocks) if blocks is not None else None, limit)
-        memo = _MATCH_MEMO.get(memo_key)
-        if memo is not None:
-            return list(memo)
-    else:
-        memo_key = None
     hay = text
-    folded = _hay_lower(hay)
+    folded = hay.lower()
     hits = []
     for s, e in word_bounded_finds(folded, start):
         if not term_in_one_block(blocks, s, e):
@@ -605,11 +596,7 @@ def fragment_matches(
             if not term_in_one_block(blocks, i, i + len(suf)):
                 continue
         hits.append((s, end_at))
-        if limit is not None and len(hits) >= limit:
-            break
-    if memo_key is not None:
-        _MATCH_MEMO[memo_key] = hits
-    return list(hits)
+    return hits
 
 
 def count_directive_matches(
@@ -619,7 +606,6 @@ def count_directive_matches(
     prefix: str | None = None,
     suffix: str | None = None,
     blocks: list[tuple[int, int]] | None = None,
-    limit: int | None = None,
 ) -> int:
     """Document-wide count of places a text-fragment directive matches.
 
@@ -627,13 +613,10 @@ def count_directive_matches(
     as Chrome (fragment_matches). Always pass the full document text, not a
     section slice. This is the fragment-level count; it is not the
     policy-sentence match_count some locators store on a result row.
-    ``limit`` is an optional early stop used only for uniqueness tests
-    (does the term appear once?). Final stored match counts always use
-    the default, which counts every match.
     """
     if not start:
         return 0
-    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks, limit=limit))
+    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks))
 
 
 def intended_passage(
@@ -2324,7 +2307,7 @@ def pick_block_term(hay: str, text: str, min_len: int = MIN_START,
         _check_deadline()
         if folded_visible(hay).find(typography_fold(cand).casefold()) < 0:
             return False
-        if require_unique and count_directive_matches(hay, cand, blocks=offset_blocks, limit=2) != 1:
+        if require_unique and count_directive_matches(hay, cand, blocks=offset_blocks) != 1:
             return False
         return True
 
