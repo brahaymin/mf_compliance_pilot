@@ -77,5 +77,5 @@ def test_gate_enforces_current_rules_and_leaves_historical_as_info():
     findings = g.exact_spot_findings(g.adapt_rules(), g.load_anchor_index())
     fails = [f for f in findings if f["severity"] == "fail"]
     assert fails == []
-    info = [f for f in findings if f["severity"] == "info" and f["item"] == "not yet enforced"]
+    info = [f for f in findings if f["severity"] == "info" and f["tab"] == "Rules" and f["item"] == "not yet enforced"]
     assert info and "historical and Legacy" in info[0]["shown"]
