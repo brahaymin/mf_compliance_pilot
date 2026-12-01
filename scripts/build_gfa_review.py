@@ -12,6 +12,7 @@ TSV = Path(sys.argv[1]) if len(sys.argv) > 1 else D / "af_core_items.tsv"
 MD = Path(sys.argv[2]) if len(sys.argv) > 2 else D / "af_ceo_review.md"
 OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).resolve().parent.parent / "gfa_review.json"
 INDEX = "https://www.sec.gov/Archives/edgar/data/51931/000005193126001095/"
+DOC = INDEX + "ck0000044201-20261030.htm"
 FIELDS = ["page", "rule_type", "classes", "charge_type", "plan_types", "summary", "exact_text", "anchor_fragment"]
 
 
@@ -48,7 +49,7 @@ for line in md.splitlines():
     elif line.startswith("- ") and cur:
         cur["items"].append(line[2:].strip())
 data = {"fund": "Growth Fund of America", "series_id": "S000009228", "accession": "0000051931-26-001095",
-        "filing_date": "2026-10-30", "index_url": INDEX, "banner": "Pilot review: ungraded, not published.",
+        "filing_date": "2026-10-30", "index_url": INDEX, "doc_url": DOC, "banner": "Pilot review: ungraded, not published.",
         "row_count": len(rows), "groups": groups, "tiers": tiers, "open_questions": oq}
 OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 missing = {f: [r["row"] for r in rows if not str(r[f]).strip()] for f in FIELDS}

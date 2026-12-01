@@ -29,3 +29,4 @@
 .hero-card .names-meta dt { font-weight: 600; opacity: 0.85; }
 .hero-card .names-meta dd { margin: 0; }
 .hero-card .names-meta a, .hero-card .names-meta a:visited { color: #fff !important; text-decoration: underline; }
+.gfa-flag { margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--danger-bg); color: #8a1f1f; font-weight: 600; font-size: 0.78rem; }
