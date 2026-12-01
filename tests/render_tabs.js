@@ -338,7 +338,20 @@ async function runTab(tab) {
       if (!src || st.indexOf(v6[tk][1]) < 0 || st.indexOf("filed " + v6[tk][2]) < 0)
         errors.push(new Error("etf " + tk + " fee source wrong: " + st));
       const href = (tr.querySelector("a.fee-filing") && tr.querySelector("a.fee-filing").getAttribute("href")) || "";
-      if (href.indexOf("#:~:text=") < 0) errors.push(new Error("etf " + tk + " missing text fragment"));
+      // Precedent: main's Fees-tab helper (render_tabs.js lines 162-169) and
+      // main's live #47 rows already publish plain links labeled
+      // 'exact-spot link pending verified landing check' with no text fragment.
+      // Labeled rows must not carry a fragment; unlabeled rows must.
+      // VUG, VV, VOT, VOE and VTV are still required by name to have a fragment.
+      const pending = (tr.textContent || "").indexOf("exact-spot link pending verified landing check") >= 0;
+      if (pending) {
+        if (href.indexOf("#:~:text=") >= 0) errors.push(new Error("etf " + tk + " has an unverified fragment link"));
+      } else if (href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error("etf " + tk + " missing text fragment"));
+      }
+      if (["VUG", "VV", "VOT", "VOE", "VTV"].indexOf(tk) >= 0 && href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error("etf " + tk + " missing text fragment"));
+      }
     });
     let fimuHref = null;
     const fimuRow = rowByTicker("FIMU");
