@@ -344,6 +344,7 @@ def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=
     }
     data = {"meta": meta, "rows": rows}
     fee_review.apply_etf_fee_review(data, source_year=source_year)
+    fee_review.apply_etf_review_notes(data)
     return data
 
 
@@ -507,6 +508,7 @@ def apply_etf_review_batch_file(out_dir=REPO, review_path=None, db_path=None):
         data, review_path=review_path, db_path=db_path,
         source_year=(data.get("meta") or {}).get("source_year"),
     )
+    stats["notes_added"] = fee_review.apply_etf_review_notes(data)
     errs = shape_errors(data)
     if errs:
         raise SystemExit("shape gate failed; not published: " + "; ".join(errs[:8]))
@@ -527,7 +529,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--full", help="etf_lineage_full.json (required unless --apply-review)")
     ap.add_argument("--apply-review", action="store_true",
-                    help="Annotate existing etf_lineage.json from publish/fee_currency_review_etf11.json")
+                    help="Annotate existing etf_lineage.json from the ETF review files")
     ap.add_argument("--review-file", help="Optional ETF review JSON path")
     ap.add_argument("--out-dir", default=str(REPO))
     ap.add_argument("--db", default=str(DB_DEFAULT),

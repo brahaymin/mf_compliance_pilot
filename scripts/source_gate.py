@@ -20,7 +20,10 @@ publish/fee_currency_review_etf11.json (if present; the shared loader reads both
 is reported as info, not warn, unless the on-page note already covers it; the gate still
 runs if a file is absent. fee_review_note_not_shown fails when a Fee Changes or ETF
 review label has no matching on-page currency_note that includes the shown filing date.
-etf_review_unverified_fragment fails when a labeled ETF review class still has a
+Every ETF-tab row in publish/fee_currency_review.json and
+publish/fee_currency_review_etf11.json must render that note, whether or not
+the fee-currency gate still flags the row.
+etf_review_unverified_fragment fails when a labeled etf11 review class still has a
 #:~:text= filing link.
 fee_parser_identical_values and fee_parser_implausible_value are warn-only
 (known misread patterns from publish/fixtures/fee_parser_misreads.json).
@@ -1069,6 +1072,73 @@ def etf_fee_review_note_findings(root_load=_load, review=None, root=None):
     return out
 
 
+def etf_all_review_note_findings(root_load=_load, review=None, root=None):
+    """Fail when any ETF review row in either review file has no on-page note.
+
+    etf11-specific link-label and fragment checks stay in
+    etf_fee_review_note_findings and are not applied here. A missing review
+    file is a no-op. Rows are de-duplicated by class_id with etf11 first, so
+    a later #42 review of the same class does not require a second note text.
+    """
+    import fee_currency_review as fee_review
+
+    if review is None:
+        labeled = [
+            r for r in fee_review.load_all_etf_review_rows()
+            if r.get("label") or r.get("result") in ("a", "b", "c")
+        ]
+    elif isinstance(review, (str, Path)):
+        labeled = [
+            r for r in fee_review.load_all_etf_review_rows(review)
+            if r.get("label") or r.get("result") in ("a", "b", "c")
+        ]
+    else:
+        labeled = [
+            r for r in (review or [])
+            if (r.get("tab") or "ETF") == "ETF"
+            and (r.get("label") or r.get("result") in ("a", "b", "c"))
+        ]
+    out = []
+    if not labeled:
+        return out
+    etf = root_load("etf_lineage.json") or {}
+    for rev in labeled:
+        matches = []
+        for r in etf.get("rows") or []:
+            for c in r.get("classes") or []:
+                if fee_review.etf_class_matches_review(r, c, rev):
+                    matches.append((r, c))
+        item = (rev.get("ticker") or rev.get("class_id") or rev.get("series_id") or "").strip()
+        fallback_date = rev.get("shown_date") or (
+            fee_review.parse_shown(rev.get("shown")).get("shown_date") if rev.get("shown") else None
+        )
+        if not matches:
+            out.append(F(
+                "ETF", "fee_review_note_not_shown", item,
+                "no matching published class",
+                fee_review.display_note(rev, fallback_date) or "published ETF class displaying the review note",
+            ))
+            continue
+        for r, c in matches:
+            displayed = " ".join(filter(None, [c.get("note"), c.get("currency_note")]))
+            date = fee_review._shown_date_for_display(rev, c, rev.get("result") == "c")
+            expected_note = fee_review.display_note(rev, date)
+            ok = bool(displayed) and (not date or date in displayed)
+            if expected_note and "no fee table" in expected_note.lower():
+                ok = ok and "no fee table" in displayed.lower()
+            elif expected_note:
+                label = (rev.get("label") or "").strip()
+                ok = ok and (label[:40].lower() in displayed.lower() if label else True)
+            if not ok:
+                out.append(F(
+                    "ETF", "fee_review_note_not_shown",
+                    f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                    displayed or "(no note)",
+                    expected_note or "currency_note including the shown filing date",
+                ))
+    return out
+
+
 def load_fee_parser_misreads(path=None):
     """Load publish/fixtures/fee_parser_misreads.json if present. Missing file → []."""
     p = Path(path) if path else FEE_PARSER_MISREADS
@@ -1209,6 +1279,7 @@ def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None)
             + fee_source_date_findings(root_load)
             + fee_review_note_findings(root_load, review=review, root=root)
             + etf_fee_review_note_findings(root_load, review=review, root=root)
+            + etf_all_review_note_findings(root_load, review=review, root=root)
             + fee_parser_misread_findings()), triples
 
 
