@@ -14,6 +14,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.environ.get("NAMES_SCRIPTS", "/workspace/mf_pilot_names_links/scripts"))
 import anchors, check_landing as cl  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gfa_review_rules as rules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path("/workspace/mf_compliance/data/american_funds/AGTHX/485BPOS/AGTHX_485BPOS_2026-10-30_000005193126001095.htm.gz")
@@ -49,16 +51,15 @@ def main():
                     proc = cl.start_driver()
                 rec = cl.landing_record(pl, it)
                 fmc = it.get("fragment_match_count")
+                spans = anchors.fragment_matches(hay, frag, blocks=blocks)
+                intended = rules.locate_intended(hay, r["exact_text"], r["page"])
                 if rec.get("untested"):
                     status, note = "untested", rec.get("reason")
-                elif not rec["landed"]:
-                    status, note = "failed", rec.get("reason")
-                elif fmc != 1 and it.get("intended_ordinal") is None:
-                    status, note = "untested", f"landed in Chrome, but intended occurrence not determinable (fragment matches {fmc} places, no ordinal)"
                 else:
-                    status, note = "landed", None
+                    status, note = rules.first_occurrence_verdict(spans, intended, rec["landed"])
+                    if status == "failed": note = rec.get("reason")
                 res[n] = {"status": status, "note": note, "fragment_match_count": fmc,
-                          "intended_ordinal": it.get("intended_ordinal"), "record": rec}
+                          "intended_span": intended, "first_match": spans[0] if spans else None, "record": rec}
             r["landing"], r["landing_note"] = res[n]["status"], res[n]["note"]
     try: proc.stdin.write('{"cmd":"close"}\n'); proc.stdin.flush(); proc.wait(timeout=15)
     except Exception: proc.kill()
@@ -76,4 +77,5 @@ def main():
             if v["status"] == k: print(k, i, (v["note"] or "")[:110])
 
 
-main()
+if __name__ == "__main__":
+    main()
