@@ -20,9 +20,11 @@ import gzip
 import hashlib
 import html as htmllib
 import re
+import subprocess
 import time
 import unicodedata
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Callable
 from urllib.parse import quote, unquote
 
@@ -30,6 +32,42 @@ LABEL = (
     "No exact-spot anchor is possible; this link opens the primary document "
     "without a highlight."
 )
+
+# Files whose bytes define the Rules locator/matcher. A Rules fixture records
+# locator_code_head (latest commit touching these files) and locator_code_sha256
+# (content hash) so stale data cannot ship after the locator code changes.
+LOCATOR_CODE_FILES = (
+    "scripts/anchors.py",
+    "scripts/apply_rules_current_exact_spot_links.py",
+)
+
+
+def locator_code_stamp(repo: Path | None = None) -> dict:
+    """Return the current Rules locator/matcher identity.
+
+    locator_code_head: SHA of the latest commit that touched LOCATOR_CODE_FILES.
+    locator_code_sha256: sha256 over those file paths and bytes, so an
+    uncommitted edit also fails the staleness check.
+    generated_at_head: git HEAD when the stamp is computed (regen time).
+    """
+    root = Path(repo) if repo else Path(__file__).resolve().parent.parent
+    digest = hashlib.sha256()
+    for rel in LOCATOR_CODE_FILES:
+        digest.update(rel.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update((root / rel).read_bytes())
+        digest.update(b"\0")
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+    return {
+        "locator_code_files": list(LOCATOR_CODE_FILES),
+        "locator_code_head": git("log", "-1", "--format=%H", "--", *LOCATOR_CODE_FILES),
+        "locator_code_sha256": digest.hexdigest(),
+        "generated_at_head": git("rev-parse", "HEAD"),
+    }
+
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
 TAG_NAME_RE = re.compile(r"^</?\s*([A-Za-z][A-Za-z0-9:-]*)")

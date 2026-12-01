@@ -1556,6 +1556,34 @@ def check_anchors_file(path, tab_enforced=None) -> list:
     return exact_spot_findings(items, index, tab_enforced=tab_enforced)
 
 
+def rules_locator_code_findings(root=None):
+    """Fail when the Rules fixture stamp does not match the current locator code.
+
+    Cheap metadata check: it does not re-run the locator. Hooked from main()
+    rather than run_checks() so stubbed unit tests are unaffected.
+    """
+    import anchors
+    root = Path(root) if root else REPO
+    path = root / "tests" / "fixtures" / "rules_current_link_anchors.json"
+    if not path.is_file():
+        return [F("Rules", "locator_code_head_stale", "rules_current_link_anchors.json",
+                  "missing", "fixture present with a locator_code_head stamp")]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    current = anchors.locator_code_stamp(root)
+    recorded = {
+        "locator_code_head": data.get("locator_code_head"),
+        "locator_code_sha256": data.get("locator_code_sha256"),
+    }
+    expected = {
+        "locator_code_head": current["locator_code_head"],
+        "locator_code_sha256": current["locator_code_sha256"],
+    }
+    if recorded != expected:
+        return [F("Rules", "locator_code_head_stale", "rules_current_link_anchors.json",
+                  recorded, expected)]
+    return []
+
+
 def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None):
     fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
     triples = all_triples(root_load)
@@ -1632,6 +1660,7 @@ def main(argv=None):
     def loader(name, root=root):
         return json.loads((root / name).read_text(encoding="utf-8"))
     findings, triples = run_checks(root_load=loader, root=root, review=a.review_file)
+    findings += rules_locator_code_findings(root)
     if a.verify_db:
         findings += fixture_vs_db_findings(json.loads(FIXTURE.read_text(encoding="utf-8")), a.db)
     if a.audit_out:

@@ -19,13 +19,41 @@ import anchors  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 MF_ROOT = Path("/workspace/mf_compliance")
-RULES_FILE = REPO / "structured_rules_sample.json"
-FIXTURE_FILE = REPO / "tests" / "fixtures" / "rules_current_link_anchors.json"
+RULES_INPUT = REPO / "structured_rules_sample.json"
+# Output paths may be redirected for a comparison regen. Defaults keep the
+# committed files (behavior unchanged when the env vars are unset).
+RULES_FILE = Path(os.environ.get("RULES_LOCATOR_RULES_OUT") or RULES_INPUT)
+FIXTURE_FILE = Path(os.environ.get("RULES_LOCATOR_FIXTURE_OUT") or (
+    REPO / "tests" / "fixtures" / "rules_current_link_anchors.json"
+))
 FIRST_ACCESSION = "0001193125-26-331721"
 # 0 disables the limit (used by the before/after identity test).
 ACCESSION_TIMEOUT_SEC = float(os.environ.get("RULES_LOCATOR_ACCESSION_TIMEOUT_SEC", "90"))
 TIMEOUT_TYPE = "labeled: locator timeout"
 TIMEOUT_REASON = "locator timeout"
+
+
+def match_cache_from_env() -> bool:
+    """Default on (current behavior). Set RULES_LOCATOR_MATCH_CACHE=0 to disable."""
+    raw = os.environ.get("RULES_LOCATOR_MATCH_CACHE", "1").strip().lower()
+    return raw not in {"0", "false", "off", "no"}
+
+
+def fixture_payload(rows, counts, timing, match_cache: bool) -> dict:
+    stamp = anchors.locator_code_stamp(REPO)
+    return {
+        "tab": "Rules",
+        "rule_type": "rule_row",
+        "scope": "current",
+        "locator_code_files": stamp["locator_code_files"],
+        "locator_code_head": stamp["locator_code_head"],
+        "locator_code_sha256": stamp["locator_code_sha256"],
+        "generated_at_head": stamp["generated_at_head"],
+        "match_cache": match_cache,
+        "rows": rows,
+        "timing": timing,
+        "counts": counts,
+    }
 PRIMARY_RE = __import__("re").compile(
     r"^https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9._-]+\.(?:htm|html)$",
     __import__("re").I,
@@ -87,7 +115,15 @@ def rec(acc, data_point_id, loc, sha, url):
 
 
 def apply() -> dict:
-    data = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+    match_cache = match_cache_from_env()
+    stamp = anchors.locator_code_stamp(REPO)
+    print(
+        "REGEN_META "
+        + json.dumps({**stamp, "match_cache": match_cache, "timeout_sec": ACCESSION_TIMEOUT_SEC,
+                      "fixture_out": str(FIXTURE_FILE), "rules_out": str(RULES_FILE)}),
+        flush=True,
+    )
+    data = json.loads(RULES_INPUT.read_text(encoding="utf-8"))
     current = [r for r in data["rules"] if r.get("status") == "current"]
     accs = sorted({r["accession"] for r in current if r.get("accession")})
     con = open_db()
@@ -135,7 +171,7 @@ def apply() -> dict:
                     acc_names.append(n)
         deadline = (time.monotonic() + ACCESSION_TIMEOUT_SEC) if ACCESSION_TIMEOUT_SEC > 0 else None
         anchors.set_accession_deadline(deadline)
-        anchors.set_match_cache(True)
+        anchors.set_match_cache(match_cache)
         t0 = time.monotonic()
         acc_timeouts = []
         for r in rows:
@@ -185,10 +221,10 @@ def apply() -> dict:
         elapsed = time.monotonic() - t0
         # Incremental write so a stop does not lose finished accessions.
         FIXTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        FIXTURE_FILE.write_text(json.dumps({
-            "tab": "Rules", "rule_type": "rule_row", "scope": "current",
-            "rows": fixture, "timing": cache.timing(), "counts": counts,
-        }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        FIXTURE_FILE.write_text(json.dumps(
+            fixture_payload(fixture, counts, cache.timing(), match_cache),
+            indent=2, ensure_ascii=False,
+        ) + "\n", encoding="utf-8")
         RULES_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # Release this filing before opening the next (large N-1As).
         cache.docs.pop(str(path), None)
@@ -199,14 +235,7 @@ def apply() -> dict:
             raise SystemExit(2)
 
     RULES_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    payload = {
-        "tab": "Rules",
-        "rule_type": "rule_row",
-        "scope": "current",
-        "rows": fixture,
-        "timing": cache.timing(),
-        "counts": counts,
-    }
+    payload = fixture_payload(fixture, counts, cache.timing(), match_cache)
     FIXTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     timeouts = [r for r in fixture if r.get("anchor_type") == TIMEOUT_TYPE]

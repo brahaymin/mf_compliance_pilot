@@ -86,3 +86,12 @@ def test_gate_enforces_current_rules_and_leaves_historical_as_info():
     assert fails == []
     info = [f for f in findings if f["severity"] == "info" and f["tab"] == "Rules" and f["item"] == "not yet enforced"]
     assert info and "historical and Legacy" in info[0]["shown"]
+
+
+def test_rules_fixture_locator_code_head_matches_current_locator():
+    """Fails when the Rules fixture was not generated from the current locator code."""
+    import anchors
+    current = anchors.locator_code_stamp(ROOT)
+    assert FX.get("locator_code_head") == current["locator_code_head"]
+    assert FX.get("locator_code_sha256") == current["locator_code_sha256"]
+
