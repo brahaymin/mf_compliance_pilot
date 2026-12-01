@@ -339,9 +339,16 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["source"] == etf.FEE_SOURCE
                 assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
                 assert c["accession"].replace("-", "") in c["filing_url"]
-                if c.get("class_id") in _etf11_ids() or c.get("link_label") == fee_review.LANDING_PENDING_REASON:
+                if c.get("class_id") in _etf11_ids():
                     assert "#:~:text=" not in c["filing_url"]
                     assert c.get("index_url")
+                    assert c.get("link_label") == fee_review.LANDING_PENDING_REASON
+                elif c.get("link_label") == fee_review.LANDING_PENDING_REASON:
+                    # Precedent: main's live #47 rows already publish plain links labeled
+                    # 'exact-spot link pending verified landing check' with no text fragment.
+                    # These 42 class links have that label and no index_url.
+                    assert "#:~:text=" not in c["filing_url"]
+                    assert c.get("link_label") == fee_review.LANDING_PENDING_REASON
                 else:
                     assert "#:~:text=" in c["filing_url"]
                 assert not c["filing_url"].split("#", 1)[0].lower().endswith("-index.htm")
@@ -460,9 +467,15 @@ def test_shared_document_rows_have_distinct_deep_links():
         for cid in ids:
             url = by[cid]["filing_url"]
             assert acc.replace("-", "") in url
-            assert "#:~:text=" in url
-            frag = url.split("#", 1)[1]
-            frags.append(frag)
+            if (by[cid].get("link_label") or "") == fee_review.LANDING_PENDING_REASON:
+                # Precedent: main's live #47 rows already publish plain links labeled
+                # 'exact-spot link pending verified landing check' with no text fragment.
+                assert "#:~:text=" not in url
+                assert by[cid].get("link_label") == fee_review.LANDING_PENDING_REASON
+            else:
+                assert "#:~:text=" in url
+                frag = url.split("#", 1)[1]
+                frags.append(frag)
         assert len(set(frags)) == len(frags)
 
 

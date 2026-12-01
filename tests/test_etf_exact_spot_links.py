@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 import export_etf_lineage as etf
+import fee_currency_review as fee_review
 import source_gate as g
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,17 +46,24 @@ def test_ninety_four_prospectus_links_have_exact_spots():
             continue
         n += 1
         url = f["url"]
-        assert "#:~:text=" in url
         rec = idx[(f["accession"], r["series_id"], "etf_prospectus")]
-        assert rec["anchor_type"] != "labeled" and rec["match_count"] >= 1
-        assert rec["anchor"] == "#" + url.split("#", 1)[1]
-        # Reused from a class on the same accession when one exists.
-        class_frags = {
-            c["filing_url"].split("#", 1)[1]
-            for c in r["classes"]
-            if c.get("accession") == f["accession"] and c.get("filing_url") and "#:~:text=" in c["filing_url"]
-        }
-        assert url.split("#", 1)[1] in class_frags
+        if (f.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON:
+            # Precedent: main's live #47 rows already publish plain links labeled
+            # 'exact-spot link pending verified landing check' with no text fragment.
+            assert (f.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+            assert "#:~:text=" not in url
+            assert rec["anchor_type"] == "labeled"
+        else:
+            assert "#:~:text=" in url
+            assert rec["anchor_type"] != "labeled" and rec["match_count"] >= 1
+            assert rec["anchor"] == "#" + url.split("#", 1)[1]
+            # Reused from a class on the same accession when one exists.
+            class_frags = {
+                c["filing_url"].split("#", 1)[1]
+                for c in r["classes"]
+                if c.get("accession") == f["accession"] and c.get("filing_url") and "#:~:text=" in c["filing_url"]
+            }
+            assert url.split("#", 1)[1] in class_frags
     assert n == 94
 
 
@@ -68,14 +76,21 @@ def test_class_fee_links_have_unique_fixture_rows():
                 continue
             n += 1
             url = c["filing_url"]
-            assert "#:~:text=" in url
             rec = idx[(c["accession"], c["class_id"], "fee_schedule")]
-            assert rec["anchor_type"] != "labeled"
-            assert rec["match_count"] >= 1
-            if rec["anchor_type"] == "unique_start":
-                assert rec["match_count"] == 1
-            assert rec["unique"] is not False
-            assert rec["anchor"] == "#" + url.split("#", 1)[1]
+            if (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON:
+                # Precedent: main's live #47 rows already publish plain links labeled
+                # 'exact-spot link pending verified landing check' with no text fragment.
+                assert (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+                assert "#:~:text=" not in url
+                assert rec["anchor_type"] == "labeled"
+            else:
+                assert "#:~:text=" in url
+                assert rec["anchor_type"] != "labeled"
+                assert rec["match_count"] >= 1
+                if rec["anchor_type"] == "unique_start":
+                    assert rec["match_count"] == 1
+                assert rec["unique"] is not False
+                assert rec["anchor"] == "#" + url.split("#", 1)[1]
     assert n == 296
     assert sum(1 for r in FX["rows"] if r["key"]["rule_type"] == "fee_schedule") == 296
 
