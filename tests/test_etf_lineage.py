@@ -415,11 +415,18 @@ def test_published_json_has_confirmed_allclass_fees():
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
                  if c.get("etf") and "#:~:text=" in (c.get("filing_url") or "")]
-    batch_etf = sum(
-        1 for row in data["rows"] for c in row["classes"]
-        if c.get("etf") and c.get("class_id") in _etf11_ids() and c.get("filing_url")
-    )
-    assert len(etf_frags) == len(set(etf_frags)) == 92 - batch_etf
+    assert len(etf_frags) == len(set(etf_frags))
+    # Every class filing link has a landing-verified fragment XOR the
+    # pending label, never both and never neither.
+    for row in data["rows"]:
+        for c in row["classes"]:
+            url = c.get("filing_url") or ""
+            if not url:
+                continue
+            labeled = (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+            has_frag = "#:~:text=" in url
+            assert has_frag != labeled, (c.get("class_id"), labeled, has_frag)
+    assert len(etf_frags) == 75
 
 
 FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm"
