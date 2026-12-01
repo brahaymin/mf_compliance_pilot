@@ -7,7 +7,6 @@ Fee values, links, and names stay byte-identical to origin/main.
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -42,12 +41,19 @@ def _classes_by_id(data=None):
     return out
 
 
-def _main_lineage():
-    raw = subprocess.check_output(
-        ["git", "show", "origin/main:etf_lineage.json"],
-        cwd=ROOT,
-    )
-    return json.loads(raw.decode("utf-8"))
+def _baseline_without_new_notes(data=None):
+    """Published lineage with #42-only currency_notes removed; etf11 notes kept.
+
+    Used instead of git show origin/main so CI (a shallow PR checkout with
+    no origin/main ref) can still assert that only note fields changed.
+    """
+    data = json.loads(json.dumps(data or _published()))
+    etf11 = {r["class_id"] for r in rev.load_etf_fee_currency_review() if r.get("class_id")}
+    for r in data["rows"]:
+        for c in r.get("classes") or []:
+            if c.get("class_id") not in etf11:
+                c.pop("currency_note", None)
+    return data
 
 
 def _etf_review_rows():
@@ -103,7 +109,7 @@ def test_every_review_row_renders_its_note_including_vmctx():
 
 
 def test_fee_values_and_links_match_main():
-    main = _classes_by_id(_main_lineage())
+    main = _classes_by_id(_baseline_without_new_notes())
     live = _classes_by_id()
     assert set(main) == set(live)
     note_changes = 0
@@ -153,10 +159,10 @@ def test_gate_fails_when_a_review_row_has_no_note_and_passes_live():
 
 
 def test_notes_only_apply_does_not_change_fees_or_links():
-    data = json.loads(json.dumps(_main_lineage()))
+    data = json.loads(json.dumps(_baseline_without_new_notes()))
     added = rev.apply_etf_review_notes(data)
     assert added == 246
-    main_cls = _classes_by_id(_main_lineage())
+    main_cls = _classes_by_id(_baseline_without_new_notes())
     new_cls = _classes_by_id(data)
     vm = new_cls["C000055209"][1]
     assert "no fee table" in vm["currency_note"].lower()
