@@ -2248,6 +2248,11 @@ def directive_unique(doc: CachedDocument, located: dict) -> dict | None:
         return None
     return located
 
+FEE_HEAD_FOLLOW_RE = re.compile(
+    r"(?is)fees and expenses|annual fund operating expenses|shareholder fees|"
+    r"this table describes the fees|class/ticker|investment objective|"
+    r"ticker\b|\([A-Z]{2,5}\)"
+)
 
 def _fee_self_names(item: dict) -> list[str]:
     names = [item.get("fund_name") or ""]

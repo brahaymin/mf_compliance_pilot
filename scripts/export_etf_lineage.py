@@ -426,8 +426,16 @@ def _class_errors(i, c) -> list:
         acc = str(c.get("accession") or "")
         url = str(c.get("filing_url") or "")
         base = url.split("#", 1)[0]
+        # Same exemption main already applies to fee rows with this label
+        # (export_etf_lineage.py:401-405 on aba37b3): a landing-pending label
+        # forbids a text fragment and does not require one.
+        labeled = (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+        if "link_label" in c and not labeled:
+            e.append(f"row {i} link_label")
+        if labeled and "#:~:text=" in url:
+            e.append(f"row {i} unverified fragment link")
         if (not ACC.match(acc) or not URL.match(url) or acc.replace("-", "") not in url
-                or "#:~:text=" not in url
+                or (not labeled and "#:~:text=" not in url)
                 or base.lower().endswith("-index.htm") or base.lower().endswith("-index.html")):
             e.append(f"row {i} cap filing link")
         if c.get("source") != FEE_SOURCE:

@@ -668,3 +668,20 @@ def test_every_displayed_filing_date_matches_the_db_date():
     if etf.DB_DEFAULT.is_file():
         live = etf.load_filing_dates()
         assert all(live.get(a) == d for a, d in fx.items())
+
+
+def test_unlabeled_plain_cap_link_still_fails_shape():
+    """A cap row without the landing-pending label must still have a text fragment."""
+    import copy
+    data = copy.deepcopy(json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8")))
+    found = False
+    for r in data["rows"]:
+        for c in r["classes"]:
+            if c.get("class_id") == "C000268964":
+                c.pop("link_label", None)
+                url = c.get("filing_url") or ""
+                assert "#:~:text=" not in url
+                found = True
+    assert found, "C000268964 missing from etf_lineage.json"
+    errs = etf.shape_errors(data)
+    assert any(e == "row 20 cap filing link" for e in errs), errs
