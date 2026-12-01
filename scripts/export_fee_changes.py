@@ -43,6 +43,7 @@ def fund_type(name):
     if not name:
         return "Unclassified"
     return "ETF" if re.search(r"\bETF\b", name) else "Mutual fund"
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent)); import filing_cik as _filing_cik  # noqa: E402
 EDGAR = "https://www.sec.gov/Archives/edgar/data/"
 
 
@@ -50,7 +51,7 @@ def filing_index_url(accession):
     """EDGAR filing index page for an accession (public; no guessing)."""
     if not ACCESSION.match(accession or ""):
         return None
-    return f"{EDGAR}{int(accession.split('-')[0])}/{accession.replace('-', '')}/{accession}-index.htm"
+    return _filing_cik.index_url(accession)  # fund CIK from the DB map (R57); None = pending
 FIELD_LABELS = {
     "total": "Total annual fund operating expenses",
     "net": "Net expenses (after waiver)",

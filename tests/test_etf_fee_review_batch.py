@@ -168,7 +168,9 @@ def test_gate_clears_batch_currency_warnings_and_rejects_fragments():
     assert warn == []
 
 
-def test_synthetic_apply_writes_plain_links_and_note(tmp_path):
+def test_synthetic_apply_writes_plain_links_and_note(monkeypatch, tmp_path):
+    import filing_cik
+    monkeypatch.setattr(filing_cik, "_MAP", {"0000000000-26-000002": 7})  # synthetic test map, not the real one
     data = {
         "meta": {"source_year": 2026, "links_mixed": 0},
         "rows": [{
@@ -207,7 +209,7 @@ def test_synthetic_apply_writes_plain_links_and_note(tmp_path):
     assert c["filing_date"] == "2026-06-01"
     assert "#:~:text=" not in c["filing_url"]
     assert c["filing_url"].endswith("ex2.htm")
-    assert c["index_url"].endswith("0000000000-26-000002-index.htm")
+    assert c["index_url"] == "https://www.sec.gov/Archives/edgar/data/7/000000000026000002/0000000000-26-000002-index.htm"
     assert c["link_label"] == rev.LANDING_PENDING_REASON
     assert "2026-06-01" in c["currency_note"]
     assert data["rows"][0]["fund_name"] == "Example Income Fund"
