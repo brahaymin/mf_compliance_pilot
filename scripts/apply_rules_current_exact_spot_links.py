@@ -7,6 +7,8 @@ filings from the v1 DB (mode=ro, query_only=ON). No EDGAR fetches.
 from __future__ import annotations
 
 import json
+import os
+import time
 import sqlite3
 import sys
 from pathlib import Path
@@ -19,6 +21,11 @@ DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
 MF_ROOT = Path("/workspace/mf_compliance")
 RULES_FILE = REPO / "structured_rules_sample.json"
 FIXTURE_FILE = REPO / "tests" / "fixtures" / "rules_current_link_anchors.json"
+FIRST_ACCESSION = "0001193125-26-331721"
+# 0 disables the limit (used by the before/after identity test).
+ACCESSION_TIMEOUT_SEC = float(os.environ.get("RULES_LOCATOR_ACCESSION_TIMEOUT_SEC", "90"))
+TIMEOUT_TYPE = "labeled: locator timeout"
+TIMEOUT_REASON = "locator timeout"
 PRIMARY_RE = __import__("re").compile(
     r"^https://www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9._-]+\.(?:htm|html)$",
     __import__("re").I,
@@ -93,7 +100,7 @@ def apply() -> dict:
 
     cache = anchors.DocumentCache()
     fixture = []
-    counts = {"unique_start": 0, "range": 0, "affix": 0, "labeled": 0, "current": len(current)}
+    counts = {"unique_start": 0, "range": 0, "affix": 0, "labeled": 0, TIMEOUT_TYPE: 0, "current": len(current)}
     historical_untouched = sum(1 for r in data["rules"] if r.get("status") != "current")
 
     by_acc: dict[str, list] = {}
@@ -126,14 +133,29 @@ def apply() -> dict:
                 if n and n not in seen_names:
                     seen_names.add(n)
                     acc_names.append(n)
+        deadline = (time.monotonic() + ACCESSION_TIMEOUT_SEC) if ACCESSION_TIMEOUT_SEC > 0 else None
+        anchors.set_accession_deadline(deadline)
+        anchors.set_match_cache(True)
+        t0 = time.monotonic()
+        acc_timeouts = []
         for r in rows:
             item = dict(r)
             self_names = [name_map[s] for s in (r.get("series_ids") or []) if s in name_map]
             item["fund_names"] = self_names
             item["other_fund_names"] = [n for n in acc_names if n not in self_names]
-            loc = anchors.locate_rule_row(doc, item)
             r.pop("link_note", None)
-            if loc.get("anchor") and loc.get("anchor_type") != "labeled":
+            try:
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise anchors.LocatorTimeout(TIMEOUT_REASON)
+                loc = anchors.locate_rule_row(doc, item)
+            except anchors.LocatorTimeout:
+                loc = {
+                    "anchor": None,
+                    "anchor_type": TIMEOUT_TYPE,
+                    "match_count": 0,
+                    "reason": TIMEOUT_REASON,
+                }
+            if loc.get("anchor") and not str(loc.get("anchor_type") or "").startswith("labeled"):
                 frag = loc["anchor"] if loc["anchor"].startswith("#") else "#" + loc["anchor"]
                 r["edgar_url"] = base + frag
                 counts[loc["anchor_type"]] = counts.get(loc["anchor_type"], 0) + 1
@@ -141,18 +163,40 @@ def apply() -> dict:
                 r["edgar_url"] = base
                 reason = loc.get("reason") or "no unique start, range, or affix for this rule row"
                 r["link_note"] = anchors.LABEL + " " + reason
-                loc = {
-                    "anchor": None,
-                    "anchor_type": "labeled",
-                    "match_count": 0,
-                    "reason": reason,
-                }
-                counts["labeled"] += 1
+                if loc.get("anchor_type") == TIMEOUT_TYPE or reason == TIMEOUT_REASON:
+                    loc = {
+                        "anchor": None,
+                        "anchor_type": TIMEOUT_TYPE,
+                        "match_count": 0,
+                        "reason": TIMEOUT_REASON,
+                    }
+                    counts[TIMEOUT_TYPE] = counts.get(TIMEOUT_TYPE, 0) + 1
+                    acc_timeouts.append({"id": r["id"], "accession": acc})
+                else:
+                    loc = {
+                        "anchor": None,
+                        "anchor_type": "labeled",
+                        "match_count": 0,
+                        "reason": reason,
+                    }
+                    counts["labeled"] += 1
             fixture.append(rec(acc, r["id"], loc, doc.sha256, r["edgar_url"]))
+        anchors.set_accession_deadline(None)
+        elapsed = time.monotonic() - t0
+        # Incremental write so a stop does not lose finished accessions.
+        FIXTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        FIXTURE_FILE.write_text(json.dumps({
+            "tab": "Rules", "rule_type": "rule_row", "scope": "current",
+            "rows": fixture, "timing": cache.timing(), "counts": counts,
+        }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        RULES_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # Release this filing before opening the next (large N-1As).
         cache.docs.pop(str(path), None)
         anchors.clear_parse_caches()
-        print(f"  {acc} {len(rows)} rows", flush=True)
+        print(f"  {acc} {len(rows)} rows elapsed={elapsed:.2f}s timeouts={len(acc_timeouts)}", flush=True)
+        if acc == FIRST_ACCESSION and acc_timeouts:
+            print("FIRST_FILING_TIMEOUT", json.dumps(acc_timeouts), flush=True)
+            raise SystemExit(2)
 
     RULES_FILE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     payload = {
@@ -165,7 +209,10 @@ def apply() -> dict:
     }
     FIXTURE_FILE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    out = {"shape": "ok", "counts": counts, "historical_untouched": historical_untouched, "timing": cache.timing()}
+    timeouts = [r for r in fixture if r.get("anchor_type") == TIMEOUT_TYPE]
+    out = {"shape": "ok", "counts": counts, "historical_untouched": historical_untouched, "timing": cache.timing(),
+           "timeout_labeled": len(timeouts), "timeout_rows": timeouts}
+
     print(json.dumps(out, indent=2))
     return out
 

@@ -133,6 +133,49 @@ def folded_visible(hay: str) -> str:
     return cached
 
 
+# Per-document match caches. Off for the byte-identical "old path" test.
+# Timeout is a deadline (time.monotonic()); None disables it.
+_MATCH_CACHE_ENABLED = True
+_LOWER_CACHE: dict[int, str] = {}
+_MATCH_MEMO: dict[tuple, list] = {}
+_ACCESSION_DEADLINE: float | None = None
+
+
+class LocatorTimeout(Exception):
+    """A rule-row locator hit the per-accession time limit."""
+
+
+def set_match_cache(enabled: bool) -> None:
+    global _MATCH_CACHE_ENABLED
+    _MATCH_CACHE_ENABLED = bool(enabled)
+    if not _MATCH_CACHE_ENABLED:
+        _LOWER_CACHE.clear()
+        _MATCH_MEMO.clear()
+
+
+def set_accession_deadline(deadline: float | None) -> None:
+    """Set a time.monotonic() deadline, or None to disable."""
+    global _ACCESSION_DEADLINE
+    _ACCESSION_DEADLINE = deadline
+
+
+def _check_deadline() -> None:
+    if _ACCESSION_DEADLINE is not None and time.monotonic() >= _ACCESSION_DEADLINE:
+        raise LocatorTimeout("locator timeout")
+
+
+def _hay_lower(hay: str) -> str:
+    """Same as hay.lower(); cached once per accession when the cache is on."""
+    if not _MATCH_CACHE_ENABLED:
+        return hay.lower()
+    key = id(hay)
+    cached = _LOWER_CACHE.get(key)
+    if cached is None:
+        cached = hay.lower()
+        _LOWER_CACHE[key] = cached
+    return cached
+
+
 
 def _tag_to_space_or_empty(match: re.Match) -> str:
     raw = match.group(0)
@@ -497,6 +540,7 @@ def fragment_matches(
     prefix: str | None = None,
     suffix: str | None = None,
     blocks: list[tuple[int, int]] | None = None,
+    limit: int | None = None,
 ) -> list[tuple[int, int]]:
     """Spans matching a text fragment (case-insensitive, whitespace-normalized, word-bounded).
 
@@ -515,8 +559,16 @@ def fragment_matches(
         end = parsed["end"] or end
         prefix = parsed["prefix"] or prefix
         suffix = parsed["suffix"] or suffix
+    if _MATCH_CACHE_ENABLED:
+        _check_deadline()
+        memo_key = (id(text), fragment, end, prefix, suffix, id(blocks) if blocks is not None else None, limit)
+        memo = _MATCH_MEMO.get(memo_key)
+        if memo is not None:
+            return list(memo)
+    else:
+        memo_key = None
     hay = text
-    folded = hay.lower()
+    folded = _hay_lower(hay)
     hits = []
     for s, e in word_bounded_finds(folded, start):
         if not term_in_one_block(blocks, s, e):
@@ -553,7 +605,11 @@ def fragment_matches(
             if not term_in_one_block(blocks, i, i + len(suf)):
                 continue
         hits.append((s, end_at))
-    return hits
+        if limit is not None and len(hits) >= limit:
+            break
+    if memo_key is not None:
+        _MATCH_MEMO[memo_key] = hits
+    return list(hits)
 
 
 def count_directive_matches(
@@ -563,6 +619,7 @@ def count_directive_matches(
     prefix: str | None = None,
     suffix: str | None = None,
     blocks: list[tuple[int, int]] | None = None,
+    limit: int | None = None,
 ) -> int:
     """Document-wide count of places a text-fragment directive matches.
 
@@ -570,10 +627,13 @@ def count_directive_matches(
     as Chrome (fragment_matches). Always pass the full document text, not a
     section slice. This is the fragment-level count; it is not the
     policy-sentence match_count some locators store on a result row.
+    ``limit`` is an optional early stop used only for uniqueness tests
+    (does the term appear once?). Final stored match counts always use
+    the default, which counts every match.
     """
     if not start:
         return 0
-    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks))
+    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks, limit=limit))
 
 
 def intended_passage(
@@ -2007,6 +2067,8 @@ _JOIN_CACHE: dict[int, tuple] = {}
 def clear_parse_caches() -> None:
     _JOIN_CACHE.clear()
     _FOLD_CACHE.clear()
+    _LOWER_CACHE.clear()
+    _MATCH_MEMO.clear()
 
 
 def _join_blocks(blocks: list[str]) -> tuple[str, list[tuple[int, int, int]]]:
@@ -2259,9 +2321,10 @@ def pick_block_term(hay: str, text: str, min_len: int = MIN_START,
             return False
         if not allow_short and is_weak_start_term(cand):
             return False
-        if typography_fold(hay).casefold().find(typography_fold(cand).casefold()) < 0:
+        _check_deadline()
+        if folded_visible(hay).find(typography_fold(cand).casefold()) < 0:
             return False
-        if require_unique and count_directive_matches(hay, cand, blocks=offset_blocks) != 1:
+        if require_unique and count_directive_matches(hay, cand, blocks=offset_blocks, limit=2) != 1:
             return False
         return True
 
