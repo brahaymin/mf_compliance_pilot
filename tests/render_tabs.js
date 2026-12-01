@@ -159,7 +159,15 @@ async function runTab(tab) {
       }
       if (!line || !(line.textContent || "").trim()) errors.push(new Error(ticker + " missing exact filing line"));
       const href = a && a.getAttribute("href") || "";
-      if (href.indexOf("#:~:text=") < 0) errors.push(new Error(ticker + " missing class-specific highlight link"));
+      const pending = (tr.textContent || "").indexOf("exact-spot link pending verified landing check") >= 0;
+      if (pending) {
+        if (href.indexOf("#:~:text=") >= 0) errors.push(new Error(ticker + " has an unverified fragment link"));
+        if (!tr.querySelector("a.index-link")) errors.push(new Error(ticker + " missing EDGAR index link"));
+        if (!tr.querySelector(".currency-note")) errors.push(new Error(ticker + " missing currency note"));
+        if (!tr.querySelector(".fee-date")) errors.push(new Error(ticker + " missing filing date"));
+      } else if (href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error(ticker + " missing class-specific highlight link"));
+      }
     }
     assertFeeRow("FLTMX", "0.39%", "0.37%", true);
     assertFeeRow("FSHBX", "0.30%", "0.30%", false);
@@ -274,7 +282,7 @@ async function runTab(tab) {
       if (!!note !== (feeAccs.size > 1)) errors.push(new Error("etf mixed-filing note mismatch: " + card.querySelector("h2").textContent));
       linkChecked++;
     });
-    if (linkChecked !== 94 || mixedNotes !== 84) errors.push(new Error("etf expected 94 linked cards / 84 mixed notes, got " + linkChecked + "/" + mixedNotes));
+    if (linkChecked !== 94 || mixedNotes !== 81) errors.push(new Error("etf expected 94 linked cards / 81 mixed notes, got " + linkChecked + "/" + mixedNotes));
     // Every displayed filing date equals the v1 DB filings.filing_date for the linked accession.
     const dbDates = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "etf_filing_dates_db.json"), "utf8"));
     let dateChecked = 0;

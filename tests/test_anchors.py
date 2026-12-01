@@ -495,7 +495,6 @@ def test_identity_positions_find_ticker_and_series_in_class_table():
     head = hay.casefold().find("pgim jennison")
     assert min(pos) >= head
 
-
 def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
     # Two funds share the same Total wording; the locator must pin fund A's table.
     hay = (
@@ -520,7 +519,6 @@ def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
     assert wav["anchor_type"] in {"unique_start", "range", "affix", "context"}
     assert wav["anchor"]
 
-
 def test_visible_text_inline_tags_do_not_add_spaces():
     # Chrome innerText keeps Reimbursement<sup>(2)</sup> flush; only block tags and <br> add space.
     assert anchors.visible_text("Fee Waiver and Reimbursement<sup>(2)</sup> (4.25)%") == (
@@ -531,7 +529,6 @@ def test_visible_text_inline_tags_do_not_add_spaces():
     assert anchors.visible_text("0.09<span>%</span>") == "0.09%"
     assert anchors.visible_text("foo</p><p>bar") == "foo bar"
     assert anchors.visible_text("Fee Waiver and Reimbursement<br>(2)") == "Fee Waiver and Reimbursement (2)"
-
 
 def test_fragment_matches_rejects_a_start_term_that_crosses_td_cells():
     """MDB's ETF Chrome grade failed when start/end tokens spanned table cells."""
@@ -554,7 +551,6 @@ def test_fragment_matches_rejects_a_start_term_that_crosses_td_cells():
         blocks=blocks,
     )
     assert len(hits) == 1
-
 
 def test_dimensional_cap_range_does_not_use_a_cross_cell_start(tmp_path):
     """DCOR/DFAC-style cap tables: fund name and class figures live in separate cells."""
@@ -584,7 +580,6 @@ def test_dimensional_cap_range_does_not_use_a_cross_cell_start(tmp_path):
         assert hits, parsed
     if parsed.get("end"):
         assert anchors.fragment_matches(doc.text, parsed["end"], blocks=doc.blocks)
-
 
 def test_fidelity_total_line_stays_in_one_block(tmp_path):
     """FIMU/FLTMX MDB failures used a start+end that crossed the gross and net rows."""
