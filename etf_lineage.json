@@ -76,8 +76,7 @@
           "waiver_amount": 0.04,
           "filing_date": "2026-02-27",
           "fee_pending_note": "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker.",
-          "link_reason": "no unique nearby sentence",
-          "waiver_link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
@@ -112,7 +111,7 @@
           "form": "N-1A/A",
           "total_line": "Total Annual Fund Operating Expenses 0.12%",
           "filing_date": "2026-11-13",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Class",
@@ -129,15 +128,14 @@
           "form": "N-1A/A",
           "total_line": "Total Annual Fund Operating Expenses 0.12%",
           "filing_date": "2026-11-13",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "N-1A/A",
         "date": "2026-11-13",
         "accession": "0002109839-26-000013",
-        "url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/2109839/000210983926000013/n1aa.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -893,8 +891,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.80%",
           "waiver_amount": 0.11,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "I CLASS",
@@ -913,8 +910,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.70%",
           "waiver_amount": 0.02,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "N Class",
@@ -933,8 +929,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.85%",
           "waiver_amount": 0.17,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "ETF Class",
@@ -979,8 +974,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.87%",
           "waiver_amount": 0.9,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "I CLASS",
@@ -999,8 +993,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.77%",
           "waiver_amount": 0.01,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "N Class",
@@ -1019,8 +1012,7 @@
           "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.90%",
           "waiver_amount": 0.16,
           "filing_date": "2026-02-27",
-          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27.",
-          "waiver_link_reason": "no unique nearby sentence"
+          "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
         },
         {
           "name": "ETF Class",
@@ -1361,8 +1353,7 @@
         "form": "497K",
         "date": "2026-04-01",
         "accession": "0001999371-26-007521",
-        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm",
-        "link_reason": "fee table Total line not found for this fund"
+        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -1581,16 +1572,14 @@
           "waiver_amount": 0.02,
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence",
-          "waiver_link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -1640,16 +1629,14 @@
           "waiver_amount": 0.03,
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence",
-          "waiver_link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -1758,8 +1745,7 @@
           "waiver_amount": 0.02,
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence",
-          "waiver_link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
@@ -1816,16 +1802,14 @@
           "waiver_amount": 0.01,
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence",
-          "waiver_link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "485BPOS",
         "date": "2026-02-27",
         "accession": "0000355437-26-000120",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -1874,16 +1858,14 @@
           "expense_net_cap": 0.25,
           "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.25%",
           "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25.",
-          "link_reason": "cap line not found for this fund",
-          "waiver_link_reason": "cap line not found for this fund"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "497",
         "date": "2026-09-25",
         "accession": "0000355437-26-000248",
-        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm",
-        "link_reason": "fee table Total line not found for this fund"
+        "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000248/c497.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -2338,7 +2320,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -2356,7 +2338,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -2612,7 +2594,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -2630,7 +2612,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -2769,7 +2751,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.05%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -2787,7 +2769,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.06%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -2874,7 +2856,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.05%",
           "filing_date": "2026-06-30",
           "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -2943,7 +2925,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.035%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Select Shares",
@@ -2981,7 +2963,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -3120,7 +3102,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.03%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -3138,7 +3120,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.05%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -3640,7 +3622,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -3658,7 +3640,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -4103,7 +4085,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -4121,7 +4103,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -4421,8 +4403,7 @@
         "form": "497",
         "date": "2026-02-02",
         "accession": "0001193125-26-032831",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -4450,7 +4431,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-06-30",
           "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -4468,15 +4449,14 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-06-30",
           "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "497",
         "date": "2026-06-30",
         "accession": "0000052848-26-000628",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -4504,7 +4484,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-06-30",
           "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -4522,15 +4502,14 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-06-30",
           "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "497",
         "date": "2026-06-30",
         "accession": "0000052848-26-000628",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -4644,7 +4623,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -4662,7 +4641,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -5833,7 +5812,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -5851,7 +5830,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -6124,8 +6103,7 @@
         "form": "497",
         "date": "2026-02-02",
         "accession": "0001193125-26-032830",
-        "url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm",
-        "link_reason": "fee table Total line not found for this fund"
+        "url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -6287,7 +6265,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -6305,7 +6283,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -6375,7 +6353,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.07%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Shares",
@@ -6393,7 +6371,7 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -6411,7 +6389,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.19%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "ETF Shares",
@@ -6429,15 +6407,14 @@
           "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         }
       ],
       "filing": {
         "form": "485BPOS",
         "date": "2026-04-28",
         "accession": "0000036405-26-000181",
-        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm",
-        "link_reason": "no unique nearby sentence"
+        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -6534,7 +6511,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Select Shares",
@@ -6569,7 +6546,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.025%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -6796,7 +6773,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.06%",
           "filing_date": "2026-02-27",
           "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
@@ -6883,7 +6860,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.02%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Institutional Select Shares",
@@ -6918,7 +6895,7 @@
           "total_line": "Total Annual Fund Operating Expenses 0.03%",
           "filing_date": "2026-04-28",
           "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28.",
-          "link_reason": "no unique nearby sentence"
+          "link_label": "exact-spot link pending verified landing check"
         },
         {
           "name": "Investor Shares",
