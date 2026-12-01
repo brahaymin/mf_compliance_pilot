@@ -8,7 +8,6 @@ import time
 import urllib.error
 import urllib.request
 
-USER_AGENT = "mf_compliance_pilot brahaymin@users.noreply.github.com"
 
 
 def fund_urls(con, series_id, accession):
@@ -31,8 +30,9 @@ def sha256(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def http_fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def http_fetch(url, user_agent):
+    """One GET. The declared identity is passed in by the caller and is never stored or printed."""
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
             return r.status, r.read()
@@ -40,7 +40,7 @@ def http_fetch(url):
         return e.code, b""
 
 
-def check_urls(expected, fetch=http_fetch, per_second=5, sleep=time.sleep):
+def check_urls(expected, fetch, per_second=4, sleep=time.sleep):
     """expected: {url: sha256 hex of the cached body, or None for status only}. Fails closed.
 
     Returns {url: {"ok", "status", "reason"}}; rate limited; each URL fetched once."""

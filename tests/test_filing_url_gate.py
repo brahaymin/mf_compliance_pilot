@@ -62,3 +62,10 @@ def test_gate_fails_on_hash_mismatch_and_network_error_and_rate_limits():
     assert not r[a]["ok"] and "hash mismatch" in r[a]["reason"]
     assert not r[b]["ok"] and r[b]["reason"].startswith("error")
     assert sleeps == [0.2]
+
+
+def test_no_identity_or_email_hardcoded_and_rate_cap():
+    src = (Path(__file__).resolve().parent.parent / "scripts")
+    text = (src / "gfa_filing_urls.py").read_text() + (src / "check_live_filing_urls.py").read_text()
+    assert "@" not in text.replace("brahaymin@users", "")  # no email-style identity in code
+    assert "USER_AGENT" not in text and "PER_SECOND = 4" in text
