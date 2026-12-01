@@ -980,11 +980,17 @@ def _gate_heading_marks(
             continue
         if not any(abs(p - h) < 80 for h in other_heads):
             other_heads.append(p)
+    def _title_at(pos: int) -> str:
+        # Title at this offset only. Do not use a long hay slice: it can
+        # include a later self heading (e.g. VIP ... III then VIP ... I).
+        m = _GATE_HEAD_NAME_RE.match(hay[pos:pos + 120])
+        return norm_space(m.group(1)) if m else ""
+
     self_heads = sorted(set(self_heads))
-    # Drop an "other" mark only when it is this fund restated, not merely nearby.
+    # Drop an "other" mark only when that heading is this fund restated.
     other_heads = [
         p for p in sorted(set(other_heads))
-        if not _title_is_self(hay[p:p + 120], self_names)
+        if not _title_is_self(_title_at(p), self_names)
     ]
     marks = [(p, "self", "") for p in self_heads]
     marks.extend((p, "other", "") for p in other_heads)
