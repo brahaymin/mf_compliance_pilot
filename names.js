@@ -112,7 +112,6 @@
       row.policy_sentence,
       row.note,
       row.name_note,
-      row.link_note,
       former
     ].join(" ").toLowerCase();
     return hay.indexOf(query) !== -1;
@@ -224,9 +223,6 @@
       tr.appendChild(el("td", { className: "policy", text: row.policy_sentence || "—" }));
       var linkCell = el("td", { className: "edgar" });
       linkCell.appendChild(filingLink(row.sec_filing_url));
-      if (row.link_note && String(row.link_note).trim()) {
-        linkCell.appendChild(el("div", { className: "fund-note", text: row.link_note }));
-      }
       tr.appendChild(linkCell);
       tbody.appendChild(tr);
     });

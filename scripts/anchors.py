@@ -1643,6 +1643,34 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         rec = emit_range(label, end_token)
         if rec:
             return rec
+        # The start term may fill its block (no same-block prefix) and still
+        # form a unique range with the end term that opens at this target.
+        # Prefer that over a previous table row, which would leave the line.
+        if label and end_token:
+            start_term = label.strip()
+            end_term = end_token.strip()
+            # Only stay on a repeating first-block label when that label is the
+            # waiver line itself. Fee-table Totals should still fall back to a
+            # unique previous cell (e.g. Other Expenses) as the range start.
+            if (
+                start_term and end_term and not is_weak_start_term(start_term)
+                and re.search(r"waiver|reimbursement", start_term, re.I)
+            ):
+                sl, el = start_term.casefold(), end_term.casefold()
+                if not (sl.startswith(el) or el in sl):
+                    hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+                    if len(hits) == 1 and hits[0][0] == ts:
+                        rec = {
+                            "anchor_type": "range",
+                            "start": start_term,
+                            "end": end_term,
+                            "prefix": None,
+                            "suffix": None,
+                            "anchor": build_fragment(start_term, end_term),
+                            "match_count": match_count,
+                            "reason": None,
+                        }
+                        return annotate_intended(rec, hay, blocks, target)
         # A repeating table-cell label often fills its block, so there is no
         # same-block prefix. Fall back to a unique previous block (a fund
         # heading, a distinctive line) as the range start.

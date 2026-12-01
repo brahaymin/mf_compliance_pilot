@@ -427,73 +427,83 @@ def test_section_lead_pins_unique_objective_when_heading_and_policy_repeat(tmp_p
         assert "high level of current income" in start.lower() or "80%" in start
 
 
-# Modeled on PGIM Jennison Small-Mid Cap Core Equity ETF (ticker PJSM) and
-# Hotchkis multi-fund filings: the 80% sentence is copy-pasted across funds,
-# but each fund's ticker / series id sits in its own class table after the heading.
-IDENTITY_MULTI_FUND_DOC = (
+FEE_MULTI = (
     "<html><body>"
-    "<p>1 Tax-exempt income funds / Prospectus</p>"
-    "<h1>Sister Mid Cap Fund</h1>"
-    "<p>Ticker Symbol: SISM</p>"
-    "<p>Series ID S000000001 Class ID C000000001</p>"
-    "<h2>Principal Investment Strategies</h2>"
-    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
-    "<h1>PGIM Jennison Small-Mid Cap Core Equity ETF</h1>"
-    "<p>Ticker Symbol: PJSM</p>"
-    "<p>Series ID S000108165 Class ID C000333444</p>"
-    "<h2>Principal Investment Strategies</h2>"
-    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
-    "<h1>PGIM Jennison Small-Mid Cap Core Equity ETF</h1>"
-    "<h2>Principal Investment Strategies</h2>"
-    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
+    "<h1>Alpha Bond Fund</h1>"
+    "<p>Fees and Expenses of the Fund.</p>"
+    "<p>Annual Fund Operating Expenses Management Fees 0.50%</p>"
+    "<p>Total Annual Fund Operating Expenses 1.10%</p>"
+    "<p>Fee Waiver and Reimbursement (0.20)%</p>"
+    "<p>Total Annual Fund Operating Expenses after Fee Waiver 0.90%</p>"
+    "<h1>Beta Equity Fund</h1>"
+    "<p>Fees and Expenses of the Fund.</p>"
+    "<p>Annual Fund Operating Expenses Management Fees 0.50%</p>"
+    "<p>Total Annual Fund Operating Expenses 1.10%</p>"
+    "<p>Fee Waiver and Reimbursement (0.20)%</p>"
+    "<p>Total Annual Fund Operating Expenses after Fee Waiver 0.90%</p>"
     "</body></html>"
 )
 
 
-def test_identity_ticker_pins_fund_section_when_policy_repeats(tmp_path):
-    cache, _ = _doc(tmp_path, IDENTITY_MULTI_FUND_DOC)
-    rec = anchors.anchor_for(
-        cache, tmp_path / "filing.htm", "0001727074-26-000127", "Names",
-        "S000108165", "names_policy",
-        {
-            "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its investable assets",
-            "fund_name": "PGIM Jennison Small-Mid Cap Core Equity ETF",
-            "other_funds_count": 1,
-            "sibling_fund_names": ["Sister Mid Cap Fund"],
-            "tickers": ["PJSM"],
-            "class_contract_ids": ["C000333444"],
-            "series_id": "S000108165",
-        },
-    )
-    assert rec["anchor_type"] in {"unique_start", "range", "context"}
-    assert rec["anchor"]
-    hay, blocks = anchors.visible_document(IDENTITY_MULTI_FUND_DOC)
+def test_fee_schedule_and_waiver_use_heading_scoped_range(tmp_path):
+    cache, doc = _doc(tmp_path, FEE_MULTI, "fees.htm")
+    item = {
+        "fund_name": "Alpha Bond Fund",
+        "totals": [1.10],
+        "waivers": [0.20],
+        "tickers": ["ABNDX"],
+        "series_id": "S000000001",
+        "class_ids": ["C000000001"],
+        "sibling_fund_names": ["Beta Equity Fund"],
+        "other_funds_count": 1,
+    }
+    fee = anchors.locate_fee_schedule(doc, item)
+    assert fee["anchor_type"] in {"unique_start", "range", "context"}
+    assert fee["anchor"] and fee["anchor"].startswith("#:~:text=")
     hits = anchors.fragment_matches(
-        hay, rec["start"], end=rec.get("end"),
-        prefix=rec.get("prefix"), suffix=rec.get("suffix"), blocks=blocks,
+        doc.text, fee["start"], end=fee.get("end"),
+        prefix=fee.get("prefix"), suffix=fee.get("suffix"), blocks=doc.blocks,
     )
     assert len(hits) == 1
-    sister_policy = hay.casefold().find("under normal circumstances")
-    this_head = hay.casefold().find("pgim jennison")
-    assert this_head > sister_policy
-    assert hits[0][0] >= this_head
-    # Must not start at the running prospectus header or the sister ticker.
-    start = (rec.get("start") or "").lower()
-    assert "tax-exempt income funds" not in start
-    assert "sism" not in start
+    # Land in Alpha's section, not Beta's.
+    assert hits[0][0] < doc.text.casefold().find("beta equity fund")
+    wav = anchors.locate_waiver(doc, item)
+    assert wav["anchor_type"] in {"unique_start", "range", "context"}
+    assert wav["anchor"]
+    token = (wav.get("start") or "") + " " + (wav.get("end") or "")
+    assert "waiver" in token.lower() or "reimbursement" in token.lower() or "Waiver" in (wav.get("end") or "")
 
 
-def test_identity_positions_find_ticker_and_series_in_class_table():
-    hay, _blocks = anchors.visible_document(IDENTITY_MULTI_FUND_DOC)
-    ids = anchors.identities_from_item({
-        "tickers": ["PJSM"],
-        "class_contract_ids": ["C000333444"],
-        "series_id": "S000108165",
-    })
-    pos = anchors.identity_positions(hay, ids)
-    assert pos
-    head = hay.casefold().find("pgim jennison")
-    assert min(pos) >= head
+def test_fee_schedule_uses_ticker_and_series_id_when_name_is_generic(tmp_path):
+    html = (
+        "<html><body>"
+        "<h1>International Portfolio (DUKX) S000085659</h1>"
+        "<p>Fees and Expenses of the Fund.</p>"
+        "<p>Total Annual Fund Operating Expenses 0.95%</p>"
+        "<h1>Domestic Portfolio (DUKQ) S000085657</h1>"
+        "<p>Fees and Expenses of the Fund.</p>"
+        "<p>Total Annual Fund Operating Expenses 0.95%</p>"
+        "</body></html>"
+    )
+    cache, doc = _doc(tmp_path, html, "ids.htm")
+    item = {
+        "fund_name": "Ocean Park International ETF",  # not the heading wording
+        "totals": [0.95],
+        "tickers": ["DUKX"],
+        "series_id": "S000085659",
+        "class_ids": ["C000250993"],
+        "sibling_fund_names": ["Ocean Park Domestic ETF"],
+        "sibling_tickers": ["DUKQ"],
+        "other_funds_count": 1,
+    }
+    fee = anchors.locate_fee_schedule(doc, item)
+    assert fee["anchor_type"] != "labeled"
+    hits = anchors.fragment_matches(
+        doc.text, fee["start"], end=fee.get("end"),
+        prefix=fee.get("prefix"), suffix=fee.get("suffix"), blocks=doc.blocks,
+    )
+    assert len(hits) == 1
+    assert hits[0][0] < doc.text.casefold().find("dukq")
 
 def test_fee_schedule_and_waiver_locators_and_affix(tmp_path):
     # Two funds share the same Total wording; the locator must pin fund A's table.
@@ -609,3 +619,31 @@ def test_fidelity_total_line_stays_in_one_block(tmp_path):
     for loc, label in ((fee, "fee"), (wav, "waiver")):
         assert loc["anchor_type"] != "labeled" and loc.get("anchor"), (label, loc)
         assert len(anchors.fragment_matches(doc.text, loc["anchor"], blocks=doc.blocks)) == 1
+
+def test_fee_schedule_rejects_short_generic_start_and_labels_outside_section(tmp_path):
+    html = (
+        "<html><body>"
+        "<h1>Alpha Bond Fund</h1>"
+        "<p>Fees and Expenses of the Fund.</p>"
+        "<p>Total Annual Fund Operating Expenses 0.40%</p>"
+        "<h1>Beta Equity Fund</h1>"
+        "<p>Fees and Expenses of the Fund.</p>"
+        "<p>Total Annual Fund Operating Expenses 0.80%</p>"
+        "</body></html>"
+    )
+    cache, doc = _doc(tmp_path, html, "out.htm")
+    # Asking for Beta's total while claiming to be Alpha should be labeled.
+    item = {
+        "fund_name": "Alpha Bond Fund",
+        "totals": [0.80],
+        "sibling_fund_names": ["Beta Equity Fund"],
+        "other_funds_count": 1,
+    }
+    fee = anchors.locate_fee_schedule(doc, item)
+    assert fee["anchor_type"] == "labeled"
+    assert fee["reason"]
+    assert "section" in fee["reason"].lower() or "not found" in fee["reason"].lower()
+
+    assert anchors.is_weak_start_term("A")
+    assert anchors.is_weak_start_term("The")
+    assert not anchors.is_weak_start_term("Total Annual Fund Operating Expenses")

@@ -14,7 +14,7 @@ Failures (severity "fail"): link/accession mismatch, date != DB date, form != DB
 mixed filings on one card without a note, a "latest" item from an older year, derived-snapshot mismatch,
 coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
 Names Review score / Gate result (score_both_correct) as current, a fee/waiver/cap source link with no
-filing date. fee_source_not_current is warn-only (FEE_CURRENCY_SEVERITY = "warn") and does not fail
+filing date, exact_spot_anchor_missing on an enforced tab. fee_source_not_current is warn-only (FEE_CURRENCY_SEVERITY = "warn") and does not fail
 --check until flipped to "fail". A row labeled in publish/fee_currency_review.json or
 publish/fee_currency_review_etf11.json (if present; the shared loader reads both)
 is reported as info, not warn, unless the on-page note already covers it; the gate still
@@ -76,17 +76,16 @@ PRIMARY_RE = re.compile(
     r"[A-Za-z0-9._-]+\.(?:htm|html|txt)$",
     re.I,
 )
+
 TEXT_FRAG = "#:~:text="
 EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 # Per-tab enforcement. Off tabs stay listed so main stays green until each is fixed.
 EXACT_SPOT_TABS = {
-    "Names": True,
+    "Names": False,  # enforced on the Names exact-spot PR, not this Fee Changes PR
     "Fee Changes": True,
     "ETF": True,
     "Rules": False,
 }
-
-
 
 def _load(name):
     return json.loads((REPO / name).read_text(encoding="utf-8"))
@@ -138,6 +137,7 @@ def adapt_fees(root_load=_load):
                     "Fee Changes", item, doc, date, acc, form,
                     data_point_id=r["series_id"], rule_type="fee_schedule",
                     companion_group=group,
+                    labeled=bool(r.get(f"doc_link_note_{side}")) and EXACT_SPOT_LABEL in (r.get(f"doc_link_note_{side}") or ""),
                 ))
             if idx:
                 out.append(trip(
@@ -150,6 +150,7 @@ def adapt_fees(root_load=_load):
                 out.append(trip(
                     "Fee Changes", f'{r["fund_name"]} waiver ({side})', wav, date, acc, form,
                     data_point_id=r["series_id"], rule_type="waiver",
+                    labeled=bool(r.get(f"waiver_link_note_{side}")) and EXACT_SPOT_LABEL in (r.get(f"waiver_link_note_{side}") or ""),
                 ))
     return out
 

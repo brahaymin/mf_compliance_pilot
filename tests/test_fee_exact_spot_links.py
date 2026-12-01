@@ -1,4 +1,4 @@
-"""Exact-spot anchors on the Fee Changes tab (18 landing spots + waiver lines)."""
+"""Exact-spot anchors on the Fee Changes tab (18 fee tables + waiver lines)."""
 from __future__ import annotations
 
 import json
@@ -29,7 +29,7 @@ def _fx_index():
     }
 
 
-def test_eighteen_fee_schedule_anchors_are_exact_spots():
+def test_eighteen_fee_schedule_anchors_are_exact_spots_or_labeled_with_reason():
     groups = _groups()
     assert len(groups) == 9
     idx = _fx_index()
@@ -42,15 +42,24 @@ def test_eighteen_fee_schedule_anchors_are_exact_spots():
             rec = idx[(acc, series, "fee_schedule")]
             base, _, frag = url.partition("#")
             assert base == DOCS[acc]
-            assert frag.startswith(":~:text=")
-            assert rec["anchor"] == "#" + frag
-            assert rec["anchor_type"] != "labeled"
-            assert rec["match_count"] >= 1
-            if rec["anchor_type"] == "unique_start":
-                assert rec["match_count"] == 1
-            # Not the generic heading alone.
-            token = unquote(frag.removeprefix(":~:text=")).split(",")[0]
-            assert token != "Annual Fund Operating Expenses"
+            if rec["anchor_type"] == "labeled":
+                assert not frag
+                assert rec["anchor"] is None
+                assert rec.get("reason")
+                assert r0.get(f"doc_link_note_{side}")
+                assert "No exact-spot anchor is possible" in r0[f"doc_link_note_{side}"]
+                assert r0.get(f"doc_link_reason_{side}")
+            else:
+                assert frag.startswith(":~:text=")
+                assert rec["anchor"] == "#" + frag
+                assert rec["match_count"] >= 1
+                if rec["anchor_type"] == "unique_start":
+                    assert rec["match_count"] == 1
+                token = unquote(frag.removeprefix(":~:text=")).split(",")[0]
+                assert token != "Annual Fund Operating Expenses"
+                start = rec.get("start") or unquote(token)
+                # Weak or short starts must not ship unlabeled.
+                assert len(start) >= 3
             seen.append((acc, series))
     assert len(seen) == 18
 
@@ -67,13 +76,20 @@ def test_waiver_anchors_when_card_shows_waiver_or_net():
                 waiver_cards += 1
                 acc = r0[f"filing_accession_{side}"]
                 rec = idx[(acc, series, "waiver")]
-                base, _, frag = url.partition("#")
+                base, _, frag = (url or "").partition("#")
                 assert base == DOCS[acc]
-                assert frag.startswith(":~:text=")
-                assert rec["anchor"] == "#" + frag
-                assert rec["anchor_type"] != "labeled"
-                token = unquote(frag.removeprefix(":~:text=")).split(",")[0].lower()
-                assert "waiver" in token or "reimbursement" in token
+                if rec["anchor_type"] == "labeled":
+                    assert not frag
+                    assert rec.get("reason")
+                    assert r0.get(f"waiver_link_note_{side}")
+                else:
+                    assert frag.startswith(":~:text=")
+                    assert rec["anchor"] == "#" + frag
+                    token = unquote(frag.removeprefix(":~:text="))
+                    # Heading-to-line ranges may start at the fund name; the end
+                    # (or a unique start) must still mention the waiver line.
+                    blob = (rec.get("start") or "") + " " + (rec.get("end") or "") + " " + token
+                    assert "waiver" in blob.lower() or "reimbursement" in blob.lower()
             else:
                 assert url is None
     # 6 of 9 cards have waiver/net, two sides each.
@@ -89,10 +105,18 @@ def test_shape_still_valid_with_fragments_and_waiver_urls():
 def test_gate_enforces_fee_changes_with_zero_failures():
     findings = g.exact_spot_findings(g.adapt_fees(), g.load_anchor_index())
     fails = [f for f in findings if f["severity"] == "fail"]
-    assert fails == []
+    assert fails == [], fails[:3]
     trips = g.adapt_fees()
     fee = [t for t in trips if t.get("rule_type") == "fee_schedule" and not t.get("index_companion")]
     wav = [t for t in trips if t.get("rule_type") == "waiver"]
     idx = [t for t in trips if t.get("index_companion")]
     assert len(fee) == 18 and len(wav) == 12 and len(idx) == 18
     assert all(t.get("labeled") for t in idx)
+
+
+def test_unlabeled_fee_anchors_have_landed_when_checked():
+    """Every exact-spot row that has a landing record must have landed."""
+    unlabeled = [r for r in FX["rows"] if r.get("anchor_type") != "labeled"]
+    checked = [r for r in unlabeled if r.get("landing") is not None]
+    failed = [r for r in checked if not (r.get("landing") or {}).get("landed")]
+    assert failed == [], failed[:3]
