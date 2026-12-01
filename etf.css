@@ -24,3 +24,8 @@
 .fee-label { display: block; color: #8a4b00; font-weight: 600; font-size: 0.85rem; margin-top: 0.15rem; }
 
 .fee-pending { display: block; color: #8a4b00; font-weight: 600; font-size: 0.85rem; margin-top: 0.2rem; }
+
+.etf-classes .currency-note { margin: 0.35rem 0 0; font-size: 0.82rem; max-width: 28rem; }
+.etf-classes .index-link { font-size: 0.8rem; }
+.etf-classes .link-label { display: block; color: #8a4b00; font-size: 0.78rem; margin-top: 0.15rem; }
+.etf-classes .fee-not-current { display: block; color: #8a4b00; font-weight: 600; font-size: 0.8rem; margin-top: 0.15rem; }
