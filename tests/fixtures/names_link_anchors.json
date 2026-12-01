@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T00:00:30+00:00",
+  "generated_at": "2026-12-01T15:25:30+00:00",
   "source": "v1 MF DB filings.edgar_url + cached filings (read-only); no EDGAR fetches",
   "timing": {
-    "docs": 95,
-    "parse_seconds_median": 0.6007,
-    "parse_seconds_max": 4.0966
+    "docs": 102,
+    "parse_seconds_median": 0.2939,
+    "parse_seconds_max": 7.4772
   },
   "counts": {
     "rows": 1397,
-    "unique_start": 721,
-    "range": 569,
+    "unique_start": 668,
+    "range": 524,
     "context": 8,
-    "labeled": 99
+    "labeled": 197
   },
   "rows": [
     {
@@ -586,22 +586,11 @@
         "data_point_id": "S000087591",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20does%20so%20indirectly%20through%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%2C%20and%20other%20closed%2Dend%20and%20open%2Dend%20investment%20companies%20that%20themselves%20primarily%20invest%20in%20income%2Dproducing%20securities.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "b3cd4780c2e659d9a1d7c039a96f9bc97a8f8ee8ae525c3af19e6f54787c5a19",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2066,
-        "target_y": 2485,
-        "in_view": true,
-        "scroll_height": 156546,
-        "highlights": 0,
-        "ms": 905,
-        "checked_at": "2026-11-30T22:57:39Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -1286,22 +1275,11 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4a14319c0b338348b050711034bde34a188a806b8c92496afc8339ced887ef8c",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 224,
-        "in_view": true,
-        "scroll_height": 101125,
-        "highlights": 0,
-        "ms": 693,
-        "checked_at": "2026-11-30T22:39:15Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -1358,22 +1336,11 @@
         "data_point_id": "S000106820",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20investments%20that%20provide%20broad%2Dbased%20exposure%20to%20equity%20securities%20of%20companies%20in%20developed",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "a881d32d8f847dbb3736cdba9b74ba4705902c1073d8b468679ea4e3621c3f57",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 165,
-        "target_y": 614,
-        "in_view": true,
-        "scroll_height": 1967,
-        "highlights": 0,
-        "ms": 422,
-        "checked_at": "2026-11-30T22:06:26Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -1550,22 +1517,11 @@
         "data_point_id": "S000033059",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=State%20Street%C2%AE%20Multi%2DAsset%20Real%20Return%20ETF%20%28RLY%29,The%20Fund%27s%20Principal%20Investment%20Strategy",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "74dc94449105e504c3ca821c8cd658a76c457d053783e133090c5604aa38ce97",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 93,
-        "target_y": 542,
-        "in_view": true,
-        "scroll_height": 441313,
-        "highlights": 0,
-        "ms": 4468,
-        "checked_at": "2026-11-30T22:57:49Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -1790,22 +1746,11 @@
         "data_point_id": "S000017651",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20equity",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "63bbaec5cefd2f00daa2d8525909d043d0c4d6071dc8a38121d5058816342719",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 58688,
-        "target_y": 59137,
-        "in_view": true,
-        "scroll_height": 86694,
-        "highlights": 0,
-        "ms": 533,
-        "checked_at": "2026-11-30T22:06:39Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -2382,22 +2327,11 @@
         "data_point_id": "S000097285",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "fb2d4c85699b671a13c0c1e2d786905b3e5f9b3d72c2a7d1643674c2c54ef00f",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 55176,
-        "target_y": 55625,
-        "in_view": true,
-        "scroll_height": 319970,
-        "highlights": 0,
-        "ms": 1106,
-        "checked_at": "2026-11-30T22:06:58Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -2840,22 +2774,11 @@
         "data_point_id": "S000087591",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20does%20so%20indirectly%20through%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%2C%20and%20other%20closed%2Dend%20and%20open%2Dend%20investment%20companies%20that%20themselves%20primarily%20invest%20in%20income%2Dproducing%20securities.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "2dd8b90464c486529c5d5b7a51f1fa6f2fc0f9fdfde8362ce683bb3691fb862e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2775,
-        "target_y": 3195,
-        "in_view": true,
-        "scroll_height": 162121,
-        "highlights": 0,
-        "ms": 886,
-        "checked_at": "2026-11-30T22:57:56Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3032,22 +2955,11 @@
         "data_point_id": "S000080765",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=%E2%80%9Cgovernment%20money%20market%20fund%E2%80%9D%20%28as,In%20addition%2C%20under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "671b729d413b419531c4c54868634cc16ef41a4b250345de0cd6f194409ef8af",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3453,
-        "target_y": 3902,
-        "in_view": true,
-        "scroll_height": 53294,
-        "highlights": 0,
-        "ms": 536,
-        "checked_at": "2026-11-30T22:07:13Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3396,22 +3308,11 @@
         "data_point_id": "S000011803",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=43.80%25%20%28both%20classes%29%20of%20the%20average%20value%20of%20the%20portfolio.,The%20Fund%20seeks%20to%20achieve%20its%20objectives%20by%20investing%2C%20under%20normal",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "d5d053342533b3e7195171e65966b6dce1c910773238dd0431f6f5de6bdf1af4",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 6647,
-        "target_y": 7063,
-        "in_view": true,
-        "scroll_height": 102963,
-        "highlights": 0,
-        "ms": 736,
-        "checked_at": "2026-11-30T22:58:00Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3420,22 +3321,11 @@
         "data_point_id": "S000011802",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=43.80%25%20%28both%20classes%29%20of%20the%20average%20value%20of%20the%20portfolio.,The%20Fund%20seeks%20to%20achieve%20its%20objectives%20by%20investing%2C%20under%20normal",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "bcd3011e0160052a29f3ddd9856e1f8aa03e10dc87875790e2fc276bf102250d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 6654,
-        "target_y": 7070,
-        "in_view": true,
-        "scroll_height": 103019,
-        "highlights": 0,
-        "ms": 796,
-        "checked_at": "2026-11-30T22:58:00Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3588,22 +3478,11 @@
         "data_point_id": "S000009999",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20small%2Dcapitalization",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "225e68f795dac75f04e5c05f3d7556ff370692a3be2bd3a2ff8d4eb1da0ae6f6",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 54032,
-        "target_y": 54481,
-        "in_view": true,
-        "scroll_height": 415381,
-        "highlights": 0,
-        "ms": 5718,
-        "checked_at": "2026-11-30T22:07:34Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3612,22 +3491,11 @@
         "data_point_id": "S000033729",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20companies%20meeting%20the%20Adviser%E2%80%99s%20growth",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "2b8304be1350f17a4b4065d32e3c99d63444cbcc8a3b38e0b423fdc498cbf136",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4977,
-        "target_y": 5426,
-        "in_view": true,
-        "scroll_height": 425383,
-        "highlights": 0,
-        "ms": 5597,
-        "checked_at": "2026-11-30T22:07:40Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3636,22 +3504,11 @@
         "data_point_id": "S000009974",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20small%2Dcapitalization",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "ba9fc6a93a9b8d6e1b35927642ec9fb017af8ee9f950d2b15c4e1e7eba7d0fd2",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 54039,
-        "target_y": 54488,
-        "in_view": true,
-        "scroll_height": 417393,
-        "highlights": 0,
-        "ms": 2496,
-        "checked_at": "2026-11-30T22:07:43Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -3804,22 +3661,11 @@
         "data_point_id": "S000010413",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20companies%20meeting%20the%20Adviser%E2%80%99s%20growth",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "b56c544d100a82e6ebc8b0ff502f8ac03b3c678afa61d5ef8c43d7a23e90d6d6",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4945,
-        "target_y": 5394,
-        "in_view": true,
-        "scroll_height": 416314,
-        "highlights": 0,
-        "ms": 5413,
-        "checked_at": "2026-11-30T22:08:07Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -4044,22 +3890,11 @@
         "data_point_id": "S000012747",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Funds%20designated%20within%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "ada4244b79e6db11b9d5ea294b31df1e747832d643e011f503812ba138507ee4",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 113485,
-        "target_y": 113934,
-        "in_view": true,
-        "scroll_height": 326622,
-        "highlights": 0,
-        "ms": 1037,
-        "checked_at": "2026-11-30T22:08:13Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -4308,22 +4143,11 @@
         "data_point_id": "S000033059",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=State%20Street%C2%AE%20Multi%2DAsset%20Real%20Return%20ETF%20%28RLY%29,The%20Fund%27s%20Principal%20Investment%20Strategy",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "f1ea05573738c1c73682acc7b4b74c5736a8b75fc2181c37221c750a986e108e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1174,
-        "target_y": 1624,
-        "in_view": true,
-        "scroll_height": 456329,
-        "highlights": 0,
-        "ms": 1114,
-        "checked_at": "2026-11-30T22:58:10Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -4332,22 +4156,11 @@
         "data_point_id": "S000065156",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%2C%20for%20investment%20purposes%29%20directly%20or%20indirectly%20in%20the%20securities%20included%20in%20the%20Nasdaq%20Victory%20US%20Large%20Cap%20500%20Volatility",
+      "anchor": "#:~:text=The%20financial%20statements%20for%20each%20Fund%20and%20the%20Independent%20Registered%20Public%20Accounting%20Firm%27s%20Report%20thereon%20for%20the%20fiscal%20year%20ended%20June%2030%2C%202026%2C%20are%20included%20in%20the%20respective%20Fund%27s%20N%2DCSR%20filing%20for%20the%20fiscal%20year%20ended%20June%2030%2C%202026%2C%20are%20incorporated%20herein%20by%20reference.,Each%20Fund%20has%20an%20investment%20policy%20that%20requires%20it%20to%20invest%20at%20least%2080%25%20of%20its",
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "range",
       "doc_sha256": "bed2c2e262b5058d958ecf83bfbd79402ccd374cb5837dae34c8219fdf68718e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 103774,
-        "target_y": 104224,
-        "in_view": true,
-        "scroll_height": 1482963,
-        "highlights": 0,
-        "ms": 3073,
-        "checked_at": "2026-11-30T22:08:26Z",
-        "reason": null
-      }
+      "reason": null
     },
     {
       "key": {
@@ -4635,22 +4448,11 @@
         "data_point_id": "S000044183",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "6c87ad680b69ba7310700f9c675cee64fb506e8372e201154498e478748c2cb2",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 25237,
-        "target_y": 25687,
-        "in_view": true,
-        "scroll_height": 152657,
-        "highlights": 0,
-        "ms": 747,
-        "checked_at": "2026-11-30T22:08:35Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -4879,22 +4681,11 @@
         "data_point_id": "S000028761",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=This%20example%20does%20not%20include%20any%20fees%20paid%20at%20the%20fee%2Dbased%20account%20or%20plan%20level.,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20bonds%20included%20in",
+      "anchor": null,
       "match_count": 3,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "830ba36e70551b5c9afd00b9a5c3a75e49585f44d24466353a716bb964d7ce20",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1719,
-        "target_y": 2154,
-        "in_view": true,
-        "scroll_height": 412891,
-        "highlights": 0,
-        "ms": 1159,
-        "checked_at": "2026-11-30T22:58:11Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -5132,22 +4923,11 @@
         "data_point_id": "S000003995",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20debt",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "163bdc9b48a407f8536b7662e60d2fb0a0e1111beee7df7dc8bb142458059f93",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2989,
-        "target_y": 3393,
-        "in_view": true,
-        "scroll_height": 4878,
-        "highlights": 0,
-        "ms": 441,
-        "checked_at": "2026-11-30T22:08:53Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -5553,22 +5333,11 @@
         "data_point_id": "S000039678",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Intermediate%20Tax%2FAMT%2DFree%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in%20municipal%20securities",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "2a0168bd444e04813674aecf48e83bba4df1fd1d936d8d4b7a9aee51b4d5ffb1",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 814,
-        "target_y": 1261,
-        "in_view": true,
-        "scroll_height": 204719,
-        "highlights": 0,
-        "ms": 1139,
-        "checked_at": "2026-11-30T23:40:17Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -6094,22 +5863,11 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "cdf111ade929112b4edefe589ff03641dd11be7be0e3d412c2d8cb3c2f45dd43",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 224,
-        "in_view": true,
-        "scroll_height": 95877,
-        "highlights": 0,
-        "ms": 771,
-        "checked_at": "2026-11-30T22:39:35Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -6310,22 +6068,11 @@
         "data_point_id": "S000029115",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Strategic%20Municipal%20Bond%20Fund%20%2D%20ETF%20Class,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20plus%20borrowings%20for%20investment",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "017cf424aa732bd89917c1fbdefff2c69f438ef93aa15daec7f462c65c549436",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 821,
-        "target_y": 1268,
-        "in_view": true,
-        "scroll_height": 128286,
-        "highlights": 0,
-        "ms": 794,
-        "checked_at": "2026-11-30T22:39:38Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -6358,22 +6105,11 @@
         "data_point_id": "S000091510",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20conditions%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "6fc7e0c1e76e6d3244581580653d5c40a35d630efe668fd9cfe9dfb2aa004075",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3065,
-        "target_y": 3515,
-        "in_view": true,
-        "scroll_height": 200246,
-        "highlights": 0,
-        "ms": 642,
-        "checked_at": "2026-11-30T22:09:21Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -6454,22 +6190,11 @@
         "data_point_id": "S000105358",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=With%20respect%20to%20a%20Fund%20whose",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "ca7506d24f4baf09a137b6bac5d74144d90e6dff9993a624152c62f0730e3094",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 13104,
-        "target_y": 13506,
-        "in_view": true,
-        "scroll_height": 75854,
-        "highlights": 0,
-        "ms": 561,
-        "checked_at": "2026-11-30T22:09:22Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -6866,22 +6591,11 @@
         "data_point_id": "S000080694",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20sub%2Dadviser%2C%20Bragg%20Financial%20Advisors%2C%20Inc.%2C%20invests%20the%20Fund%E2%80%99s%20assets%20by%20pursuing%20a%20value%2Doriented%20strategy.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28for",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4a03fd00e2a58b1193384f9f07ca3f3a8cab0ef1f428c3abcb326610b34e9667",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3455,
-        "target_y": 3867,
-        "in_view": true,
-        "scroll_height": 96596,
-        "highlights": 0,
-        "ms": 549,
-        "checked_at": "2026-11-30T22:09:30Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -7614,22 +7328,11 @@
         "data_point_id": "S000000856",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Parnassus%20Core%20Equity%20Fund%E2%80%99s%20objective%20is%20to%20achieve%20both%20capital%20appreciation%20and%20current%20income%20by%20investing%20primarily%20in%20a%20diversified%20portfolio%20of%20equity%20securities.%20Equity%20securities%20include%20common%20and%20preferred%20stock.%20Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a%20minimum%20of%2080%25%20of",
+      "anchor": "#:~:text=income%20by%20investing%20primarily%20in%20a%20diversified%20portfolio%20of%20equity%20securities.%20Equity%20securities%20include%20common%20and%20preferred%20stock.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a%20minimum%20of%2080%25%20of%20its%20net",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "4d55197c407b53b3d04d1fb855f13b1f3309de12ab4414e253423f8551a906d3",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1362,
-        "target_y": 1811,
-        "in_view": true,
-        "scroll_height": 78528,
-        "highlights": 0,
-        "ms": 560,
-        "checked_at": "2026-11-30T22:58:22Z",
-        "reason": null
-      }
+      "reason": null
     },
     {
       "key": {
@@ -7939,22 +7642,11 @@
         "data_point_id": "S000030189",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=American%20Funds%20Tax%2DExempt%20Fund%20of%20New%20York%2025,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "57838db6b2dbc8745ed172db63ccc641fb941d33b17b1518503a84f1cb32a432",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 840,
-        "target_y": 1460,
-        "in_view": true,
-        "scroll_height": 596280,
-        "highlights": 0,
-        "ms": 4368,
-        "checked_at": "2026-12-01T00:01:29Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -7963,22 +7655,11 @@
         "data_point_id": "S000009239",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Tax%2DExempt%20Fund%20of%20California%2020,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "e080ff5d86b02599b9d266d8702b6e04146560c51cefd9cc90d1c3a7c8de3d20",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 865,
-        "target_y": 1457,
-        "in_view": true,
-        "scroll_height": 596099,
-        "highlights": 0,
-        "ms": 4414,
-        "checked_at": "2026-12-01T00:01:34Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -7987,22 +7668,11 @@
         "data_point_id": "S000009229",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=American%20High%2DIncome%20Municipal%20Bond%20Fund%2016,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
+      "anchor": null,
       "match_count": 8,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4f716bd6000119aaa1164bd520354803f77dd2dfc53844f137796a3ee4d7d0db",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 868,
-        "target_y": 1431,
-        "in_view": true,
-        "scroll_height": 628955,
-        "highlights": 0,
-        "ms": 5648,
-        "checked_at": "2026-11-30T22:39:46Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -8011,22 +7681,11 @@
         "data_point_id": "S000009238",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Tax%2DExempt%20Bond%20Fund%20of%20America%2011,Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its",
+      "anchor": null,
       "match_count": 8,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "1dde1b69c76b3d5fdcb060d9fee4b9854c4d0be454804ff085af9f756ba77689",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 853,
-        "target_y": 1388,
-        "in_view": true,
-        "scroll_height": 629108,
-        "highlights": 0,
-        "ms": 3760,
-        "checked_at": "2026-11-30T22:39:50Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -8035,22 +7694,11 @@
         "data_point_id": "S000009237",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Tax%2DExempt%20Bond%20Fund%20of%20America%2011,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "anchor": null,
       "match_count": 8,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "31faafc862ec77a240803949671e946938e730fb8c5f786f8ba273cc607a481a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 850,
-        "target_y": 1385,
-        "in_view": true,
-        "scroll_height": 629059,
-        "highlights": 0,
-        "ms": 4039,
-        "checked_at": "2026-11-30T23:40:25Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -8425,22 +8073,11 @@
         "data_point_id": "S000097285",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=FIS%20Christian%20Stock%20Fund%2C%20a%20series%20of%20NEOS%20ETF%20Trust%20%28the%20%E2%80%9CPredecessor%20Fund%E2%80%9D%29%2C%20in%20a%20tax%2Dfree%20reorganization%20on%20November%2018%2C%202025%20%28the%20%E2%80%9CReorganization%E2%80%9D%29.%20The%20Predecessor%20Fund%20had%20the%20same%20investment%20objectives%2C%20strategies%20and%20policies%20as%20the%20corresponding%20Fund%20at%20the%20time%20of%20the,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "5d1d5ebc34a1c745ee1fa885d389326b6df42e502fb05165ae899199257c3090",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 18866,
-        "target_y": 19315,
-        "in_view": true,
-        "scroll_height": 109572,
-        "highlights": 0,
-        "ms": 960,
-        "checked_at": "2026-11-30T22:58:35Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -8908,22 +8545,11 @@
         "data_point_id": "S000080694",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20sub%2Dadviser%2C%20Bragg%20Financial%20Advisors%2C%20Inc.%2C%20invests%20the%20Fund%E2%80%99s%20assets%20by%20pursuing%20a%20value%2Doriented%20strategy.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28for",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "a1eff963c957bb8e8a0bb087e9139067f7d780bdc46245853ae495581706083d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4518,
-        "target_y": 4930,
-        "in_view": true,
-        "scroll_height": 102898,
-        "highlights": 0,
-        "ms": 522,
-        "checked_at": "2026-11-30T22:10:24Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -9451,22 +9077,11 @@
         "data_point_id": "S000007570",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20EULAV",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "be66a9576c7a01d8ef75e24b34e3227f73ea9ee712d5378fd7ad12e241e0351d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3026,
-        "target_y": 3475,
-        "in_view": true,
-        "scroll_height": 121667,
-        "highlights": 0,
-        "ms": 774,
-        "checked_at": "2026-11-30T22:10:38Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -9571,22 +9186,11 @@
         "data_point_id": "S000095269",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=For%20a%20more%20detailed%20discussion%20of%20the%20investment%20strategies%20and%20risks%20%28i%29%20of%20the%20Underlying%20Funds%20other%20than%20the%20Nuveen%20Growth%20Opportunities%20ETF%20%28%E2%80%9CNuveen%20ETF%E2%80%9D%29%2C%20see%20the%20Prospectuses%20for%20the%20Class%20W%2C,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
+      "anchor": null,
       "match_count": 3,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4c200a1b087e7e65b7584a583aee08509d56d6bf950cde54af1cd8340342602e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 93170,
-        "target_y": 93606,
-        "in_view": true,
-        "scroll_height": 513723,
-        "highlights": 0,
-        "ms": 3867,
-        "checked_at": "2026-11-30T22:10:45Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -9595,22 +9199,11 @@
         "data_point_id": "S000057022",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Virtus%20Ceredex%20Large%2DCap%20Value%20Equity%20Fund,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "721316d35b11904f5636b84debba4349ad2538af00caa3514f167dda955d77b5",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 23,
-        "in_view": true,
-        "scroll_height": 2512,
-        "highlights": 0,
-        "ms": 448,
-        "checked_at": "2026-11-30T22:39:58Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -10070,22 +9663,11 @@
         "data_point_id": "S000094334",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Core%20Plus%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20bonds%20and%20related%20derivative%20instruments%20that",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "f2c08e9d908ed9b4dbc1e317b853584be0aa376b3a052c9e88365cfbc3c384c3",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2604,
-        "target_y": 3038,
-        "in_view": true,
-        "scroll_height": 72988,
-        "highlights": 0,
-        "ms": 539,
-        "checked_at": "2026-11-30T22:10:56Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -10384,22 +9966,11 @@
         "data_point_id": "S000010774",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20securities%20that%20pay%20interest%20exempt%20from%20federal%20income%20tax%2C%20other%20than%20the%20federal%20alternative%20minimum%20tax%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "dbff4f328e3a307a1126ff443c4531ddbac2cd8c8dcb47a4304b7435a9d6e997",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 27472,
-        "target_y": 27922,
-        "in_view": true,
-        "scroll_height": 446461,
-        "highlights": 0,
-        "ms": 1931,
-        "checked_at": "2026-11-30T22:11:06Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -11106,22 +10677,11 @@
         "data_point_id": "S000019190",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20addition%2C%20each%20of%20VanEck%20High",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "53f69760efdbfe7a4cf27a6bcefb8471ba8708e04aab08f12e170cd9f609fcff",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 21023,
-        "target_y": 21472,
-        "in_view": true,
-        "scroll_height": 242786,
-        "highlights": 0,
-        "ms": 804,
-        "checked_at": "2026-11-30T22:11:40Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -11370,22 +10930,11 @@
         "data_point_id": "S000072321",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "b5e746f10ce6074e7829ffc164ffb730e5a748e2a58b86277292bc2c47c3bc10",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 915,
-        "target_y": 1364,
-        "in_view": true,
-        "scroll_height": 3346,
-        "highlights": 0,
-        "ms": 439,
-        "checked_at": "2026-11-30T22:11:47Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -11802,22 +11351,11 @@
         "data_point_id": "S000011481",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "bbe35babd58e86e122e35b41c6e10367b341b5a3009180feedc6568a97973a81",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 661,
-        "target_y": 1110,
-        "in_view": true,
-        "scroll_height": 15288,
-        "highlights": 0,
-        "ms": 455,
-        "checked_at": "2026-11-30T22:11:55Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -11970,22 +11508,11 @@
         "data_point_id": "S000019190",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20addition%2C%20each%20of%20VanEck%20High",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "4987d59461f9cbb9130736df217741015665233c45a9aee8e161861df8696627",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 20928,
-        "target_y": 21378,
-        "in_view": true,
-        "scroll_height": 242331,
-        "highlights": 0,
-        "ms": 765,
-        "checked_at": "2026-11-30T22:12:00Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12175,22 +11702,11 @@
         "data_point_id": "S000006879",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Total%20Return%20Fund%20seeks%20to%20provide%20high%20current%20income%2C%20consistent%20with%20preservation%20of%20capital%2C%20with%20a%20secondary%20goal%20of%20capital%20appreciation%20over%20the%20long%20term%2C,%28i%29%20the%20Core%20Plus%20Fund%2C%20under%20normal%20market%20conditions%2C%20has%20a%20requirement%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20bonds%2C%20including%20derivative%20instruments%20or%20other%20investments%20that%20have%20economic%20characteristics%20similar%20to%20bonds%2C%20while%20the%20Total%20Return%20Fund%20states%20that%20it%20will%20invest%20primarily%20in%20debt%20securities%20with%20no%20specific%20percentage%20requirement%20%28although%20the%20Total%20Return%20Fund%20has%20held%20more%20than%2080%25%20of%20its%20net%20assets%20in%20debt%20securities%20over%20the%20last%20ten%20years%29%3B%20and%20%28ii%29%20the%20Core%20Plus%20Fund%20has%20a%20slightly%20higher%20allocation%20to%20high%20yield%20securities%20and",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "60f165fde4eb73c5a9a27f2add5ca95d0d91eca0aec544aa6f2f1c6d5c92e6de",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1635,
-        "target_y": 2084,
-        "in_view": true,
-        "scroll_height": 48498,
-        "highlights": 0,
-        "ms": 541,
-        "checked_at": "2026-11-30T22:12:05Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12223,22 +11739,11 @@
         "data_point_id": "S000100658",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20directly%20in%20equity%20securities%20of%20Generative",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "ea76d4681ce5a54baaaad61821302a38d859e93cdf7910cd4f9ba029d12b7a3d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3559,
-        "target_y": 4009,
-        "in_view": true,
-        "scroll_height": 86846,
-        "highlights": 0,
-        "ms": 589,
-        "checked_at": "2026-11-30T22:12:06Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12572,22 +12077,11 @@
         "data_point_id": "S000106817",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20employs%20a%20flexible%20outcome%20strategy%20designed%20to%20provide%20investors%20with%20commodity,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20investments%20that%20provide%20exposure%20to%20the%20performance%20of%20a%20portfolio%20of%20underlying%20commodity%2Dbased",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "8cbc500f3b7a3eb8f9ec376151e99e656364d1a3332b9f04c556377d560b4566",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 34882,
-        "target_y": 35331,
-        "in_view": true,
-        "scroll_height": 110527,
-        "highlights": 0,
-        "ms": 616,
-        "checked_at": "2026-11-30T22:12:15Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12668,22 +12162,11 @@
         "data_point_id": "S000008080",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20seeks",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "e6919444ebe2a75183e2480cf42ad12dc1cb3852771eb363e6631a36356c2cb8",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 111579,
-        "target_y": 112028,
-        "in_view": true,
-        "scroll_height": 508760,
-        "highlights": 0,
-        "ms": 2019,
-        "checked_at": "2026-11-30T22:12:20Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12932,22 +12415,11 @@
         "data_point_id": "S000083966",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Such%20investments%20may%20include,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4fad188367c811f1eba9b5ec38abfb6e7dc6e057e3639b2a7d13879f38fa2ef0",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2652,
-        "target_y": 3086,
-        "in_view": true,
-        "scroll_height": 90711,
-        "highlights": 0,
-        "ms": 687,
-        "checked_at": "2026-11-30T22:12:26Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -12956,22 +12428,11 @@
         "data_point_id": "S000106008",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=collateral%20for%20the%20Fund%E2%80%99s%20derivative",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "f165cedfeb665c09e530b772e3bcd64c0ec57dd541ed61fcb0caf970be5564a4",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 60349,
-        "target_y": 60783,
-        "in_view": true,
-        "scroll_height": 150650,
-        "highlights": 0,
-        "ms": 782,
-        "checked_at": "2026-11-30T22:12:27Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -13935,22 +13396,11 @@
         "data_point_id": "S000090646",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%2C%20under%20normal%20circumstances%2C%20invest%20at%20least%2080%25%20of%20its%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20securities",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "a740fa58b14eea55c5a94cafeca468ad9e87d28284f98771dc81f2a611f77c35",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4250,
-        "target_y": 4700,
-        "in_view": true,
-        "scroll_height": 176939,
-        "highlights": 0,
-        "ms": 716,
-        "checked_at": "2026-11-30T22:12:49Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -14199,22 +13649,11 @@
         "data_point_id": "S000066876",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Cambria%20Venture%20ETF%20%28CNVA%29,Because%20the%20Fund%20had%20not%20yet%20commenced%20operations%20as%20of%20the%20date",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "6003a9ed18cb685a5cf3f2fce327657829c3f564919c649beaadc8b6b3756f6a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1132,
-        "target_y": 1581,
-        "in_view": true,
-        "scroll_height": 70748,
-        "highlights": 0,
-        "ms": 633,
-        "checked_at": "2026-11-30T22:59:18Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -14415,22 +13854,11 @@
         "data_point_id": "S000019190",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20addition%2C%20each%20of%20VanEck%20High",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "97818c1e3c9ec7da6f909be2bead985566c1ac8b96f35d98205e103190ddc397",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 21881,
-        "target_y": 22330,
-        "in_view": true,
-        "scroll_height": 242853,
-        "highlights": 0,
-        "ms": 766,
-        "checked_at": "2026-11-30T22:13:07Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -14463,22 +13891,11 @@
         "data_point_id": "S000006212",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "8ef4902ff7e63b03edf55fc55466d9ebc8a8cd5f622966fe957a50a0e939e02c",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3202,
-        "target_y": 3651,
-        "in_view": true,
-        "scroll_height": 415589,
-        "highlights": 0,
-        "ms": 1496,
-        "checked_at": "2026-11-30T22:13:09Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15015,22 +14432,11 @@
         "data_point_id": "S000032769",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20accordance%20with%20Rule%2035d%2D1%20under%20the%201940%20Act%2C%20the%20Fund%20has%20adopted%20a%20policy%20to%20invest%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20of%20companies%20engaged%20in%20aerospace%2D",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "f531018a712f74f326bbbea93033b969fd80f8ef3510b08d4e60bd0f1d86bff6",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2930,
-        "target_y": 3381,
-        "in_view": true,
-        "scroll_height": 1844152,
-        "highlights": 0,
-        "ms": 8350,
-        "checked_at": "2026-11-30T22:13:39Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15207,22 +14613,11 @@
         "data_point_id": "S000085683",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=If%20the%20Index%20exposure%20is%2050%25%20S%26P%20500,Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20total%20assets%20%28exclusive",
+      "anchor": null,
       "match_count": 3,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "3d2934960d49518af2a457b475c087da182041becf3b71c563ea065fa8536ebf",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3795,
-        "target_y": 4227,
-        "in_view": true,
-        "scroll_height": 311350,
-        "highlights": 0,
-        "ms": 1085,
-        "checked_at": "2026-11-30T22:13:50Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15303,22 +14698,11 @@
         "data_point_id": "S000090646",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%2C%20under%20normal%20circumstances%2C%20invest%20at%20least%2080%25%20of%20its%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20securities",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "d0991c1f6d9e0fd73a7074ec7bd070cc430d9e2b17d6f0816d65688546c050df",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 5097,
-        "target_y": 5547,
-        "in_view": true,
-        "scroll_height": 251966,
-        "highlights": 0,
-        "ms": 847,
-        "checked_at": "2026-11-30T22:13:53Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15687,22 +15071,11 @@
         "data_point_id": "S000007386",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Spectrum%20Moderate%20Growth%20Fund,We%20seek%20to%20achieve%20the%20Fund%E2%80%99s%20investment%20objective%20by%20investing%20at%20least",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "3e0c684081fc10ff868ee5e1d3288a43cb96acbaf7bbd041f67c03bacf37fd52",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 870,
-        "target_y": 1315,
-        "in_view": true,
-        "scroll_height": 160475,
-        "highlights": 0,
-        "ms": 1055,
-        "checked_at": "2026-11-30T22:59:41Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15711,22 +15084,11 @@
         "data_point_id": "S000007367",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Allspring%20Small%20Company%20Value%20Fund,at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20equity%20securities%20of",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "18e423d55e459168c2074783735ffd5bae363d07135433fc71871c497692b4f2",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 842,
-        "target_y": 1288,
-        "in_view": true,
-        "scroll_height": 138472,
-        "highlights": 0,
-        "ms": 877,
-        "checked_at": "2026-11-30T22:40:04Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -15831,22 +15193,11 @@
         "data_point_id": "S000099448",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=COPX%20invests%20at%20least%2080%25",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "a50158b901089f4a5046eee3ca51912876afc89f8e17994365a6799559176e43",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3941,
-        "target_y": 4390,
-        "in_view": true,
-        "scroll_height": 449603,
-        "highlights": 0,
-        "ms": 1115,
-        "checked_at": "2026-11-30T22:14:06Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -16204,22 +15555,11 @@
         "data_point_id": "S000090604",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20included%20in%20the%20Russell%20Midcap%C2%AE%20Growth",
+      "anchor": "#:~:text=This%20Statement%20of%20Additional%20Information%20%28SAI%29%20is%20not%20a%20prospectus.%20Portions%20of%20the%20fund%27s%20annual%20report%20are%20incorporated%20herein.%20The%20annual%20report%28s%29%20are%20supplied%20with%20this%20SAI.,Fidelity%C2%AE%20SAI%20Enhanced%20Municipal%20Income%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal",
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "range",
       "doc_sha256": "9c38b57d2e562b06d9387f1632c21bf0b5ecb91d18d7c7d6157a7362faed8921",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2164,
-        "target_y": 2614,
-        "in_view": true,
-        "scroll_height": 147889,
-        "highlights": 0,
-        "ms": 697,
-        "checked_at": "2026-11-30T22:14:14Z",
-        "reason": null
-      }
+      "reason": null
     },
     {
       "key": {
@@ -16649,22 +15989,11 @@
         "data_point_id": "S000010774",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20securities%20that%20pay%20interest%20exempt%20from%20federal%20income%20tax%2C%20other%20than%20the%20federal%20alternative%20minimum%20tax%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "2f59d7bf09bac54b0396acfef60bec27bb3f25cf498bab183a5fecf2fa536044",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 27363,
-        "target_y": 27812,
-        "in_view": true,
-        "scroll_height": 446411,
-        "highlights": 0,
-        "ms": 1881,
-        "checked_at": "2026-11-30T22:14:28Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -16745,22 +16074,11 @@
         "data_point_id": "S000011851",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20conditions%2C%20the%20Fund%20will",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "860fc4462feceb51c953954ef0ed04d1b09fac936ef58159defb4f75e36ecca5",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 11184,
-        "target_y": 11617,
-        "in_view": true,
-        "scroll_height": 274081,
-        "highlights": 0,
-        "ms": 958,
-        "checked_at": "2026-11-30T22:14:35Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -16769,22 +16087,11 @@
         "data_point_id": "S000011851",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20conditions%2C%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "8aa620044c7facc3be36e61435f047769e1ae64a81ad819d3a30c7145e970ce5",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 10566,
-        "target_y": 10999,
-        "in_view": true,
-        "scroll_height": 111215,
-        "highlights": 0,
-        "ms": 615,
-        "checked_at": "2026-11-30T22:14:35Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -17454,22 +16761,11 @@
         "data_point_id": "S000019190",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20addition%2C%20each%20of%20VanEck%20High",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "b4f92b8526554a0f4e1742e594d313b26e7d3a49bbaf6db1d55c223799c2e369",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 21881,
-        "target_y": 22330,
-        "in_view": true,
-        "scroll_height": 242364,
-        "highlights": 0,
-        "ms": 724,
-        "checked_at": "2026-11-30T22:14:50Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -18067,22 +17363,11 @@
         "data_point_id": "S000107251",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20corresponding%20Acquiring%20Fund%20will,invest%20at%20least%2080%25%20of%20its%20assets%20in%20securities%20of%20value%20companies.",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "1c9478084952694ff1d7d59c2a6d71c74391804ad6c78f94162e5f36a52af230",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4013,
-        "target_y": 4463,
-        "in_view": true,
-        "scroll_height": 90807,
-        "highlights": 0,
-        "ms": 623,
-        "checked_at": "2026-11-30T22:15:03Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -18331,22 +17616,11 @@
         "data_point_id": "S000106169",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "cb2bed6c38b747e3f4069b8118ac2ce1c510920d09d067cfbdb9c9bf23d0218a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 12741,
-        "target_y": 13122,
-        "in_view": true,
-        "scroll_height": 99400,
-        "highlights": 0,
-        "ms": 571,
-        "checked_at": "2026-11-30T22:15:08Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -18763,22 +18037,11 @@
         "data_point_id": "S000082904",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Core",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "8f3f1423ce38d31ff8844ce1c8ad93e4f1f20afc534fe6f95f9c01988a26056e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1620,
-        "target_y": 2070,
-        "in_view": true,
-        "scroll_height": 35102,
-        "highlights": 0,
-        "ms": 546,
-        "checked_at": "2026-11-30T22:15:19Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -18835,22 +18098,11 @@
         "data_point_id": "S000107271",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20Investment%20Strategy,Under%20normal%20circumstances%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "ec11bf9eca2ace687f0005661228421847f325e20dd456752f18b67d672f67ef",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3341,
-        "target_y": 3790,
-        "in_view": true,
-        "scroll_height": 59516,
-        "highlights": 0,
-        "ms": 543,
-        "checked_at": "2026-11-30T22:15:20Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -18931,22 +18183,11 @@
         "data_point_id": "S000066020",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20market%20conditions%2C%20the%20Life",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "c8032da91bab7944be67ddb3f8fe46aa59926578be1302a2c715f3d4311ae18f",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2284,
-        "target_y": 2733,
-        "in_view": true,
-        "scroll_height": 117236,
-        "highlights": 0,
-        "ms": 690,
-        "checked_at": "2026-11-30T22:15:23Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -19208,22 +18449,11 @@
         "data_point_id": "S000097899",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Each%20Fund%20will%20invest%2C%20via",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "bb3f81589968b3cad3cd493f46680f1f7f09e6dd1605cdb185945b36f933484e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 31186,
-        "target_y": 31635,
-        "in_view": true,
-        "scroll_height": 97194,
-        "highlights": 0,
-        "ms": 531,
-        "checked_at": "2026-11-30T22:15:30Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -19642,22 +18872,11 @@
         "data_point_id": "S000010265",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=As%20set%20forth%20in%20the%20chart,Under%20normal%20circumstances%2C%20the%20Portfolio%20invests%20at%20least%2080%25%20of%20its%20assets%20in",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "bc31b48e7123c0010143bb43b14d72b9e46ca55c046ff1faf63e8596511cf193",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3979,
-        "target_y": 4429,
-        "in_view": true,
-        "scroll_height": 88769,
-        "highlights": 0,
-        "ms": 566,
-        "checked_at": "2026-11-30T22:15:40Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -19690,22 +18909,11 @@
         "data_point_id": "S000095269",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=For%20a%20more%20detailed%20discussion%20of%20the%20investment%20strategies%20and%20risks%20%28i%29%20of%20the%20Underlying%20Funds%20other%20than%20the%20Nuveen%20Growth%20Opportunities%20ETF%20%28%E2%80%9CNuveen%20ETF%E2%80%9D%29%2C%20see%20the%20Prospectuses%20for%20the%20Class%20W%2C,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its",
+      "anchor": null,
       "match_count": 3,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "a168e753ae4b6993e7780db00d5f7c98226113a74b26b0240456ad192e81aed7",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 91899,
-        "target_y": 92349,
-        "in_view": true,
-        "scroll_height": 492106,
-        "highlights": 0,
-        "ms": 4252,
-        "checked_at": "2026-11-30T22:15:46Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -20944,22 +20152,11 @@
         "data_point_id": "S000011654",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20may%20engage%20in%20active%20and%20frequent%20trading%20of%20portfolio%20securities%20to%20achieve%20its%20principal%20investment%20strategies.,The%20Fund%20seeks%20to%20achieve%20its%20objective%20by%20investing%20under",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4ec513d66b7254038cc4321348c0a6d3075cb70c3c78fea2ae12c30e170faf55",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 6151,
-        "target_y": 6584,
-        "in_view": true,
-        "scroll_height": 76174,
-        "highlights": 0,
-        "ms": 571,
-        "checked_at": "2026-11-30T23:00:10Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -21727,22 +20924,11 @@
         "data_point_id": "S000001149",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20pursues%20its%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "1903bca5b997977dcb770eb9aeac28fd4f44992a33c73a97e066f9f6210f247c",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2461,
-        "target_y": 2911,
-        "in_view": true,
-        "scroll_height": 129313,
-        "highlights": 0,
-        "ms": 1041,
-        "checked_at": "2026-11-30T22:16:47Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -22405,22 +21591,11 @@
         "data_point_id": "S000082904",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Core",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "5bdf4b7b8df4cb63ace75fc111307690fd86b7db76619c4d2c7ac5ea1aa7e2dd",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2612,
-        "target_y": 3061,
-        "in_view": true,
-        "scroll_height": 161995,
-        "highlights": 0,
-        "ms": 882,
-        "checked_at": "2026-11-30T22:17:15Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -22549,22 +21724,11 @@
         "data_point_id": "S000071603",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20Principal%20Investment%20Strategies,The%20Fund%20invests%2C%20under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20its%20assets%20in%20common",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "9a033617ff899d1529a52bb8e76da1dfdcb543a93a7daefeedc1dd35ee86529c",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 4475,
-        "target_y": 4924,
-        "in_view": true,
-        "scroll_height": 267029,
-        "highlights": 0,
-        "ms": 1058,
-        "checked_at": "2026-11-30T22:17:27Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -23336,22 +22500,11 @@
         "data_point_id": "S000057201",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=ETF%20P%2008%2F26,Principal%20Investment%20Strategies",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "5cdfd65bb71f7b6e25ab6f7532922ff5bbc0ac5cd03f3da4de2a55cdc12473fe",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 493,
-        "target_y": 943,
-        "in_view": true,
-        "scroll_height": 1719033,
-        "highlights": 0,
-        "ms": 5123,
-        "checked_at": "2026-11-30T23:00:49Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -23700,22 +22853,11 @@
         "data_point_id": "S000106695",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "853416ab373a2c57e7ba5a5aee0ba360bddc39866dc9d530b6ed2f05169e74b3",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 13545,
-        "target_y": 13984,
-        "in_view": true,
-        "scroll_height": 35896,
-        "highlights": 0,
-        "ms": 473,
-        "checked_at": "2026-11-30T22:18:25Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -23977,22 +23119,11 @@
         "data_point_id": "S000085283",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=During%20its%20most%20recent%20fiscal,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "a9fbac63e37aa9cc720016e07351cb21b8985ca12e0d43ac6f95d43cde00546d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2911,
-        "target_y": 3361,
-        "in_view": true,
-        "scroll_height": 84812,
-        "highlights": 0,
-        "ms": 530,
-        "checked_at": "2026-11-30T22:18:34Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -24147,22 +23278,11 @@
         "data_point_id": "S000010774",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20securities%20that%20pay%20interest%20exempt%20from%20federal%20income%20tax%2C%20other%20than%20the%20federal%20alternative%20minimum%20tax%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "13433c1e1b49cab1922393a9d31775c558a678909bb5a3298afd87b85f2894dc",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 27456,
-        "target_y": 27905,
-        "in_view": true,
-        "scroll_height": 449859,
-        "highlights": 0,
-        "ms": 1806,
-        "checked_at": "2026-11-30T22:18:41Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -24413,22 +23533,11 @@
         "data_point_id": "S000029108",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Securities%20and%20Exchange%20Commission%20%28%E2%80%9CSEC%E2%80%9D%29%20has%20not%20approved%20or%20disapproved%20these%20securities%20or%20passed%20upon%20the%20accuracy%20or%20adequacy%20of%20this%20Prospectus.,Principal%20Investment%20Strategies",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "a565cd827090af049a7c4c69160f694c334c640e8b5a045acf2a5a881158e61a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1105,
-        "target_y": 1402,
-        "in_view": true,
-        "scroll_height": 125317,
-        "highlights": 0,
-        "ms": 835,
-        "checked_at": "2026-11-30T23:01:04Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -24437,22 +23546,11 @@
         "data_point_id": "S000029108",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Securities%20and%20Exchange%20Commission%20%28%E2%80%9CSEC%E2%80%9D%29%20has%20not%20approved%20or%20disapproved%20these%20securities%20or%20passed%20upon%20the%20accuracy%20or%20adequacy%20of%20this%20Prospectus.,Principal%20Investment%20Strategies",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "a565cd827090af049a7c4c69160f694c334c640e8b5a045acf2a5a881158e61a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1105,
-        "target_y": 1402,
-        "in_view": true,
-        "scroll_height": 125317,
-        "highlights": 0,
-        "ms": 837,
-        "checked_at": "2026-11-30T23:01:05Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -25257,22 +24355,11 @@
         "data_point_id": "S000106421",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "acddadc778a0ad50d1a55c6e56c26d83dfca74ec1d1ca0a3863e1e9e676c79d0",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 16756,
-        "target_y": 17205,
-        "in_view": true,
-        "scroll_height": 67804,
-        "highlights": 0,
-        "ms": 524,
-        "checked_at": "2026-11-30T23:01:23Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -25617,22 +24704,11 @@
         "data_point_id": "S000106415",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20has%20adopted%20a%20policy%20to%20have%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20financial%20instruments%20with%20economic%20characteristics%20that%20should%20provide%20inverse%20exposure%20to%20the%20daily%20performance%20of%20the%20Underlying%20ETF.",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "520e118ed79c201055499342be6a9903b2e90f8bcb0b0493f9276964ea4f1355",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3522,
-        "target_y": 3971,
-        "in_view": true,
-        "scroll_height": 172650,
-        "highlights": 0,
-        "ms": 710,
-        "checked_at": "2026-11-30T23:01:32Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -26376,22 +25452,11 @@
         "data_point_id": "S000078303",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Tema%20Alternative%20Asset%20Managers%20ETF%20%28AAUM%29,Principal%20Investment%20Strategies%20of%20the%20Fund",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "b92103239e5e6bf99be36cefaf18c690d4179965cc0ee86966ff1c98055ac20a",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 365,
-        "in_view": true,
-        "scroll_height": 56490,
-        "highlights": 0,
-        "ms": 548,
-        "checked_at": "2026-11-30T23:01:49Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -26952,22 +26017,11 @@
         "data_point_id": "S000006212",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20SMID%20Cap%20Diversified%20Value%20Fund%2C%20as%20a%20series%20of%20the%20Trust%2C%20represents%20a%20beneficial%20interest%20in%20a%20separate%20portfolio%20of%20securities%20and%20other%20assets%2C%20with%20its%20own%20objective%20and%20policies.%20The%20Fund%E2%80%99s%20shares%20%28%E2%80%9CFund%20Shares%E2%80%9D%29%20list%20and%20principally%20trade%20on%20the%20Nasdaq%20Stock%20Market%20LLC,A%20Fund%20will%20provide%2060%20days%E2%80%99%20prior%20written%20notice%20to%20shareholders%20of",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "9152e93bcf84e8f5714ef3795a0e508aa76ae3b4fb536fe2e68ddc52cadb11f2",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 95908,
-        "target_y": 96357,
-        "in_view": true,
-        "scroll_height": 308172,
-        "highlights": 0,
-        "ms": 1199,
-        "checked_at": "2026-12-01T00:02:02Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -27652,22 +26706,11 @@
         "data_point_id": "S000073792",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=A%20summary%20of%20the%20principal,Under%20normal%20circumstances%2C%20the%20Ultra",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "5c38a90d05a675040ac7904411181a2951c54c2506bc3f9e41187ee51b767d4e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 99981,
-        "target_y": 100431,
-        "in_view": true,
-        "scroll_height": 291146,
-        "highlights": 0,
-        "ms": 977,
-        "checked_at": "2026-11-30T23:02:27Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -27700,22 +26743,11 @@
         "data_point_id": "S000106072",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=At%20times%2C%20the%20Fund%20expects,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20directly%20and%20indirectly%20%28e.g.%2C",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "447b52e1404e75c98a034873ef1aee8ff9c263f5ba94928482c182a6f5cd7892",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 45412,
-        "target_y": 45708,
-        "in_view": true,
-        "scroll_height": 209617,
-        "highlights": 0,
-        "ms": 965,
-        "checked_at": "2026-11-30T23:02:29Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -27994,22 +27026,11 @@
         "data_point_id": "S000064804",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=IPOs%20that%20meet%20the%20Index%E2%80%99s,Under%20normal%20circumstances%2C%20at",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "0a2537e34c5e344869334b6c65571a83292a2a44bfc7defa95444e8e2d6df47d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 6879,
-        "target_y": 7328,
-        "in_view": true,
-        "scroll_height": 70392,
-        "highlights": 0,
-        "ms": 554,
-        "checked_at": "2026-11-30T23:02:37Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -28018,22 +27039,11 @@
         "data_point_id": "S000002233",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=approach%2C%20investing%20primarily%20in%20high%2Dquality%2C%20short%2Dterm%20money%20market%20instruments.,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
+      "anchor": null,
       "match_count": 2,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "690989991c8a7da9598536ec1c4b8a3ca974806f4732a45c96db2c74e11987dc",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1967,
-        "target_y": 2417,
-        "in_view": true,
-        "scroll_height": 446233,
-        "highlights": 0,
-        "ms": 1377,
-        "checked_at": "2026-11-30T23:02:38Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -28210,22 +27220,11 @@
         "data_point_id": "S000091614",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%2C%20under%20normal%20market%20conditions%2C%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20the",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "968b2ac23c7fb9c2af12d193b037d8ede75ec4f4c2320daf840f85cc8eb96f72",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2204,
-        "target_y": 2654,
-        "in_view": true,
-        "scroll_height": 104744,
-        "highlights": 0,
-        "ms": 809,
-        "checked_at": "2026-11-30T23:02:52Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -28774,22 +27773,11 @@
         "data_point_id": "S000004907",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20MP%2063%20Fund%20seeks%20to%20achieve",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "3ae0d84c1711b1fbbf1af92eeb3bb8beee3a9a4281acaac1745a2a0ba3571526",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2913,
-        "target_y": 3362,
-        "in_view": true,
-        "scroll_height": 30222,
-        "highlights": 0,
-        "ms": 503,
-        "checked_at": "2026-11-30T23:03:00Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -29254,22 +28242,11 @@
         "data_point_id": "S000010774",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20securities%20that%20pay%20interest%20exempt%20from%20federal%20income%20tax%2C%20other%20than%20the%20federal%20alternative%20minimum%20tax%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "211b06de38fa66e17a4c069c1d736114f63c20dac2c9d614e3a9ad5b8cc278e3",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 27446,
-        "target_y": 27895,
-        "in_view": true,
-        "scroll_height": 450660,
-        "highlights": 0,
-        "ms": 1792,
-        "checked_at": "2026-11-30T23:03:26Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -29954,22 +28931,11 @@
         "data_point_id": "S000105351",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20made%20for%20investment%20purposes%29%20in%20fixed%2Dincome%20securities%20%28for%20example%2C%20bonds%20and%20other%20investments%20that%20Loomis%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "3cbc0f05ac8850f0e65f2a785db0fad7c7a2c5cbdd0d3b3e31cd6ea6936a3bd6",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 7746,
-        "target_y": 8194,
-        "in_view": true,
-        "scroll_height": 120893,
-        "highlights": 0,
-        "ms": 652,
-        "checked_at": "2026-11-30T23:03:52Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -30146,22 +29112,11 @@
         "data_point_id": "S000003910",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Ticker%3A%20AJTXX,Under%20normal%20conditions%2C%20the%20Fund%20invests%20primarily%20in%20municipal%20obligations%2C%20the%20interest",
+      "anchor": null,
       "match_count": 8,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "41f193decb897a3abf187fdab591eac059ead7fa37285447febae9e93fb0612e",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 64005,
-        "target_y": 64669,
-        "in_view": true,
-        "scroll_height": 1391421,
-        "highlights": 0,
-        "ms": 4680,
-        "checked_at": "2026-11-30T23:41:51Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -30314,22 +29269,11 @@
         "data_point_id": "S000105469",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Changes%20in%20the%20Autocallable%20Index%20level%2C%20including%20the%20effect%20of%20its%20modeled%20income,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "d1020878d6c4b453edaa52974d06015ddfab5b78b7d8ec69db7eb7a27e913410",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2943,
-        "target_y": 3392,
-        "in_view": true,
-        "scroll_height": 114565,
-        "highlights": 0,
-        "ms": 642,
-        "checked_at": "2026-11-30T23:04:03Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -30770,22 +29714,11 @@
         "data_point_id": "S000019190",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=In%20addition%2C%20each%20of%20VanEck%20High",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "fc565904cca54a1183b37faefbdb2e396448a09784767e8bc9c4ec3608fc2a2d",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 20941,
-        "target_y": 21391,
-        "in_view": true,
-        "scroll_height": 240006,
-        "highlights": 0,
-        "ms": 776,
-        "checked_at": "2026-11-30T23:04:13Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -31130,22 +30063,11 @@
         "data_point_id": "S000105831",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for%20investment%20purposes%2C%20in%20fixed%2Dincome",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "3a9631552ef4f62f44a338f41eb15bc6e0bde0a38de7163e9cd6e5c59e065ae0",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 2468,
-        "target_y": 2918,
-        "in_view": true,
-        "scroll_height": 130531,
-        "highlights": 0,
-        "ms": 734,
-        "checked_at": "2026-11-30T23:04:20Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -31202,22 +30124,11 @@
         "data_point_id": "S000083695",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20each",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "f711e0fc8064cc10445ed579c1cc074147693722b25b9a6b6cd76813fff99906",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 14008,
-        "target_y": 14454,
-        "in_view": true,
-        "scroll_height": 60457,
-        "highlights": 0,
-        "ms": 546,
-        "checked_at": "2026-11-30T23:04:22Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -31226,22 +30137,11 @@
         "data_point_id": "S000105803",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20Underlying%20Securities%20and",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "36fcce1d57d7e5a88a89fbd657c7aec4b9c684c2c492ade0cf56a3a003f32f83",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3025,
-        "target_y": 3474,
-        "in_view": true,
-        "scroll_height": 60947,
-        "highlights": 0,
-        "ms": 520,
-        "checked_at": "2026-11-30T23:04:23Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -31398,22 +30298,11 @@
         "data_point_id": "S000007570",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20EULAV",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "55e602ac992e756e3599aee6fbf2c1b7976f85d6a4f5eaae6cefe5f8746d2d95",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 3026,
-        "target_y": 3475,
-        "in_view": true,
-        "scroll_height": 120050,
-        "highlights": 0,
-        "ms": 719,
-        "checked_at": "2026-11-30T23:04:26Z",
-        "reason": null
-      }
+      "reason": "exact-spot link pending verified landing check"
     },
     {
       "key": {
@@ -31950,22 +30839,11 @@
         "data_point_id": "S000000856",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Parnassus%20Core%20Equity%20Fund%E2%80%99s%20objective%20is%20to%20achieve%20both%20capital%20appreciation%20and%20current%20income%20by%20investing%20primarily%20in%20a%20diversified%20portfolio%20of%20equity%20securities.%20Equity%20securities%20include%20common%20and%20preferred%20stock.%20Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a%20minimum%20of%2080%25%20of",
+      "anchor": "#:~:text=income%20by%20investing%20primarily%20in%20a%20diversified%20portfolio%20of%20equity%20securities.%20Equity%20securities%20include%20common%20and%20preferred%20stock.,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20a%20minimum%20of%2080%25%20of%20its%20net",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "55777213d2ed3abf51ec03d3bf308a0c89a00698daca6121bc5570c7d452526f",
-      "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 1412,
-        "target_y": 1861,
-        "in_view": true,
-        "scroll_height": 84392,
-        "highlights": 0,
-        "ms": 678,
-        "checked_at": "2026-11-30T23:04:38Z",
-        "reason": null
-      }
+      "reason": null
     },
     {
       "key": {

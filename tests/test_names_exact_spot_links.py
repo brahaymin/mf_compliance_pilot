@@ -86,3 +86,44 @@ def test_sterling_view_link_is_primary_with_policy_highlight():
     assert "80%" in (row["policy_sentence"] or "")
     policy = row["policy_sentence"].casefold()
     assert text in policy or any(w in text for w in ("80%", "net assets", "bdcs"))
+
+
+def test_short_generic_start_s000085970_is_rejected():
+    """A short start with no fund-specific words, e.g. S000085970's
+    'The Fund has adopted a policy', is rejected. Threshold: no token from
+    the fund's name/ticker/IDs and at most 8 words (see is_short_generic_start).
+    """
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import anchors  # noqa: E402
+
+    item = {
+        "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – November",
+        "sec_list_name": "Innovator U.S. Small Cap Power Buffer ETF - November",
+        "series_id": "S000085970",
+        "formerly_named": [],
+        "tickers": [],
+        "class_contract_ids": [],
+    }
+    assert anchors.is_short_generic_start("The Fund has adopted a policy", item)
+    # Longer distinctive start is not rejected by this rule alone.
+    assert not anchors.is_short_generic_start(
+        "The Fund has adopted a policy pursuant to Rule 35d-1 under the 1940 Act to",
+        item,
+    )
+    # A short start that includes a fund-specific token is kept.
+    assert not anchors.is_short_generic_start("The Innovator Fund invests", item)
+    rec = {
+        "anchor_type": "context",
+        "anchor": "#:~:text=Fund.-,The%20Fund%20has%20adopted%20a%20policy",
+        "start": "The Fund has adopted a policy",
+        "prefix": "Fund.",
+        "end": None,
+        "suffix": None,
+        "reason": None,
+    }
+    out, detail = anchors.accept_names_pin(rec, "dummy hay", item)
+    assert detail == "short_generic_start"
+    assert out["anchor_type"] == "labeled"
+    assert out["anchor"] is None
+    assert out["reason"] == anchors.LANDING_PENDING_REASON

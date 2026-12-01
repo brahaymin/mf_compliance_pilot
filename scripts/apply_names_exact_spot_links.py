@@ -110,6 +110,26 @@ def primary_url(filing: dict | None) -> str | None:
     return url
 
 
+def _fixture_row(r: dict) -> dict:
+    """Keep landing (and only fixture fields) so untouched --only-keys rows stay identical."""
+    out = {
+        "key": r["key"],
+        "anchor": r.get("anchor"),
+        "match_count": r.get("match_count", 0),
+        "anchor_type": r["anchor_type"],
+        "doc_sha256": r.get("doc_sha256"),
+        "reason": r.get("reason"),
+    }
+    for extra in (
+        "landing", "start", "end", "prefix", "suffix",
+        "fragment_match_count", "start_match_count",
+        "intended_ordinal", "intended_block_index", "intended_text",
+    ):
+        if extra in r:
+            out[extra] = r[extra]
+    return out
+
+
 def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | None = None) -> dict:
     data = json.loads(names_path.read_text(encoding="utf-8"))
     rows = data["rows"]
@@ -183,6 +203,15 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
                 item,
             )
             rec["primary_url"] = url
+            if path is not None:
+                doc = cache.get(path)
+                rec, _detail = anchors.accept_names_pin(
+                    rec, doc.text, item, blocks=doc.blocks,
+                )
+                rec["_gate_detail"] = _detail
+            else:
+                rec = anchors.pending_names_label(rec)
+                rec["_gate_detail"] = "cached_filing_missing"
         results.append(rec)
         counts[rec["anchor_type"]] = counts.get(rec["anchor_type"], 0) + 1
         dest = url or ((filing or {}).get("edgar_url") or row["sec_filing_url"]).split("#", 1)[0]
@@ -194,7 +223,10 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
                 del row["link_reason"]
         else:
             row["sec_filing_url"] = dest
-            row["link_note"] = anchors.LABEL
+            if rec.get("reason") == anchors.LANDING_PENDING_REASON:
+                row["link_note"] = f"{anchors.LANDING_PENDING_REASON}. {anchors.LABEL}"
+            else:
+                row["link_note"] = anchors.LABEL
             row["link_reason"] = rec.get("reason") or "no exact-spot anchor"
         if (i + 1) % 100 == 0:
             print(
@@ -224,17 +256,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
         "source": meta["link_fix_counts"]["source"],
         "timing": timing,
         "counts": {"rows": len(rows), **{k: counts.get(k, 0) for k in ("unique_start", "range", "context", "labeled")}},
-        "rows": [
-            {
-                "key": r["key"],
-                "anchor": r.get("anchor"),
-                "match_count": r.get("match_count", 0),
-                "anchor_type": r["anchor_type"],
-                "doc_sha256": r.get("doc_sha256"),
-                "reason": r.get("reason"),
-            }
-            for r in results
-        ],
+        "rows": [_fixture_row(r) for r in results],
     }
     fixture_path.parent.mkdir(parents=True, exist_ok=True)
     fixture_path.write_text(json.dumps(fixture, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

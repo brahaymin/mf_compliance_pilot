@@ -33,6 +33,27 @@ LABEL = (
     "No exact-spot anchor is possible; this link opens the primary document "
     "without a highlight."
 )
+# Same wording as scripts/fee_currency_review.py; used when an owned pin
+# cannot be verified and the View link must open the primary document only.
+LANDING_PENDING_REASON = "exact-spot link pending verified landing check"
+
+# Short generic starts (Names): reject a start with no fund-specific token
+# and at most this many words. "The Fund has adopted a policy" is 6 words.
+GENERIC_START_MAX_WORDS = 8
+GENERIC_START_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "or", "of", "to", "for", "in", "on", "its",
+    "under", "with", "without", "from", "by", "as", "at", "plus",
+    "fund", "funds", "portfolio", "portfolios", "class", "classes",
+    "trust", "inc", "llc", "plc", "etf", "etfs", "lp", "ltd",
+    "has", "have", "having", "adopted", "policy", "policies",
+    "will", "invest", "invests", "investment", "investments",
+    "least", "pursuant", "rule", "normal", "circumstances",
+    "percent", "assets", "net", "borrowings", "purposes",
+    "company", "act", "series", "share", "shares", "equity",
+    "income", "bond", "bonds", "growth", "value", "index",
+    "objective", "principal", "strategy", "strategies",
+    "non", "fundamental", "diversified",
+})
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
 TAG_NAME_RE = re.compile(r"^</?\s*([A-Za-z][A-Za-z0-9:-]*)")
@@ -1239,7 +1260,125 @@ def _clean_names(names: list | None) -> list[str]:
     return out
 
 
+
+def fund_specific_tokens(item: dict | None) -> set[str]:
+    """Distinctive tokens from the fund's name, former names, tickers, and IDs.
+
+    Generic legal words (Fund, Portfolio, policy, invest, …) are dropped.
+    Tickers and series/class IDs are kept even when short.
+    """
+    item = item or {}
+    raw: list[str] = []
+    raw.extend(name_strings(item.get("fund_name")))
+    raw.extend(name_strings(item.get("sec_list_name")))
+    raw.extend(name_strings(item.get("formerly_named")))
+    tokens: set[str] = set()
+    for name in raw:
+        cleaned = (
+            name.replace("®", " ").replace("™", " ").replace("℠", " ")
+            .replace("–", " ").replace("—", " ").replace("-", " ")
+        )
+        for tok in re.findall(r"[A-Za-z0-9]+", cleaned):
+            folded = tok.casefold()
+            if folded in GENERIC_START_STOPWORDS:
+                continue
+            if len(folded) >= 3:
+                tokens.add(folded)
+    for tkr in item.get("tickers") or []:
+        tkr = (tkr or "").strip()
+        if tkr:
+            tokens.add(tkr.casefold())
+    for cid in item.get("class_contract_ids") or []:
+        cid = (cid or "").strip()
+        if cid:
+            tokens.add(cid.casefold())
+    sid = (item.get("series_id") or item.get("data_point_id") or "").strip()
+    if sid:
+        tokens.add(sid.casefold())
+    return tokens
+
+
+def is_short_generic_start(start: str | None, item: dict | None = None) -> bool:
+    """True when a start has no fund-specific words and is at most 8 words.
+
+    Threshold (documented): a start is short-generic if both (1) none of its
+    tokens is a fund-specific token from fund_specific_tokens (name, former
+    names, tickers, series/class IDs; stopwords such as Fund/policy/invest
+    do not count) and (2) it contains at most GENERIC_START_MAX_WORDS (8)
+    words. Example: "The Fund has adopted a policy" (6 words, no fund-
+    specific token) is rejected. A longer distinctive start such as
+    "The Fund has adopted a policy pursuant to Rule 35d-1 under the 1940
+    Act to" has more than 8 words and is not rejected by this rule alone.
+    A short start that includes a fund-specific token (e.g. "The Innovator
+    Fund invests") is not rejected.
+    """
+    text = (start or "").strip()
+    if not text:
+        return False
+    words = re.findall(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?", text)
+    if len(words) > GENERIC_START_MAX_WORDS:
+        return False
+    specific = fund_specific_tokens(item)
+    return not any(w.casefold() in specific for w in words)
+
+
+def pending_names_label(rec: dict) -> dict:
+    """Strip any pin and mark the row pending a verified owned landing."""
+    out = dict(rec)
+    out["anchor_type"] = "labeled"
+    out["anchor"] = None
+    out["start"] = None
+    out["end"] = None
+    out["prefix"] = None
+    out["suffix"] = None
+    out["reason"] = LANDING_PENDING_REASON
+    out["intended_text"] = None
+    out["intended_ordinal"] = None
+    out["intended_block_index"] = None
+    return out
+
+
+def accept_names_pin(
+    rec: dict,
+    hay: str,
+    item: dict,
+    blocks: list[tuple[int, int]] | None = None,
+) -> tuple[dict, str]:
+    """Keep a Names pin only if it is owned and not a short generic start.
+
+    Returns (rec, detail) where detail is "ok", "short_generic_start",
+    a check_passage_ownership reason code, or "no_pin". Failures are
+    relabeled with LANDING_PENDING_REASON. Never forces a pass.
+    """
+    if not rec.get("anchor") or rec.get("anchor_type") == "labeled":
+        return pending_names_label(rec), (rec.get("reason") or "no_pin")
+    if is_short_generic_start(rec.get("start"), item):
+        return pending_names_label(rec), "short_generic_start"
+    gate = check_passage_ownership(
+        hay,
+        rec.get("intended_text"),
+        fund_name=item.get("fund_name") or "",
+        self_names=[item.get("fund_name") or "", item.get("sec_list_name") or ""],
+        other_names=item.get("sibling_fund_names"),
+        formerly_named=item.get("formerly_named"),
+        policy_sentence=item.get("policy_sentence"),
+        identities=identities_from_item(item),
+        start=rec.get("start"),
+        end=rec.get("end"),
+        prefix=rec.get("prefix"),
+        suffix=rec.get("suffix"),
+        fragment=rec.get("anchor"),
+        intended_ordinal=rec.get("intended_ordinal"),
+        blocks=blocks,
+        require_policy=True,
+    )
+    if not gate.get("ok"):
+        return pending_names_label(rec), (gate.get("reason") or "ownership_undetermined")
+    return rec, "ok"
+
+
 def is_heading_follow(hay: str, end: int) -> bool:
+
     return bool(HEAD_FOLLOW_RE.search(hay[end : end + 240]))
 
 
