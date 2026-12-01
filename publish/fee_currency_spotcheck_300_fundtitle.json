@@ -1,0 +1,143 @@
+{
+ "seed": "20261130b",
+ "method": "fund-title check: fee table with this fund name in the preceding 4000 chars of a Total Annual Fund Operating Expenses line, cached newer doc",
+ "rows": [
+  {
+   "tab": "Fee Changes",
+   "ticker": "FLOTX",
+   "class_id": null,
+   "fund_name": "DF Tactical Yield Fund",
+   "newer_accession": "0001580642-26-007663",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "Fee Changes",
+   "ticker": "GTAIX",
+   "class_id": null,
+   "fund_name": "DF Tactical Allocation Fund",
+   "newer_accession": "0001580642-26-007663",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "DFUSX",
+   "class_id": "C000002765",
+   "fund_name": "U.S. LARGE COMPANY INSTITUTIONAL INDEX PORTFOLIO",
+   "newer_accession": "0002071844-26-001381",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VGRNX",
+   "class_id": "C000092026",
+   "fund_name": "Vanguard Global ex-U.S. Real Estate Index Fund",
+   "newer_accession": "0001021882-26-000648",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VWOB",
+   "class_id": "C000126408",
+   "fund_name": "Vanguard Emerging Markets Government Bond Index Fund",
+   "newer_accession": "0000034066-26-000047",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VSIBX",
+   "class_id": "C000170277",
+   "fund_name": "Vanguard Total International Bond Index Fund",
+   "newer_accession": "0000891190-26-000239",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "DFSCX",
+   "class_id": "C000002699",
+   "fund_name": "U.S. MICRO CAP PORTFOLIO",
+   "newer_accession": "0002071844-26-001383",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VBK",
+   "class_id": "C000007801",
+   "fund_name": "Vanguard Small-Cap Growth Index Fund",
+   "newer_accession": "0001193125-26-392561",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "MGC",
+   "class_id": "C000055210",
+   "fund_name": "Vanguard Mega Cap 300 Index Fund",
+   "newer_accession": "0000052848-26-000965",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "NUDG",
+   "class_id": "C000275829",
+   "fund_name": "Nuveen Dividend Growth Fund",
+   "newer_accession": "0001193125-26-439812",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "FRIOX",
+   "class_id": "C000087889",
+   "fund_name": "Fidelity Real Estate Income Fund",
+   "newer_accession": "0000754510-26-000254",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "NGIF",
+   "class_id": "C000275827",
+   "fund_name": "First American Global Infrastructure Fund",
+   "newer_accession": "0001193125-26-408256",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "TCGRX",
+   "class_id": "C000042673",
+   "fund_name": "Thornburg Core Growth Fund",
+   "newer_accession": "0001999371-26-023233",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VTEAX",
+   "class_id": "C000153131",
+   "fund_name": "Vanguard Tax-Exempt Bond Index Fund",
+   "newer_accession": "0000225997-26-000271",
+   "fund_tables": 0,
+   "result": "PASS"
+  },
+  {
+   "tab": "ETF",
+   "ticker": "VTAPX",
+   "class_id": "C000118814",
+   "fund_name": "Vanguard Short-Term Inflation-Protected Securities Index Fund",
+   "newer_accession": "0000836906-26-000558",
+   "fund_tables": 0,
+   "result": "PASS"
+  }
+ ],
+ "pass": 15,
+ "fail": 0
+}
