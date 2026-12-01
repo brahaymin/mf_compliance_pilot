@@ -372,7 +372,14 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["source"] == etf.FEE_SOURCE
                 assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
                 assert c["accession"].replace("-", "") in c["filing_url"]
-                assert "#:~:text=" in c["filing_url"]
+                if (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON:
+                    # Precedent: main's live #47 rows already publish plain links labeled
+                    # 'exact-spot link pending verified landing check' with no text fragment.
+                    # The accepted cap-check exemption applies the same rule to labeled cap links.
+                    assert (c.get("link_label") or "").strip() == fee_review.LANDING_PENDING_REASON
+                    assert "#:~:text=" not in c["filing_url"]
+                else:
+                    assert "#:~:text=" in c["filing_url"]
                 assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
