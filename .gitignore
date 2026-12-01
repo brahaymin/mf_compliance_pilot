@@ -11,3 +11,6 @@ review_*.csv
 
 # Local jsdom install for render tests
 tests/.jsdom/
+
+# Local puppeteer-core for scripts/check_landing.mjs (not committed)
+scripts/node_modules/

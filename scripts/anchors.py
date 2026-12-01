@@ -10,7 +10,10 @@ Locators implemented now:
   - names_policy: highlight the 80% investment-policy sentence
 
 Locators reserved for later steps (raise NotImplementedError if called):
-  - fee_schedule, waiver, rule_row, etf_prospectus
+  - rule_row, etf_prospectus
+
+Locators implemented for Fee Changes:
+  - fee_schedule, waiver
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -1618,6 +1621,34 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         rec = emit_range(label, end_token)
         if rec:
             return rec
+        # The start term may fill its block (no same-block prefix) and still
+        # form a unique range with the end term that opens at this target.
+        # Prefer that over a previous table row, which would leave the line.
+        if label and end_token:
+            start_term = label.strip()
+            end_term = end_token.strip()
+            # Only stay on a repeating first-block label when that label is the
+            # waiver line itself. Fee-table Totals should still fall back to a
+            # unique previous cell (e.g. Other Expenses) as the range start.
+            if (
+                start_term and end_term and not is_weak_start_term(start_term)
+                and re.search(r"waiver|reimbursement", start_term, re.I)
+            ):
+                sl, el = start_term.casefold(), end_term.casefold()
+                if not (sl.startswith(el) or el in sl):
+                    hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+                    if len(hits) == 1 and hits[0][0] == ts:
+                        rec = {
+                            "anchor_type": "range",
+                            "start": start_term,
+                            "end": end_term,
+                            "prefix": None,
+                            "suffix": None,
+                            "anchor": build_fragment(start_term, end_term),
+                            "match_count": match_count,
+                            "reason": None,
+                        }
+                        return annotate_intended(rec, hay, blocks, target)
         # A repeating table-cell label often fills its block, so there is no
         # same-block prefix. Fall back to a unique previous block (a fund
         # heading, a distinctive line) as the range start.
@@ -1963,6 +1994,391 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
         return rec
     return pin_with_context(hay, target, match_count, blocks=doc.blocks)
 
+_PCT = re.compile(r"[\d.]+")
+_TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
+_WAIVER_HEAD = re.compile(
+    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?))?",
+    re.I,
+)
+_ONE_PCT = r"\(?\s*[\d.]+\s*(?:%\)|\)\s*%|%)"
+_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\b\d+\b(?![.\d%])))*"
+_TAIL_PCTS = re.compile(rf"{_FOOTNOTE}(?P<pcts>(?:\s+{_ONE_PCT})+)")
+FEE_HEAD_FOLLOW_RE = re.compile(
+    r"(?is)fees and expenses|annual fund operating expenses|shareholder fees|"
+    r"this table describes the fees|class/ticker|investment objective|"
+    r"ticker\b|\([A-Z]{2,5}\)"
+)
+
+
+def _fee_self_names(item: dict) -> list[str]:
+    names = [item.get("fund_name") or ""]
+    names.extend(item.get("class_names") or [])
+    return _clean_names(names)
+
+
+def _fee_tickers(item: dict) -> list[str]:
+    out, seen = [], set()
+    for t in item.get("tickers") or []:
+        tok = (t or "").strip().upper()
+        if len(tok) < 3 or tok in seen or tok == "[NULL]":
+            continue
+        seen.add(tok)
+        out.append(tok)
+    return out
+
+
+def _fee_ids(item: dict) -> list[str]:
+    out, seen = [], set()
+    for raw in [item.get("series_id") or "", *(item.get("class_ids") or [])]:
+        tok = (raw or "").strip().upper()
+        if len(tok) < 6 or tok in seen:
+            continue
+        seen.add(tok)
+        out.append(tok)
+    return out
+
+
+def _ticker_positions(hay: str, tickers: list[str]) -> list[int]:
+    pos = []
+    for tok in tickers:
+        pat = re.compile(rf"(?<![A-Za-z0-9]){re.escape(tok)}(?![A-Za-z0-9])", re.I)
+        for m in pat.finditer(hay):
+            pos.append(m.start())
+    return sorted(set(pos))
+
+
+def _id_positions(hay: str, ids: list[str]) -> list[int]:
+    pos = []
+    for tok in ids:
+        pos.extend(s for s, _e in find_spans(hay, tok))
+    return sorted(set(pos))
+
+
+def _looks_like_fee_heading(hay: str, end: int) -> bool:
+    return bool(FEE_HEAD_FOLLOW_RE.search(hay[end:end + 280])) or is_heading_follow(hay, end)
+
+
+def fee_heading_positions(
+    hay: str,
+    item: dict,
+    blocks: list[tuple[int, int]] | None = None,
+) -> list[int]:
+    """Heading starts for this fund: name, then ticker / series / class IDs."""
+    self_names = _fee_self_names(item)
+    pos = heading_positions(hay, self_names, require_cue=True)
+    if not pos:
+        pos = heading_positions(hay, self_names, require_cue=False)
+    pos.extend(block_heading_positions(hay, self_names, blocks))
+    # Name followed by a fee-table cue, even when the names-policy cue is absent.
+    for name in self_names:
+        for s, e in find_spans(hay, name):
+            if _looks_like_fee_heading(hay, e) and not _is_toc_cluster(hay, e):
+                pos.append(s)
+    # Ticker or series/class ID next to a fee table or heading cue, or at a block start.
+    for p in _ticker_positions(hay, _fee_tickers(item)) + _id_positions(hay, _fee_ids(item)):
+        fol_end = p + 12
+        if _looks_like_fee_heading(hay, fol_end) or is_heading_follow(hay, fol_end):
+            pos.append(p)
+            continue
+        box = block_containing(blocks, p)
+        if box and not hay[box[0]:p].strip():
+            pos.append(p)
+    return sorted(set(pos))
+
+
+def fee_section_bounds(
+    hay: str,
+    item: dict,
+    blocks: list[tuple[int, int]] | None = None,
+) -> list[tuple[int, int]]:
+    """[start, end) after this fund's heading and before the next fund heading."""
+    self_names = _fee_self_names(item)
+    other_names = _clean_names(item.get("sibling_fund_names") or [])
+    self_heads = fee_heading_positions(hay, item, blocks)
+    if not self_heads:
+        return []
+    other_heads = heading_positions(hay, other_names, require_cue=True)
+    other_heads.extend(heading_positions(hay, other_names, require_cue=False))
+    other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
+    other_heads.extend(block_heading_positions(hay, other_names, blocks))
+    # Sibling fund names followed by a fee-table cue (not only a names-policy cue).
+    for name in other_names:
+        for s, e in find_spans(hay, name):
+            if _looks_like_fee_heading(hay, e) and not _is_toc_cluster(hay, e):
+                other_heads.append(s)
+    # Sibling tickers / IDs that look like section starts.
+    other_item = {
+        "fund_name": "",
+        "tickers": item.get("sibling_tickers") or [],
+        "class_ids": item.get("sibling_class_ids") or [],
+        "series_id": "",
+    }
+    for p in _ticker_positions(hay, _fee_tickers(other_item)) + _id_positions(hay, _fee_ids(other_item)):
+        if _looks_like_fee_heading(hay, p + 8):
+            other_heads.append(p)
+    other_heads = sorted(set(other_heads))
+    bounds = []
+    for i, start in enumerate(self_heads):
+        nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
+        nxt_other = min((p for p in other_heads if p > start), default=len(hay))
+        end = min(nxt_self if nxt_self > start else len(hay), nxt_other)
+        if end <= start:
+            end = nxt_other
+        bounds.append((start, max(start, end)))
+    bounds.sort()
+    merged: list[tuple[int, int]] = []
+    for s, e in bounds:
+        if merged and s <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def _values_ok(pcts: list[float], wanted: list[float]) -> bool:
+    if not wanted:
+        return True
+    return any(any(abs(p - w) < 0.005 for w in wanted) for p in pcts)
+
+
+def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[int, int]]:
+    out = []
+    for m in head.finditer(hay):
+        tail = hay[m.end(): m.end() + 160]
+        tm = _TAIL_PCTS.match(tail)
+        if not tm:
+            continue
+        pcts = [float(x) for x in _PCT.findall(tm.group("pcts"))]
+        if not _values_ok(pcts, wanted):
+            continue
+        out.append((m.start(), m.end() + tm.end()))
+    return out
+
+
+def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
+    spans = find_spans(hay, fund_name or "")
+    if not spans:
+        short = re.sub(r"^(The)\s+", "", fund_name or "", flags=re.I).strip()
+        spans = find_spans(hay, short) if short and short != fund_name else []
+    if not spans:
+        return (0, len(hay))
+    start = spans[0][0]
+    nxt = spans[1][0] if len(spans) > 1 and spans[1][0] - start > 400 else len(hay)
+    return (start, min(len(hay), max(nxt, start + 12000)))
+
+
+def identity_found(hay: str, item: dict) -> bool:
+    if fee_heading_positions(hay, item):
+        return True
+    if find_spans(hay, item.get("fund_name") or ""):
+        return True
+    if _ticker_positions(hay, _fee_tickers(item)) or _id_positions(hay, _fee_ids(item)):
+        return True
+    return False
+
+
+def _pick_fee_line(
+    hay: str,
+    head: re.Pattern,
+    wanted: list[float],
+    item: dict,
+    blocks: list[tuple[int, int]] | None,
+    kind: str,
+) -> tuple[list[tuple[int, int]], tuple[int, int] | None, str | None]:
+    """Pick the first matching line in this fund's own section."""
+    all_spans = _line_spans(hay, head, wanted)
+    other_names = _clean_names(item.get("sibling_fund_names") or [])
+    other = item.get("other_funds_count") or len(other_names)
+    bounds = fee_section_bounds(hay, item, blocks)
+    in_sec = [(s, e) for s, e in all_spans if in_sections(s, bounds)] if bounds else []
+    label = "fee table Total line" if kind == "fee_schedule" else "waiver line"
+    if in_sec:
+        return all_spans, in_sec[0], None
+    if bounds and all_spans:
+        return (
+            all_spans,
+            None,
+            f"{label} lies outside this fund's section (after its heading and before the next fund heading)",
+        )
+    if not all_spans:
+        return all_spans, None, f"{label} not found for this fund"
+    # No section bounds. Single-fund filings can use the first matching line.
+    if other <= 0 and not other_names:
+        return all_spans, all_spans[0], None
+    lo, hi = _fund_window(hay, item.get("fund_name") or "")
+    window = [(s, e) for s, e in all_spans if lo <= s < hi]
+    if window:
+        return all_spans, window[0], None
+    if not identity_found(hay, item):
+        return (
+            all_spans,
+            None,
+            "fund heading not found; cannot bind the fee table to this fund's section in a multi-fund filing",
+        )
+    return (
+        all_spans,
+        None,
+        f"{label} lies outside this fund's section (after its heading and before the next fund heading)",
+    )
+
+
+def fee_end_term(
+    hay: str,
+    ts: int,
+    te: int,
+    blocks: list[tuple[int, int]] | None,
+) -> str | None:
+    """One-block end term for a fee-table or waiver line, preferably including a %."""
+    box = block_containing(blocks, ts)
+    start = ts
+    if box and box[0] <= ts < box[1]:
+        limit = min(box[1], max(te, ts), start + MAX_START)
+    else:
+        limit = min(len(hay), max(te, ts), start + MAX_START)
+    slice_ = hay[start:limit]
+    if not slice_.strip():
+        return None
+    words = slice_.split()
+    for n in range(min(16, len(words)), 1, -1):
+        cand = " ".join(words[:n])
+        cand = trim_end_to_boundary(hay, start, cand) or cand
+        if not cand or is_weak_start_term(cand):
+            continue
+        if term_in_one_block(blocks, start, start + len(cand)):
+            if "%" in cand or n == min(16, len(words)):
+                return cand
+    cand = _clip_to_block(hay, start, limit, blocks)
+    return cand or None
+
+
+def range_from_fee_heading(
+    hay: str,
+    target: tuple[int, int],
+    item: dict,
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+) -> dict | None:
+    """Range from the fund's own heading (one block) to the fee/waiver line (one block)."""
+    ts, te = target
+    self_names = _fee_self_names(item)
+    other_names = _clean_names(item.get("sibling_fund_names") or [])
+    bounds = fee_section_bounds(hay, item, blocks)
+    heading_pos = next((s for s, e in bounds if s <= ts < e), None)
+    heads = fee_heading_positions(hay, item, blocks)
+    before = [h for h in heads if h <= ts]
+    if before and (heading_pos is None or heading_pos >= ts or before[-1] > heading_pos):
+        heading_pos = before[-1]
+    if heading_pos is None or heading_pos >= ts:
+        return None
+    start_term = heading_start_term(hay, heading_pos, self_names, blocks)
+    # If the heading is a ticker or ID, use that short token only when a name start failed.
+    if not start_term:
+        box = block_containing(blocks, heading_pos)
+        raw = hay[heading_pos:min((box[1] if box else heading_pos + 40), heading_pos + 40)]
+        tok = (raw.split() or [""])[0].strip("()[],.")
+        # Tickers and class IDs may be short (4-5 chars); allow them as a
+        # range start only when the end term makes the fragment unique.
+        if tok and len(tok) >= 3 and term_in_one_block(blocks, heading_pos, heading_pos + len(tok)):
+            start_term = (
+                tok
+                if hay[heading_pos:heading_pos + len(tok)].casefold() == tok.casefold()
+                else hay[heading_pos:heading_pos + len(tok)]
+            )
+    end_term = fee_end_term(hay, ts, te, blocks)
+    if not start_term or not end_term:
+        return None
+    if is_weak_start_term(start_term) and len(start_term.split()) < 2 and len(start_term) < 8:
+        # Allow a ticker/ID start (short) only when the range is unique.
+        pass
+    elif is_weak_start_term(start_term):
+        return None
+    if not term_in_one_block(blocks, heading_pos, heading_pos + len(start_term)):
+        return None
+    hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+    if len(hits) != 1:
+        box = block_containing(blocks, heading_pos)
+        if box:
+            longer = _clip_to_block(hay, heading_pos, min(box[1], heading_pos + MAX_START), blocks)
+            if longer and longer != start_term and not is_turnover_term(longer):
+                hits = fragment_matches(hay, longer, end=end_term, blocks=blocks)
+                if len(hits) == 1:
+                    start_term = longer
+    if len(hits) != 1 or hits[0][0] < heading_pos:
+        return None
+    return {
+        "anchor_type": "range",
+        "start": start_term,
+        "end": end_term,
+        "prefix": None,
+        "suffix": None,
+        "anchor": build_fragment(start_term, end_term),
+        "match_count": match_count,
+        "reason": None,
+    }
+
+
+def pin_fee_line(
+    doc: CachedDocument,
+    target: tuple[int, int],
+    match_count: int,
+    item: dict,
+) -> dict:
+    hay = doc.text
+    blocks = doc.blocks
+    rec = unique_start_or_range(hay, hay[target[0]:target[1]], target, match_count, blocks=blocks)
+    if rec["anchor_type"] == "unique_start" and not is_weak_start_term(rec.get("start") or ""):
+        return refine_generic_unique_start(hay, rec, target, blocks)
+    headed = range_from_fee_heading(hay, target, item, match_count, blocks)
+    if headed:
+        return headed
+    if rec["anchor_type"] != "labeled" and not is_weak_start_term(rec.get("start") or ""):
+        return rec
+    pinned = pin_with_context(hay, target, match_count, blocks=blocks)
+    if pinned.get("anchor_type") != "labeled" and not is_weak_start_term(pinned.get("start") or ""):
+        return pinned
+    if pinned.get("anchor_type") == "labeled":
+        return pinned
+    pinned["anchor_type"] = "labeled"
+    pinned["anchor"] = None
+    pinned["reason"] = pinned.get("reason") or "start term is too short or generic to use as an exact-spot highlight"
+    return pinned
+
+
+def _labeled(match_count: int, reason: str) -> dict:
+    return {
+        "anchor_type": "labeled",
+        "start": None,
+        "end": None,
+        "prefix": None,
+        "suffix": None,
+        "anchor": None,
+        "match_count": match_count,
+        "reason": reason,
+    }
+
+
+def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
+    """Highlight this fund/class's own fee table, ending at its Total line."""
+    hay = doc.text
+    totals = [float(x) for x in (item.get("totals") or [])]
+    spans, target, reason = _pick_fee_line(
+        hay, _TOTAL_HEAD, totals, item, doc.blocks, "fee_schedule"
+    )
+    if not target:
+        return _labeled(len(spans), reason or "fee table Total line not found for this fund")
+    return pin_fee_line(doc, target, len(spans), item)
+
+
+def locate_waiver(doc: CachedDocument, item: dict) -> dict:
+    """Highlight the waiver / reimbursement line for this fund's fee table."""
+    hay = doc.text
+    waivers = [abs(float(x)) for x in (item.get("waivers") or [])]
+    spans, target, reason = _pick_fee_line(
+        hay, _WAIVER_HEAD, waivers, item, doc.blocks, "waiver"
+    )
+    if not target:
+        return _labeled(len(spans), reason or "waiver line not found for this fund")
+    return pin_fee_line(doc, target, len(spans), item)
 
 def _reserved(doc: CachedDocument, item: dict) -> dict:
     raise NotImplementedError("locator reserved for a later tab step")
@@ -1970,8 +2386,8 @@ def _reserved(doc: CachedDocument, item: dict) -> dict:
 
 LOCATORS: dict[str, Callable] = {
     "names_policy": locate_names_policy,
-    "fee_schedule": _reserved,
-    "waiver": _reserved,
+    "fee_schedule": locate_fee_schedule,
+    "waiver": locate_waiver,
     "rule_row": _reserved,
     "etf_prospectus": _reserved,
 }

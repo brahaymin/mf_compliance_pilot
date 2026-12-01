@@ -1,0 +1,673 @@
+{
+  "tab": "Fee Changes",
+  "counts": {
+    "tested": 30,
+    "landed": 30,
+    "failed": 0,
+    "runtime_seconds": 13.7,
+    "this_run_seconds": 13.7,
+    "this_run_tested": 30
+  },
+  "rows": [
+    {
+      "id": "0001580642-26-007579|Fee Changes|S000085659|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007579",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 63,
+        "in_view": true,
+        "scroll_height": 3236,
+        "highlights": 0,
+        "ms": 468,
+        "checked_at": "2026-11-30T23:49:23Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007579|Fee Changes|S000085659|waiver",
+      "key": {
+        "accession": "0001580642-26-007579",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%20%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 447,
+        "in_view": true,
+        "scroll_height": 3236,
+        "highlights": 0,
+        "ms": 411,
+        "checked_at": "2026-11-30T23:49:23Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006849|Fee Changes|S000085659|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006849",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKX,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 33,
+        "in_view": true,
+        "scroll_height": 2825,
+        "highlights": 0,
+        "ms": 423,
+        "checked_at": "2026-11-30T23:49:24Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006849|Fee Changes|S000085659|waiver",
+      "key": {
+        "accession": "0001580642-25-006849",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085659",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 418,
+        "in_view": true,
+        "scroll_height": 2825,
+        "highlights": 0,
+        "ms": 410,
+        "checked_at": "2026-11-30T23:49:24Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007581|Fee Changes|S000085658|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007581",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 63,
+        "in_view": true,
+        "scroll_height": 3755,
+        "highlights": 0,
+        "ms": 421,
+        "checked_at": "2026-11-30T23:49:25Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007581|Fee Changes|S000085658|waiver",
+      "key": {
+        "accession": "0001580642-26-007581",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 441,
+        "in_view": true,
+        "scroll_height": 3755,
+        "highlights": 0,
+        "ms": 411,
+        "checked_at": "2026-11-30T23:49:25Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006855|Fee Changes|S000085658|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006855",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKH,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 33,
+        "in_view": true,
+        "scroll_height": 2858,
+        "highlights": 0,
+        "ms": 418,
+        "checked_at": "2026-11-30T23:49:25Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006855|Fee Changes|S000085658|waiver",
+      "key": {
+        "accession": "0001580642-25-006855",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085658",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 402,
+        "in_view": true,
+        "scroll_height": 2858,
+        "highlights": 0,
+        "ms": 408,
+        "checked_at": "2026-11-30T23:49:26Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007582|Fee Changes|S000085657|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007582",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 63,
+        "in_view": true,
+        "scroll_height": 3168,
+        "highlights": 0,
+        "ms": 421,
+        "checked_at": "2026-11-30T23:49:26Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007582|Fee Changes|S000085657|waiver",
+      "key": {
+        "accession": "0001580642-26-007582",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 445,
+        "in_view": true,
+        "scroll_height": 3168,
+        "highlights": 0,
+        "ms": 418,
+        "checked_at": "2026-11-30T23:49:27Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006848|Fee Changes|S000085657|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006848",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKQ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 33,
+        "in_view": true,
+        "scroll_height": 2628,
+        "highlights": 0,
+        "ms": 421,
+        "checked_at": "2026-11-30T23:49:27Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006848|Fee Changes|S000085657|waiver",
+      "key": {
+        "accession": "0001580642-25-006848",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085657",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 402,
+        "in_view": true,
+        "scroll_height": 2628,
+        "highlights": 0,
+        "ms": 408,
+        "checked_at": "2026-11-30T23:49:27Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007583|Fee Changes|S000085656|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007583",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 63,
+        "in_view": true,
+        "scroll_height": 3862,
+        "highlights": 0,
+        "ms": 419,
+        "checked_at": "2026-11-30T23:49:28Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007583|Fee Changes|S000085656|waiver",
+      "key": {
+        "accession": "0001580642-26-007583",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 445,
+        "in_view": true,
+        "scroll_height": 3862,
+        "highlights": 0,
+        "ms": 409,
+        "checked_at": "2026-11-30T23:49:28Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006847|Fee Changes|S000085656|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006847",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DUKZ,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 33,
+        "in_view": true,
+        "scroll_height": 3249,
+        "highlights": 0,
+        "ms": 421,
+        "checked_at": "2026-11-30T23:49:29Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006847|Fee Changes|S000085656|waiver",
+      "key": {
+        "accession": "0001580642-25-006847",
+        "tab": "Fee Changes",
+        "data_point_id": "S000085656",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%20Reimbursement%282%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 418,
+        "in_view": true,
+        "scroll_height": 3249,
+        "highlights": 0,
+        "ms": 409,
+        "checked_at": "2026-11-30T23:49:29Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007516|Fee Changes|S000091773|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007516",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.68%25",
+      "landing": {
+        "landed": true,
+        "scroll_y": 271,
+        "target_y": 720,
+        "in_view": true,
+        "scroll_height": 4497,
+        "highlights": 0,
+        "ms": 442,
+        "checked_at": "2026-11-30T23:49:30Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007516|Fee Changes|S000091773|waiver",
+      "key": {
+        "accession": "0001580642-26-007516",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 286,
+        "target_y": 735,
+        "in_view": true,
+        "scroll_height": 4497,
+        "highlights": 0,
+        "ms": 409,
+        "checked_at": "2026-11-30T23:49:30Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006960|Fee Changes|S000091773|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006960",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,21.27%25",
+      "landing": {
+        "landed": true,
+        "scroll_y": 179,
+        "target_y": 630,
+        "in_view": true,
+        "scroll_height": 3911,
+        "highlights": 0,
+        "ms": 422,
+        "checked_at": "2026-11-30T23:49:30Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006960|Fee Changes|S000091773|waiver",
+      "key": {
+        "accession": "0001580642-25-006960",
+        "tab": "Fee Changes",
+        "data_point_id": "S000091773",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 193,
+        "target_y": 642,
+        "in_view": true,
+        "scroll_height": 3911,
+        "highlights": 0,
+        "ms": 415,
+        "checked_at": "2026-11-30T23:49:31Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007518|Fee Changes|S000071589|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007518",
+        "tab": "Fee Changes",
+        "data_point_id": "S000071589",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.33%25",
+      "landing": {
+        "landed": true,
+        "scroll_y": 304,
+        "target_y": 753,
+        "in_view": true,
+        "scroll_height": 6930,
+        "highlights": 0,
+        "ms": 442,
+        "checked_at": "2026-11-30T23:49:31Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006959|Fee Changes|S000071589|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006959",
+        "tab": "Fee Changes",
+        "data_point_id": "S000071589",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,1.45%25",
+      "landing": {
+        "landed": true,
+        "scroll_y": 321,
+        "target_y": 770,
+        "in_view": true,
+        "scroll_height": 6265,
+        "highlights": 0,
+        "ms": 441,
+        "checked_at": "2026-11-30T23:49:32Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007535|Fee Changes|S000059058|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007535",
+        "tab": "Fee Changes",
+        "data_point_id": "S000059058",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "landing": {
+        "landed": true,
+        "scroll_y": 246,
+        "target_y": 694,
+        "in_view": true,
+        "scroll_height": 3542,
+        "highlights": 0,
+        "ms": 435,
+        "checked_at": "2026-11-30T23:49:32Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006894|Fee Changes|S000059058|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006894",
+        "tab": "Fee Changes",
+        "data_point_id": "S000059058",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "landing": {
+        "landed": true,
+        "scroll_y": 298,
+        "target_y": 746,
+        "in_view": true,
+        "scroll_height": 3552,
+        "highlights": 0,
+        "ms": 432,
+        "checked_at": "2026-11-30T23:49:33Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007530|Fee Changes|S000061654|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007530",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 301,
+        "in_view": true,
+        "scroll_height": 4195,
+        "highlights": 0,
+        "ms": 422,
+        "checked_at": "2026-11-30T23:49:33Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007530|Fee Changes|S000061654|waiver",
+      "key": {
+        "accession": "0001580642-26-007530",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 242,
+        "target_y": 690,
+        "in_view": true,
+        "scroll_height": 4195,
+        "highlights": 0,
+        "ms": 411,
+        "checked_at": "2026-11-30T23:49:33Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006887|Fee Changes|S000061654|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-006887",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=DF%20Tactical%20Allocation%20Fund%E2%80%99s%20%28the%20%E2%80%9CFund%E2%80%9D%29%20investment%20objective%20is%20to%20provide%20long%2Dterm%20capital%20appreciation.,Total%20Annual%20Fund%20Operating%20Expenses",
+      "landing": {
+        "landed": true,
+        "scroll_y": 0,
+        "target_y": 345,
+        "in_view": true,
+        "scroll_height": 4858,
+        "highlights": 0,
+        "ms": 422,
+        "checked_at": "2026-11-30T23:49:34Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-006887|Fee Changes|S000061654|waiver",
+      "key": {
+        "accession": "0001580642-25-006887",
+        "tab": "Fee Changes",
+        "data_point_id": "S000061654",
+        "rule_type": "waiver"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29",
+      "landing": {
+        "landed": true,
+        "scroll_y": 337,
+        "target_y": 786,
+        "in_view": true,
+        "scroll_height": 4858,
+        "highlights": 0,
+        "ms": 409,
+        "checked_at": "2026-11-30T23:49:34Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-26-007546|Fee Changes|S000093518|fee_schedule",
+      "key": {
+        "accession": "0001580642-26-007546",
+        "tab": "Fee Changes",
+        "data_point_id": "S000093518",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "landing": {
+        "landed": true,
+        "scroll_y": 218,
+        "target_y": 666,
+        "in_view": true,
+        "scroll_height": 2179,
+        "highlights": 0,
+        "ms": 417,
+        "checked_at": "2026-11-30T23:49:35Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001580642-25-007353|Fee Changes|S000093518|fee_schedule",
+      "key": {
+        "accession": "0001580642-25-007353",
+        "tab": "Fee Changes",
+        "data_point_id": "S000093518",
+        "rule_type": "fee_schedule"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
+      "landing": {
+        "landed": true,
+        "scroll_y": 249,
+        "target_y": 697,
+        "in_view": true,
+        "scroll_height": 2134,
+        "highlights": 0,
+        "ms": 419,
+        "checked_at": "2026-11-30T23:49:35Z",
+        "reason": null
+      }
+    }
+  ]
+}

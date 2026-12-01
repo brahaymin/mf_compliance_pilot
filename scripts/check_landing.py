@@ -294,7 +294,7 @@ def merge_into_fixture(fixture_path: Path, by_id: dict) -> None:
     fixture_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict) -> int:
+def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict, fees_path: Path | None = None) -> int:
     data = json.loads(fixture_path.read_text(encoding="utf-8"))
     if "rows" not in data or not data["rows"] or "key" not in data["rows"][0]:
         return 0
@@ -316,7 +316,11 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict) -> 
         rec["suffix"] = None
         rec["reason"] = reason
         rec["landing"] = land
-        labeled_keys.add((rec["key"].get("accession"), rec["key"].get("data_point_id")))
+        labeled_keys.add((
+            rec["key"].get("accession"),
+            rec["key"].get("data_point_id"),
+            rec["key"].get("rule_type"),
+        ))
         n += 1
     counts = {"unique_start": 0, "range": 0, "context": 0, "labeled": 0, "affix": 0}
     for rec in data["rows"]:
@@ -329,7 +333,7 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict) -> 
     if names_path and names_path.is_file() and labeled_keys:
         names = json.loads(names_path.read_text(encoding="utf-8"))
         for row in names.get("rows", []):
-            k = (row.get("accession"), row.get("series_id") or "")
+            k = (row.get("accession"), row.get("series_id") or "", "names_policy")
             if k not in labeled_keys:
                 continue
             dest = (row.get("sec_filing_url") or "").split("#", 1)[0]
@@ -337,7 +341,26 @@ def label_failures(fixture_path: Path, names_path: Path | None, by_id: dict) -> 
             row["link_note"] = anchors.LABEL
             row["link_reason"] = "did not land in headless Chrome"
         names_path.write_text(json.dumps(names, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if fees_path and fees_path.is_file() and labeled_keys:
+        fees = json.loads(fees_path.read_text(encoding="utf-8"))
+        for row in fees.get("rows", []):
+            series = row.get("series_id") or ""
+            for side in ("new", "prior"):
+                acc = row.get(f"filing_accession_{side}")
+                if (acc, series, "fee_schedule") in labeled_keys:
+                    dest = (row.get(f"doc_url_{side}") or "").split("#", 1)[0]
+                    row[f"doc_url_{side}"] = dest
+                    row[f"doc_link_note_{side}"] = anchors.LABEL
+                    row[f"doc_link_reason_{side}"] = "did not land in headless Chrome"
+                if (acc, series, "waiver") in labeled_keys and row.get(f"waiver_url_{side}"):
+                    dest = (row.get(f"waiver_url_{side}") or "").split("#", 1)[0]
+                    row[f"waiver_url_{side}"] = dest
+                    row[f"waiver_link_note_{side}"] = anchors.LABEL
+                    row[f"waiver_link_reason_{side}"] = "did not land in headless Chrome"
+        fees_path.write_text(json.dumps(fees, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return n
+
 
 
 def main() -> int:
@@ -355,6 +378,7 @@ def main() -> int:
     ap.add_argument("--merge-fixture", action="store_true", help="Write landing records into --input if it is an anchors fixture")
     ap.add_argument("--label-failures", action="store_true")
     ap.add_argument("--names-json", type=Path, default=None, help="names_policy80.json to update when labeling")
+    ap.add_argument("--fees-json", type=Path, default=None, help="fee_changes.json to update when labeling")
     args = ap.parse_args()
 
     input_path = args.input if args.input.is_absolute() else (REPO / args.input)
@@ -496,7 +520,7 @@ def main() -> int:
         merge_into_fixture(input_path, done)
         print(f"merged landing records into {input_path}", flush=True)
     if args.label_failures:
-        nlab = label_failures(input_path, args.names_json, done)
+        nlab = label_failures(input_path, args.names_json, done, fees_path=args.fees_json)
         print(f"labeled {nlab} links that did not land", flush=True)
     return 0 if n_fail == 0 else 1
 
