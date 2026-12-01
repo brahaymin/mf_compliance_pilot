@@ -36,6 +36,7 @@ LABEL = (
 # Same wording as scripts/fee_currency_review.py; used when an owned pin
 # cannot be verified and the View link must open the primary document only.
 LANDING_PENDING_REASON = "exact-spot link pending verified landing check"
+REASON_NO_80PCT_POLICY = "no_80pct_policy"
 
 # Short generic starts (Names): reject a start with no fund-specific token
 # and at most this many words. "The Fund has adopted a policy" is 6 words.
@@ -117,7 +118,7 @@ HEAD_FOLLOW_RE = re.compile(
 # Next fund heading: Title ending in Fund/ETF/Portfolio, then a section cue.
 GENERIC_HEADING_RE = re.compile(
     r"((?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{4,90}?)(?:\s(?:Fund|ETF|Portfolio)))"
-    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|\([A-Z]{2,5}\)))"
+    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|Ticker\b|\([A-Z]{2,5}\)))"
 )
 GENERIC_HEADING_SKIP_RE = re.compile(
     r"^(?:the|this|each|a|an|its|their|our|other|another|such|these|those)\s",
@@ -1394,11 +1395,99 @@ def _is_toc_cluster(hay: str, end: int) -> bool:
     )) and not is_heading_follow(hay, end)
 
 
+def normalize_name(name: str) -> str:
+    """Fold case, punctuation, hyphens, and &/and so fund names match headings."""
+    s = (name or "").replace("®", " ").replace("™", " ").replace("℠", " ")
+    s = s.replace("–", " ").replace("—", " ").replace("-", " ")
+    s = re.sub(r"[&+]", " and ", s)
+    s = re.sub(r"[.'’/(),:]", " ", s)
+    s = re.sub(r"\bvip\b", " ", s, flags=re.I)
+    return norm_space(s).casefold()
+
+
+def name_match_pattern(name: str) -> str | None:
+    """Regex for a fund name, allowing case, hyphen, &/and, and optional ®/VIP."""
+    tokens = normalize_name(name).split()
+    if len(tokens) < 2:
+        return None
+    parts = []
+    for tok in tokens:
+        if tok == "and":
+            parts.append(r"(?:and|&)")
+        else:
+            parts.append(re.escape(tok))
+    # Hyphens, trademarks, and extra spaces may sit between tokens.
+    gap = r"[\s®™℠\-–—/]+(?:(?:funds|inc|incorporated|trust|series|the)[\s®™℠\-–—/]+)?"
+    return r"(?i)(?:vip\s+|:vip\s+)?" + gap.join(parts)
+
+
+_FIND_NAME_SPANS_CACHE: dict[tuple[int, str], list[tuple[int, int]]] = {}
+
+
+def find_name_spans(hay: str, name: str) -> list[tuple[int, int]]:
+    """Case- and punctuation-tolerant fund-name hits in hay."""
+    cache_key = (id(hay), name)
+    cached = _FIND_NAME_SPANS_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    hits = list(find_spans(hay, name))
+    pat = name_match_pattern(name)
+    if not pat:
+        _FIND_NAME_SPANS_CACHE[cache_key] = hits
+        return hits
+    seen = set(hits)
+    for m in re.finditer(pat, hay):
+        key = (m.start(), m.end())
+        if key not in seen:
+            seen.add(key)
+            hits.append(key)
+    hits.sort()
+    _FIND_NAME_SPANS_CACHE[cache_key] = hits
+    return hits
+
+
+def _is_cover_or_toc_heading(hay: str, start: int, end: int) -> bool:
+    """True when a name hit is a cover, TOC, or share-list mention, not a section start."""
+    if _in_toc_block(start, toc_block_ranges(hay)):
+        return True
+    if _is_toc_cluster(hay, end):
+        return True
+    pre = hay[max(0, start - 80):start]
+    fol = hay[end:end + 280]
+    # Hyphen-separated cover list: "Global Fixed Income ETF - BNY Mellon Multi-Sector Income ETF"
+    if re.search(r"(?i)(?:fund|etf|portfolio)\s*[-–—]\s*$", pre):
+        return True
+    if re.search(r"(?i)^\s*[-–—]\s*(?:the\s+)?[A-Z]", fol):
+        return True
+    # Page-number TOC: "Fund of America 6 The Tax-Exempt Bond Fund of America 11"
+    if re.search(r"^\s*\d{1,3}\s+[A-ZThe][A-Za-z].{8,80}\s+\d{1,3}\b", fol):
+        return True
+    if re.search(r"(?i)each of the above is listed|not been approved or disapproved", fol):
+        return True
+    if re.search(r"(?is)^\s*\.\s*No information in the Registrant", fol):
+        return True
+    if re.search(r"(?i)incorporated herein by reference|management contract, dated", fol):
+        return True
+    # Cover / running masthead: "ETF Trust II Prospectus | June 22, 2026" without a section cue.
+    section_cue = re.search(
+        r"(?is)ticker\b|investment objective|principal investment|\bseeks\b|\([A-Z]{2,5}\)",
+        hay[end:end + 80],
+    )
+    if not section_cue and re.search(r"(?i)prospectus\s*[|:]", fol[:160]):
+        return True
+    return False
+
+
+def _is_formerly_parenthetical(hay: str, pos: int) -> bool:
+    """True when pos sits in a '(formerly: Other Fund)' alias, not a new section."""
+    return bool(re.search(r"(?is)formerly\s*:?\s*$", hay[max(0, pos - 24):pos]))
+
+
 def heading_positions(hay: str, names: list[str], require_cue: bool = True) -> list[int]:
     pos = []
     for name in _clean_names(names):
-        for s, e in find_spans(hay, name):
-            if _is_toc_cluster(hay, e):
+        for s, e in find_name_spans(hay, name):
+            if _is_cover_or_toc_heading(hay, s, e):
                 continue
             if not require_cue or is_heading_follow(hay, e):
                 pos.append(s)
@@ -1470,10 +1559,49 @@ def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int
         title = norm_space(m.group(1))
         if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title):
             continue
+        nt = normalize_name(title)
+        if nt and any(
+            nt == normalize_name(n) or normalize_name(n) in nt or nt in normalize_name(n)
+            for n in self_keys
+        ):
+            continue
         if title.casefold() in self_keys or any(title.casefold() in n or n in title.casefold() for n in self_keys):
             continue
         out.append((m.start(), title))
     return out
+
+
+def _identity_in_own_section(
+    hay: str,
+    pos: int,
+    self_names: list[str],
+    other_names: list[str],
+    self_span_starts: list[int] | None = None,
+    other_span_starts: list[int] | None = None,
+) -> bool:
+    """True when a ticker/ID hit is in this fund's own heading or class table.
+
+    A ticker in a neighbor fund's table, or a cover/exhibit mention, is rejected
+    so it cannot open a section that then grabs another fund's 80% passage.
+    """
+    if _is_cover_or_toc_heading(hay, pos, pos + 1):
+        return False
+    # Name of this fund nearby (heading or table caption).
+    window = hay[max(0, pos - 240):min(len(hay), pos + 160)]
+    if any(find_name_spans(window, n) for n in _clean_names(self_names)):
+        return True
+    # Nearest preceding fund heading must be self, not a sibling.
+    if self_span_starts is None:
+        self_span_starts = []
+        for n in _clean_names(self_names):
+            self_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    if other_span_starts is None:
+        other_span_starts = []
+        for n in _clean_names(other_names):
+            other_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    prev_self = max((s for s in self_span_starts if s <= pos), default=-1)
+    prev_other = max((s for s in other_span_starts if s <= pos), default=-1)
+    return prev_self > prev_other and prev_self >= 0
 
 
 def section_bounds(
@@ -1489,10 +1617,24 @@ def section_bounds(
     """
     self_heads = heading_positions(hay, self_names, require_cue=True)
     if not self_heads:
-        # Fall back to any mention, so a late cover page still binds a section.
+        # Uncued mentions, still skipping cover/TOC and exhibit hits.
         self_heads = heading_positions(hay, self_names, require_cue=False)
-    id_pos = identity_positions(hay, identities)
-    # A ticker or class-ID line can start the section when the fund name was missed.
+    _self_span_starts = []
+    for n in _clean_names(self_names):
+        _self_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    _other_span_starts = []
+    for n in _clean_names(other_names):
+        _other_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    id_pos = [
+        p for p in identity_positions(hay, identities)
+        if _identity_in_own_section(
+            hay, p, self_names, other_names,
+            self_span_starts=_self_span_starts,
+            other_span_starts=_other_span_starts,
+        )
+    ]
+    # A ticker or class-ID line can start the section when it sits in this
+    # fund's own heading or ticker table, not a neighbor's table.
     for p in id_pos:
         if not any(abs(p - h) < 80 for h in self_heads):
             self_heads.append(p)
@@ -1500,7 +1642,11 @@ def section_bounds(
     if not self_heads:
         return []
     other_heads = heading_positions(hay, other_names, require_cue=True)
-    other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
+    other_heads.extend(
+        p for p, title in generic_heading_positions(hay, self_names)
+        if not _is_formerly_parenthetical(hay, p)
+        and is_heading_follow(hay, p + len(title or ""))
+    )
     other_heads = sorted(set(other_heads))
     if id_pos and self_heads:
         confirmed = []
@@ -1514,13 +1660,23 @@ def section_bounds(
         # unconfirmed head when it has no cue and a later identity-confirmed
         # head exists (typical TOC / running-header miss).
         if confirmed:
-            cued = heading_positions(hay, self_names, require_cue=True)
+            cued = set(heading_positions(hay, self_names, require_cue=True))
             kept = []
             for h in self_heads:
+                # Keep a cued name heading, or a start confirmed by this fund's
+                # ticker / class ID. Cover/TOC hits are already excluded by
+                # heading_positions, so a cued head is the fund's own summary.
                 if h in confirmed or h in cued:
                     kept.append(h)
             if kept:
                 self_heads = kept
+    # A restated title a few lines later is not a new section.
+    merged_heads = []
+    for h in self_heads:
+        if merged_heads and h - merged_heads[-1] < 400:
+            continue
+        merged_heads.append(h)
+    self_heads = merged_heads
     bounds = []
     for i, start in enumerate(self_heads):
         nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
@@ -1624,17 +1780,27 @@ def pick_section_target(
     match_count = len(stored)
     bounds = section_bounds(hay, self_names, other_names, identities=identities)
 
-    in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
+    def _not_restrictions(span: tuple[int, int]) -> bool:
+        return not _is_restrictions_span(hay, span[0], span[1])
+
+    in_section_stored = [
+        (s, e) for s, e in stored if bounds and in_sections(s, bounds) and _not_restrictions((s, e))
+    ]
     if in_section_stored:
-        # Prefer the earliest in-section occurrence (usually the fund summary).
+        # Prefer the earliest in-section summary occurrence, not a later 35d-1.
         return snap_to_policy_sentence(hay, in_section_stored[0], blocks=blocks), match_count, None
 
     if bounds:
         discovered = []
         for s, e in bounds:
-            discovered.extend(discover_policy_spans(hay, s, e))
+            discovered.extend(
+                sp for sp in discover_policy_spans(hay, s, e) if _not_restrictions(sp)
+            )
         if discovered:
             return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+        # Bounds exist but this fund's section has no usable 80% policy
+        # (a fund of funds, or a summary that does not use 80% language).
+        return None, match_count, REASON_NO_80PCT_POLICY
 
     def _in_sibling_section(span: tuple[int, int]) -> bool:
         if not other_names:
@@ -1648,10 +1814,9 @@ def pick_section_target(
         prev_self = [p for p in self_heads if p <= s]
         return not prev_self or prev_sib[-1] > prev_self[-1]
 
-    # A unique stored policy is safe to use when section bounds were cut short
-    # by a false heading, unless it clearly sits in a sibling fund's section.
-    if len(stored) == 1 and not _in_sibling_section(stored[0]):
-        return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
+    # Do not fall back to a document-wide unique stored sentence that sits
+    # outside this fund's section (that is how a fund of funds stole a
+    # sibling's 80% policy). no_80pct_policy is the correct miss reason.
 
     if bounds and (other_funds > 0 or other_names) and not stored:
         if not heading_positions(hay, self_names, require_cue=False):
@@ -1659,17 +1824,25 @@ def pick_section_target(
         return (
             None,
             match_count,
-            "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)",
+            REASON_NO_80PCT_POLICY,
         )
 
     # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
     if other_funds <= 0 and not other_names:
-        if len(stored) >= 1:
-            return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
-        discovered = discover_policy_spans(hay, 0, len(hay))
-        if discovered:
-            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
-        return None, match_count, "policy sentence not found"
+        # Only use a document-wide hit if this fund's heading precedes it.
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+        if self_heads and stored:
+            later = [(s, e) for s, e in stored if s >= self_heads[0]]
+            if later:
+                return snap_to_policy_sentence(hay, later[0], blocks=blocks), match_count, None
+            return None, match_count, REASON_NO_80PCT_POLICY
+        if self_heads:
+            discovered = discover_policy_spans(hay, self_heads[0], len(hay))
+            if discovered:
+                return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+            return None, match_count, REASON_NO_80PCT_POLICY
+        # No heading and no section: do not steal another fund's unique 80%.
+        return None, match_count, REASON_NO_80PCT_POLICY
 
     # Multi-fund but no heading for this fund.
     # Keep the old close-name heuristic as a last resort.
@@ -1684,7 +1857,7 @@ def pick_section_target(
             match_count,
             "policy occurrences lie outside this fund's section (after its heading and before the next fund heading)",
         )
-    return None, match_count, "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)"
+    return None, match_count, REASON_NO_80PCT_POLICY
 
 
 
@@ -2600,6 +2773,7 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     self_names = _clean_names([
         item.get("fund_name") or "",
         item.get("sec_list_name") or "",
+        *name_strings(item.get("formerly_named")),
     ])
     other_names = _clean_names(item.get("sibling_fund_names") or [])
     # Do not treat this fund's own aliases as siblings.
