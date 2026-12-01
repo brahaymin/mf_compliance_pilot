@@ -1,0 +1,31 @@
+.review-banner { margin: 0; padding: 0.7rem 1rem; text-align: center; font-weight: 700; background: var(--warn-bg); color: var(--warn-ink); border-bottom: 2px solid #f0d7a3; }
+.wrap { --max: 1180px; }
+.gfa-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.gfa-toc a { background: var(--chip); color: var(--ink); padding: 0.25rem 0.7rem; border-radius: 999px; text-decoration: none; font-size: 0.88rem; }
+.gfa-toc a:hover { background: var(--chip-on); color: #fff; }
+.gfa-note { font-size: 0.9rem; color: var(--muted); }
+.gfa-sec h2 { margin: 1.6rem 0 0.2rem; }
+.gfa-sec .gfa-cite { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.88rem; }
+.gfa-row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.9rem 1.1rem; margin: 0 0 0.8rem; }
+.gfa-row h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.gfa-row h3 .pg { color: var(--brand); }
+.gfa-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem 1rem; margin: 0 0 0.6rem; }
+.gfa-fields div { min-width: 0; }
+.gfa-fields dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.gfa-fields dd { margin: 0; font-size: 0.92rem; overflow-wrap: anywhere; }
+.gfa-fields .none { color: var(--muted); }
+.gfa-summary { margin: 0.2rem 0 0.5rem; font-weight: 600; }
+.gfa-text { margin: 0 0 0.6rem; padding: 0.55rem 0.8rem; background: #f4f7fb; border-left: 4px solid var(--brand-2); font-size: 0.92rem; overflow-wrap: anywhere; }
+.gfa-link { margin: 0; font-size: 0.82rem; overflow-wrap: anywhere; }
+.gfa-link code { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.gfa-tier { width: 100%; border-collapse: collapse; background: var(--surface); margin: 0.3rem 0 1rem; font-size: 0.92rem; }
+.gfa-tier caption { text-align: left; font-weight: 700; padding: 0.4rem 0; }
+.gfa-tier th, .gfa-tier td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+.gfa-tier th { background: var(--chip); }
+.gfa-q h3 { margin: 1rem 0 0.4rem; }
+.gfa-q ul { margin: 0; padding-left: 1.2rem; }
+.gfa-q li { margin: 0 0 0.45rem; font-size: 0.92rem; overflow-wrap: anywhere; }
+.hero-card .names-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1.2rem; margin: 0.8rem 0 0; }
+.hero-card .names-meta dt { font-weight: 600; opacity: 0.85; }
+.hero-card .names-meta dd { margin: 0; }
+.hero-card .names-meta a { color: #fff; text-decoration: underline; }
