@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "review": "synthetic fixture for tests; not live data",
+    "classes": {
+      "a": "later filing has no fee table for this class",
+      "b": "fees confirmed in later filing"
+    }
+  },
+  "rows": [
+    {
+      "tab": "Fee Changes",
+      "field": "total",
+      "ticker": "EXMPX",
+      "class_id": null,
+      "series_id": "S000000001",
+      "shown_accession": "0000000000-26-000002",
+      "shown_date": "2026-11-05",
+      "newer_form": "497K",
+      "newer_accession": "0000000000-26-000099",
+      "newer_date": "2026-11-12",
+      "result": "a",
+      "label": "Later filing has no fee table for this class: 497K 0000000000-26-000099, filed 2026-11-12"
+    },
+    {
+      "tab": "ETF",
+      "field": null,
+      "ticker": "ZZZZ",
+      "class_id": "C000000099",
+      "series_id": "S000000099",
+      "shown_accession": "0000000000-26-000003",
+      "shown_date": "2026-10-01",
+      "newer_form": "497",
+      "newer_accession": "0000000000-26-000100",
+      "newer_date": "2026-10-08",
+      "result": "a",
+      "label": "Later filing has no fee table for this class: 497 0000000000-26-000100, filed 2026-10-08"
+    }
+  ]
+}

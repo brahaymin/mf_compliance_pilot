@@ -19,6 +19,7 @@ import argparse, json, os, re, sqlite3, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fee_currency_review as fee_review  # noqa: E402
 import pii_screen  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -43,6 +44,7 @@ CLASS_OPTIONAL = {
     "accession", "filing_url", "source", "form", "reason",
     "total_line", "net_line", "filing_date",
     "fee_basis", "fee_label", "expense_net_cap", "cap_line", "fee_pending_note",
+    "currency_note", "index_url", "link_label", "fee_not_current_note",
 }
 # CEO-specified reasons for the six ETF classes with no published fee (run9).
 BLANK_REASONS = {
@@ -340,7 +342,10 @@ def build(full: list, source_year, hidden=None, primary_docs=None, filing_dates=
         "fees_capped_active": fees_capped_active,
         "fee_source": FEE_SOURCE_META,
     }
-    return {"meta": meta, "rows": rows}
+    data = {"meta": meta, "rows": rows}
+    fee_review.apply_etf_fee_review(data, source_year=source_year)
+    fee_review.apply_etf_review_notes(data)
+    return data
 
 
 def _class_errors(i, c) -> list:
@@ -385,6 +390,21 @@ def _class_errors(i, c) -> list:
             e.append(f"row {i} cap on published fee")
         if "fee_pending_note" in c and not (c.get("fee_pending_note") or "").strip():
             e.append(f"row {i} empty fee_pending_note")
+        if "currency_note" in c and not (c.get("currency_note") or "").strip():
+            e.append(f"row {i} empty currency_note")
+        if "index_url" in c:
+            idx = str(c.get("index_url") or "")
+            if (not URL.match(idx) or acc.replace("-", "") not in idx
+                    or not idx.split("#", 1)[0].lower().endswith(("-index.htm", "-index.html"))
+                    or "#:~:text=" in idx):
+                e.append(f"row {i} index_url")
+        if "link_label" in c:
+            if (c.get("link_label") or "").strip() != fee_review.LANDING_PENDING_REASON:
+                e.append(f"row {i} link_label")
+            if "#:~:text=" in url:
+                e.append(f"row {i} unverified fragment link")
+        if "fee_not_current_note" in c and not (c.get("fee_not_current_note") or "").strip():
+            e.append(f"row {i} empty fee_not_current_note")
     has_cap = c.get("fee_basis") == "cap" or "expense_net_cap" in c
     if has_cap:
         if has_fee or has_reason:
@@ -476,13 +496,50 @@ def shape_errors(data) -> list:
     return e
 
 
+def apply_etf_review_batch_file(out_dir=REPO, review_path=None, db_path=None):
+    """Annotate published etf_lineage.json from the etf11 review file.
+
+    Shape and PII gates run before the file is replaced; on failure nothing
+    is written. Used when a full lineage rebuild is not available.
+    """
+    path = Path(out_dir) / OUT_NAME
+    data = json.loads(path.read_text(encoding="utf-8"))
+    stats = fee_review.apply_etf_fee_review(
+        data, review_path=review_path, db_path=db_path,
+        source_year=(data.get("meta") or {}).get("source_year"),
+    )
+    stats["notes_added"] = fee_review.apply_etf_review_notes(data)
+    errs = shape_errors(data)
+    if errs:
+        raise SystemExit("shape gate failed; not published: " + "; ".join(errs[:8]))
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, dir=out_dir, encoding="utf-8") as t:
+        json.dump(data, t, indent=1, ensure_ascii=False)
+        t.write("\n")
+        tmp = t.name
+    hits, _ = pii_screen.scan_json_file(tmp)
+    if hits:
+        os.unlink(tmp)
+        raise SystemExit("PII screen failed; not published: " + json.dumps(pii_screen.summarize(hits)))
+    os.replace(tmp, path)
+    stats["row_count"] = len(data.get("rows") or [])
+    return stats
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--full", required=True)
+    ap.add_argument("--full", help="etf_lineage_full.json (required unless --apply-review)")
+    ap.add_argument("--apply-review", action="store_true",
+                    help="Annotate existing etf_lineage.json from the ETF review files")
+    ap.add_argument("--review-file", help="Optional ETF review JSON path")
     ap.add_argument("--out-dir", default=str(REPO))
     ap.add_argument("--db", default=str(DB_DEFAULT),
                     help="v1 MF DB path, opened read-only. Missing table is treated as zero flags and zero links.")
     a = ap.parse_args(argv)
+    if a.apply_review:
+        print(json.dumps(apply_etf_review_batch_file(Path(a.out_dir), a.review_file, a.db), sort_keys=True))
+        return 0
+    if not a.full:
+        ap.error("--full is required unless --apply-review is set")
     full = json.loads(Path(a.full).read_text())
     hidden = load_hidden_series(a.db)
     primary_docs = load_primary_documents(a.db)

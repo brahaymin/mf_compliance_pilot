@@ -15,7 +15,7 @@
   "links_from_fee": 94,
   "links_from_db": 0,
   "links_none": 4,
-  "links_mixed": 84,
+  "links_mixed": 81,
   "link_source": "v1 MF DB (read-only): series_primary_document",
   "link_rule": "Latest prospectus = the most recent filing the fees on that card were read from (run11 fee accession); series_primary_document only when no class on the card has a published fee.",
   "scope": "Same portfolio only: a series whose SEC class list has a class named 'ETF Class' or 'ETF Shares' alongside mutual fund classes. No 'similar' funds.",
@@ -54,7 +54,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.21%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
      "waiver_amount": 0.03,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497K 0002071844-26-001383, filed 2026-10-14), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -201,13 +202,16 @@
      "expense_total": 0.7,
      "expense_net": 0.68,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.70%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.68%",
      "waiver_amount": 0.02,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class C",
@@ -219,12 +223,15 @@
      "expense_total": 1.42,
      "expense_net": 1.42,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 1.42%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.42%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class I",
@@ -236,13 +243,16 @@
      "expense_total": 0.45,
      "expense_net": 0.44,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.45%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.44%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class M",
@@ -254,13 +264,16 @@
      "expense_total": 0.66,
      "expense_net": 0.65,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.66%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.65%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Fidelity Advisor Intermediate Municipal Income Fund: Class Z",
@@ -272,13 +285,16 @@
      "expense_total": 0.32,
      "expense_net": 0.31,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.70%25%200.66%25%201.42%25%200.45%25%200.32%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.68%25%200.65%25%201.42%25%200.44%25%200.31%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.32%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.31%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Fidelity Intermediate Municipal Income Fund",
@@ -290,13 +306,16 @@
      "expense_total": 0.39,
      "expense_net": 0.37,
      "accession": "0000215829-26-000017",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm#:~:text=Total%20annual%20operating%20expenses%200.39%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.37%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/filing10988.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.39%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.37%",
      "waiver_amount": 0.02,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000017/0000215829-26-000017-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000215829-26-000051, filed 2026-06-11), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -314,7 +333,8 @@
      "total_line": "Total annual operating expenses 0.31%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-06-11"
+     "filing_date": "2026-06-11",
+     "currency_note": "The later filing has no fee table for this class (497K 0000215829-26-000057, filed 2026-06-12), so the fee shown is from the filing dated 2026-06-11."
     }
    ],
    "filing": {
@@ -348,7 +368,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.94%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class C",
@@ -364,7 +385,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 1.69%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class I",
@@ -380,7 +402,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.69%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class M",
@@ -396,7 +419,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.94%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "Fidelity Advisor Real Estate Income Fund: Class Z",
@@ -412,7 +436,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.57%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "Fidelity Real Estate Income Fund",
@@ -428,7 +453,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.65%",
-     "filing_date": "2026-09-28"
+     "filing_date": "2026-09-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000754510-26-000254, filed 2026-10-23), so the fee shown is from the filing dated 2026-09-28."
     },
     {
      "name": "ETF Class",
@@ -437,16 +463,19 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000276225",
-     "expense_total": 0.59,
+     "expense_total": 0.76,
      "expense_net": 0.57,
-     "accession": "0000754510-26-000101",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000101/filing12457.htm#:~:text=Total%20annual%20operating%20expenses%200.59%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.57%25",
+     "accession": "0000754510-26-000241",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm",
      "source": "v1 MF DB",
      "form": "497K",
-     "total_line": "Total annual operating expenses 0.59%",
+     "total_line": "Total annual operating expenses 0.76%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.57%",
-     "waiver_amount": 0.02,
-     "filing_date": "2026-06-11"
+     "waiver_amount": 0.19,
+     "filing_date": "2026-09-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/0000754510-26-000241-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Updated from later filing 497K 0000754510-26-000241, filed 2026-09-28."
     }
    ],
    "filing": {
@@ -456,8 +485,7 @@
     "url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
-   "link_status": "fee",
-   "filing_note": "Some classes' fees come from other filings, linked per class."
+   "link_status": "fee"
   },
   {
    "status": "active",
@@ -481,7 +509,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.50%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%",
-     "filing_date": "2026-10-29"
+     "filing_date": "2026-10-29",
+     "currency_note": "The later filing has no fee table for this class (497K 0000035315-26-000792, filed 2026-10-29), so the fee shown is from the filing dated 2026-10-29."
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class C",
@@ -498,7 +527,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 1.36%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 1.36%",
-     "filing_date": "2026-10-29"
+     "filing_date": "2026-10-29",
+     "currency_note": "The later filing has no fee table for this class (497K 0000035315-26-000792, filed 2026-10-29), so the fee shown is from the filing dated 2026-10-29."
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class I",
@@ -516,7 +546,8 @@
      "total_line": "Total annual operating expenses 0.35%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.30%",
      "waiver_amount": 0.05,
-     "filing_date": "2026-10-29"
+     "filing_date": "2026-10-29",
+     "currency_note": "The later filing has no fee table for this class (497K 0000035315-26-000792, filed 2026-10-29), so the fee shown is from the filing dated 2026-10-29."
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class M",
@@ -533,7 +564,8 @@
      "form": "497K",
      "total_line": "Total annual operating expenses 0.50%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.50%",
-     "filing_date": "2026-10-29"
+     "filing_date": "2026-10-29",
+     "currency_note": "The later filing has no fee table for this class (497K 0000035315-26-000792, filed 2026-10-29), so the fee shown is from the filing dated 2026-10-29."
     },
     {
      "name": "Fidelity Advisor Short-Term Bond Fund: Class Z",
@@ -566,7 +598,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total annual operating expenses 0.30%",
-     "filing_date": "2026-10-29"
+     "filing_date": "2026-10-29",
+     "currency_note": "The later filing has no fee table for this class (497K 0000035315-26-000792, filed 2026-10-29), so the fee shown is from the filing dated 2026-10-29."
     },
     {
      "name": "ETF Class",
@@ -578,13 +611,16 @@
      "expense_total": 0.21,
      "expense_net": 0.2,
      "accession": "0000035315-26-000342",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000342/filing12348.htm#:~:text=Total%20annual%20operating%20expenses%200.21%25,Total%20annual%20operating%20expenses%20after%20fee%20waiver%20and%2For%20expense%20reimbursement%200.20%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000342/filing12348.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total annual operating expenses 0.21%",
      "net_line": "Total annual operating expenses after fee waiver and/or expense reimbursement 0.20%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-06-11"
+     "filing_date": "2026-06-11",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000342/0000035315-26-000342-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497K 0000035315-26-000786, filed 2026-10-29. The fee shown is from the filing dated 2026-06-11."
     }
    ],
    "filing": {
@@ -614,13 +650,16 @@
      "expense_total": 1.33,
      "expense_net": 1.21,
      "accession": "0001193125-26-193816",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 1.21%",
      "waiver_amount": 0.12,
-     "filing_date": "2026-04-30"
+     "filing_date": "2026-04-30",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526193816/0001193125-26-193816-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0001193125-26-223801, filed 2026-05-14), so the fee shown is from the filing dated 2026-04-30."
     },
     {
      "name": "Class C",
@@ -632,13 +671,16 @@
      "expense_total": 2.08,
      "expense_net": 1.96,
      "accession": "0001193125-26-193816",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 2.08%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 1.96%",
      "waiver_amount": 0.12,
-     "filing_date": "2026-04-30"
+     "filing_date": "2026-04-30",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526193816/0001193125-26-193816-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0001193125-26-223801, filed 2026-05-14), so the fee shown is from the filing dated 2026-04-30."
     },
     {
      "name": "Class I",
@@ -650,13 +692,16 @@
      "expense_total": 1.08,
      "expense_net": 0.96,
      "accession": "0001193125-26-193816",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.08%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.96%",
      "waiver_amount": 0.12,
-     "filing_date": "2026-04-30"
+     "filing_date": "2026-04-30",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526193816/0001193125-26-193816-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0001193125-26-223801, filed 2026-05-14), so the fee shown is from the filing dated 2026-04-30."
     },
     {
      "name": "Class R6",
@@ -668,13 +713,16 @@
      "expense_total": 1.0,
      "expense_net": 0.88,
      "accession": "0001193125-26-193816",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.33%25%202.08%25%201.00%25%201.08%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements%201.21%25%201.96%25%200.88%25%200.96%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526193816/d75170d485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1.00%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.88%",
      "waiver_amount": 0.12,
-     "filing_date": "2026-04-30"
+     "filing_date": "2026-04-30",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526193816/0001193125-26-193816-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0001193125-26-223801, filed 2026-05-14), so the fee shown is from the filing dated 2026-04-30."
     },
     {
      "name": "ETF Class",
@@ -692,7 +740,8 @@
      "total_line": "Total Annual Fund Operating Expenses 1.13%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.88%",
      "waiver_amount": 0.25,
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-408256, filed 2026-09-30), so the fee shown is from the filing dated 2026-06-02."
     }
    ],
    "filing": {
@@ -726,7 +775,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.61%",
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-439812, filed 2026-10-30), so the fee shown is from the filing dated 2026-06-02."
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class A",
@@ -742,7 +792,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.91%",
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-439812, filed 2026-10-30), so the fee shown is from the filing dated 2026-06-02."
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class C",
@@ -758,7 +809,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.66%",
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-439812, filed 2026-10-30), so the fee shown is from the filing dated 2026-06-02."
     },
     {
      "name": "Nuveen Dividend Growth Fund - Class I",
@@ -774,7 +826,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.66%",
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-439812, filed 2026-10-30), so the fee shown is from the filing dated 2026-06-02."
     },
     {
      "name": "ETF Class",
@@ -792,7 +845,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.75%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements 0.61%",
      "waiver_amount": 0.14,
-     "filing_date": "2026-06-02"
+     "filing_date": "2026-06-02",
+     "currency_note": "The later filing has no fee table for this class (497K 0001193125-26-439812, filed 2026-10-30), so the fee shown is from the filing dated 2026-06-02."
     }
    ],
    "filing": {
@@ -828,7 +882,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.91%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.80%",
      "waiver_amount": 0.11,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "I CLASS",
@@ -846,7 +901,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.72%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.70%",
      "waiver_amount": 0.02,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "N Class",
@@ -864,7 +920,8 @@
      "total_line": "Total Annual Fund Operating Expenses 1.02%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.85%",
      "waiver_amount": 0.17,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -908,7 +965,8 @@
      "total_line": "Total Annual Fund Operating Expenses 1.77%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.87%",
      "waiver_amount": 0.9,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "I CLASS",
@@ -926,7 +984,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.78%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.77%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "N Class",
@@ -944,7 +1003,8 @@
      "total_line": "Total Annual Fund Operating Expenses 1.06%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 2 0.90%",
      "waiver_amount": 0.16,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-412562, filed 2026-10-02), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -987,7 +1047,8 @@
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.29%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.29%",
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg American Opportunities Fund - Class C",
@@ -999,13 +1060,16 @@
      "expense_total": 3.01,
      "expense_net": 1.87,
      "accession": "0001999371-26-007522",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.29%25%203.01%25%201.01%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.29%25%201.87%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 3.01%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.87%",
      "waiver_amount": 1.14,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007522/0001999371-26-007522-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01. The fee shown is from the filing dated 2026-04-01."
     },
     {
      "name": "Thornburg American Opportunities Fund - Class I",
@@ -1017,13 +1081,16 @@
      "expense_total": 1.01,
      "expense_net": 0.87,
      "accession": "0001999371-26-007522",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.29%25%203.01%25%201.01%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.29%25%201.87%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.01%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
      "waiver_amount": 0.14,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007522/0001999371-26-007522-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01. The fee shown is from the filing dated 2026-04-01."
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R3",
@@ -1035,13 +1102,16 @@
      "expense_total": 1.86,
      "expense_net": 1.37,
      "accession": "0001999371-26-007519",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.86%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.37%",
      "waiver_amount": 0.49,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007519/0001999371-26-007519-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01. The fee shown is from the filing dated 2026-04-01."
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R4",
@@ -1053,13 +1123,16 @@
      "expense_total": 2.1,
      "expense_net": 1.12,
      "accession": "0001999371-26-007519",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 2.10%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.12%",
      "waiver_amount": 0.98,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007519/0001999371-26-007519-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01. The fee shown is from the filing dated 2026-04-01."
     },
     {
      "name": "Thornburg American Opportunities Fund - Class R5",
@@ -1071,13 +1144,16 @@
      "expense_total": 1.9,
      "expense_net": 0.87,
      "accession": "0001999371-26-007519",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.86%25%202.10%25%201.90%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007519/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.90%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
      "waiver_amount": 1.03,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007519/0001999371-26-007519-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01. The fee shown is from the filing dated 2026-04-01."
     },
     {
      "name": "ETF Class",
@@ -1089,13 +1165,16 @@
      "expense_total": 0.93,
      "expense_net": 0.79,
      "accession": "0001999371-26-007319",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007319/taoz-497k_032726.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.93%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%200.79%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007319/taoz-497k_032726.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.93%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.79%",
      "waiver_amount": 0.14,
-     "filing_date": "2026-03-31"
+     "filing_date": "2026-03-31",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007319/0001999371-26-007319-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (497 0001999371-26-007526, filed 2026-04-01), so the fee shown is from the filing dated 2026-03-31."
     }
    ],
    "filing": {
@@ -1125,12 +1204,15 @@
      "expense_total": 1.36,
      "expense_net": 1.36,
      "accession": "0001999371-26-007520",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.36%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.36%",
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007520/0001999371-26-007520-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg Focus Growth Fund - Class C",
@@ -1142,13 +1224,16 @@
      "expense_total": 3.26,
      "expense_net": 1.87,
      "accession": "0001999371-26-007520",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 3.26%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.87%",
      "waiver_amount": 1.39,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007520/0001999371-26-007520-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg Focus Growth Fund - Class I",
@@ -1160,13 +1245,16 @@
      "expense_total": 1.06,
      "expense_net": 0.87,
      "accession": "0001999371-26-007520",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.36%25%203.26%25%201.06%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.36%25%201.87%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007520/thornburg-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.06%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
      "waiver_amount": 0.19,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007520/0001999371-26-007520-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R3",
@@ -1178,13 +1266,16 @@
      "expense_total": 1.91,
      "expense_net": 1.37,
      "accession": "0001999371-26-007521",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.91%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.37%",
      "waiver_amount": 0.54,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007521/0001999371-26-007521-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R4",
@@ -1196,13 +1287,16 @@
      "expense_total": 4.63,
      "expense_net": 1.12,
      "accession": "0001999371-26-007521",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 4.63%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 1.12%",
      "waiver_amount": 3.51,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007521/0001999371-26-007521-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "Thornburg Focus Growth Fund - Class R5",
@@ -1214,13 +1308,16 @@
      "expense_total": 1.5,
      "expense_net": 0.87,
      "accession": "0001999371-26-007521",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201.91%25%204.63%25%201.50%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%201.37%25%201.12%25%200.87%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007521/thgrx-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1.50%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.87%",
      "waiver_amount": 0.63,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007521/0001999371-26-007521-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0001999371-26-007526, filed 2026-04-01."
     },
     {
      "name": "ETF Class",
@@ -1232,13 +1329,16 @@
      "expense_total": 0.98,
      "expense_net": 0.79,
      "accession": "0001999371-26-007478",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007478/tfgz-497k_040126.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.98%25,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%2FExpense%20Reimbursement%200.79%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007478/tfgz-497k_040126.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.98%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver/Expense Reimbursement 0.79%",
      "waiver_amount": 0.19,
-     "filing_date": "2026-04-01"
+     "filing_date": "2026-04-01",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1999371/000199937126007478/0001999371-26-007478-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (497 0001999371-26-007526, filed 2026-04-01), so the fee shown is from the filing dated 2026-04-01."
     }
    ],
    "filing": {
@@ -1291,7 +1391,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.14% from 1 Nov 2026",
      "expense_net_cap": 0.14,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.14%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.14%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1345,7 +1446,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.17% from 1 Nov 2026",
      "expense_net_cap": 0.17,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.17%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.17%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1399,7 +1501,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.17% from 1 Nov 2026",
      "expense_net_cap": 0.17,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.17%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.17%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1426,14 +1529,17 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000127650",
-     "expense_total": 0.14,
-     "expense_net": 0.14,
-     "accession": "0001741773-25-001048",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000174177325001048/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
+     "expense_total": 0.13,
+     "expense_net": 0.13,
+     "accession": "0000355437-26-000120",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.14%",
-     "filing_date": "2025-02-28"
+     "total_line": "Total Annual Fund Operating Expenses 0.13%",
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/0000355437-26-000120-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Updated from later filing 485BPOS 0000355437-26-000120, filed 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -1451,7 +1557,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.16%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.14%",
      "waiver_amount": 0.02,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -1461,8 +1568,7 @@
     "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
-   "link_status": "fee",
-   "filing_note": "Some classes' fees come from other filings, linked per class."
+   "link_status": "fee"
   },
   {
    "status": "active",
@@ -1481,11 +1587,15 @@
      "expense_total": 0.18,
      "expense_net": 0.18,
      "accession": "0001193125-22-056975",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.15%25%20Other%20Expenses%200.03%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.18%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.18%",
-     "filing_date": "2022-02-28"
+     "filing_date": "2022-02-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312522056975/0001193125-22-056975-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 485BPOS 0000355437-26-000120, filed 2026-02-27. The fee shown is from the filing dated 2022-02-28.",
+     "fee_not_current_note": "Fees from filing dated 2022-02-28 (not the current year)."
     },
     {
      "name": "ETF Class",
@@ -1503,7 +1613,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.21%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
      "waiver_amount": 0.03,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -1539,7 +1650,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.06%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-08-05"
+     "filing_date": "2026-08-05",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001381, filed 2026-10-14), so the fee shown is from the filing dated 2026-08-05."
     },
     {
      "name": "ETF Class",
@@ -1557,7 +1669,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.06%",
      "waiver_amount": 0.03,
-     "filing_date": "2026-07-01"
+     "filing_date": "2026-07-01",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-07-01."
     }
    ],
    "filing": {
@@ -1593,7 +1706,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.42%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.41%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497K 0002071844-26-001383, filed 2026-10-14), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -1611,7 +1725,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.43%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.41%",
      "waiver_amount": 0.02,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -1638,14 +1753,17 @@
      "active": true,
      "last_year": 2026,
      "class_id": "C000121546",
-     "expense_total": 0.32,
-     "expense_net": 0.32,
-     "accession": "0001193125-22-056975",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000119312522056975/d273715d485bpos.htm#:~:text=Fee%200.28%25%20Other%20Expenses%200.04%25-,Total%20Annual%20Fund%20Operating%20Expenses%200.32%25",
+     "expense_total": 0.31,
+     "expense_net": 0.31,
+     "accession": "0000355437-26-000120",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
-     "total_line": "Total Annual Fund Operating Expenses 0.32%",
-     "filing_date": "2022-02-28"
+     "total_line": "Total Annual Fund Operating Expenses 0.31%",
+     "filing_date": "2026-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/0000355437-26-000120-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Updated from later filing 485BPOS 0000355437-26-000120, filed 2026-02-27."
     },
     {
      "name": "ETF Class",
@@ -1663,7 +1781,8 @@
      "total_line": "Total Annual Fund Operating Expenses 0.33%",
      "net_line": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.32%",
      "waiver_amount": 0.01,
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -1673,8 +1792,7 @@
     "url": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm"
    },
    "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
-   "link_status": "fee",
-   "filing_note": "Some classes' fees come from other filings, linked per class."
+   "link_status": "fee"
   },
   {
    "status": "active",
@@ -1717,7 +1835,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.25% from 1 Nov 2026",
      "expense_net_cap": 0.25,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.25%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.25%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1770,7 +1889,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.27% from 1 Nov 2026",
      "expense_net_cap": 0.27,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.27%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.27%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1824,7 +1944,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.26% from 1 Nov 2026",
      "expense_net_cap": 0.26,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.26%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.26%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1877,7 +1998,8 @@
      "fee_basis": "cap",
      "fee_label": "net capped at 0.22% from 1 Nov 2026",
      "expense_net_cap": 0.22,
-     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.22%"
+     "cap_line": "Expense Limitation Amount as of 11/1/26 ETF Class – 0.22%",
+     "currency_note": "The later filing has no fee table for this class (497 0002071844-26-001322, filed 2026-10-05), so the fee shown is from the filing dated 2026-09-25."
     }
    ],
    "filing": {
@@ -1911,7 +2033,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Select Shares",
@@ -1927,7 +2050,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.01%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -1943,7 +2067,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.14%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -1959,7 +2084,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -1993,7 +2119,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2009,7 +2136,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2043,7 +2171,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2059,7 +2188,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2093,7 +2223,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2109,7 +2240,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2143,7 +2275,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -2159,7 +2292,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -2175,7 +2309,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -2191,7 +2326,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.16%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -2207,7 +2343,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -2241,7 +2378,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     },
     {
      "name": "ETF Shares",
@@ -2257,7 +2395,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     }
    ],
    "filing": {
@@ -2336,7 +2475,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.20%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -2352,7 +2492,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.08%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -2368,7 +2509,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.15%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -2402,7 +2544,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.13%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Plus Shares",
@@ -2418,7 +2561,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -2434,7 +2578,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Investor Shares",
@@ -2450,7 +2595,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.29%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -2466,7 +2612,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -2500,7 +2647,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2516,7 +2664,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2550,7 +2699,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.08%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Plus Shares",
@@ -2566,7 +2716,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -2582,7 +2733,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Investor Shares",
@@ -2598,7 +2750,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.23%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -2614,7 +2767,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -2648,7 +2802,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -2664,7 +2819,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2680,7 +2836,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2713,7 +2870,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -2729,7 +2887,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.035%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Select Shares",
@@ -2741,11 +2900,15 @@
      "expense_total": 0.02,
      "expense_net": 0.02,
      "accession": "0001683863-25-004149",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004149/f41906d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.02%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/36405/000168386325004149/f41906d1.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.02%",
-     "filing_date": "2025-04-29"
+     "filing_date": "2025-04-29",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1683863/000168386325004149/0001683863-25-004149-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000036405-26-000181, filed 2026-04-28), so the fee shown is from the filing dated 2025-04-29.",
+     "fee_not_current_note": "Fees from filing dated 2025-04-29 (not the current year)."
     },
     {
      "name": "Institutional Shares",
@@ -2761,7 +2924,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -2777,7 +2941,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -2793,7 +2958,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -2827,7 +2993,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -2843,7 +3010,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -2877,7 +3045,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.08%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Plus Shares",
@@ -2893,7 +3062,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -2909,7 +3079,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -2925,7 +3096,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -2959,7 +3131,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.16%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -2975,7 +3148,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.08%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -2991,7 +3165,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -3025,7 +3200,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.12%",
-     "filing_date": "2026-04-21"
+     "filing_date": "2026-04-21",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-04-21."
     },
     {
      "name": "Institutional Shares",
@@ -3041,7 +3217,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.11%",
-     "filing_date": "2026-04-21"
+     "filing_date": "2026-04-21",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-04-21."
     },
     {
      "name": "ETF Shares",
@@ -3057,7 +3234,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.12%",
-     "filing_date": "2026-04-21"
+     "filing_date": "2026-04-21",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-04-21."
     }
    ],
    "filing": {
@@ -3091,7 +3269,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -3107,7 +3286,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -3123,7 +3303,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -3139,7 +3320,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -3173,7 +3355,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3189,7 +3372,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3223,7 +3407,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.08%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -3239,7 +3424,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -3273,7 +3459,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3289,7 +3476,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3323,7 +3511,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3339,7 +3528,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3373,7 +3563,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -3389,7 +3580,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -3405,7 +3597,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -3421,7 +3614,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.15%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -3437,7 +3631,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -3471,7 +3666,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -3487,7 +3683,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3503,7 +3700,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3537,7 +3735,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -3553,7 +3752,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3569,7 +3769,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3632,7 +3833,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.16%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -3648,7 +3850,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -3682,7 +3885,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.16%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -3698,7 +3902,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000034066-26-000047, filed 2026-09-29), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -3732,7 +3937,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -3748,7 +3954,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -3764,7 +3971,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -3780,7 +3988,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -3814,7 +4023,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -3830,7 +4040,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -3846,7 +4057,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -3862,7 +4074,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -3896,7 +4109,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -3912,7 +4126,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3928,7 +4143,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -3962,7 +4178,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -3978,7 +4195,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -3994,7 +4212,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4057,7 +4276,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4073,7 +4293,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4103,11 +4324,14 @@
      "expense_total": 0.05,
      "expense_net": 0.05,
      "accession": "0001193125-26-032831",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm#:~:text=Text%20Changes%20for%20Vanguard%20Mega%20Cap%20Growth%20Index%20Fund%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm",
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-02-02"
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526032831/0001193125-26-032831-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000628, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-02."
     },
     {
      "name": "ETF Shares",
@@ -4119,11 +4343,14 @@
      "expense_total": 0.05,
      "expense_net": 0.05,
      "accession": "0001193125-26-032831",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm#:~:text=Text%20Changes%20for%20Vanguard%20Mega%20Cap%20Growth%20ETF%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.04%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.01%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.05%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526032831/f43924d1.htm",
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-02-02"
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526032831/0001193125-26-032831-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000628, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-02."
     }
    ],
    "filing": {
@@ -4156,7 +4383,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4172,7 +4400,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4205,7 +4434,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4221,7 +4451,8 @@
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4254,7 +4485,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -4270,7 +4502,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -4286,7 +4519,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -4320,7 +4554,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -4336,7 +4571,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -4352,7 +4588,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -4368,7 +4605,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -4384,7 +4622,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -4418,7 +4657,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -4434,7 +4674,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -4450,7 +4691,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -4484,7 +4726,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.04%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -4500,7 +4743,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4516,7 +4760,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4550,7 +4795,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -4566,7 +4812,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Investor Shares",
@@ -4582,7 +4829,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.23%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -4598,7 +4846,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -4632,7 +4881,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.13%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     },
     {
      "name": "Institutional Shares",
@@ -4648,7 +4898,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.11%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     },
     {
      "name": "Investor Shares",
@@ -4664,7 +4915,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.27%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     },
     {
      "name": "ETF Shares",
@@ -4680,7 +4932,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.13%",
-     "filing_date": "2026-05-28"
+     "filing_date": "2026-05-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-05-28."
     }
    ],
    "filing": {
@@ -4714,7 +4967,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4730,7 +4984,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4764,7 +5019,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4780,7 +5036,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4814,7 +5071,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4830,7 +5088,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4864,7 +5123,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4880,7 +5140,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4914,7 +5175,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4930,7 +5192,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -4964,7 +5227,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -4980,7 +5244,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5014,7 +5279,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5030,7 +5296,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5064,7 +5331,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5080,7 +5348,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5114,7 +5383,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5130,7 +5400,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5164,7 +5435,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5180,7 +5452,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5214,7 +5487,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5230,7 +5504,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5264,7 +5539,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5280,7 +5556,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5318,11 +5595,15 @@
      "expense_total": 0.1,
      "expense_net": 0.1,
      "accession": "0001193125-25-325143",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm#:~:text=Vanguard%20S%26P%20Small-Cap%20600%20Growth%20ETF%2C%20an%20exchange-traded%20share%20class%20of%20Vanguard%20S%26P%20Small-Cap%20600%20Growth%20Index%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%2C%20seeks%20to%20track%20the%20performance%20of%20a%20benchmark%20index%20that%20measures%20the%20investment%20return%20of%20small-capitalization%20growth%20stocks%20in%20the%20United%20States.%20Fees%20and%20Expenses%20The%20following%20tables%20describe%20the%20fees%20and%20expenses%20you%20may%20pay%20if%20you%20buy%2C%20hold%2C%20and%20sell%20ETF%20Shares%20of%20the%20Fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%20and%20other%20fees%20to%20financial%20intermediaries%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20example%20below.%20Shareholder%20Fees%20%28Fees%20paid%20directly%20from%20your%20investment%29%20Transaction%20Fee%20on%20Purchases%20and%20Sales%20None%20%2A%20Transaction%20Fee%20on%20Reinvested%20Dividends%20None%20%2A%20Transaction%20Fee%20on%20Conversion%20to%20ETF%20Shares%20None%20%2A%20%2A%20None%20through%20Vanguard%20%28Broker%20fees%20vary%29%20Annual%20Fund%20Operating%20Expenses%20%28Expenses%20that%20you%20pay%20each%20year%20as%20a%20percentage%20of%20the%20value%20of%20your%20investment%29%20Management%20Fees%200.08%25%2012b-1%20Distribution%20Fee%20None%20Other%20Expenses%200.02%25-,Total%20Annual%20Fund%20Operating%20Expenses%201%200.10%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm",
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
-     "filing_date": "2025-12-19"
+     "filing_date": "2025-12-19",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312525325143/0001193125-25-325143-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "Fees confirmed in later filing 497 0000891190-26-000222, filed 2026-06-30. The fee shown is from the filing dated 2025-12-19.",
+     "fee_not_current_note": "Fees from filing dated 2025-12-19 (not the current year)."
     }
    ],
    "filing": {
@@ -5355,7 +5636,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5371,7 +5653,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5405,7 +5688,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5421,7 +5705,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.10%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5455,7 +5740,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -5471,7 +5757,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -5487,7 +5774,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -5503,7 +5791,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.15%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -5519,7 +5808,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -5553,7 +5843,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497K 0001021882-26-000469, filed 2026-06-30), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -5569,7 +5860,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5585,7 +5877,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5619,7 +5912,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "Institutional Shares",
@@ -5635,7 +5929,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -5651,7 +5946,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -5681,11 +5977,14 @@
      "expense_total": 0.06,
      "expense_net": 0.06,
      "accession": "0001193125-26-024985",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024985/f43881d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.06%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024985/f43881d1.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-01-28"
+     "filing_date": "2026-01-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526024985/0001193125-26-024985-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000836906-26-000557, filed 2026-11-10), so the fee shown is from the filing dated 2026-01-28."
     },
     {
      "name": "Institutional Shares",
@@ -5697,11 +5996,14 @@
      "expense_total": 0.02,
      "expense_net": 0.02,
      "accession": "0001193125-26-032830",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%201%200.02%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526032830/f43902d1.htm",
      "source": "v1 MF DB",
      "form": "497",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-02-02"
+     "filing_date": "2026-02-02",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526032830/0001193125-26-032830-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000836906-26-000557, filed 2026-11-10), so the fee shown is from the filing dated 2026-02-02."
     },
     {
      "name": "Investor Shares",
@@ -5713,11 +6015,14 @@
      "expense_total": 0.14,
      "expense_net": 0.14,
      "accession": "0001193125-26-024992",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024992/f43875d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.14%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024992/f43875d1.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.14%",
-     "filing_date": "2026-01-28"
+     "filing_date": "2026-01-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526024992/0001193125-26-024992-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000836906-26-000557, filed 2026-11-10), so the fee shown is from the filing dated 2026-01-28."
     },
     {
      "name": "ETF Shares",
@@ -5729,11 +6034,14 @@
      "expense_total": 0.03,
      "expense_net": 0.03,
      "accession": "0001193125-26-024990",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024990/f43883d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.03%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/836906/000119312526024990/f43883d1.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-01-28"
+     "filing_date": "2026-01-28",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1193125/000119312526024990/0001193125-26-024990-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0000836906-26-000557, filed 2026-11-10), so the fee shown is from the filing dated 2026-01-28."
     }
    ],
    "filing": {
@@ -5796,7 +6104,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -5812,7 +6121,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -5828,7 +6138,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -5844,7 +6155,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -5878,7 +6190,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -5894,7 +6207,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -5910,7 +6224,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -5926,7 +6241,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -5942,7 +6258,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -5976,7 +6293,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -5992,7 +6310,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -6008,7 +6327,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.19%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -6024,7 +6344,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 1 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -6057,7 +6378,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000225997-26-000271, filed 2026-08-06), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -6073,7 +6395,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000225997-26-000271, filed 2026-08-06), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -6107,7 +6430,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -6123,7 +6447,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Select Shares",
@@ -6139,7 +6464,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.01%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -6155,7 +6481,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.025%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -6171,7 +6498,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.15%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -6187,7 +6515,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000794105-26-000298, filed 2026-09-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -6221,7 +6550,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.10%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Select Shares",
@@ -6233,11 +6563,15 @@
      "expense_total": 0.025,
      "expense_net": 0.025,
      "accession": "0001683863-24-000933",
-     "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000168386324000933/f37650d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%200.025%25",
+     "filing_url": "https://www.sec.gov/Archives/edgar/data/1532203/000168386324000933/f37650d1.htm",
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.025%",
-     "filing_date": "2024-02-27"
+     "filing_date": "2024-02-27",
+     "index_url": "https://www.sec.gov/Archives/edgar/data/1683863/000168386324000933/0001683863-24-000933-index.htm",
+     "link_label": "exact-spot link pending verified landing check",
+     "currency_note": "The later filing has no fee table for this class (485BPOS 0001193125-26-077489, filed 2026-02-27), so the fee shown is from the filing dated 2024-02-27.",
+     "fee_not_current_note": "Fees from filing dated 2024-02-27 (not the current year)."
     },
     {
      "name": "Institutional Shares",
@@ -6253,7 +6587,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Investor Shares",
@@ -6269,7 +6604,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.13%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -6285,7 +6621,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -6319,7 +6656,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Plus Shares",
@@ -6335,7 +6673,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Select Shares",
@@ -6351,7 +6690,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.046%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -6367,7 +6707,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Investor Shares",
@@ -6383,7 +6724,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -6399,7 +6741,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0000891190-26-000239, filed 2026-06-30), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -6433,7 +6776,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.04%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Plus Shares",
@@ -6449,7 +6793,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.02%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Select Shares",
@@ -6465,7 +6810,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.01%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -6481,7 +6827,8 @@
      "source": "v1 MF DB",
      "form": "485BPOS",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -6497,7 +6844,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.06%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -6513,7 +6861,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0000036405-26-000386, filed 2026-07-29), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {
@@ -6547,7 +6896,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "Institutional Shares",
@@ -6563,7 +6913,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.07%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     },
     {
      "name": "ETF Shares",
@@ -6579,7 +6930,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.06%",
-     "filing_date": "2026-02-27"
+     "filing_date": "2026-02-27",
+     "currency_note": "The later filing has no fee table for this class (497 0001021882-26-000648, filed 2026-08-04), so the fee shown is from the filing dated 2026-02-27."
     }
    ],
    "filing": {
@@ -6613,7 +6965,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     },
     {
      "name": "ETF Shares",
@@ -6629,7 +6982,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.09%",
-     "filing_date": "2026-06-30"
+     "filing_date": "2026-06-30",
+     "currency_note": "The later filing has no fee table for this class (497 0000052848-26-000965, filed 2026-09-17), so the fee shown is from the filing dated 2026-06-30."
     }
    ],
    "filing": {
@@ -6663,7 +7017,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.05%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Institutional Shares",
@@ -6679,7 +7034,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "Investor Shares",
@@ -6695,7 +7051,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 0.17%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     },
     {
      "name": "ETF Shares",
@@ -6711,7 +7068,8 @@
      "source": "v1 MF DB",
      "form": "497K",
      "total_line": "Total Annual Fund Operating Expenses 1 0.03%",
-     "filing_date": "2026-04-28"
+     "filing_date": "2026-04-28",
+     "currency_note": "The later filing has no fee table for this class (497 0001193125-26-392561, filed 2026-09-16), so the fee shown is from the filing dated 2026-04-28."
     }
    ],
    "filing": {

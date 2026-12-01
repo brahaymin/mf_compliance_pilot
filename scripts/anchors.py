@@ -530,6 +530,130 @@ def fragment_matches(
     return hits
 
 
+def count_directive_matches(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> int:
+    """Document-wide count of places a text-fragment directive matches.
+
+    Uses the same whitespace-normalized, word-bounded, block-aware matcher
+    as Chrome (fragment_matches). Always pass the full document text, not a
+    section slice. This is the fragment-level count; it is not the
+    policy-sentence match_count some locators store on a result row.
+    """
+    if not start:
+        return 0
+    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks))
+
+
+def intended_passage(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+    target: tuple[int, int] | None = None,
+    fragment: str | None = None,
+) -> dict:
+    """Describe the intended match of a directive in the full document.
+
+    Returns fragment_match_count (full directive), start_match_count (the
+    start term alone), intended_ordinal (1-based index among start-term
+    matches), intended_block_index, and intended_text (the target block,
+    or the matched span). A stored match_count of the policy sentence is
+    a different figure and must not be used as this count.
+    """
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"] or start
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    empty = {
+        "fragment_match_count": 0,
+        "start_match_count": 0,
+        "intended_ordinal": None,
+        "intended_block_index": None,
+        "intended_text": None,
+    }
+    if not start:
+        return empty
+    start_hits = fragment_matches(hay, start, blocks=blocks)
+    dir_hits = fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks)
+    chosen = None
+    if target:
+        ts = target[0]
+        # Prefer an exact start at ts; otherwise the latest (tightest) start
+        # whose span covers ts. The first covering range is often a wide
+        # earlier-start-to-same-end match and would record the wrong ordinal.
+        for s, e in dir_hits:
+            if s == ts:
+                chosen = (s, e)
+                break
+        if chosen is None:
+            for s, e in reversed(dir_hits):
+                if s <= ts < e:
+                    chosen = (s, e)
+                    break
+    if chosen is None and len(dir_hits) == 1:
+        chosen = dir_hits[0]
+    ordinal = None
+    block_index = None
+    text = None
+    if chosen:
+        for i, (s, _e) in enumerate(start_hits, 1):
+            if s == chosen[0]:
+                ordinal = i
+                break
+        if blocks:
+            for i, (bs, be) in enumerate(blocks):
+                if bs <= chosen[0] < be:
+                    block_index = i
+                    text = hay[bs:be].strip()
+                    break
+        if not text:
+            text = hay[chosen[0]:chosen[1]].strip()
+    return {
+        "fragment_match_count": len(dir_hits),
+        "start_match_count": len(start_hits),
+        "intended_ordinal": ordinal,
+        "intended_block_index": block_index,
+        "intended_text": text,
+    }
+
+
+def annotate_intended(
+    rec: dict,
+    hay: str,
+    blocks: list[tuple[int, int]] | None = None,
+    target: tuple[int, int] | None = None,
+) -> dict:
+    """Attach fragment-level counts and the intended passage to a locator result."""
+    if rec.get("start"):
+        rec.update(intended_passage(
+            hay,
+            rec.get("start") or "",
+            end=rec.get("end"),
+            prefix=rec.get("prefix"),
+            suffix=rec.get("suffix"),
+            blocks=blocks,
+            target=target,
+            fragment=rec.get("anchor"),
+        ))
+    else:
+        rec.setdefault("fragment_match_count", 0)
+        rec.setdefault("start_match_count", 0)
+        rec.setdefault("intended_ordinal", None)
+        rec.setdefault("intended_block_index", None)
+        rec.setdefault("intended_text", None)
+    return rec
+
+
 def sentence_spans(hay: str) -> list[tuple[int, int, str]]:
     if not hay:
         return []
@@ -560,24 +684,31 @@ def nearest_sentence_index(spans: list[tuple[int, int, str]], pos: int) -> int:
     return best
 
 
-def unique_prefix(hay: str, text: str, min_len: int = MIN_START, folded: str | None = None) -> str | None:
+def unique_prefix(
+    hay: str,
+    text: str,
+    min_len: int = MIN_START,
+    folded: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> str | None:
     text = norm_space(text)
     if not text:
         return None
-    folded = hay.casefold() if folded is None else folded
+    def _unique(cand: str) -> bool:
+        return count_directive_matches(hay, cand, blocks=blocks) == 1
     words = text.split()
     for i in range(1, len(words) + 1):
         cand = " ".join(words[:i])
         if len(cand) < min_len and i < len(words):
             continue
-        if unique_in(hay, cand, folded):
+        if _unique(cand):
             if len(cand) > MAX_START:
                 for j in range(i, 0, -1):
                     trial = " ".join(words[:j])
-                    if len(trial) <= MAX_START and unique_in(hay, trial, folded):
+                    if len(trial) <= MAX_START and _unique(trial):
                         return trial
             return cand
-    return text if unique_in(hay, text, folded) else None
+    return text if _unique(text) else None
 
 
 def _clean_names(names: list[str]) -> list[str]:
@@ -917,6 +1048,27 @@ def is_weak_start_term(text: str) -> bool:
     if is_turnover_term(t) or BOILERPLATE_START_RE.search(t):
         return True
     return False
+
+
+def is_distinctive_unique_start(
+    hay: str,
+    text: str,
+    blocks: list[tuple[int, int]] | None = None,
+) -> bool:
+    """True when `text` is safe to use as a unique start in this document.
+
+    Unique fee amounts such as '0.05%' or '1.68%' are allowed even though
+    is_weak_start_term would reject them as a single short token. A
+    repeating label is not distinctive.
+    """
+    t = (text or "").strip()
+    if not t or is_turnover_term(t) or BOILERPLATE_START_RE.search(t):
+        return False
+    if count_directive_matches(hay, t, blocks=blocks) != 1:
+        return False
+    if not is_weak_start_term(t):
+        return True
+    return bool(re.search(r"\d", t) and len(t) >= 4)
 
 
 def snap_to_policy_sentence(
@@ -1330,6 +1482,9 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
 
     Each emitted term stays inside one block. A target that spans table cells
     or line-divs becomes a range (first-block label, then a later-block end).
+    A range start that repeats in the document must be pinned with a
+    same-block prefix (at most MAX_CONTEXT_WORDS / MAX_CONTEXT_CHARS) or
+    replaced by a unique start; a bare non-unique start is not emitted.
     """
     ts, te = target
     first = block_containing(blocks, ts)
@@ -1337,28 +1492,47 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
     start_limit = min(te, first[1]) if first else te
     policy_slice = hay[ts:te]
     first_slice = hay[ts:start_limit]
-    folded = hay.casefold()
-    start = unique_prefix(hay, first_slice, folded=folded)
+    start = unique_prefix(hay, first_slice, blocks=blocks)
     if start:
         start = trim_end_to_boundary(hay, ts, start)
         if (
             start
             and not is_weak_start_term(start)
-            and unique_in(hay, start, folded)
+            and count_directive_matches(hay, start, blocks=blocks) == 1
             and at_word_boundary(hay, ts)
             and term_in_one_block(blocks, ts, ts + len(start))
         ):
-            return {
-            "anchor_type": "unique_start",
-            "start": start,
-            "end": None,
-            "prefix": None,
-            "suffix": None,
-            "anchor": build_fragment(start),
-            "match_count": match_count,
-            "reason": None,
-        }
-    def emit_range(start_term: str, end_term: str | None) -> dict | None:
+            rec = {
+                "anchor_type": "unique_start",
+                "start": start,
+                "end": None,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(start),
+                "match_count": match_count,
+                "reason": None,
+            }
+            return annotate_intended(rec, hay, blocks, target)
+
+    def _same_block_prefix(n: int, pos: int) -> str | None:
+        box = block_containing(blocks, pos)
+        before = hay[box[0]:pos] if box and pos > box[0] else hay[:pos]
+        words = before.split()
+        if n <= 0 or not words:
+            return None
+        words = words[-n:]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[1:]
+            text = " ".join(words)
+        if not text:
+            return None
+        # Prefix must sit in the same block as the start term.
+        if box and not _immediate_prefix_ok(hay.lower(), pos, text):
+            return None
+        return text
+
+    def emit_range(start_term: str, end_term: str | None, prefix: str | None = None) -> dict | None:
         if not start_term or not end_term:
             return None
         start_term = start_term.strip()
@@ -1372,19 +1546,37 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         sl, el = start_term.casefold(), end_term.casefold()
         if sl.startswith(el) or el in sl:
             return None
-        hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+        start_n = count_directive_matches(hay, start_term, blocks=blocks)
+        if start_n != 1 and not prefix:
+            # Try a same-block prefix of at most 8 words / 160 chars.
+            box = block_containing(blocks, ts)
+            before = (hay[box[0]:ts] if box and ts > box[0] else "")
+            max_p = min(len(before.split()), MAX_CONTEXT_WORDS)
+            for n in range(1, max_p + 1):
+                cand = _same_block_prefix(n, ts)
+                if not cand:
+                    continue
+                rec = emit_range(start_term, end_term, prefix=cand)
+                if rec:
+                    return rec
+            return None
+        hits = fragment_matches(hay, start_term, end=end_term, prefix=prefix, blocks=blocks)
         if len(hits) != 1:
             return None
-        return {
+        hs, he = hits[0]
+        if hs != ts and not (hs <= ts < he):
+            return None
+        rec = {
             "anchor_type": "range",
             "start": start_term,
             "end": end_term,
-            "prefix": None,
+            "prefix": prefix,
             "suffix": None,
-            "anchor": build_fragment(start_term, end_term),
+            "anchor": build_fragment(start_term, end_term, prefix=prefix),
             "match_count": match_count,
             "reason": None,
         }
+        return annotate_intended(rec, hay, blocks, target)
 
     if last:
         end_slice = hay[max(ts, last[0]):min(te, last[1])]
@@ -1392,17 +1584,55 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
     else:
         end_slice = policy_slice
         end_pos = ts
-    end_token = unique_prefix(hay[end_pos:], end_slice, folded=folded[end_pos:]) or " ".join(end_slice.split()[-12:] or policy_slice.split()[:12])
+    end_token = unique_prefix(hay[end_pos:], end_slice, blocks=None) or " ".join(end_slice.split()[-12:] or policy_slice.split()[:12])
+    # unique_prefix on a slice would mis-count document-wide uniqueness; take a
+    # boundary-trimmed end token and rely on emit_range's full-document check.
     if end_token:
         end_token = trim_end_to_boundary(hay, end_pos, end_token) or end_token
         if blocks and not term_in_one_block(blocks, end_pos, end_pos + len(end_token)):
             end_token = trim_end_to_boundary(hay, end_pos, end_slice) or end_slice
+
+    # When the target crosses cells (a fee-table label + amount), a unique
+    # amount in the last cell is a valid exact-spot start. Do not use this
+    # for a single-block policy sentence, where a heading-to-policy range
+    # is preferred.
+    if (
+        first and last and first != last
+        and end_token
+        and is_distinctive_unique_start(hay, end_token, blocks=blocks)
+    ):
+        rec = {
+            "anchor_type": "unique_start",
+            "start": end_token,
+            "end": None,
+            "prefix": None,
+            "suffix": None,
+            "anchor": build_fragment(end_token),
+            "match_count": match_count,
+            "reason": None,
+        }
+        return annotate_intended(rec, hay, blocks, target)
 
     if first and last and first != last and end_token:
         label = trim_end_to_boundary(hay, ts, first_slice) or first_slice
         rec = emit_range(label, end_token)
         if rec:
             return rec
+        # A repeating table-cell label often fills its block, so there is no
+        # same-block prefix. Fall back to a unique previous block (a fund
+        # heading, a distinctive line) as the range start.
+        if blocks:
+            for bs, be in reversed(blocks):
+                if be > ts:
+                    continue
+                if ts - bs > MAX_RANGE_WINDOW:
+                    break
+                cand = trim_end_to_boundary(hay, bs, hay[bs:be].strip()) or hay[bs:be].strip()
+                if not cand or not is_distinctive_unique_start(hay, cand, blocks=blocks):
+                    continue
+                rec = emit_range(cand, end_token)
+                if rec:
+                    return rec
         words = first_slice.split()
         for i in range(1, len(words) + 1):
             cand = " ".join(words[:i])
@@ -1454,7 +1684,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         rec = emit_range(cand, end_token)
         if rec:
             return rec
-    return {
+    rec = {
         "anchor_type": "labeled",
         "start": None,
         "end": None,
@@ -1464,6 +1694,7 @@ def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_
         "match_count": match_count,
         "reason": "no unique nearby sentence",
     }
+    return annotate_intended(rec, hay, blocks, target)
 
 
 def _start_token(hay: str, ts: int, te: int) -> str:
@@ -1512,7 +1743,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
     if box and not term_in_one_block(blocks, ts, ts + len(start)):
         start = trim_end_to_boundary(hay, ts, hay[ts:box[1]]) or hay[ts:box[1]]
     if is_weak_start_term(start):
-        return {
+        return annotate_intended({
             "anchor_type": "labeled",
             "start": None,
             "end": None,
@@ -1521,7 +1752,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
             "anchor": None,
             "match_count": match_count,
             "reason": "start term is too short, boilerplate, or turnover residue",
-        }
+        }, hay, blocks, target)
     start_end = ts + len(start)
     if box:
         before = hay[box[0]:ts].split() if ts > box[0] else []
@@ -1559,7 +1790,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
         hs, he = hits[0]
         if hs != ts:
             return None
-        return {
+        return annotate_intended({
             "anchor_type": "context",
             "start": start,
             "end": None,
@@ -1568,7 +1799,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
             "anchor": build_fragment(start, prefix=prefix, suffix=suffix),
             "match_count": match_count,
             "reason": None,
-        }
+        }, hay, blocks, target)
 
     max_p = min(len(before), MAX_CONTEXT_WORDS)
     max_s = min(len(after), MAX_CONTEXT_WORDS)
@@ -1589,7 +1820,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
         if rec:
             return rec
 
-    return {
+    return annotate_intended({
         "anchor_type": "labeled",
         "start": None,
         "end": None,
@@ -1602,7 +1833,7 @@ def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks
             f"{MAX_CONTEXT_WORDS}-word prefix or suffix window "
             f"({match_count} occurrences share the same nearby text)"
         ),
-    }
+    }, hay, blocks, target)
 
 
 @dataclass
@@ -1660,10 +1891,18 @@ def make_key(accession: str, tab: str, data_point_id: str, rule_type: str) -> di
 
 
 def result_row(key: dict, doc: CachedDocument | None, located: dict) -> dict:
+    located = dict(located)
+    if doc is not None:
+        annotate_intended(located, doc.text, doc.blocks)
     return {
         "key": key,
         "anchor": located.get("anchor"),
         "match_count": located.get("match_count", 0),
+        "fragment_match_count": located.get("fragment_match_count"),
+        "start_match_count": located.get("start_match_count"),
+        "intended_ordinal": located.get("intended_ordinal"),
+        "intended_block_index": located.get("intended_block_index"),
+        "intended_text": located.get("intended_text"),
         "anchor_type": located.get("anchor_type", "labeled"),
         "doc_sha256": doc.sha256 if doc else None,
         "reason": located.get("reason"),

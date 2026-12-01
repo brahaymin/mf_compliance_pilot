@@ -15,8 +15,19 @@ mixed filings on one card without a note, a "latest" item from an older year, de
 coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
 Names Review score / Gate result (score_both_correct) as current, a fee/waiver/cap source link with no
 filing date. fee_source_not_current is warn-only (FEE_CURRENCY_SEVERITY = "warn") and does not fail
---check until flipped to "fail". A row labeled in publish/fee_currency_review.json (if that file is
-present) is reported as info, not warn; the gate still runs if the file is absent. Severity "info" or
+--check until flipped to "fail". A row labeled in publish/fee_currency_review.json or
+publish/fee_currency_review_etf11.json (if present; the shared loader reads both)
+is reported as info, not warn, unless the on-page note already covers it; the gate still
+runs if a file is absent. fee_review_note_not_shown fails when a Fee Changes or ETF
+review label has no matching on-page currency_note that includes the shown filing date.
+Every ETF-tab row in publish/fee_currency_review.json and
+publish/fee_currency_review_etf11.json must render that note, whether or not
+the fee-currency gate still flags the row.
+etf_review_unverified_fragment fails when a labeled etf11 review class still has a
+#:~:text= filing link.
+fee_parser_identical_values and fee_parser_implausible_value are warn-only
+(known misread patterns from publish/fixtures/fee_parser_misreads.json).
+Severity "info" or
 "warn" is audit-only (never fails the gate).
 """
 import argparse
@@ -31,6 +42,11 @@ REPO = Path(__file__).resolve().parent.parent
 FIXTURE = REPO / "tests" / "fixtures" / "source_dates_db.json"
 FEE_INDEX = REPO / "tests" / "fixtures" / "fee_filings_index.json"
 FEE_REVIEW = REPO / "publish" / "fee_currency_review.json"
+FEE_PARSER_MISREADS = REPO / "publish" / "fixtures" / "fee_parser_misreads.json"
+# Relative deviation vs the shown expense outside this band is a parser-misread warning,
+# as is a parsed/shown ratio above FEE_PARSER_RATIO_LIMIT (more than 3x off).
+FEE_PARSER_RATIO_LIMIT = 3.0
+FEE_PARSER_BAND = 0.25
 FILINGS_ROOT = Path("/workspace/mf_compliance")
 CURRENCY_FORMS = ("485BPOS", "497", "497K")
 # Unlabeled later filings in current published data are reported as warn until
@@ -562,16 +578,14 @@ def filing_mentions_class(raw, class_id=None, series_id=None, tickers=None):
 
 
 def load_fee_currency_review(path=None):
-    """Load publish/fee_currency_review.json if present. Missing file → no labels."""
-    p = Path(path) if path else FEE_REVIEW
-    if not p.is_file():
-        return []
-    data = json.loads(p.read_text(encoding="utf-8"))
-    if isinstance(data, dict):
-        return list(data.get("rows") or [])
-    if isinstance(data, list):
-        return data
-    return []
+    """Load publish/fee_currency_review.json if present. Missing file → no labels.
+
+    Shared implementation: scripts/fee_currency_review.py (also used by the exporter).
+    """
+    import fee_currency_review as fee_review
+
+    # path=None loads both review files via the shared loader.
+    return fee_review.load_fee_currency_review(path)
 
 
 def _review_index(rows):
@@ -583,11 +597,34 @@ def _review_index(rows):
     return out
 
 
+def _review_row_ok(r, tab):
+    if not (r.get("label") or r.get("result") in ("a", "b", "c")):
+        return False
+    if r.get("tab") and tab and r["tab"] != tab:
+        return False
+    return True
+
+
 def _review_for(index, tab, class_id, field, newer_accession):
-    rows = (index or {}).get((class_id or None, newer_accession, tab, field)) or []
-    for r in rows:
-        if r.get("label") or r.get("result") in ("a", "b", "c"):
-            return r
+    """Find a labeled review row. Prefer an exact key, then class_id + tab."""
+    index = index or {}
+    keys = []
+    for t in (tab, None):
+        for f in (field, None):
+            key = (class_id or None, newer_accession, t, f)
+            if key not in keys:
+                keys.append(key)
+    for key in keys:
+        for r in index.get(key) or []:
+            if _review_row_ok(r, tab):
+                return r
+    if class_id:
+        for key, rows in index.items():
+            if key[0] != class_id:
+                continue
+            for r in rows:
+                if _review_row_ok(r, tab):
+                    return r
     return None
 
 
@@ -758,8 +795,9 @@ def fee_currency_findings(root_load=_load, index=None, severity=None, review=Non
     A later 485BPOS/497/497K for the same class (or series, when no class id is
     on the row) in the stored filings index is a hit, unless the row is
     explicitly labeled on the page (for example 'later filing has no fee table'
-    or a fee-update-pending note) or in publish/fee_currency_review.json. A
-    labeled review row is info, not warn. The review file is optional. Fee
+    or a fee-update-pending note) or in the shared review loader (Fee Changes
+    and ETF etf11 files). A labeled review row is info, not warn. The review
+    files are optional. Fee
     Changes are checked on the 'new' side only; the prior figure is historical
     by design. Dimensional rows are included.
     """
@@ -804,7 +842,8 @@ def fee_currency_findings(root_load=_load, index=None, severity=None, review=Non
                 _latest_from_index(index, r.get("series_id"), c.get("class_id")), acc, date
             )
             if latest and not _currency_labeled(
-                c.get("fee_pending_note"), c.get("reason"), r.get("filing_note"), c.get("fee_label")
+                c.get("fee_pending_note"), c.get("reason"), r.get("filing_note"), c.get("fee_label"),
+                c.get("currency_note"), c.get("note"), c.get("fee_not_current_note"), c.get("link_label"),
             ):
                 item = f'{r.get("fund_name")} / {c.get("ticker") or c.get("name")} {c.get("class_id") or ""}'.strip()
                 shown = f'{acc} {date} {c.get("form") or ""}'.strip()
@@ -839,10 +878,393 @@ def fee_source_date_findings(root_load=_load):
         if f.get("url") and not f.get("date"):
             miss("ETF", f'{r.get("fund_name")} prospectus', f.get("accession") or f.get("url"))
         for c in r.get("classes") or []:
-            if c.get("filing_url") and not c.get("filing_date"):
+            if (c.get("filing_url") or c.get("index_url")) and not c.get("filing_date"):
                 miss("ETF",
                      f'{r.get("fund_name")} / {c.get("ticker") or c.get("name")} fee source',
-                     c.get("accession") or c.get("filing_url"))
+                     c.get("accession") or c.get("filing_url") or c.get("index_url"))
+    return out
+
+
+def fee_review_note_findings(root_load=_load, review=None, root=None):
+    """Fail when a labeled Fee Changes review row does not display its note.
+
+    The review file is optional: a missing file is a no-op. A labeled row must
+    have a matching published Fee Changes row whose currency_note or note
+    includes the reviewed 'no fee table' (or other) label language and the
+    shown filing date. fees.js must render currency_note when the repo copy
+    is being checked and any Fee Changes review labels are present.
+    """
+    import fee_currency_review as fee_review
+
+    if review is None:
+        review_rows = load_fee_currency_review()
+    elif isinstance(review, (str, Path)):
+        review_rows = load_fee_currency_review(review)
+    else:
+        review_rows = list(review or [])
+    labeled = [
+        r for r in review_rows
+        if (r.get("tab") or "Fee Changes") == "Fee Changes"
+        and (r.get("label") or r.get("result") in ("a", "b", "c"))
+    ]
+    out = []
+    if not labeled:
+        return out
+    fee_rows = (root_load("fee_changes.json") or {}).get("rows") or []
+    root = Path(root) if root else REPO
+    js_path = root / "fees.js"
+    if js_path.is_file():
+        js = js_path.read_text(encoding="utf-8")
+        if "currency_note" not in js:
+            out.append(F(
+                "Fee Changes", "fee_review_note_not_shown", "fees.js",
+                "currency_note not rendered",
+                "fees.js must render each row's currency_note or note",
+            ))
+    for rev in labeled:
+        matches = [r for r in fee_rows if fee_review.fee_changes_row_matches_review(r, rev)]
+        item = (
+            f'{(rev.get("ticker") or rev.get("series_id") or "")} '
+            f'{rev.get("field") or ""} {rev.get("shown_accession") or ""}'
+        ).strip()
+        shown_date = None
+        if matches:
+            shown_date = matches[0].get("filing_date_new") or rev.get("shown_date")
+        else:
+            shown_date = rev.get("shown_date")
+        expected_note = fee_review.display_note(rev, shown_date)
+        if not matches:
+            out.append(F(
+                "Fee Changes", "fee_review_note_not_shown", item,
+                "no matching published row",
+                f"published Fee Changes row displaying: {expected_note}",
+            ))
+            continue
+        for r in matches:
+            displayed = " ".join(filter(None, [r.get("note"), r.get("currency_note")]))
+            date = r.get("filing_date_new") or rev.get("shown_date")
+            ok = bool(displayed) and (not date or date in displayed)
+            if expected_note and "no fee table" in expected_note.lower():
+                ok = ok and "no fee table" in displayed.lower()
+            elif expected_note:
+                # Confirmed / other labels: require a substantial overlap with the review label.
+                label = (rev.get("label") or "").strip()
+                ok = ok and (label[:40].lower() in displayed.lower() if label else True)
+            if not ok:
+                out.append(F(
+                    "Fee Changes", "fee_review_note_not_shown",
+                    f'{r.get("fund_name")} {r.get("ticker") or ""} {r.get("field")}'.strip(),
+                    displayed or "(no note)",
+                    expected_note or "currency_note including the shown filing date",
+                ))
+    return out
+
+
+def etf_fee_review_note_findings(root_load=_load, review=None, root=None):
+    """Fail when a labeled ETF review row does not display its note, or still
+    has an unverified text-fragment link.
+
+    The etf11 review file is optional: a missing file is a no-op. A labeled
+    ETF row must have a matching published class whose currency_note includes
+    the shown filing date (the fee source date). etf.js must render
+    currency_note, index_url, and link_label. Filing links on this batch must
+    not contain #:~:text=.
+    """
+    import fee_currency_review as fee_review
+
+    if review is None:
+        labeled = fee_review.load_etf_fee_currency_review()
+    elif isinstance(review, (str, Path)):
+        labeled = [
+            r for r in load_fee_currency_review(review)
+            if (r.get("tab") or "ETF") == "ETF"
+            and (r.get("label") or r.get("result") in ("a", "b", "c"))
+        ]
+    else:
+        labeled = [
+            r for r in (review or [])
+            if (r.get("tab") or "ETF") == "ETF"
+            and (r.get("label") or r.get("result") in ("a", "b", "c"))
+        ]
+    out = []
+    if not labeled:
+        return out
+    etf = root_load("etf_lineage.json") or {}
+    root = Path(root) if root else REPO
+    js_path = root / "etf.js"
+    if js_path.is_file():
+        js = js_path.read_text(encoding="utf-8")
+        for token, why in (
+            ("currency_note", "etf.js must render each class currency_note"),
+            ("index_url", "etf.js must render the EDGAR index link"),
+            ("link_label", "etf.js must render the landing-pending reason"),
+            ("fee-date", "etf.js must show the filing date next to each link"),
+        ):
+            if token not in js:
+                out.append(F(
+                    "ETF", "fee_review_note_not_shown", "etf.js",
+                    f"{token} not rendered", why,
+                ))
+    source_year = (etf.get("meta") or {}).get("source_year")
+    for rev in labeled:
+        matches = []
+        for r in etf.get("rows") or []:
+            for c in r.get("classes") or []:
+                if fee_review.etf_class_matches_review(r, c, rev):
+                    matches.append((r, c))
+        item = (rev.get("ticker") or rev.get("class_id") or rev.get("series_id") or "").strip()
+        if not matches:
+            out.append(F(
+                "ETF", "fee_review_note_not_shown", item,
+                "no matching published class",
+                "published ETF class displaying the review note",
+            ))
+            continue
+        for r, c in matches:
+            displayed = " ".join(filter(None, [c.get("note"), c.get("currency_note")]))
+            shown_date = fee_review._shown_date_for_display(rev, c, rev.get("result") == "c")
+            expected_note = fee_review.display_note(rev, shown_date)
+            date = shown_date or c.get("filing_date") or rev.get("shown_date")
+            ok = bool(displayed) and (not date or date in displayed)
+            if expected_note and "no fee table" in expected_note.lower():
+                ok = ok and "no fee table" in displayed.lower()
+            elif expected_note:
+                label = (rev.get("label") or "").strip()
+                ok = ok and (label[:40].lower() in displayed.lower() if label else True)
+            if not ok:
+                out.append(F(
+                    "ETF", "fee_review_note_not_shown",
+                    f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                    displayed or "(no note)",
+                    expected_note or "currency_note including the shown filing date",
+                ))
+            for url, kind in ((c.get("filing_url"), "filing_url"), (c.get("index_url"), "index_url"),
+                              ((r.get("filing") or {}).get("url"), "prospectus")):
+                if url and "#:~:text=" in str(url):
+                    out.append(F(
+                        "ETF", "etf_review_unverified_fragment",
+                        f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""} {kind}'.strip(),
+                        url,
+                        "plain document + EDGAR index; no #:~:text= fragment",
+                    ))
+            if (c.get("link_label") or "") != fee_review.LANDING_PENDING_REASON:
+                out.append(F(
+                    "ETF", "etf_review_unverified_fragment",
+                    f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                    c.get("link_label") or "(no link_label)",
+                    fee_review.LANDING_PENDING_REASON,
+                ))
+            if not c.get("index_url"):
+                out.append(F(
+                    "ETF", "fee_review_note_not_shown",
+                    f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                    "no index_url",
+                    "EDGAR index link next to the filing document",
+                ))
+            if source_year and c.get("filing_date") and c["filing_date"][:4].isdigit():
+                if int(c["filing_date"][:4]) < int(source_year) and not c.get("fee_not_current_note"):
+                    out.append(F(
+                        "ETF", "fee_review_note_not_shown",
+                        f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                        c.get("filing_date"),
+                        "fee_not_current_note when the fee source is from a different year",
+                    ))
+    return out
+
+
+def etf_all_review_note_findings(root_load=_load, review=None, root=None):
+    """Fail when any ETF review row in either review file has no on-page note.
+
+    etf11-specific link-label and fragment checks stay in
+    etf_fee_review_note_findings and are not applied here. A missing review
+    file is a no-op. Rows are de-duplicated by class_id with etf11 first, so
+    a later #42 review of the same class does not require a second note text.
+    """
+    import fee_currency_review as fee_review
+
+    if review is None:
+        labeled = [
+            r for r in fee_review.load_all_etf_review_rows()
+            if r.get("label") or r.get("result") in ("a", "b", "c")
+        ]
+    elif isinstance(review, (str, Path)):
+        labeled = [
+            r for r in fee_review.load_all_etf_review_rows(review)
+            if r.get("label") or r.get("result") in ("a", "b", "c")
+        ]
+    else:
+        labeled = [
+            r for r in (review or [])
+            if (r.get("tab") or "ETF") == "ETF"
+            and (r.get("label") or r.get("result") in ("a", "b", "c"))
+        ]
+    out = []
+    if not labeled:
+        return out
+    etf = root_load("etf_lineage.json") or {}
+    for rev in labeled:
+        matches = []
+        for r in etf.get("rows") or []:
+            for c in r.get("classes") or []:
+                if fee_review.etf_class_matches_review(r, c, rev):
+                    matches.append((r, c))
+        item = (rev.get("ticker") or rev.get("class_id") or rev.get("series_id") or "").strip()
+        fallback_date = rev.get("shown_date") or (
+            fee_review.parse_shown(rev.get("shown")).get("shown_date") if rev.get("shown") else None
+        )
+        if not matches:
+            out.append(F(
+                "ETF", "fee_review_note_not_shown", item,
+                "no matching published class",
+                fee_review.display_note(rev, fallback_date) or "published ETF class displaying the review note",
+            ))
+            continue
+        for r, c in matches:
+            displayed = " ".join(filter(None, [c.get("note"), c.get("currency_note")]))
+            date = fee_review._shown_date_for_display(rev, c, rev.get("result") == "c")
+            expected_note = fee_review.display_note(rev, date)
+            ok = bool(displayed) and (not date or date in displayed)
+            if expected_note and "no fee table" in expected_note.lower():
+                ok = ok and "no fee table" in displayed.lower()
+            elif expected_note:
+                label = (rev.get("label") or "").strip()
+                ok = ok and (label[:40].lower() in displayed.lower() if label else True)
+            if not ok:
+                out.append(F(
+                    "ETF", "fee_review_note_not_shown",
+                    f'{r.get("fund_name")} {c.get("ticker") or c.get("class_id") or ""}'.strip(),
+                    displayed or "(no note)",
+                    expected_note or "currency_note including the shown filing date",
+                ))
+    return out
+
+
+def load_fee_parser_misreads(path=None):
+    """Load publish/fixtures/fee_parser_misreads.json if present. Missing file → []."""
+    p = Path(path) if path else FEE_PARSER_MISREADS
+    if not p.is_file():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    if isinstance(data, dict):
+        return list(data.get("cases") or [])
+    if isinstance(data, list):
+        return data
+    return []
+
+
+def _fee_num(value):
+    try:
+        if value is None or value is False:
+            return None
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parsed_fee_tuple(case):
+    """Comparable parsed fee vector (total, net) for identical-value checks."""
+    return (
+        _fee_num(case.get("parsed_total") if "parsed_total" in case else case.get("parsed")),
+        _fee_num(case.get("parsed_net")),
+    )
+
+
+def _more_than_3x_off(shown, parsed):
+    if shown is None or parsed is None:
+        return False
+    if shown == 0:
+        return parsed != 0
+    lo, hi = (shown, parsed) if abs(shown) <= abs(parsed) else (parsed, shown)
+    if lo == 0:
+        return hi != 0
+    return abs(hi) / abs(lo) > FEE_PARSER_RATIO_LIMIT
+
+
+def _outside_plausibility_band(shown, parsed, band=None):
+    """True when the parsed expense is more than `band` away from the shown value."""
+    if shown is None or parsed is None:
+        return False
+    band = FEE_PARSER_BAND if band is None else band
+    if shown == 0:
+        return parsed != 0
+    return abs(parsed - shown) > abs(shown) * band
+
+
+def fee_parser_misread_findings(cases=None, path=None, severity="warn"):
+    """Warn on two known fee-parser failure patterns.
+
+    1. Two or more different classes in one document parse to identical fee values.
+    2. A parsed value is more than 3x off the shown value, or outside a ±25%
+       plausibility band around the shown value.
+
+    The review fixture is optional; a missing file is a no-op. Severity is warn
+    and does not fail --check.
+    """
+    if cases is None:
+        cases = load_fee_parser_misreads(path)
+    out = []
+    by_doc = {}
+    for c in cases or []:
+        acc = c.get("accession")
+        if acc:
+            by_doc.setdefault(acc, []).append(c)
+
+    flagged = set()
+
+    def item(c):
+        return f'{c.get("class") or c.get("ticker") or ""} {c.get("accession") or ""}'.strip()
+
+    def mark(c, check, shown, expected):
+        key = (check, c.get("class"), c.get("accession"))
+        if key in flagged:
+            return
+        flagged.add(key)
+        out.append(F("ETF", check, item(c), shown, expected, severity))
+
+    for acc, group in by_doc.items():
+        buckets = {}
+        for c in group:
+            cid = c.get("class") or c.get("ticker") or c.get("class_id")
+            parsed = _parsed_fee_tuple(c)
+            if cid is None or all(v is None for v in parsed):
+                continue
+            buckets.setdefault(parsed, set()).add(cid)
+        identical_classes = set()
+        for parsed, classes in buckets.items():
+            if len(classes) >= 2:
+                identical_classes |= classes
+        if identical_classes:
+            for c in group:
+                cid = c.get("class") or c.get("ticker") or c.get("class_id")
+                if cid in identical_classes:
+                    parsed = _parsed_fee_tuple(c)
+                    mark(
+                        c,
+                        "fee_parser_identical_values",
+                        f"parsed total/net={parsed[0]}/{parsed[1]} for {cid}",
+                        "different classes in one document must not parse to identical fee values",
+                    )
+
+    for c in cases or []:
+        shown = _fee_num(c.get("shown_total") if "shown_total" in c else c.get("shown"))
+        parsed = _fee_num(c.get("parsed_total") if "parsed_total" in c else c.get("parsed"))
+        if shown is None or parsed is None:
+            continue
+        ratio_hit = _more_than_3x_off(shown, parsed)
+        band_hit = _outside_plausibility_band(shown, parsed)
+        if ratio_hit or band_hit:
+            why = "more than 3x off the shown value" if ratio_hit else (
+                f"outside the ±{int(FEE_PARSER_BAND * 100)}% plausibility band around the shown value"
+            )
+            mark(
+                c,
+                "fee_parser_implausible_value",
+                f"shown={shown} parsed={parsed}",
+                why,
+            )
     return out
 
 
@@ -854,7 +1276,11 @@ def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None)
             + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
             + names_name_findings(root_load) + banner_findings(root, root_load)
             + fee_currency_findings(root_load, fee_index, review=review)
-            + fee_source_date_findings(root_load)), triples
+            + fee_source_date_findings(root_load)
+            + fee_review_note_findings(root_load, review=review, root=root)
+            + etf_fee_review_note_findings(root_load, review=review, root=root)
+            + etf_all_review_note_findings(root_load, review=review, root=root)
+            + fee_parser_misread_findings()), triples
 
 
 def fixture_vs_db_findings(fx, db_path=None):

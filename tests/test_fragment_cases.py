@@ -110,10 +110,20 @@ def test_unique_start_or_range_emits_label_then_amount_for_table_row():
     rec = anchors.unique_start_or_range(
         text, "Total Annual Fund Operating Expenses 0.05%", (0, 42), 1, blocks=blocks,
     )
-    assert rec["anchor_type"] == "range"
-    assert rec["start"] == "Total Annual Fund Operating Expenses"
-    assert rec["end"] == "0.05%"
-    assert rec["anchor"] == anchors.build_fragment(
-        "Total Annual Fund Operating Expenses", "0.05%",
+    # The label repeats in the next row, so a bare start+end range is not
+    # allowed. A unique amount (0.05%) or a prefix is required.
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    if rec["start"] == "Total Annual Fund Operating Expenses":
+        assert rec.get("prefix"), "repeating table label must be pinned with a prefix"
+        assert rec.get("end") == "0.05%" or rec["anchor_type"] == "context"
+    else:
+        assert rec["start"] == "0.05%" or rec.get("prefix")
+        assert anchors.count_directive_matches(text, rec["start"], blocks=blocks) == 1 or rec.get("prefix")
+    assert rec.get("fragment_match_count") == 1
+    hits = anchors.fragment_matches(
+        text, rec["start"], end=rec.get("end"), prefix=rec.get("prefix"),
+        suffix=rec.get("suffix"), blocks=blocks,
     )
+    assert len(hits) == 1
+    assert hits[0][0] <= 0 < hits[0][1] or 0 <= hits[0][0] < 42
 
