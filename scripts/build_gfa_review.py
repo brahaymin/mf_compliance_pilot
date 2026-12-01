@@ -3,7 +3,7 @@
 
 SEC filing text only. Usage: build_gfa_review.py [TSV] [MD] [OUT]
 """
-import csv, json, re, sys
+import csv, json, re, sqlite3, sys
 from collections import Counter
 from pathlib import Path
 
@@ -11,8 +11,14 @@ D = Path("/workspace/mf_pilot_private/waiver_pilot")
 TSV = Path(sys.argv[1]) if len(sys.argv) > 1 else D / "af_core_items.tsv"
 MD = Path(sys.argv[2]) if len(sys.argv) > 2 else D / "af_ceo_review.md"
 OUT = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).resolve().parent.parent / "gfa_review.json"
-INDEX = "https://www.sec.gov/Archives/edgar/data/51931/000005193126001095/"
-DOC = INDEX + "ck0000044201-20261030.htm"
+SERIES, ACCESSION = "S000009228", "0000051931-26-001095"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gfa_filing_urls import fund_urls  # noqa: E402
+
+_con = sqlite3.connect("file:/workspace/mf_compliance/data/mf_compliance.db?mode=ro", uri=True)
+_con.execute("PRAGMA query_only=ON")
+INDEX, DOC = fund_urls(_con, SERIES, ACCESSION)  # fund (registrant) CIK from the DB, never the accession prefix
+_con.close()
 FIELDS = ["page", "rule_type", "classes", "charge_type", "plan_types", "summary", "exact_text", "anchor_fragment"]
 
 
