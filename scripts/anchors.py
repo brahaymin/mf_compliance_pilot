@@ -622,6 +622,64 @@ def heading_positions(hay: str, names: list[str], require_cue: bool = True) -> l
     return sorted(set(pos))
 
 
+TICKER_TOKEN_RE = re.compile(r"^[A-Z]{3,5}$")
+CLASS_ID_RE = re.compile(r"^C\d{6,}$")
+SERIES_ID_RE = re.compile(r"^S\d{6,}$")
+IDENTITY_CUE_RE = re.compile(
+    r"(?i)ticker|symbol|nasdaq|nyse|cboe|cusip|class id|series id|"
+    r"class/ticker|share class|ticker symbol"
+)
+
+
+def identities_from_item(item: dict | None) -> dict:
+    """Tickers and series/class IDs from the v1 DB, already attached to a Names row."""
+    item = item or {}
+    tickers: list[str] = []
+    for t in item.get("tickers") or []:
+        t = (t or "").strip().upper()
+        if TICKER_TOKEN_RE.fullmatch(t) and t not in tickers:
+            tickers.append(t)
+    class_ids: list[str] = []
+    for c in list(item.get("class_contract_ids") or []) + list(item.get("class_ids") or []):
+        c = (c or "").strip().upper()
+        if CLASS_ID_RE.fullmatch(c) and c not in class_ids:
+            class_ids.append(c)
+    sid = (item.get("series_id") or "").strip().upper()
+    if not SERIES_ID_RE.fullmatch(sid):
+        sid = ""
+    return {"tickers": tickers, "class_ids": class_ids, "series_id": sid}
+
+
+def _identity_context_ok(hay: str, start: int, end: int) -> bool:
+    """Accept a ticker or SEC id when it sits in a heading or class table, not a random mention."""
+    win = hay[max(0, start - 120):min(len(hay), end + 120)]
+    if IDENTITY_CUE_RE.search(win):
+        return True
+    return is_heading_follow(hay, end)
+
+
+def identity_positions(hay: str, identities: dict | None) -> list[int]:
+    """Locations of this fund's ticker or series/class IDs in headings or class tables."""
+    if not identities:
+        return []
+    pos: list[int] = []
+    sid = identities.get("series_id") or ""
+    if sid:
+        for s, e in find_spans(hay, sid):
+            if _identity_context_ok(hay, s, e):
+                pos.append(s)
+    for cid in identities.get("class_ids") or []:
+        for s, e in find_spans(hay, cid):
+            if _identity_context_ok(hay, s, e):
+                pos.append(s)
+    for tkr in identities.get("tickers") or []:
+        pat = re.compile(rf"(?i)(?<![A-Za-z0-9]){re.escape(tkr)}(?![A-Za-z0-9])")
+        for m in pat.finditer(hay):
+            if _identity_context_ok(hay, m.start(), m.end()):
+                pos.append(m.start())
+    return sorted(set(pos))
+
+
 def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int, str]]:
     self_keys = {n.casefold() for n in _clean_names(self_names)}
     out = []
@@ -635,17 +693,51 @@ def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int
     return out
 
 
-def section_bounds(hay: str, self_names: list[str], other_names: list[str]) -> list[tuple[int, int]]:
-    """[start, end) ranges after this fund's heading and before the next fund's heading."""
+def section_bounds(
+    hay: str,
+    self_names: list[str],
+    other_names: list[str],
+    identities: dict | None = None,
+) -> list[tuple[int, int]]:
+    """[start, end) ranges after this fund's heading and before the next fund's heading.
+
+    The heading may be the fund name or, when a name heading is missing, a
+    class-table / ticker / series-or-class-ID cue from the v1 DB.
+    """
     self_heads = heading_positions(hay, self_names, require_cue=True)
     if not self_heads:
         # Fall back to any mention, so a late cover page still binds a section.
         self_heads = heading_positions(hay, self_names, require_cue=False)
+    id_pos = identity_positions(hay, identities)
+    # A ticker or class-ID line can start the section when the fund name was missed.
+    for p in id_pos:
+        if not any(abs(p - h) < 80 for h in self_heads):
+            self_heads.append(p)
+    self_heads = sorted(set(self_heads))
     if not self_heads:
         return []
     other_heads = heading_positions(hay, other_names, require_cue=True)
     other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
     other_heads = sorted(set(other_heads))
+    if id_pos and self_heads:
+        confirmed = []
+        for i, start in enumerate(self_heads):
+            nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
+            nxt_other = min((p for p in other_heads if p > start), default=len(hay))
+            end = min(nxt_self if nxt_self > start else len(hay), nxt_other)
+            if any(start <= p < end for p in id_pos):
+                confirmed.append(start)
+        # Keep name headings that already carry a section cue; only drop an
+        # unconfirmed head when it has no cue and a later identity-confirmed
+        # head exists (typical TOC / running-header miss).
+        if confirmed:
+            cued = heading_positions(hay, self_names, require_cue=True)
+            kept = []
+            for h in self_heads:
+                if h in confirmed or h in cued:
+                    kept.append(h)
+            if kept:
+                self_heads = kept
     bounds = []
     for i, start in enumerate(self_heads):
         nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
@@ -742,11 +834,12 @@ def pick_section_target(
     other_names: list[str],
     other_funds: int,
     blocks: list[tuple[int, int]] | None = None,
+    identities: dict | None = None,
 ) -> tuple[tuple[int, int] | None, int, str | None]:
     """Return (target_span, stored_policy_match_count, reason_if_none)."""
     stored = find_spans(hay, policy)
     match_count = len(stored)
-    bounds = section_bounds(hay, self_names, other_names)
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
 
     in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
     if in_section_stored:
@@ -959,10 +1052,11 @@ def range_from_section_heading(
     other_names: list[str],
     match_count: int,
     blocks: list[tuple[int, int]] | None,
+    identities: dict | None = None,
 ) -> dict | None:
     """Range from the fund's own heading (one block) to the 80% sentence (one block)."""
     ts, te = target
-    bounds = section_bounds(hay, self_names, other_names)
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
     sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
     heading_pos = None
     if sec:
@@ -1014,6 +1108,68 @@ def range_from_section_heading(
 
 
 
+def range_from_identity(
+    hay: str,
+    target: tuple[int, int],
+    self_names: list[str],
+    other_names: list[str],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+    identities: dict | None,
+) -> dict | None:
+    """Range from a unique in-section ticker or series/class-ID line to the 80% policy."""
+    if not identities:
+        return None
+    ts, te = target
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    start_at = sec[0] if sec else None
+    if start_at is None:
+        heads = heading_positions(hay, self_names, require_cue=True) or heading_positions(hay, self_names, require_cue=False)
+        before = [h for h in heads if h <= ts]
+        start_at = before[-1] if before else None
+    if start_at is None:
+        return None
+    end_term = policy_end_term(hay, ts, te, blocks)
+    if not end_term:
+        return None
+    id_pos = [p for p in identity_positions(hay, identities) if start_at <= p < ts]
+    for p in id_pos[:24]:
+        box = block_containing(blocks, p)
+        b0 = max(box[0] if box else p, start_at)
+        b1 = box[1] if box else min(len(hay), p + 40)
+        cand = _clip_to_block(hay, b0, b1, blocks)
+        if not cand or is_weak_start_term(cand):
+            # Prefer a short "Ticker Symbol: ABCD" style term in this block.
+            words = hay[b0:b1].split()
+            cand = None
+            for n in (4, 5, 6, 8, 10):
+                if n > len(words):
+                    break
+                gram = " ".join(words[:n])
+                gram = trim_end_to_boundary(hay, b0, gram) or gram
+                if gram and not is_weak_start_term(gram) and term_in_one_block(blocks, b0, b0 + len(gram)):
+                    cand = gram
+                    break
+        if not cand or is_weak_start_term(cand):
+            continue
+        if cand.casefold() in end_term.casefold() or end_term.casefold() in cand.casefold():
+            continue
+        hits = fragment_matches(hay, cand, end=end_term, blocks=blocks)
+        if len(hits) == 1 and hits[0][0] >= start_at:
+            return {
+                "anchor_type": "range",
+                "start": cand,
+                "end": end_term,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(cand, end_term),
+                "match_count": match_count,
+                "reason": None,
+            }
+    return None
+
+
 def range_from_section_lead(
     hay: str,
     target: tuple[int, int],
@@ -1021,6 +1177,7 @@ def range_from_section_lead(
     other_names: list[str],
     match_count: int,
     blocks: list[tuple[int, int]] | None,
+    identities: dict | None = None,
 ) -> dict | None:
     """Range from a non-turnover sentence in this fund's section to the 80% sentence.
 
@@ -1028,13 +1185,17 @@ def range_from_section_lead(
     lead sentence after the heading can still pin a policy that follows a long fee table.
     """
     ts, te = target
-    bounds = section_bounds(hay, self_names, other_names)
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
     sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
     heads = (
         heading_positions(hay, self_names, require_cue=True)
         or heading_positions(hay, self_names, require_cue=False)
         or block_heading_positions(hay, self_names, blocks)
     )
+    for p in identity_positions(hay, identities):
+        if p not in heads:
+            heads.append(p)
+    heads = sorted(set(heads))
     before = [h for h in heads if h <= ts]
     start_at = before[-1] if before else (sec[0] if sec else None)
     if start_at is None:
@@ -1526,8 +1687,9 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     self_keys = {n.casefold() for n in self_names}
     other_names = [n for n in other_names if n.casefold() not in self_keys]
     other = item.get("other_funds_count") or 0
+    identities = identities_from_item(item)
     target, match_count, miss_reason = pick_section_target(
-        hay, policy, self_names, other_names, other, blocks=doc.blocks
+        hay, policy, self_names, other_names, other, blocks=doc.blocks, identities=identities
     )
     if not target:
         return {
@@ -1544,12 +1706,17 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     if rec["anchor_type"] == "unique_start":
         return refine_generic_unique_start(hay, rec, target, doc.blocks)
     headed = range_from_section_heading(
-        hay, target, self_names, other_names, match_count, doc.blocks
+        hay, target, self_names, other_names, match_count, doc.blocks, identities=identities
     )
     if headed:
         return headed
+    ident = range_from_identity(
+        hay, target, self_names, other_names, match_count, doc.blocks, identities
+    )
+    if ident:
+        return ident
     lead = range_from_section_lead(
-        hay, target, self_names, other_names, match_count, doc.blocks
+        hay, target, self_names, other_names, match_count, doc.blocks, identities=identities
     )
     if lead:
         return lead

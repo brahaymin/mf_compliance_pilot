@@ -1,12 +1,12 @@
 {
   "tab": "Names",
   "counts": {
-    "tested": 1302,
-    "landed": 1285,
-    "failed": 17,
-    "runtime_seconds": 145.3,
-    "this_run_seconds": 145.3,
-    "this_run_tested": 100
+    "tested": 1312,
+    "landed": 1303,
+    "failed": 9,
+    "runtime_seconds": 50.5,
+    "this_run_seconds": 50.5,
+    "this_run_tested": 26
   },
   "rows": [
     {
@@ -16400,28 +16400,6 @@
       }
     },
     {
-      "id": "0000051931-26-001099|Names|S000013585|names_policy",
-      "key": {
-        "accession": "0000051931-26-001099",
-        "tab": "Names",
-        "data_point_id": "S000013585",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=3%20Short%2DTerm%20Bond%20Fund%20of%20America%20%2F%20Prospectus,Principal%20investment%20strategies%20The",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 3327,
-        "in_view": false,
-        "scroll_height": 190618,
-        "highlights": 0,
-        "ms": 1080,
-        "checked_at": "2026-11-30T22:57:50Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=3327, inView=False)"
-      }
-    },
-    {
       "id": "0000051931-26-001087|Names|S000009236|names_policy",
       "key": {
         "accession": "0000051931-26-001087",
@@ -16441,28 +16419,6 @@
         "ms": 1455,
         "checked_at": "2026-11-30T22:57:52Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0000051931-26-001081|Names|S000093531|names_policy",
-      "key": {
-        "accession": "0000051931-26-001081",
-        "tab": "Names",
-        "data_point_id": "S000093531",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=3%20American%20Funds%20Core%20Plus%20Bond%20Fund%20%2F%20Prospectus,Principal%20investment%20strategies%20The",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 3598,
-        "in_view": false,
-        "scroll_height": 184445,
-        "highlights": 0,
-        "ms": 1002,
-        "checked_at": "2026-11-30T22:57:53Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=3598, inView=False)"
       }
     },
     {
@@ -17101,50 +17057,6 @@
         "ms": 549,
         "checked_at": "2026-11-30T22:58:22Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0000051931-26-000981|Names|S000030189|names_policy",
-      "key": {
-        "accession": "0000051931-26-000981",
-        "tab": "Names",
-        "data_point_id": "S000030189",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=American%20Funds%20Tax%2DExempt%20Fund%20of%20New%20York%2025,1%20Tax%2Dexempt%20income%20funds%20%2F%20Prospectus",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 1460,
-        "in_view": false,
-        "scroll_height": 596280,
-        "highlights": 0,
-        "ms": 3609,
-        "checked_at": "2026-11-30T22:58:26Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=1460, inView=False)"
-      }
-    },
-    {
-      "id": "0000051931-26-000977|Names|S000009239|names_policy",
-      "key": {
-        "accession": "0000051931-26-000977",
-        "tab": "Names",
-        "data_point_id": "S000009239",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=Tax%2DExempt%20Fund%20of%20California%2020,1%20Tax%2Dexempt%20income%20funds%20%2F%20Prospectus",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 1457,
-        "in_view": false,
-        "scroll_height": 596099,
-        "highlights": 0,
-        "ms": 4408,
-        "checked_at": "2026-11-30T22:58:30Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=1457, inView=False)"
       }
     },
     {
@@ -18490,28 +18402,6 @@
       }
     },
     {
-      "id": "0000930413-26-002286|Names|S000005368|names_policy",
-      "key": {
-        "accession": "0000930413-26-002286",
-        "tab": "Names",
-        "data_point_id": "S000005368",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=58%20Prospectus%20%E2%96%A0%20Nuveen%20Equity%20Index%20Funds,Principal%20investment%20strategies",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 25089,
-        "in_view": false,
-        "scroll_height": 229080,
-        "highlights": 0,
-        "ms": 1958,
-        "checked_at": "2026-11-30T22:59:55Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=25089, inView=False)"
-      }
-    },
-    {
       "id": "0000930413-26-002246|Names|S000054622|names_policy",
       "key": {
         "accession": "0000930413-26-002246",
@@ -18864,50 +18754,6 @@
       }
     },
     {
-      "id": "0000051931-26-000739|Names|S000084728|names_policy",
-      "key": {
-        "accession": "0000051931-26-000739",
-        "tab": "Names",
-        "data_point_id": "S000084728",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=1%20Capital%20Group%20New%20Geography%20Equity%20ETF%20%2F%20Prospectus,Principal%20investment%20strategies%20Under",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2243,
-        "in_view": false,
-        "scroll_height": 151416,
-        "highlights": 0,
-        "ms": 964,
-        "checked_at": "2026-11-30T23:00:07Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2243, inView=False)"
-      }
-    },
-    {
-      "id": "0000051931-26-000735|Names|S000074249|names_policy",
-      "key": {
-        "accession": "0000051931-26-000735",
-        "tab": "Names",
-        "data_point_id": "S000074249",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=1%20Capital%20Group%20Dividend%20Value%20ETF%20%2F%20Prospectus,Principal%20investment%20strategies%20Normally%2C",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2012,
-        "in_view": false,
-        "scroll_height": 144805,
-        "highlights": 0,
-        "ms": 976,
-        "checked_at": "2026-11-30T23:00:08Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2012, inView=False)"
-      }
-    },
-    {
       "id": "0000030146-26-000343|Names|S000011499|names_policy",
       "key": {
         "accession": "0000030146-26-000343",
@@ -18927,28 +18773,6 @@
         "ms": 507,
         "checked_at": "2026-11-30T23:00:08Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0000030146-26-000342|Names|S000000374|names_policy",
-      "key": {
-        "accession": "0000030146-26-000342",
-        "tab": "Names",
-        "data_point_id": "S000000374",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=BNY%20Mellon%20Asset%20Allocation%20Fund%20Investment%20Objective,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 17645,
-        "in_view": false,
-        "scroll_height": 57481,
-        "highlights": 0,
-        "ms": 541,
-        "checked_at": "2026-11-30T23:00:09Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=17645, inView=False)"
       }
     },
     {
@@ -19634,28 +19458,6 @@
       }
     },
     {
-      "id": "0001193125-26-318217|Names|S000003123|names_policy",
-      "key": {
-        "accession": "0001193125-26-318217",
-        "tab": "Names",
-        "data_point_id": "S000003123",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=Touchstone%20Non%2DUS%20Equity%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20growth%20of%20capital.,The%20Fund%E2%80%99s%20Principal%20Investment%20Strategies",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 3348,
-        "in_view": false,
-        "scroll_height": 141892,
-        "highlights": 0,
-        "ms": 736,
-        "checked_at": "2026-11-30T23:00:55Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=3348, inView=False)"
-      }
-    },
-    {
       "id": "0000894189-26-021441|Names|S000022452|names_policy",
       "key": {
         "accession": "0000894189-26-021441",
@@ -20269,28 +20071,6 @@
         "ms": 563,
         "checked_at": "2026-11-30T23:01:16Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0000894189-26-021239|Names|S000039502|names_policy",
-      "key": {
-        "accession": "0000894189-26-021239",
-        "tab": "Names",
-        "data_point_id": "S000039502",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in,equity%20securities%20of%20mid%2Dcapitalization%20companies.",
-      "landing": {
-        "landed": false,
-        "scroll_y": 1649,
-        "target_y": 2732,
-        "in_view": false,
-        "scroll_height": 128962,
-        "highlights": 0,
-        "ms": 657,
-        "checked_at": "2026-11-30T23:01:17Z",
-        "reason": "did not land in headless Chrome (scrollY=1649, targetY=2732, inView=False)"
       }
     },
     {
@@ -22604,28 +22384,6 @@
       }
     },
     {
-      "id": "0001193125-26-289277|Names|S000000552|names_policy",
-      "key": {
-        "accession": "0001193125-26-289277",
-        "tab": "Names",
-        "data_point_id": "S000000552",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=The%20example%20also%20assumes%20that%20your%20investment%20has%20a%205%25%20return%20each%20year%20and%20that%20the%20Fund%27s%20operating%20expenses%20remain%20the%20same.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20the%20sum%20of%20its%20net%20assets%20and%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%20in%20municipal%20bonds%20that%20pay%20interest%20that%20is%20exempt%20from%20regular%20federal%20and%20California",
-      "landing": {
-        "landed": false,
-        "scroll_y": 1939,
-        "target_y": 7540,
-        "in_view": false,
-        "scroll_height": 148147,
-        "highlights": 0,
-        "ms": 970,
-        "checked_at": "2026-11-30T23:02:32Z",
-        "reason": "did not land in headless Chrome (scrollY=1939, targetY=7540, inView=False)"
-      }
-    },
-    {
       "id": "0001104659-26-079412|Names|S000106071|names_policy",
       "key": {
         "accession": "0001104659-26-079412",
@@ -22689,28 +22447,6 @@
         "ms": 421,
         "checked_at": "2026-11-30T23:02:34Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0000930413-26-001988|Names|S000106073|names_policy",
-      "key": {
-        "accession": "0000930413-26-001988",
-        "tab": "Names",
-        "data_point_id": "S000106073",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=First%20Eagle%20Core%20Municipal%20ETF%20%28NYSE%20Arca%2C%20Inc.%20%E2%80%93%20FECM%29,Normally%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 1341,
-        "in_view": false,
-        "scroll_height": 215075,
-        "highlights": 0,
-        "ms": 723,
-        "checked_at": "2026-11-30T23:02:35Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=1341, inView=False)"
       }
     },
     {
@@ -25288,28 +25024,6 @@
       }
     },
     {
-      "id": "0001445546-26-004477|Names|S000067481|names_policy",
-      "key": {
-        "accession": "0001445546-26-004477",
-        "tab": "Names",
-        "data_point_id": "S000067481",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "unique_start",
-      "anchor": "#:~:text=The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20investment%20policy%20pursuant%20to%20Rule%2035d%2D1%20under%20the%201940%20Act%20%28the%20%E2%80%9CName%20Policy%E2%80%9D%29%2C%20whereby%20the%20Fund%2C%20under%20normal%20market%20conditions%2C%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20derivative%20instruments%20%28exchange%2Dtraded%20or%20over%2Dthe%2Dcounter%29%20that%20provide%20exposure%20to%20U.S%20exchange%2Dlisted%20equity%20securities%2C%20U.S.%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29",
-      "landing": {
-        "landed": false,
-        "scroll_y": 15399,
-        "target_y": 48121,
-        "in_view": false,
-        "scroll_height": 91332,
-        "highlights": 0,
-        "ms": 564,
-        "checked_at": "2026-11-30T23:04:24Z",
-        "reason": "did not land in headless Chrome (scrollY=15399, targetY=48121, inView=False)"
-      }
-    },
-    {
       "id": "0001398344-26-010988|Names|S000074754|names_policy",
       "key": {
         "accession": "0001398344-26-010988",
@@ -26938,28 +26652,6 @@
       }
     },
     {
-      "id": "0000051931-26-000961|Names|S000009233|names_policy",
-      "key": {
-        "accession": "0000051931-26-000961",
-        "tab": "Names",
-        "data_point_id": "S000009233",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=1%20Tax%2Dexempt%20income%20funds%20%2F%20Prospectus,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2667,
-        "in_view": false,
-        "scroll_height": 628772,
-        "highlights": 0,
-        "ms": 4210,
-        "checked_at": "2026-11-30T23:40:29Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2667, inView=False)"
-      }
-    },
-    {
       "id": "0001398344-26-017543|Names|S000102868|names_policy",
       "key": {
         "accession": "0001398344-26-017543",
@@ -27419,28 +27111,6 @@
         "ms": 738,
         "checked_at": "2026-11-30T23:40:53Z",
         "reason": null
-      }
-    },
-    {
-      "id": "0001727074-26-000127|Names|S000108165|names_policy",
-      "key": {
-        "accession": "0001727074-26-000127",
-        "tab": "Names",
-        "data_point_id": "S000108165",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=Ticker%20Symbol%3A%20PJSM,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20investable%20assets%20%28net%20assets%20plus",
-      "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2549,
-        "in_view": false,
-        "scroll_height": 168234,
-        "highlights": 0,
-        "ms": 675,
-        "checked_at": "2026-11-30T23:40:53Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2549, inView=False)"
       }
     },
     {
@@ -28192,28 +27862,6 @@
       }
     },
     {
-      "id": "0000894189-26-020967|Names|S000006212|names_policy",
-      "key": {
-        "accession": "0000894189-26-020967",
-        "tab": "Names",
-        "data_point_id": "S000006212",
-        "rule_type": "names_policy"
-      },
-      "anchor_type": "range",
-      "anchor": "#:~:text=%28b%29%20Class%20Z%20shares%20are%20not%20currently%20offered.,Principal%20Investment%20Strategy.%20Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus",
-      "landing": {
-        "landed": false,
-        "scroll_y": 1965,
-        "target_y": 3009,
-        "in_view": false,
-        "scroll_height": 308172,
-        "highlights": 0,
-        "ms": 1090,
-        "checked_at": "2026-11-30T23:41:32Z",
-        "reason": "did not land in headless Chrome (scrollY=1965, targetY=3009, inView=False)"
-      }
-    },
-    {
       "id": "0001992104-26-000267|Names|S000105681|names_policy",
       "key": {
         "accession": "0001992104-26-000267",
@@ -28651,6 +28299,578 @@
         "ms": 564,
         "checked_at": "2026-11-30T23:41:58Z",
         "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-001099|Names|S000013585|names_policy",
+      "key": {
+        "accession": "0000051931-26-001099",
+        "tab": "Names",
+        "data_point_id": "S000013585",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Principal%20investment%20strategies%20The",
+      "landing": {
+        "landed": true,
+        "scroll_y": 3036,
+        "target_y": 3485,
+        "in_view": true,
+        "scroll_height": 190618,
+        "highlights": 0,
+        "ms": 1180,
+        "checked_at": "2026-12-01T00:01:16Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-001081|Names|S000093531|names_policy",
+      "key": {
+        "accession": "0000051931-26-001081",
+        "tab": "Names",
+        "data_point_id": "S000093531",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Principal%20investment%20strategies%20The",
+      "landing": {
+        "landed": true,
+        "scroll_y": 3306,
+        "target_y": 3755,
+        "in_view": true,
+        "scroll_height": 184445,
+        "highlights": 0,
+        "ms": 1025,
+        "checked_at": "2026-12-01T00:01:17Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001193125-26-435616|Names|S000079794|names_policy",
+      "key": {
+        "accession": "0001193125-26-435616",
+        "tab": "Names",
+        "data_point_id": "S000079794",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20investment%20objective%20of%20the%20Bridge%20Builder%20Municipal%20High%2DIncome%20Bond%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%20or%20the%20%E2%80%9CMunicipal%20High%2DIncome%20Bond%20Fund%E2%80%9D%29%20is%20to%20provide%20current%20income%20exempt%20from%20federal%20tax.,The%20Fund%20invests%2C%20under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
+      "landing": {
+        "landed": true,
+        "scroll_y": 21633,
+        "target_y": 22083,
+        "in_view": true,
+        "scroll_height": 1021213,
+        "highlights": 0,
+        "ms": 4163,
+        "checked_at": "2026-12-01T00:01:21Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000795422-26-000127|Names|S000062808|names_policy",
+      "key": {
+        "accession": "0000795422-26-000127",
+        "tab": "Names",
+        "data_point_id": "S000062808",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=0.01%20%25%20A,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20investment%2Dgrade%20securitized%20debt%20securities%20%28those%20of%20medium%20and",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 2082,
+        "in_view": false,
+        "scroll_height": 327128,
+        "highlights": 0,
+        "ms": 1181,
+        "checked_at": "2026-12-01T00:01:22Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=2082, inView=False)"
+      }
+    },
+    {
+      "id": "0000751199-26-000128|Names|S000057288|names_policy",
+      "key": {
+        "accession": "0000751199-26-000128",
+        "tab": "Names",
+        "data_point_id": "S000057288",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20following%20table%20describes%20the%20fees%20and%20expenses%20that%20may%20be%20incurred%20when%20you%20buy%2C%20hold%2C%20and%20sell%20shares%20of%20the%20fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20debt%20securities%20of%20all%20types%20and%20repurchase%20agreements",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1374,
+        "target_y": 1822,
+        "in_view": true,
+        "scroll_height": 554549,
+        "highlights": 0,
+        "ms": 1607,
+        "checked_at": "2026-12-01T00:01:24Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001193125-26-426623|Names|S000004186|names_policy",
+      "key": {
+        "accession": "0001193125-26-426623",
+        "tab": "Names",
+        "data_point_id": "S000004186",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Class%2FTicker%3A%20A%2FUBVAX%3B%20C%2FUBVCX%3B%20I%2FUBVSX%3B%20L%2FUBVLX,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20Assets%20in%20securities%20of",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1036,
+        "target_y": 1485,
+        "in_view": true,
+        "scroll_height": 333439,
+        "highlights": 0,
+        "ms": 1154,
+        "checked_at": "2026-12-01T00:01:25Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-000981|Names|S000030189|names_policy",
+      "key": {
+        "accession": "0000051931-26-000981",
+        "tab": "Names",
+        "data_point_id": "S000030189",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=American%20Funds%20Tax%2DExempt%20Fund%20of%20New%20York%2025,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "landing": {
+        "landed": true,
+        "scroll_y": 840,
+        "target_y": 1460,
+        "in_view": true,
+        "scroll_height": 596280,
+        "highlights": 0,
+        "ms": 4368,
+        "checked_at": "2026-12-01T00:01:29Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-000977|Names|S000009239|names_policy",
+      "key": {
+        "accession": "0000051931-26-000977",
+        "tab": "Names",
+        "data_point_id": "S000009239",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Tax%2DExempt%20Fund%20of%20California%2020,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "landing": {
+        "landed": true,
+        "scroll_y": 865,
+        "target_y": 1457,
+        "in_view": true,
+        "scroll_height": 596099,
+        "highlights": 0,
+        "ms": 4414,
+        "checked_at": "2026-12-01T00:01:34Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-000961|Names|S000009233|names_policy",
+      "key": {
+        "accession": "0000051931-26-000961",
+        "tab": "Names",
+        "data_point_id": "S000009233",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=1%20Tax%2Dexempt%20income%20funds%20%2F%20Prospectus,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 2667,
+        "in_view": false,
+        "scroll_height": 628772,
+        "highlights": 0,
+        "ms": 5349,
+        "checked_at": "2026-12-01T00:01:39Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=2667, inView=False)"
+      }
+    },
+    {
+      "id": "0000320351-26-000426|Names|S000039313|names_policy",
+      "key": {
+        "accession": "0000320351-26-000426",
+        "tab": "Names",
+        "data_point_id": "S000039313",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=%2FFidelity%20Advisor%C2%AE%20Real%20Estate%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20companies%20principally%20engaged%20in%20the%20real",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1405,
+        "target_y": 1854,
+        "in_view": true,
+        "scroll_height": 284292,
+        "highlights": 0,
+        "ms": 1290,
+        "checked_at": "2026-12-01T00:01:40Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000081205-26-000078|Names|S000007154|names_policy",
+      "key": {
+        "accession": "0000081205-26-000078",
+        "tab": "Names",
+        "data_point_id": "S000007154",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=%2FFidelity%20Advisor%C2%AE%20Value%20Discovery%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20value%20companies.",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1408,
+        "target_y": 1858,
+        "in_view": true,
+        "scroll_height": 451859,
+        "highlights": 0,
+        "ms": 7743,
+        "checked_at": "2026-12-01T00:01:48Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000035315-26-000594|Names|S000050321|names_policy",
+      "key": {
+        "accession": "0000035315-26-000594",
+        "tab": "Names",
+        "data_point_id": "S000050321",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Offered%20exclusively%20to%20certain%20clients%20of%20the%20Adviser%2C%20or%20its%20affiliates%2C%20including%20Strategic%20Advisers%20LLC%20%28Strategic%20Advisers%29%20%2D%20not%20available%20for%20sale%20to%20the%20general%20public.%20Fidelity%20%C2%AE%20SAI%20is%20a%20product%20name%20of%20Fidelity%20%C2%AE%20funds%20dedicated%20to%20certain%20programs%20affiliated%20with,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20included%20in%20the%20Fidelity%20U.S.%20Small%2DMid%20Cap",
+      "landing": {
+        "landed": true,
+        "scroll_y": 512,
+        "target_y": 961,
+        "in_view": true,
+        "scroll_height": 348416,
+        "highlights": 0,
+        "ms": 1318,
+        "checked_at": "2026-12-01T00:01:50Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001727074-26-000127|Names|S000108165|names_policy",
+      "key": {
+        "accession": "0001727074-26-000127",
+        "tab": "Names",
+        "data_point_id": "S000108165",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Ticker%20Symbol%3A%20PJSM,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20investable%20assets%20%28net%20assets%20plus",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 2549,
+        "in_view": false,
+        "scroll_height": 168234,
+        "highlights": 0,
+        "ms": 740,
+        "checked_at": "2026-12-01T00:01:50Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=2549, inView=False)"
+      }
+    },
+    {
+      "id": "0000930413-26-002286|Names|S000005368|names_policy",
+      "key": {
+        "accession": "0000930413-26-002286",
+        "tab": "Names",
+        "data_point_id": "S000005368",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20securities%20of%20its%20benchmark%20index%2C%20the%20MSCI",
+      "landing": {
+        "landed": true,
+        "scroll_y": 25402,
+        "target_y": 25847,
+        "in_view": true,
+        "scroll_height": 229080,
+        "highlights": 0,
+        "ms": 2386,
+        "checked_at": "2026-12-01T00:01:53Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001364924-26-000204|Names|S000060103|names_policy",
+      "key": {
+        "accession": "0001364924-26-000204",
+        "tab": "Names",
+        "data_point_id": "S000060103",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20in%20connection%20with%20the%20insurance%20program%20established%20by%20the%20fund%20pursuant%20to%20an%20exemptive%20order%20issued%20by%20the%20Securities%20and%20Exchange%20Commission%20or%20as%20otherwise%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
+      "landing": {
+        "landed": true,
+        "scroll_y": 23436,
+        "target_y": 23886,
+        "in_view": true,
+        "scroll_height": 153315,
+        "highlights": 0,
+        "ms": 580,
+        "checked_at": "2026-12-01T00:01:53Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-000739|Names|S000084728|names_policy",
+      "key": {
+        "accession": "0000051931-26-000739",
+        "tab": "Names",
+        "data_point_id": "S000084728",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Principal%20investment%20strategies%20Under",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1951,
+        "target_y": 2400,
+        "in_view": true,
+        "scroll_height": 151416,
+        "highlights": 0,
+        "ms": 1223,
+        "checked_at": "2026-12-01T00:01:54Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000051931-26-000735|Names|S000074249|names_policy",
+      "key": {
+        "accession": "0000051931-26-000735",
+        "tab": "Names",
+        "data_point_id": "S000074249",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=Principal%20investment%20strategies%20Normally%2C",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1720,
+        "target_y": 2169,
+        "in_view": true,
+        "scroll_height": 144805,
+        "highlights": 0,
+        "ms": 958,
+        "checked_at": "2026-12-01T00:01:55Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000030146-26-000342|Names|S000000374|names_policy",
+      "key": {
+        "accession": "0000030146-26-000342",
+        "tab": "Names",
+        "data_point_id": "S000000374",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=BNY%20Mellon%20Asset%20Allocation%20Fund%20Investment%20Objective,The%20fund%20seeks%20capital%20appreciation.%20To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 17645,
+        "in_view": false,
+        "scroll_height": 57481,
+        "highlights": 0,
+        "ms": 595,
+        "checked_at": "2026-12-01T00:01:56Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=17645, inView=False)"
+      }
+    },
+    {
+      "id": "0000894189-26-021678|Names|S000061596|names_policy",
+      "key": {
+        "accession": "0000894189-26-021678",
+        "tab": "Names",
+        "data_point_id": "S000061596",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=GuidePath%C2%AE%20Conservative%20Income%20Fund%20%28Fund%20Ticker%3A%20GPICX%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20the%20securities%20of",
+      "landing": {
+        "landed": true,
+        "scroll_y": 1182,
+        "target_y": 1632,
+        "in_view": true,
+        "scroll_height": 334052,
+        "highlights": 0,
+        "ms": 1033,
+        "checked_at": "2026-12-01T00:01:57Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001364924-26-000187|Names|S000060103|names_policy",
+      "key": {
+        "accession": "0001364924-26-000187",
+        "tab": "Names",
+        "data_point_id": "S000060103",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20as%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
+      "landing": {
+        "landed": true,
+        "scroll_y": 392671,
+        "target_y": 393121,
+        "in_view": true,
+        "scroll_height": 790744,
+        "highlights": 0,
+        "ms": 1838,
+        "checked_at": "2026-12-01T00:01:59Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001193125-26-318217|Names|S000003123|names_policy",
+      "key": {
+        "accession": "0001193125-26-318217",
+        "tab": "Names",
+        "data_point_id": "S000003123",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Touchstone%20Non%2DUS%20Equity%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%29%20seeks%20long%2Dterm%20growth%20of%20capital.,The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20assets%20in%20equity%20securities%20of",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 3348,
+        "in_view": false,
+        "scroll_height": 141892,
+        "highlights": 0,
+        "ms": 808,
+        "checked_at": "2026-12-01T00:02:00Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=3348, inView=False)"
+      }
+    },
+    {
+      "id": "0000894189-26-021239|Names|S000039502|names_policy",
+      "key": {
+        "accession": "0000894189-26-021239",
+        "tab": "Names",
+        "data_point_id": "S000039502",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=Currently%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in,equity%20securities%20of%20mid%2Dcapitalization%20companies.",
+      "landing": {
+        "landed": false,
+        "scroll_y": 1649,
+        "target_y": 2732,
+        "in_view": false,
+        "scroll_height": 128962,
+        "highlights": 0,
+        "ms": 654,
+        "checked_at": "2026-12-01T00:02:00Z",
+        "reason": "did not land in headless Chrome (scrollY=1649, targetY=2732, inView=False)"
+      }
+    },
+    {
+      "id": "0000894189-26-020967|Names|S000006212|names_policy",
+      "key": {
+        "accession": "0000894189-26-020967",
+        "tab": "Names",
+        "data_point_id": "S000006212",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20SMID%20Cap%20Diversified%20Value%20Fund%2C%20as%20a%20series%20of%20the%20Trust%2C%20represents%20a%20beneficial%20interest%20in%20a%20separate%20portfolio%20of%20securities%20and%20other%20assets%2C%20with%20its%20own%20objective%20and%20policies.%20The%20Fund%E2%80%99s%20shares%20%28%E2%80%9CFund%20Shares%E2%80%9D%29%20list%20and%20principally%20trade%20on%20the%20Nasdaq%20Stock%20Market%20LLC,A%20Fund%20will%20provide%2060%20days%E2%80%99%20prior%20written%20notice%20to%20shareholders%20of",
+      "landing": {
+        "landed": true,
+        "scroll_y": 95908,
+        "target_y": 96357,
+        "in_view": true,
+        "scroll_height": 308172,
+        "highlights": 0,
+        "ms": 1199,
+        "checked_at": "2026-12-01T00:02:02Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0001193125-26-289277|Names|S000000552|names_policy",
+      "key": {
+        "accession": "0001193125-26-289277",
+        "tab": "Names",
+        "data_point_id": "S000000552",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=The%20investment%20objective%20of%20the%20Fund%20is%20to%20provide%20you%20with%20as%20high%20a%20level%20of%20current%20interest%20income%20exempt%20from%20regular%20federal%2C%20California%20state%20and%2C%20in%20some%20cases%2C%20California%20local%20income%20taxes%20as%20is%20consistent%20with%20preservation%20of%20capital.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20the%20sum%20of%20its%20net",
+      "landing": {
+        "landed": true,
+        "scroll_y": 6449,
+        "target_y": 6898,
+        "in_view": true,
+        "scroll_height": 148147,
+        "highlights": 0,
+        "ms": 1086,
+        "checked_at": "2026-12-01T00:02:03Z",
+        "reason": null
+      }
+    },
+    {
+      "id": "0000930413-26-001988|Names|S000106073|names_policy",
+      "key": {
+        "accession": "0000930413-26-001988",
+        "tab": "Names",
+        "data_point_id": "S000106073",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "range",
+      "anchor": "#:~:text=First%20Eagle%20Core%20Municipal%20ETF%20%28NYSE%20Arca%2C%20Inc.%20%E2%80%93%20FECM%29,The%20Fund%20is%20an%20actively%20managed%20exchange%2Dtraded%20fund%20%28%E2%80%98%E2%80%98ETF%E2%80%99%E2%80%99%29%20and%20invests%2C%20under",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 1341,
+        "in_view": false,
+        "scroll_height": 215075,
+        "highlights": 0,
+        "ms": 859,
+        "checked_at": "2026-12-01T00:02:04Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=1341, inView=False)"
+      }
+    },
+    {
+      "id": "0001445546-26-004477|Names|S000067481|names_policy",
+      "key": {
+        "accession": "0001445546-26-004477",
+        "tab": "Names",
+        "data_point_id": "S000067481",
+        "rule_type": "names_policy"
+      },
+      "anchor_type": "unique_start",
+      "anchor": "#:~:text=The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20investment%20policy%20pursuant%20to%20Rule%2035d%2D1%20under%20the%201940%20Act%20%28the%20%E2%80%9CName%20Policy%E2%80%9D%29%2C%20whereby%20the%20Fund%2C%20under%20normal%20market%20conditions%2C%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20derivative%20instruments%20%28exchange%2Dtraded%20or%20over%2Dthe%2Dcounter%29%20that%20provide%20exposure%20to%20U.S%20exchange%2Dlisted%20equity%20securities%2C%20U.S.%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20that%20provide%20exposure%20to%20U.S.%20exchange%2Dlisted%20equity%20securities%20%28directly%20or%20through%20derivatives%29%20and%2For%20U.S.%20exchange%2Dlisted%20equity%20securities.",
+      "landing": {
+        "landed": false,
+        "scroll_y": 15399,
+        "target_y": 48121,
+        "in_view": false,
+        "scroll_height": 91332,
+        "highlights": 0,
+        "ms": 569,
+        "checked_at": "2026-12-01T00:02:04Z",
+        "reason": "did not land in headless Chrome (scrollY=15399, targetY=48121, inView=False)"
       }
     }
   ]

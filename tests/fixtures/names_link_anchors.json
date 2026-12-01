@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-30T23:38:35+00:00",
+  "generated_at": "2026-12-01T00:00:30+00:00",
   "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches",
   "timing": {
-    "docs": 172,
-    "parse_seconds_median": 0.5225,
-    "parse_seconds_max": 5.1692
+    "docs": 95,
+    "parse_seconds_median": 0.6007,
+    "parse_seconds_max": 4.0966
   },
   "counts": {
     "rows": 1397,
-    "unique_start": 718,
-    "range": 559,
+    "unique_start": 723,
+    "range": 572,
     "context": 8,
-    "labeled": 112
+    "labeled": 94
   },
   "rows": [
     {
@@ -1862,21 +1862,21 @@
         "data_point_id": "S000013585",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Principal%20investment%20strategies%20The",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "unique_start",
       "doc_sha256": "9bcb0cd56454f049065d7623c7abc5b9aa72a293d2ad1162f695f7573f03e524",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=3327, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 3327,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 3036,
+        "target_y": 3485,
+        "in_view": true,
         "scroll_height": 190618,
         "highlights": 0,
-        "ms": 1080,
-        "checked_at": "2026-11-30T22:57:50Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=3327, inView=False)"
+        "ms": 1180,
+        "checked_at": "2026-12-01T00:01:16Z",
+        "reason": null
       }
     },
     {
@@ -1982,21 +1982,21 @@
         "data_point_id": "S000093531",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Principal%20investment%20strategies%20The",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "unique_start",
       "doc_sha256": "8efa349d9e97592a7820014534ffe46bf67470d88e5c3934d5f895a24d461929",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=3598, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 3598,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 3306,
+        "target_y": 3755,
+        "in_view": true,
         "scroll_height": 184445,
         "highlights": 0,
-        "ms": 1002,
-        "checked_at": "2026-11-30T22:57:53Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=3598, inView=False)"
+        "ms": 1025,
+        "checked_at": "2026-12-01T00:01:17Z",
+        "reason": null
       }
     },
     {
@@ -2828,7 +2828,7 @@
       "match_count": 2,
       "anchor_type": "labeled",
       "doc_sha256": "cd26b7ac84d4953fa8646be3c7d40bb1c61e15e43f6bbacc37702e88826d85b2",
-      "reason": "start term is too short, boilerplate, or turnover residue"
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -3369,11 +3369,22 @@
         "data_point_id": "S000079794",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20investment%20objective%20of%20the%20Bridge%20Builder%20Municipal%20High%2DIncome%20Bond%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%20or%20the%20%E2%80%9CMunicipal%20High%2DIncome%20Bond%20Fund%E2%80%9D%29%20is%20to%20provide%20current%20income%20exempt%20from%20federal%20tax.,The%20Fund%20invests%2C%20under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
       "match_count": 1,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "870d206149478771488aa111da0e2690117215e59afa63323c4dd42f79216ef0",
-      "reason": "start term is too short, boilerplate, or turnover residue"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 21633,
+        "target_y": 22083,
+        "in_view": true,
+        "scroll_height": 1021213,
+        "highlights": 0,
+        "ms": 4163,
+        "checked_at": "2026-12-01T00:01:21Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -4769,7 +4780,22 @@
       "match_count": 2,
       "anchor_type": "labeled",
       "doc_sha256": "8491cebfb81ff011e6c2f7861ab09d0d6014c6748deb6cbf1ebe8148493e431f",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "reason": "did not land in headless Chrome",
+      "landing": {
+        "landed": false,
+        "scroll_y": 0,
+        "target_y": 2082,
+        "in_view": false,
+        "scroll_height": 327128,
+        "highlights": 0,
+        "ms": 1181,
+        "checked_at": "2026-12-01T00:01:22Z",
+        "reason": "did not land in headless Chrome (scrollY=0, targetY=2082, inView=False)"
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -4778,11 +4804,22 @@
         "data_point_id": "S000057288",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20following%20table%20describes%20the%20fees%20and%20expenses%20that%20may%20be%20incurred%20when%20you%20buy%2C%20hold%2C%20and%20sell%20shares%20of%20the%20fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20debt%20securities%20of%20all%20types%20and%20repurchase%20agreements",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "1ee2f03a58677583d017f780217bcefd0e29c5e0e9d4b4d3e465a27694269b43",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 1374,
+        "target_y": 1822,
+        "in_view": true,
+        "scroll_height": 554549,
+        "highlights": 0,
+        "ms": 1607,
+        "checked_at": "2026-12-01T00:01:24Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -5646,11 +5683,22 @@
         "data_point_id": "S000004186",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Class%2FTicker%3A%20A%2FUBVAX%3B%20C%2FUBVCX%3B%20I%2FUBVSX%3B%20L%2FUBVLX,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20Assets%20in%20securities%20of",
       "match_count": 5,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "45c877c8da8ffd00523065dd50e5230670ef001873572529cfa80f04dcab2ee6",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (5 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 1036,
+        "target_y": 1485,
+        "in_view": true,
+        "scroll_height": 333439,
+        "highlights": 0,
+        "ms": 1154,
+        "checked_at": "2026-12-01T00:01:25Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -7884,21 +7932,21 @@
         "data_point_id": "S000030189",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=American%20Funds%20Tax%2DExempt%20Fund%20of%20New%20York%2025,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "57838db6b2dbc8745ed172db63ccc641fb941d33b17b1518503a84f1cb32a432",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=1460, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
+        "landed": true,
+        "scroll_y": 840,
         "target_y": 1460,
-        "in_view": false,
+        "in_view": true,
         "scroll_height": 596280,
         "highlights": 0,
-        "ms": 3609,
-        "checked_at": "2026-11-30T22:58:26Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=1460, inView=False)"
+        "ms": 4368,
+        "checked_at": "2026-12-01T00:01:29Z",
+        "reason": null
       }
     },
     {
@@ -7908,21 +7956,21 @@
         "data_point_id": "S000009239",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Tax%2DExempt%20Fund%20of%20California%2020,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "e080ff5d86b02599b9d266d8702b6e04146560c51cefd9cc90d1c3a7c8de3d20",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=1457, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
+        "landed": true,
+        "scroll_y": 865,
         "target_y": 1457,
-        "in_view": false,
+        "in_view": true,
         "scroll_height": 596099,
         "highlights": 0,
-        "ms": 4408,
-        "checked_at": "2026-11-30T22:58:30Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=1457, inView=False)"
+        "ms": 4414,
+        "checked_at": "2026-12-01T00:01:34Z",
+        "reason": null
       }
     },
     {
@@ -8016,8 +8064,8 @@
         "in_view": false,
         "scroll_height": 628772,
         "highlights": 0,
-        "ms": 4210,
-        "checked_at": "2026-11-30T23:40:29Z",
+        "ms": 5349,
+        "checked_at": "2026-12-01T00:01:39Z",
         "reason": "did not land in headless Chrome (scrollY=0, targetY=2667, inView=False)"
       },
       "start": null,
@@ -9109,7 +9157,7 @@
       "match_count": 2,
       "anchor_type": "labeled",
       "doc_sha256": "9e3c5eecfa7f538cee2d35903ffb4b9a6b51d7231f339a3f3d607fa87a3086d2",
-      "reason": "start term is too short, boilerplate, or turnover residue"
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -10612,11 +10660,22 @@
         "data_point_id": "S000039313",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=%2FFidelity%20Advisor%C2%AE%20Real%20Estate%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20companies%20principally%20engaged%20in%20the%20real",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "f7ec957b74ff14b9e274a955f46e16f25be4ed656bd2f275a790a7cebee05af8",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 1405,
+        "target_y": 1854,
+        "in_view": true,
+        "scroll_height": 284292,
+        "highlights": 0,
+        "ms": 1290,
+        "checked_at": "2026-12-01T00:01:40Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -10745,11 +10804,22 @@
         "data_point_id": "S000007154",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=%2FFidelity%20Advisor%C2%AE%20Value%20Discovery%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20value%20companies.",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "2aaacca6347d136a31477f00e804c90c5fdd0e67f4d46c84411b9901baa73a0f",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 1408,
+        "target_y": 1858,
+        "in_view": true,
+        "scroll_height": 451859,
+        "highlights": 0,
+        "ms": 7743,
+        "checked_at": "2026-12-01T00:01:48Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -10758,11 +10828,22 @@
         "data_point_id": "S000050321",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Offered%20exclusively%20to%20certain%20clients%20of%20the%20Adviser%2C%20or%20its%20affiliates%2C%20including%20Strategic%20Advisers%20LLC%20%28Strategic%20Advisers%29%20%2D%20not%20available%20for%20sale%20to%20the%20general%20public.%20Fidelity%20%C2%AE%20SAI%20is%20a%20product%20name%20of%20Fidelity%20%C2%AE%20funds%20dedicated%20to%20certain%20programs%20affiliated%20with,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20included%20in%20the%20Fidelity%20U.S.%20Small%2DMid%20Cap",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "1c70903f83b963278d0b84f4bdc5b98897145a285991c7e2a5337e679a99cdee",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 512,
+        "target_y": 961,
+        "in_view": true,
+        "scroll_height": 348416,
+        "highlights": 0,
+        "ms": 1318,
+        "checked_at": "2026-12-01T00:01:50Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -13322,8 +13403,8 @@
         "in_view": false,
         "scroll_height": 168234,
         "highlights": 0,
-        "ms": 675,
-        "checked_at": "2026-11-30T23:40:53Z",
+        "ms": 740,
+        "checked_at": "2026-12-01T00:01:50Z",
         "reason": "did not land in headless Chrome (scrollY=0, targetY=2549, inView=False)"
       },
       "start": null,
@@ -14950,7 +15031,7 @@
       "match_count": 2,
       "anchor_type": "labeled",
       "doc_sha256": "5719663cc4c34c87525c07bb36467ea43047760eda84b283e7095871842bd104",
-      "reason": "did not land in headless Chrome (scrollY=2660, targetY=3749, inView=False)",
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)",
       "landing": {
         "landed": false,
         "scroll_y": 2660,
@@ -19573,21 +19654,21 @@
         "data_point_id": "S000005368",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20securities%20of%20its%20benchmark%20index%2C%20the%20MSCI",
       "match_count": 1,
-      "anchor_type": "labeled",
+      "anchor_type": "unique_start",
       "doc_sha256": "3c9dc1a4f720ff13e6bbf935330e995271b40f21f437859bb8ef6e67072e08b3",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=25089, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 25089,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 25402,
+        "target_y": 25847,
+        "in_view": true,
         "scroll_height": 229080,
         "highlights": 0,
-        "ms": 1958,
-        "checked_at": "2026-11-30T22:59:55Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=25089, inView=False)"
+        "ms": 2386,
+        "checked_at": "2026-12-01T00:01:53Z",
+        "reason": null
       }
     },
     {
@@ -20223,11 +20304,22 @@
         "data_point_id": "S000060103",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20in%20connection%20with%20the%20insurance%20program%20established%20by%20the%20fund%20pursuant%20to%20an%20exemptive%20order%20issued%20by%20the%20Securities%20and%20Exchange%20Commission%20or%20as%20otherwise%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "f911a431f569538558be7fc386b9247e091b4667744a363e5b85e788e057076d",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 23436,
+        "target_y": 23886,
+        "in_view": true,
+        "scroll_height": 153315,
+        "highlights": 0,
+        "ms": 580,
+        "checked_at": "2026-12-01T00:01:53Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -20548,21 +20640,21 @@
         "data_point_id": "S000084728",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Principal%20investment%20strategies%20Under",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "unique_start",
       "doc_sha256": "6fc5542ad3ba2069b60c98e24f3d36bf8f10b4e7e4c4bec92c9df8bfc0fa295a",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=2243, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2243,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 1951,
+        "target_y": 2400,
+        "in_view": true,
         "scroll_height": 151416,
         "highlights": 0,
-        "ms": 964,
-        "checked_at": "2026-11-30T23:00:07Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2243, inView=False)"
+        "ms": 1223,
+        "checked_at": "2026-12-01T00:01:54Z",
+        "reason": null
       }
     },
     {
@@ -20572,21 +20664,21 @@
         "data_point_id": "S000074249",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=Principal%20investment%20strategies%20Normally%2C",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "unique_start",
       "doc_sha256": "afcaca28922623dfbe8e5120122500bb21cba16c93100ffd0cd42b860667e674",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=2012, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 0,
-        "target_y": 2012,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 1720,
+        "target_y": 2169,
+        "in_view": true,
         "scroll_height": 144805,
         "highlights": 0,
-        "ms": 976,
-        "checked_at": "2026-11-30T23:00:08Z",
-        "reason": "did not land in headless Chrome (scrollY=0, targetY=2012, inView=False)"
+        "ms": 958,
+        "checked_at": "2026-12-01T00:01:55Z",
+        "reason": null
       }
     },
     {
@@ -20696,7 +20788,7 @@
       "match_count": 2,
       "anchor_type": "labeled",
       "doc_sha256": "8824e3887928bb42bf28870be7cc2a3286401f281bc374e655ae115984d1d581",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=17645, inView=False)",
+      "reason": "did not land in headless Chrome",
       "landing": {
         "landed": false,
         "scroll_y": 0,
@@ -20704,10 +20796,14 @@
         "in_view": false,
         "scroll_height": 57481,
         "highlights": 0,
-        "ms": 541,
-        "checked_at": "2026-11-30T23:00:09Z",
+        "ms": 595,
+        "checked_at": "2026-12-01T00:01:56Z",
         "reason": "did not land in headless Chrome (scrollY=0, targetY=17645, inView=False)"
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -22007,11 +22103,22 @@
         "data_point_id": "S000061596",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=GuidePath%C2%AE%20Conservative%20Income%20Fund%20%28Fund%20Ticker%3A%20GPICX%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20the%20securities%20of",
       "match_count": 4,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "b7af326e3bd72783104bf21f45ea501f7926e40d1ad67d8b0718b0f41f0daa59",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 1182,
+        "target_y": 1632,
+        "in_view": true,
+        "scroll_height": 334052,
+        "highlights": 0,
+        "ms": 1033,
+        "checked_at": "2026-12-01T00:01:57Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -22048,7 +22155,7 @@
       "match_count": 1,
       "anchor_type": "labeled",
       "doc_sha256": "c68ed05d56aef6a015167ad0d54f534cc0a6bb48165bf3eb0b17f907a620d0f3",
-      "reason": "start term is too short, boilerplate, or turnover residue"
+      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
     },
     {
       "key": {
@@ -23409,11 +23516,22 @@
         "data_point_id": "S000060103",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20as%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
       "match_count": 3,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "db9c0082f6ba8f5cf32a4948ae9f17fc501d8c2887e1827fb40b4f6179d02b2a",
-      "reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "reason": null,
+      "landing": {
+        "landed": true,
+        "scroll_y": 392671,
+        "target_y": 393121,
+        "in_view": true,
+        "scroll_height": 790744,
+        "highlights": 0,
+        "ms": 1838,
+        "checked_at": "2026-12-01T00:01:59Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -23474,7 +23592,7 @@
       "match_count": 1,
       "anchor_type": "labeled",
       "doc_sha256": "24de6ffe2631291e708314a858fec68bca6e4161c2ba9c7cbf14ea0ccd4ecd10",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=3348, inView=False)",
+      "reason": "did not land in headless Chrome",
       "landing": {
         "landed": false,
         "scroll_y": 0,
@@ -23482,10 +23600,14 @@
         "in_view": false,
         "scroll_height": 141892,
         "highlights": 0,
-        "ms": 736,
-        "checked_at": "2026-11-30T23:00:55Z",
+        "ms": 808,
+        "checked_at": "2026-12-01T00:02:00Z",
         "reason": "did not land in headless Chrome (scrollY=0, targetY=3348, inView=False)"
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -24811,7 +24933,7 @@
       "match_count": 1,
       "anchor_type": "labeled",
       "doc_sha256": "8bd131422a3f037ed94a0208a8eb507154c380cac3cc9af8ab8e5f7ffb246044",
-      "reason": "did not land in headless Chrome (scrollY=1649, targetY=2732, inView=False)",
+      "reason": "did not land in headless Chrome",
       "landing": {
         "landed": false,
         "scroll_y": 1649,
@@ -24819,10 +24941,14 @@
         "in_view": false,
         "scroll_height": 128962,
         "highlights": 0,
-        "ms": 657,
-        "checked_at": "2026-11-30T23:01:17Z",
+        "ms": 654,
+        "checked_at": "2026-12-01T00:02:00Z",
         "reason": "did not land in headless Chrome (scrollY=1649, targetY=2732, inView=False)"
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -26814,26 +26940,22 @@
         "data_point_id": "S000006212",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20SMID%20Cap%20Diversified%20Value%20Fund%2C%20as%20a%20series%20of%20the%20Trust%2C%20represents%20a%20beneficial%20interest%20in%20a%20separate%20portfolio%20of%20securities%20and%20other%20assets%2C%20with%20its%20own%20objective%20and%20policies.%20The%20Fund%E2%80%99s%20shares%20%28%E2%80%9CFund%20Shares%E2%80%9D%29%20list%20and%20principally%20trade%20on%20the%20Nasdaq%20Stock%20Market%20LLC,A%20Fund%20will%20provide%2060%20days%E2%80%99%20prior%20written%20notice%20to%20shareholders%20of",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "9152e93bcf84e8f5714ef3795a0e508aa76ae3b4fb536fe2e68ddc52cadb11f2",
-      "reason": "did not land in headless Chrome",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 1965,
-        "target_y": 3009,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 95908,
+        "target_y": 96357,
+        "in_view": true,
         "scroll_height": 308172,
         "highlights": 0,
-        "ms": 1090,
-        "checked_at": "2026-11-30T23:41:32Z",
-        "reason": "did not land in headless Chrome (scrollY=1965, targetY=3009, inView=False)"
-      },
-      "start": null,
-      "end": null,
-      "prefix": null,
-      "suffix": null
+        "ms": 1199,
+        "checked_at": "2026-12-01T00:02:02Z",
+        "reason": null
+      }
     },
     {
       "key": {
@@ -27638,21 +27760,21 @@
         "data_point_id": "S000000552",
         "rule_type": "names_policy"
       },
-      "anchor": null,
+      "anchor": "#:~:text=The%20investment%20objective%20of%20the%20Fund%20is%20to%20provide%20you%20with%20as%20high%20a%20level%20of%20current%20interest%20income%20exempt%20from%20regular%20federal%2C%20California%20state%20and%2C%20in%20some%20cases%2C%20California%20local%20income%20taxes%20as%20is%20consistent%20with%20preservation%20of%20capital.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20the%20sum%20of%20its%20net",
       "match_count": 2,
-      "anchor_type": "labeled",
+      "anchor_type": "range",
       "doc_sha256": "a9ec4989a14340685c963bee4b145b1bcd5cc4c3a018f4d9de42ed81742ff654",
-      "reason": "did not land in headless Chrome (scrollY=1939, targetY=7540, inView=False)",
+      "reason": null,
       "landing": {
-        "landed": false,
-        "scroll_y": 1939,
-        "target_y": 7540,
-        "in_view": false,
+        "landed": true,
+        "scroll_y": 6449,
+        "target_y": 6898,
+        "in_view": true,
         "scroll_height": 148147,
         "highlights": 0,
-        "ms": 970,
-        "checked_at": "2026-11-30T23:02:32Z",
-        "reason": "did not land in headless Chrome (scrollY=1939, targetY=7540, inView=False)"
+        "ms": 1086,
+        "checked_at": "2026-12-01T00:02:03Z",
+        "reason": null
       }
     },
     {
@@ -27751,7 +27873,7 @@
       "match_count": 3,
       "anchor_type": "labeled",
       "doc_sha256": "4d7c7f9a913c9418dc1bb703e990f544f63038077229a40795f28b30d4aad370",
-      "reason": "did not land in headless Chrome (scrollY=0, targetY=1341, inView=False)",
+      "reason": "did not land in headless Chrome",
       "landing": {
         "landed": false,
         "scroll_y": 0,
@@ -27759,10 +27881,14 @@
         "in_view": false,
         "scroll_height": 215075,
         "highlights": 0,
-        "ms": 723,
-        "checked_at": "2026-11-30T23:02:35Z",
+        "ms": 859,
+        "checked_at": "2026-12-01T00:02:04Z",
         "reason": "did not land in headless Chrome (scrollY=0, targetY=1341, inView=False)"
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -31128,7 +31254,7 @@
       "match_count": 1,
       "anchor_type": "labeled",
       "doc_sha256": "225d3f6f6a1eab3a72ac775b4efd255821c9fd1fb65e7550a5c0af3d85f3c97f",
-      "reason": "did not land in headless Chrome (scrollY=15399, targetY=48121, inView=False)",
+      "reason": "did not land in headless Chrome",
       "landing": {
         "landed": false,
         "scroll_y": 15399,
@@ -31136,10 +31262,14 @@
         "in_view": false,
         "scroll_height": 91332,
         "highlights": 0,
-        "ms": 564,
-        "checked_at": "2026-11-30T23:04:24Z",
+        "ms": 569,
+        "checked_at": "2026-12-01T00:02:04Z",
         "reason": "did not land in headless Chrome (scrollY=15399, targetY=48121, inView=False)"
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {

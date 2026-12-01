@@ -45,6 +45,62 @@ def load_filings(db_path: Path, accessions: list[str]) -> dict:
     return out
 
 
+def load_series_identities(db_path: Path, series_ids: list[str]) -> dict[str, dict]:
+    """Tickers and series/class IDs from the v1 DB (read-only) keyed by series_id."""
+    out: dict[str, dict] = {
+        sid: {"tickers": [], "class_contract_ids": []}
+        for sid in series_ids
+        if sid
+    }
+    if not out:
+        return out
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    con.execute("PRAGMA query_only=ON")
+    sids = list(out)
+    chunk = 400
+
+    def _add(sid: str, ticker: str | None, class_id: str | None) -> None:
+        rec = out.get(sid)
+        if rec is None:
+            return
+        t = (ticker or "").strip().upper()
+        if t and t not in rec["tickers"] and t not in {"[NULL]", "N/A", "NONE", "NULL"}:
+            rec["tickers"].append(t)
+        c = (class_id or "").strip().upper()
+        if c and c not in rec["class_contract_ids"]:
+            rec["class_contract_ids"].append(c)
+
+    for i in range(0, len(sids), chunk):
+        part = sids[i : i + chunk]
+        ph = ",".join("?" * len(part))
+        for sid, ticker, cid in con.execute(
+            f"""
+            SELECT f.series_id, sc.ticker, sc.class_contract_id
+            FROM funds f
+            LEFT JOIN share_classes sc ON sc.fund_id = f.fund_id
+            WHERE f.series_id IN ({ph})
+            """,
+            part,
+        ):
+            _add(sid, ticker, cid)
+        for sid, ticker, cid in con.execute(
+            f"""
+            SELECT series_id, ticker, class_contract_id
+            FROM sec_class_years
+            WHERE series_id IN ({ph})
+            """,
+            part,
+        ):
+            _add(sid, ticker, cid)
+        for sid, ticker in con.execute(
+            f"SELECT series_id, ticker FROM process_status WHERE series_id IN ({ph})",
+            part,
+        ):
+            _add(sid, ticker, None)
+    con.close()
+    return out
+
+
 def primary_url(filing: dict | None) -> str | None:
     if not filing:
         return None
@@ -71,6 +127,7 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
             if name and name not in siblings[acc]:
                 siblings[acc].append(name)
     filings = load_filings(db_path, [r["accession"] for r in rows])
+    identities = load_series_identities(db_path, [r.get("series_id") or "" for r in rows])
     cache = anchors.DocumentCache()
     results = []
     counts = {"unique_start": 0, "range": 0, "context": 0, "labeled": 0}
@@ -111,6 +168,9 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
                     (row.get("sec_list_name") or "").casefold(),
                 }
             ]
+            ident = identities.get(row.get("series_id") or "") or {}
+            item["tickers"] = list(ident.get("tickers") or [])
+            item["class_contract_ids"] = list(ident.get("class_contract_ids") or [])
             if only_keys is not None:
                 print(f"relocating {acc} {row.get('series_id') or ''} ({i+1}/{len(rows)})", flush=True)
             rec = anchors.anchor_for(

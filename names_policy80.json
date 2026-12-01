@@ -98,16 +98,16 @@
         }
       ]
     },
-    "link_fix_generated_at": "2026-11-30T23:38:35+00:00",
+    "link_fix_generated_at": "2026-12-01T00:00:30+00:00",
     "link_fix_counts": {
       "rows": 1397,
-      "unique_start": 718,
-      "range": 559,
+      "unique_start": 723,
+      "range": 572,
       "context": 8,
-      "labeled": 112,
-      "parse_seconds_median": 0.5225,
-      "parse_seconds_max": 5.1692,
-      "docs_parsed": 172,
+      "labeled": 94,
+      "parse_seconds_median": 0.6007,
+      "parse_seconds_max": 4.0966,
+      "docs_parsed": 95,
       "source": "v1 MF DB filings.edgar_url + cached local_path (read-only); no EDGAR fetches"
     }
   },
@@ -1650,16 +1650,14 @@
       "filing_date": "2026-10-30",
       "form": "485BPOS",
       "accession": "0000051931-26-001099",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1368040/000005193126001099/ck0001368040-20261030.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1368040/000005193126001099/ck0001368040-20261030.htm#:~:text=Principal%20investment%20strategies%20The",
       "policy_sentence": "The fund normally invests at least 80% of its assets in bonds.",
       "status": "pilot",
       "sec_list_name": "Short-Term Bond Fund of America",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=3327, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "The Growth Fund of America",
@@ -1737,16 +1735,14 @@
       "filing_date": "2026-10-30",
       "form": "485BPOS",
       "accession": "0000051931-26-001081",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2064871/000005193126001081/ck0002064871-20261030.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2064871/000005193126001081/ck0002064871-20261030.htm#:~:text=Principal%20investment%20strategies%20The",
       "policy_sentence": "The fund will normally invest at least 80% of its assets in bonds and other debt securities.",
       "status": "pilot",
       "sec_list_name": "American Funds Core Plus Bond Fund",
       "fund_name_source": "filing_text",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=3598, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "BNY Mellon Midcap Value Fund",
@@ -2478,7 +2474,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "start term is too short, boilerplate, or turnover residue"
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "Swan Enhanced Dividend Income ETF",
@@ -2937,16 +2933,14 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001193125-26-435616",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1567101/000119312526435616/d924302d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1567101/000119312526435616/d924302d485bpos.htm#:~:text=The%20investment%20objective%20of%20the%20Bridge%20Builder%20Municipal%20High%2DIncome%20Bond%20Fund%20%28the%20%E2%80%9CFund%E2%80%9D%20or%20the%20%E2%80%9CMunicipal%20High%2DIncome%20Bond%20Fund%E2%80%9D%29%20is%20to%20provide%20current%20income%20exempt%20from%20federal%20tax.,The%20Fund%20invests%2C%20under%20normal%20market%20conditions%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the",
       "policy_sentence": "% of the average value of its portfolio. 1 Principal Investment Strategies The Fund invests, under normal market conditions, at least 80% of its net assets (plus the amount of borrowings for investment purposes) in fixed income securities and other instruments, such as derivative instruments with economic characteristics similar to fixed income securities, and investment companies that seek to track the performance of fixed income securities.",
       "status": "pilot",
       "sec_list_name": "Bridge Builder Municipal High-Income Bond Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "start term is too short, boilerplate, or turnover residue"
+      "formerly_named": []
     },
     {
       "fund_name": "SIT DIVIDEND GROWTH FUND",
@@ -4171,7 +4165,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Fidelity Total Bond K6 Fund",
@@ -4181,16 +4175,14 @@
       "filing_date": "2026-10-27",
       "form": "485BPOS",
       "accession": "0000751199-26-000128",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/751199/000075119926000128/filing13342.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/751199/000075119926000128/filing13342.htm#:~:text=The%20following%20table%20describes%20the%20fees%20and%20expenses%20that%20may%20be%20incurred%20when%20you%20buy%2C%20hold%2C%20and%20sell%20shares%20of%20the%20fund.%20You%20may%20pay%20other%20fees%2C%20such%20as%20brokerage%20commissions%2C%20which%20are%20not%20reflected%20in%20the%20tables%20and%20examples%20below.,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20debt%20securities%20of%20all%20types%20and%20repurchase%20agreements",
       "policy_sentence": "Normally investing at least 80% of assets in debt securities of all types and repurchase agreements for those securities.",
       "status": "pilot",
       "sec_list_name": "Fidelity Total Bond K6 Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Fidelity Maryland Municipal Income Fund",
@@ -4958,16 +4950,14 @@
       "filing_date": "2026-10-20",
       "form": "485BPOS",
       "accession": "0001193125-26-426623",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1047712/000119312526426623/d39092d485bpos.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1047712/000119312526426623/d39092d485bpos.htm#:~:text=Class%2FTicker%3A%20A%2FUBVAX%3B%20C%2FUBVCX%3B%20I%2FUBVSX%3B%20L%2FUBVLX,Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20Assets%20in%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its Assets in securities of value companies.",
       "status": "pilot",
       "sec_list_name": "Undiscovered Managers Behavioral Value Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (5 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "GMO CLIMATE CHANGE FUND",
@@ -6812,16 +6802,14 @@
       "filing_date": "2026-09-30",
       "form": "485BPOS",
       "accession": "0000051931-26-000981",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1496999/000005193126000981/ck0001496999-20260930.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1496999/000005193126000981/ck0001496999-20260930.htm#:~:text=American%20Funds%20Tax%2DExempt%20Fund%20of%20New%20York%2025,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its assets in, or derive at least 80% of its income from, securities that are exempt from regular federal income tax and that do not subject you to federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "AMERICAN FUNDS TAX-EXEMPT FUND OF NEW YORK",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=1460, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "Tax-Exempt Fund of California",
@@ -6831,16 +6819,14 @@
       "filing_date": "2026-09-30",
       "form": "485BPOS",
       "accession": "0000051931-26-000977",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/794389/000005193126000977/ck0000794389-20260930.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/794389/000005193126000977/ck0000794389-20260930.htm#:~:text=Tax%2DExempt%20Fund%20of%20California%2020,Principal%20investment%20strategies%20Under%20normal%20circumstances%2C%20the%20fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets",
       "policy_sentence": "Under normal circumstances, the fund will invest at least 80% of its assets in, or derive at least 80% of its income from, securities that are exempt from regular federal income tax and that do not subject you to federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "Tax-Exempt Fund of California",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=1457, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "AMERICAN HIGH-INCOME MUNICIPAL BOND FUND",
@@ -7851,7 +7837,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "start term is too short, boilerplate, or turnover residue"
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "Janus Henderson Developed World Bond Fund",
@@ -9264,16 +9250,14 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0000320351-26-000426",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/320351/000032035126000426/filing13096.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/320351/000032035126000426/filing13096.htm#:~:text=%2FFidelity%20Advisor%C2%AE%20Real%20Estate%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20companies%20principally%20engaged%20in%20the%20real",
       "policy_sentence": "Normally investing at least 80% of assets in securities of companies principally engaged in the real estate industry and other real estate related investments.",
       "status": "pilot",
       "sec_list_name": "Fidelity Real Estate Investment Portfolio",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Fidelity Advisor Industrials Fund",
@@ -9387,16 +9371,14 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0000081205-26-000078",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/81205/000008120526000078/filing13092.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/81205/000008120526000078/filing13092.htm#:~:text=%2FFidelity%20Advisor%C2%AE%20Value%20Discovery%20Fund%20A%2C%20M%2C%20C%2C%20I%2C%20Z,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20of%20value%20companies.",
       "policy_sentence": "Normally investing at least 80% of assets in securities of value companies.",
       "status": "pilot",
       "sec_list_name": "Fidelity Value Discovery Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Fidelity SAI Small-Mid Cap Momentum Index Fund",
@@ -9406,7 +9388,7 @@
       "filing_date": "2026-09-24",
       "form": "485BPOS",
       "accession": "0000035315-26-000594",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000594/filing13126.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000594/filing13126.htm#:~:text=Offered%20exclusively%20to%20certain%20clients%20of%20the%20Adviser%2C%20or%20its%20affiliates%2C%20including%20Strategic%20Advisers%20LLC%20%28Strategic%20Advisers%29%20%2D%20not%20available%20for%20sale%20to%20the%20general%20public.%20Fidelity%20%C2%AE%20SAI%20is%20a%20product%20name%20of%20Fidelity%20%C2%AE%20funds%20dedicated%20to%20certain%20programs%20affiliated%20with,Normally%20investing%20at%20least%2080%25%20of%20assets%20in%20securities%20included%20in%20the%20Fidelity%20U.S.%20Small%2DMid%20Cap",
       "policy_sentence": "Normally investing at least 80% of assets in securities included in the Fidelity U.S.",
       "status": "pilot",
       "sec_list_name": "Fidelity SAI Small-Mid Cap Momentum Index Fund",
@@ -9418,9 +9400,7 @@
           "name": "Fidelity SAI Small-Mid Cap 500 Index Fund",
           "years": "2015–2025"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      ]
     },
     {
       "fund_name": "Fidelity Series Commodity Strategy Fund",
@@ -12886,7 +12866,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=2660, targetY=3749, inView=False)"
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (2 occurrences share the same nearby text)"
     },
     {
       "fund_name": "AB Municipal Income Shares N",
@@ -16642,7 +16622,7 @@
       "filing_date": "2026-08-03",
       "form": "497",
       "accession": "0000930413-26-002286",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1084380/000093041326002286/c116912_497-ixbrl.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1084380/000093041326002286/c116912_497-ixbrl.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20securities%20of%20its%20benchmark%20index%2C%20the%20MSCI",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its assets in equity securities of its benchmark index, the Russell 3000 ® Index.",
       "status": "pilot",
       "sec_list_name": "Nuveen International Equity Index Fund",
@@ -16658,9 +16638,7 @@
           "name": "TIAA-CREF International Equity Index Fund",
           "years": "2011–2023"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=25089, inView=False)"
+      ]
     },
     {
       "fund_name": "Nuveen Lifecycle 2070 Fund",
@@ -17228,16 +17206,14 @@
       "filing_date": "2026-07-31",
       "form": "497",
       "accession": "0001364924-26-000204",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364924/000136492426000204/filing13300.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364924/000136492426000204/filing13300.htm#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20in%20connection%20with%20the%20insurance%20program%20established%20by%20the%20fund%20pursuant%20to%20an%20exemptive%20order%20issued%20by%20the%20Securities%20and%20Exchange%20Commission%20or%20as%20otherwise%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
       "policy_sentence": "Municipal debt securities also include shares of underlying funds (including mutual funds and ETFs) that invest at least 80% of assets in municipal debt securities.",
       "status": "pilot",
       "sec_list_name": "Strategic Advisers Tax-Sensitive Short Duration Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "Dow 2x Strategy Fund",
@@ -17481,16 +17457,14 @@
       "filing_date": "2026-07-31",
       "form": "485BPOS",
       "accession": "0000051931-26-000739",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2008517/000005193126000739/ck0002008517-20260731.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2008517/000005193126000739/ck0002008517-20260731.htm#:~:text=Principal%20investment%20strategies%20Under",
       "policy_sentence": "Under normal market conditions, the fund will invest at least 80% of its assets in equity securities.",
       "status": "pilot",
       "sec_list_name": "Capital Group New Geography Equity ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=2243, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "Capital Group Dividend Value ETF",
@@ -17500,16 +17474,14 @@
       "filing_date": "2026-07-31",
       "form": "485BPOS",
       "accession": "0000051931-26-000735",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1870128/000005193126000735/ck0001870128-20260731.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1870128/000005193126000735/ck0001870128-20260731.htm#:~:text=Principal%20investment%20strategies%20Normally%2C",
       "policy_sentence": "Normally, the fund invests at least 80% of its assets in dividend value investments.",
       "status": "pilot",
       "sec_list_name": "Capital Group Dividend Value ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=2012, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "Capital Group International Equity ETF",
@@ -17611,7 +17583,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=17645, inView=False)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "VEGASHARES AI INFERENCE ETF",
@@ -18746,16 +18718,14 @@
       "filing_date": "2026-07-29",
       "form": "485BPOS",
       "accession": "0000894189-26-021678",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1504079/000089418926021678/ck0001504079-20260729.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1504079/000089418926021678/ck0001504079-20260729.htm#:~:text=GuidePath%C2%AE%20Conservative%20Income%20Fund%20%28Fund%20Ticker%3A%20GPICX%29,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20the%20securities%20of",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its assets in the securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "GuidePath(R) Conservative Income Fund",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (4 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "GUIDEMARK ® CORE FIXED INCOME FUND",
@@ -18796,7 +18766,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "start term is too short, boilerplate, or turnover residue"
+      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (1 occurrences share the same nearby text)"
     },
     {
       "fund_name": "BNY Mellon Short Term Municipal Bond Fund",
@@ -20025,16 +19995,14 @@
       "filing_date": "2026-07-27",
       "form": "485BPOS",
       "accession": "0001364924-26-000187",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364924/000136492426000187/filing12383.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1364924/000136492426000187/filing12383.htm#:~:text=The%20fund%20may%20not%20issue%20senior%20securities%2C%20except%20as%20permitted%20under%20the%20Investment%20Company%20Act%20of%201940.,Strategic%20Advisers%C2%AE%20Municipal%20Bond%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities",
       "policy_sentence": "Municipal debt securities also include shares of underlying funds (including mutual funds and ETFs) that invest at least 80% of assets in municipal debt securities.",
       "status": "pilot",
       "sec_list_name": "Strategic Advisers Tax-Sensitive Short Duration Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "surrounding text is not unique within a short 8-word prefix or suffix window (3 occurrences share the same nearby text)"
+      "formerly_named": []
     },
     {
       "fund_name": "ARK ETF",
@@ -20104,7 +20072,7 @@
         }
       ],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=3348, inView=False)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Touchstone Small Cap",
@@ -21243,7 +21211,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=1649, targetY=2732, inView=False)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Corgi SK hynix 2x Daily ETF",
@@ -22821,7 +22789,7 @@
       "filing_date": "2026-07-02",
       "form": "497",
       "accession": "0000894189-26-020967",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020967/hwnamesruleandetfclassshar.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926020967/hwnamesruleandetfclassshar.htm#:~:text=The%20SMID%20Cap%20Diversified%20Value%20Fund%2C%20as%20a%20series%20of%20the%20Trust%2C%20represents%20a%20beneficial%20interest%20in%20a%20separate%20portfolio%20of%20securities%20and%20other%20assets%2C%20with%20its%20own%20objective%20and%20policies.%20The%20Fund%E2%80%99s%20shares%20%28%E2%80%9CFund%20Shares%E2%80%9D%29%20list%20and%20principally%20trade%20on%20the%20Nasdaq%20Stock%20Market%20LLC,A%20Fund%20will%20provide%2060%20days%E2%80%99%20prior%20written%20notice%20to%20shareholders%20of",
       "policy_sentence": "Currently, the Fund normally invests at least 80% of its net assets plus borrowings for investment purposes in equity securities of large capitalization companies.",
       "status": "pilot",
       "sec_list_name": "Hotchkis & Wiley Large Cap Disciplined Value Fund",
@@ -22833,9 +22801,7 @@
           "name": "Hotchkis & Wiley Diversified Value Fund",
           "years": "2010–2024"
         }
-      ],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome"
+      ]
     },
     {
       "fund_name": "KURV U.S. LARGE CAP TAXOPTIMIZED ETF",
@@ -23493,16 +23459,14 @@
       "filing_date": "2026-06-30",
       "form": "497",
       "accession": "0001193125-26-289277",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1018975/000119312526289277/d99307d497.htm",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1018975/000119312526289277/d99307d497.htm#:~:text=The%20investment%20objective%20of%20the%20Fund%20is%20to%20provide%20you%20with%20as%20high%20a%20level%20of%20current%20interest%20income%20exempt%20from%20regular%20federal%2C%20California%20state%20and%2C%20in%20some%20cases%2C%20California%20local%20income%20taxes%20as%20is%20consistent%20with%20preservation%20of%20capital.,Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20the%20sum%20of%20its%20net",
       "policy_sentence": "Under normal market conditions, the Fund invests at least 80% of the sum of its net assets and the amount of any borrowings for investment purposes in municipal bonds that pay interest that is exempt from regular federal and California personal income tax.",
       "status": "pilot",
       "sec_list_name": "Nuveen California Municipal Bond Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": [],
-      "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=1939, targetY=7540, inView=False)"
+      "formerly_named": []
     },
     {
       "fund_name": "SEI Ang Research Enhanced U.S. Large Cap ETF",
@@ -23591,7 +23555,7 @@
       "name_note": "",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=0, targetY=1341, inView=False)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Hotchkis & Wiley Global Value Fund",
@@ -26274,7 +26238,7 @@
       "name_note": "SEC series list shows: First Trust Merger Arbitrage ETF",
       "formerly_named": [],
       "link_note": "No exact-spot anchor is possible; this link opens the primary document without a highlight.",
-      "link_reason": "did not land in headless Chrome (scrollY=15399, targetY=48121, inView=False)"
+      "link_reason": "did not land in headless Chrome"
     },
     {
       "fund_name": "Rayliant NxtGen Multifactor US Equity ETF",

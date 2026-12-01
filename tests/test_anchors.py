@@ -426,3 +426,72 @@ def test_section_lead_pins_unique_objective_when_heading_and_policy_repeat(tmp_p
         assert "80%" in end or "80%" in start
         assert "high level of current income" in start.lower() or "80%" in start
 
+
+# Modeled on PGIM Jennison Small-Mid Cap Core Equity ETF (ticker PJSM) and
+# Hotchkis multi-fund filings: the 80% sentence is copy-pasted across funds,
+# but each fund's ticker / series id sits in its own class table after the heading.
+IDENTITY_MULTI_FUND_DOC = (
+    "<html><body>"
+    "<p>1 Tax-exempt income funds / Prospectus</p>"
+    "<h1>Sister Mid Cap Fund</h1>"
+    "<p>Ticker Symbol: SISM</p>"
+    "<p>Series ID S000000001 Class ID C000000001</p>"
+    "<h2>Principal Investment Strategies</h2>"
+    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
+    "<h1>PGIM Jennison Small-Mid Cap Core Equity ETF</h1>"
+    "<p>Ticker Symbol: PJSM</p>"
+    "<p>Series ID S000108165 Class ID C000333444</p>"
+    "<h2>Principal Investment Strategies</h2>"
+    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
+    "<h1>PGIM Jennison Small-Mid Cap Core Equity ETF</h1>"
+    "<h2>Principal Investment Strategies</h2>"
+    "<p>Under normal circumstances, the Fund invests at least 80% of its investable assets in equity securities of mid-cap companies.</p>"
+    "</body></html>"
+)
+
+
+def test_identity_ticker_pins_fund_section_when_policy_repeats(tmp_path):
+    cache, _ = _doc(tmp_path, IDENTITY_MULTI_FUND_DOC)
+    rec = anchors.anchor_for(
+        cache, tmp_path / "filing.htm", "0001727074-26-000127", "Names",
+        "S000108165", "names_policy",
+        {
+            "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its investable assets",
+            "fund_name": "PGIM Jennison Small-Mid Cap Core Equity ETF",
+            "other_funds_count": 1,
+            "sibling_fund_names": ["Sister Mid Cap Fund"],
+            "tickers": ["PJSM"],
+            "class_contract_ids": ["C000333444"],
+            "series_id": "S000108165",
+        },
+    )
+    assert rec["anchor_type"] in {"unique_start", "range", "context"}
+    assert rec["anchor"]
+    hay, blocks = anchors.visible_document(IDENTITY_MULTI_FUND_DOC)
+    hits = anchors.fragment_matches(
+        hay, rec["start"], end=rec.get("end"),
+        prefix=rec.get("prefix"), suffix=rec.get("suffix"), blocks=blocks,
+    )
+    assert len(hits) == 1
+    sister_policy = hay.casefold().find("under normal circumstances")
+    this_head = hay.casefold().find("pgim jennison")
+    assert this_head > sister_policy
+    assert hits[0][0] >= this_head
+    # Must not start at the running prospectus header or the sister ticker.
+    start = (rec.get("start") or "").lower()
+    assert "tax-exempt income funds" not in start
+    assert "sism" not in start
+
+
+def test_identity_positions_find_ticker_and_series_in_class_table():
+    hay, _blocks = anchors.visible_document(IDENTITY_MULTI_FUND_DOC)
+    ids = anchors.identities_from_item({
+        "tickers": ["PJSM"],
+        "class_contract_ids": ["C000333444"],
+        "series_id": "S000108165",
+    })
+    pos = anchors.identity_positions(hay, ids)
+    assert pos
+    head = hay.casefold().find("pgim jennison")
+    assert min(pos) >= head
+
