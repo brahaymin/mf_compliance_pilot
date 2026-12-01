@@ -14,7 +14,6 @@
     (kids || []).forEach(function (k) { n.appendChild(k); });
     return n;
   }
-  var FRAG = "#:~:text=Annual%20Fund%20Operating%20Expenses";
   function pct(v) { return (typeof v === "number" ? v.toFixed(2) : "—") + "%"; }
   function addMeta(t, v) {
     els.meta.appendChild(el("dt", { text: t }));
@@ -88,12 +87,15 @@
           el("td", { text: (d > 0 ? "+" : "") + d.toFixed(2) + " pts", cls: "num delta " + (d > 0 ? "up" : "down") })]);
       });
       var table = el("table", { cls: "fee-table" }, [el("thead", {}, [head]), el("tbody", {}, body)]);
-      function filingLine(label, acc, date, form, url, doc) {
+      function filingLine(label, acc, date, form, url, doc, waiver, docNote, waiverNote) {
         var kids = [el("strong", { text: label + ": " })];
-        if (doc) kids.push(el("a", { text: (form || "Filing") + " document " + acc, href: doc + FRAG, cls: "doc-link" }));
+        if (doc) kids.push(el("a", { text: (form || "Filing") + " document " + acc, href: doc, cls: "doc-link" }));
         else if (url) kids.push(el("a", { text: (form || "Filing") + " " + acc, href: url }));
         else kids.push(document.createTextNode("not recorded"));
+        if (docNote) kids.push(el("span", { cls: "link-note", text: " — " + docNote }));
         if (doc && url) { kids.push(document.createTextNode(" ")); kids.push(el("a", { text: "(index)", href: url, cls: "index-link" })); }
+        if (waiver) { kids.push(document.createTextNode(" ")); kids.push(el("a", { text: "waiver", href: waiver, cls: "waiver-link" })); }
+        if (waiver && waiverNote) kids.push(el("span", { cls: "link-note", text: " — " + waiverNote }));
         kids.push(document.createTextNode(" · filed " + (date || "not recorded") +
           " · form " + (form || "not recorded")));
         return el("p", { cls: "sub filing" }, kids);

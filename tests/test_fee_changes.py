@@ -152,6 +152,13 @@ def test_rows_link_primary_documents_from_edgar_map():
     assert "doc + FRAG" not in js and "FRAG" not in js
 
 
+def test_fees_js_keeps_index_and_waiver_link_hooks():
+    """A merge that drops index-link or waiver-link from fees.js must fail CI."""
+    js = (ROOT / "fees.js").read_text(encoding="utf-8")
+    assert "index-link" in js
+    assert "waiver-link" in js
+
+
 def test_tickers_db_first_then_sec_and_labeled():
     data = json.loads((ROOT / "fee_changes.json").read_text(encoding="utf-8"))
     for entries in data["meta"]["series_tickers"].values():

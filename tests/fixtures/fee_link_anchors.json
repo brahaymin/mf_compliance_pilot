@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T00:45:00+00:00",
+  "generated_at": "2026-12-01T00:52:32+00:00",
   "source": "v1 MF DB filings.edgar_url + cached filings + series/class identity (read-only); no EDGAR fetches",
   "timing": {
     "docs": 18,
-    "parse_seconds_median": 0.0045,
-    "parse_seconds_max": 0.0109
+    "parse_seconds_median": 0.0041,
+    "parse_seconds_max": 0.0099
   },
   "counts": {
     "rows": 30,
@@ -350,17 +350,17 @@
         "data_point_id": "S000091773",
         "rule_type": "waiver"
       },
-      "anchor": "#:~:text=Other%20Expenses1,%280.73%25%29",
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "55d35a530dc939302509826cb371bd6d654e7c7bf1eb07f0f649b19f4420ce6b",
       "reason": null,
-      "start": "Other Expenses1",
+      "start": "Fee Waivers and/or Expense Reimbursements2",
       "end": "(0.73%)",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29"
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29"
     },
     {
       "key": {
@@ -388,17 +388,17 @@
         "data_point_id": "S000091773",
         "rule_type": "waiver"
       },
-      "anchor": "#:~:text=Other%20Expenses1,%2820.32%25%29",
+      "anchor": "#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29",
       "match_count": 1,
       "anchor_type": "range",
       "doc_sha256": "1777e3a774368528fd21f88cf3decb653cbdbbccd4de6b77d76140dd9f481c04",
       "reason": null,
-      "start": "Other Expenses1",
+      "start": "Fee Waivers and/or Expense Reimbursements2",
       "end": "(20.32%)",
       "prefix": null,
       "suffix": null,
       "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "url": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "key": {

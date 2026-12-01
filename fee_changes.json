@@ -106,7 +106,7 @@
     },
     "source": "SEC EDGAR public filings (prospectus fee tables)",
     "units": "percent of net assets, as filed",
-    "link_fix_generated_at": "2026-12-01T00:45:00+00:00",
+    "link_fix_generated_at": "2026-12-01T00:52:32+00:00",
     "link_fix_counts": {
       "fee_schedule": 18,
       "waiver": 12,
@@ -114,8 +114,8 @@
         "range": 16,
         "unique_start": 14
       },
-      "parse_seconds_median": 0.0045,
-      "parse_seconds_max": 0.0109,
+      "parse_seconds_median": 0.0041,
+      "parse_seconds_max": 0.0099,
       "docs_parsed": 18,
       "source": "v1 MF DB filings.edgar_url + cached filings + series/class identity (read-only); no EDGAR fetches"
     }
@@ -486,8 +486,8 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -509,8 +509,8 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -532,8 +532,8 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -555,8 +555,8 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -578,8 +578,8 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -601,8 +601,8 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -624,8 +624,8 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -647,8 +647,8 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -670,8 +670,8 @@
       "series_id": "S000091773",
       "ticker": "MFOXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -693,8 +693,8 @@
       "series_id": "S000091773",
       "ticker": "MFUXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -716,8 +716,8 @@
       "series_id": "S000091773",
       "ticker": "MFEXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,1.68%25",
@@ -739,8 +739,8 @@
       "series_id": "S000091773",
       "ticker": "MFAXX",
       "ticker_source": "DB",
-      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Other%20Expenses1,%280.73%25%29",
-      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Other%20Expenses1,%2820.32%25%29"
+      "waiver_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007516/dgiusgovt_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%280.73%25%29",
+      "waiver_url_prior": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006960/dgimmf_497k.htm#:~:text=Fee%20Waivers%20and%2For%20Expense%20Reimbursements2,%2820.32%25%29"
     },
     {
       "doc_url_new": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007518/dgibalancefund_497k.htm#:~:text=Acquired%20Fund%20Fees%20and%20Expenses1,1.33%25",
