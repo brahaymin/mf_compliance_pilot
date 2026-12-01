@@ -101,10 +101,10 @@
     "link_fix_generated_at": "2026-12-01T00:00:30+00:00",
     "link_fix_counts": {
       "rows": 1397,
-      "unique_start": 723,
-      "range": 572,
+      "unique_start": 721,
+      "range": 569,
       "context": 8,
-      "labeled": 94,
+      "labeled": 99,
       "parse_seconds_median": 0.6007,
       "parse_seconds_max": 4.0966,
       "docs_parsed": 95,
@@ -1752,7 +1752,7 @@
       "filing_date": "2026-10-30",
       "form": "497",
       "accession": "0000030146-26-000464",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000464/ck0000914775-20261030.htm#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000464/ck0000914775-20261030.htm#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in common stock of mid-cap companies that the fund considers to be value companies.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon Midcap Value Fund",
@@ -1782,7 +1782,7 @@
       "filing_date": "2026-10-30",
       "form": "497",
       "accession": "0000030146-26-000463",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000463/ck0000914775-20261030.htm#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000463/ck0000914775-20261030.htm#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in common stock of companies that the fund considers to be value companies.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon Dynamic Value Fund",
@@ -1804,7 +1804,7 @@
       "filing_date": "2026-10-30",
       "form": "497",
       "accession": "0000030146-26-000462",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000462/ck0000914775-20261030.htm#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/914775/000003014626000462/ck0000914775-20261030.htm#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in common stocks of growth companies of any size that the fund believes to be leading producers or beneficiaries of technological innovation.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon Technology Growth Fund",
@@ -3001,7 +3001,7 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001193125-26-434508",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/277751/000119312526434508/d186991d485bpos.htm#:~:text=Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund,Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund%20seeks%20capital%20appreciation.%20The%20fund%20pursues",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/277751/000119312526434508/d186991d485bpos.htm",
       "policy_sentence": "The fund invests, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities of U.S. companies.",
       "status": "pilot",
       "sec_list_name": "Janus Henderson Small-Mid Cap Value Fund",
@@ -3017,7 +3017,9 @@
           "name": "Janus Henderson Select Value Fund",
           "years": "2017–2019"
         }
-      ]
+      ],
+      "link_note": "exact-spot link pending verified landing check. No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "timeout retried once and failed: chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "fund_name": "American Beacon ARK Transformational Innovation Fund",
@@ -3027,14 +3029,16 @@
       "filing_date": "2026-10-28",
       "form": "485BPOS",
       "accession": "0001133228-26-013779",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/809593/000113322826013779/abf-efp28267_485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/809593/000113322826013779/abf-efp28267_485bpos.htm",
       "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in equity securities of companies that are relevant to the Fund’s investment theme of transformational innovation.",
       "status": "pilot",
       "sec_list_name": "American Beacon ARK Transformational Innovation Fund",
       "fund_name_source": "filing_text",
       "name_class": "same",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "exact-spot link pending verified landing check. No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "timeout retried once and failed: chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "fund_name": "NEW COVENANT INCOME FUND",
@@ -5601,14 +5605,16 @@
       "filing_date": "2026-10-09",
       "form": "485BPOS",
       "accession": "0001193125-26-419006",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064641/000119312526419006/d60763d485bpos.htm#:~:text=State%20Street%C2%AE%20S%26P%20500%C2%AE%20Consumer%20Discretionary%20Market%20Sector%20SPDR%20ETF,%28the%20%E2%80%9CAdviser%E2%80%9D%20or%20%E2%80%9CSSGA%20FM%E2%80%9D%29%20invests%2C%20under%20normal%20market%20circumstances%2C%20at%20least",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1064641/000119312526419006/d60763d485bpos.htm",
       "policy_sentence": "(the “Adviser” or “SSGA FM”) invests, under normal market circumstances, at least 80% of the Fund's net assets (plus any borrowings for investment purposes) in securities comprising the index the Fund seeks to track, either directly or indirectly through underlying exchange-traded funds ( “ETFs”), and derivatives that provide exposure to such securities.",
       "status": "pilot",
       "sec_list_name": "State Street(R) S&P 500(R) Consumer Discretionary Market Sector SPDR ETF",
       "fund_name_source": "filing_ixbrl",
       "name_class": "typography",
       "name_note": "",
-      "formerly_named": []
+      "formerly_named": [],
+      "link_note": "exact-spot link pending verified landing check. No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "no unique nearby sentence"
     },
     {
       "fund_name": "FlexShares ® Credit-Scored US Corporate Bond Index Fund",
@@ -7298,7 +7304,7 @@
       "filing_date": "2026-09-28",
       "form": "485BPOS",
       "accession": "0001623632-26-001516",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1363526/000162363226001516/fmdt2708-form.htm#:~:text=Additionally%2C%20risk%20is%20controlled%20through%20diversification%20constraints%20which%20limit%20exposure%20to%20individual%20companies%20as%20well%20as%20groups%20of%20correlated%20companies.%20The%20investment%20adviser%E2%80%99s%20stock%20selection%20process%20is%20expected%20to%20result%20in%20investments%20in%20companies%20with%20both%20growth%20and,The%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1363526/000162363226001516/fmdt2708-form.htm",
       "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in large-cap growth investments.",
       "status": "pilot",
       "sec_list_name": "Federated Hermes MDT Small Cap Core Fund",
@@ -7310,7 +7316,9 @@
           "name": "Federated MDT Small Cap Core Fund",
           "years": "2010–2019"
         }
-      ]
+      ],
+      "link_note": "exact-spot link pending verified landing check. No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "re-pin did not land on the intended passage: wrong occurrence: Chrome landed on start #2, intended #1"
     },
     {
       "fund_name": "Sparkline Intangible Value ETF",
@@ -8532,7 +8540,7 @@
       "filing_date": "2026-09-25",
       "form": "485BPOS",
       "accession": "0000030146-26-000418",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/720064/000003014626000418/c485bpos.htm#:~:text=BNY%20Mellon%20California%20AMT%2DFree%20Municipal%20Bond%20Fund,Principal%20Investment%20Strategy",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/720064/000003014626000418/c485bpos.htm#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20Example%2C%20affect%20the%20fund%27s%20performance.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "policy_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in municipal bonds that provide income exempt from federal and California state personal income taxes and the federal alternative minimum tax.",
       "status": "pilot",
       "sec_list_name": "BNY Mellon California AMT-Free Municipal Bond Fund, Inc.",
@@ -23957,7 +23965,7 @@
       "filing_date": "2026-06-26",
       "form": "497",
       "accession": "0001999371-26-013563",
-      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1426439/000199937126013563/iqra-497_062626.htm#:~:text=The%20Fund%E2%80%99s%20policy%20to%20invest%2C",
+      "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1426439/000199937126013563/iqra-497_062626.htm",
       "policy_sentence": "The Fund’s policy to invest, under normal circumstances, at least 80% of its assets (net assets plus the amount of any borrowings for investment purposes) in securities issued by real assets companies, will be revised as follows:",
       "status": "pilot",
       "sec_list_name": "NYLI CBRE Real Assets ETF",
@@ -23969,7 +23977,9 @@
           "name": "IQ CBRE Real Assets ETF",
           "years": "2023–2024"
         }
-      ]
+      ],
+      "link_note": "exact-spot link pending verified landing check. No exact-spot anchor is possible; this link opens the primary document without a highlight.",
+      "link_reason": "re-pin did not land on the intended passage: wrong occurrence: scrolled-to text is not the intended block"
     },
     {
       "fund_name": "PGIM S&P 500 Quarterly Buffer 5 ETF",

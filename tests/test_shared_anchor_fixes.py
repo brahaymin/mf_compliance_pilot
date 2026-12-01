@@ -303,3 +303,60 @@ def test_checker_fails_when_chrome_lands_on_the_wrong_occurrence():
     ok2, _ = check_landing.intended_landing_ok(payload_ok, intended)
     assert ok2 is True
     assert check_landing.landing_record(payload_ok, intended=intended)["landed"] is True
+
+
+def _mellon_midcap_double_start_doc():
+    """Modeled on BNY Mellon Midcap Value Fund (S000000461, 0000030146-26-000464).
+
+    The fund-company line "MELLON ADVANTAGE FUNDS, INC." appears twice; a range
+    that starts there can be unique as a full fragment but Chrome may land on
+    the earlier occurrence.
+    """
+    html = (
+        "<html><body>"
+        "<p>MELLON ADVANTAGE FUNDS, INC.</p>"
+        "<p>BNY Mellon Other Fund</p>"
+        "<p>To pursue its goal, the fund normally invests at least 80% of its net "
+        "assets, plus the amount of any borrowings for investment purposes, in other stocks.</p>"
+        "<h1>BNY Mellon Midcap Value Fund</h1>"
+        "<p>MELLON ADVANTAGE FUNDS, INC.</p>"
+        "<p>To pursue its goal, the fund normally invests at least 80% of its net "
+        "assets, plus the amount of any borrowings for investment purposes, in midcap stocks.</p>"
+        "</body></html>"
+    )
+    return anchors.visible_document(html)
+
+
+def test_checker_flags_mellon_same_name_double_start_wrong_occurrence():
+    hay, blocks = _mellon_midcap_double_start_doc()
+    start = "MELLON ADVANTAGE FUNDS, INC."
+    mid = hay.casefold().find("bny mellon midcap value fund")
+    assert mid >= 0
+    # Intend the Midcap section (the second start), not the earlier cover line.
+    ts = hay.casefold().find("mellon advantage funds, inc.", mid)
+    assert ts >= 0
+    te = hay.casefold().find("in midcap stocks", ts) + len("in midcap stocks")
+    intended = anchors.intended_passage(
+        hay, start, end="in midcap stocks", blocks=blocks, target=(ts, te),
+    )
+    assert intended["start_match_count"] == 2
+    assert intended["fragment_match_count"] >= 1
+    assert intended["intended_ordinal"] == 2
+    # Simulated Chrome: start term in view, but it was occurrence #1 (cover).
+    payload = {
+        "landed": True,
+        "scrollY": 0,
+        "targetY": 20,
+        "inView": True,
+        "highlights": 0,
+        "landedOrdinal": 1,
+        "landedText": "MELLON ADVANTAGE FUNDS, INC.",
+        "selectedText": "MELLON ADVANTAGE FUNDS, INC.",
+    }
+    ok, reason = check_landing.intended_landing_ok(payload, intended)
+    assert ok is False
+    assert reason and "wrong occurrence" in reason
+    rec = check_landing.landing_record(payload, intended=intended)
+    assert rec["landed"] is False
+    assert "wrong occurrence" in rec["reason"]
+

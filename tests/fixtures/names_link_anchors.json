@@ -8,10 +8,10 @@
   },
   "counts": {
     "rows": 1397,
-    "unique_start": 723,
-    "range": 572,
+    "unique_start": 721,
+    "range": 569,
     "context": 8,
-    "labeled": 94
+    "labeled": 99
   },
   "rows": [
     {
@@ -2006,22 +2006,15 @@
         "data_point_id": "S000000461",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": "#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "cea4b8c79129f4a6d6a659559aec5e158628ba149044700b6d4fef014bbb5f57",
       "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 40,
-        "in_view": true,
-        "scroll_height": 900,
-        "highlights": 0,
-        "ms": 423,
-        "checked_at": "2026-11-30T22:06:48Z",
-        "reason": null
-      }
+      "start": "October 30, 2026",
+      "end": "To pursue its goal, the fund normally invests at least 80% of its net",
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -2030,22 +2023,15 @@
         "data_point_id": "S000000498",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
+      "anchor": "#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "fd621ca994502de95ebce07c083a3dd2ad8cc99162f8170d434d93feabc93129",
       "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 37,
-        "in_view": true,
-        "scroll_height": 900,
-        "highlights": 0,
-        "ms": 423,
-        "checked_at": "2026-11-30T22:06:48Z",
-        "reason": null
-      }
+      "start": "October 30, 2026",
+      "end": "To pursue its goal, the fund normally invests at least 80% of its net",
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -2054,22 +2040,15 @@
         "data_point_id": "S000000500",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=MELLON%20ADVANTAGE%20FUNDS%2C%20INC.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
+      "anchor": "#:~:text=October%2030%2C%202026,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20any",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "daa0d5c34610a05a1a41f3aaed8bd2aaed9e12e0f817a071549b0255eb4ff9b8",
       "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 0,
-        "target_y": 40,
-        "in_view": true,
-        "scroll_height": 1306,
-        "highlights": 0,
-        "ms": 421,
-        "checked_at": "2026-11-30T22:06:49Z",
-        "reason": null
-      }
+      "start": "October 30, 2026",
+      "end": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any",
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -3465,22 +3444,34 @@
         "data_point_id": "S000035097",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund,Janus%20Henderson%20Small%2DMid%20Cap%20Value%20Fund%20seeks%20capital%20appreciation.%20The%20fund%20pursues",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "4449d6c5edc01cdc0fa3ac15ff16368229f5f1efd216f90be87e9d44e5502c5b",
-      "reason": null,
+      "reason": "timeout retried once and failed: chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
       "landing": {
-        "landed": true,
-        "scroll_y": 90863,
-        "target_y": 91313,
-        "in_view": true,
-        "scroll_height": 1399689,
-        "highlights": 0,
-        "ms": 4599,
-        "checked_at": "2026-11-30T23:40:01Z",
-        "reason": null
-      }
+        "landed": false,
+        "scroll_y": null,
+        "target_y": null,
+        "in_view": null,
+        "scroll_height": null,
+        "highlights": null,
+        "ms": null,
+        "checked_at": "2026-12-01T01:28:37Z",
+        "reason": "chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+        "landed_ordinal": null,
+        "landed_text": null,
+        "selected_text": null,
+        "highlight_text": null,
+        "start_match_count": null,
+        "intended_ordinal": 1,
+        "intended_block_index": 3305,
+        "fragment_match_count": 1
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -3489,22 +3480,34 @@
         "data_point_id": "S000056147",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20equity",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "5c099722d409c75040fec4d08ab7277390e97e304d922307d37695c76c7eb768",
-      "reason": null,
+      "reason": "timeout retried once and failed: chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
       "landing": {
-        "landed": true,
-        "scroll_y": 77825,
-        "target_y": 78274,
-        "in_view": true,
-        "scroll_height": 300558,
-        "highlights": 0,
-        "ms": 1437,
-        "checked_at": "2026-11-30T22:07:27Z",
-        "reason": null
-      }
+        "landed": false,
+        "scroll_y": null,
+        "target_y": null,
+        "in_view": null,
+        "scroll_height": null,
+        "highlights": null,
+        "ms": null,
+        "checked_at": "2026-12-01T01:33:09Z",
+        "reason": "chrome error: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+        "landed_ordinal": null,
+        "landed_text": null,
+        "selected_text": null,
+        "highlight_text": null,
+        "start_match_count": null,
+        "intended_ordinal": 1,
+        "intended_block_index": 2941,
+        "fragment_match_count": 1
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -6523,11 +6526,11 @@
         "data_point_id": "S000109419",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=State%20Street%C2%AE%20S%26P%20500%C2%AE%20Consumer%20Discretionary%20Market%20Sector%20SPDR%20ETF,%28the%20%E2%80%9CAdviser%E2%80%9D%20or%20%E2%80%9CSSGA%20FM%E2%80%9D%29%20invests%2C%20under%20normal%20market%20circumstances%2C%20at%20least",
+      "anchor": null,
       "match_count": 4,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "df02e8cb292fa5c2c382fc56f7ab381ff690c96a698e08329a508071559d13e7",
-      "reason": null,
+      "reason": "no unique nearby sentence",
       "landing": {
         "landed": true,
         "scroll_y": 3806,
@@ -6538,7 +6541,11 @@
         "ms": 768,
         "checked_at": "2026-11-30T22:58:20Z",
         "reason": null
-      }
+      },
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -8514,21 +8521,33 @@
         "data_point_id": "S000012972",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=Additionally%2C%20risk%20is%20controlled%20through%20diversification%20constraints%20which%20limit%20exposure%20to%20individual%20companies%20as%20well%20as%20groups%20of%20correlated%20companies.%20The%20investment%20adviser%E2%80%99s%20stock%20selection%20process%20is%20expected%20to%20result%20in%20investments%20in%20companies%20with%20both%20growth%20and,The%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any",
+      "anchor": null,
       "match_count": 3,
-      "anchor_type": "range",
+      "anchor_type": "labeled",
       "doc_sha256": "275770d0e0bf9c535396c58ba9064c202bbba8922d2a8ad92b2fe518c9cc4052",
-      "reason": null,
+      "reason": "re-pin did not land on the intended passage: wrong occurrence: Chrome landed on start #2, intended #1",
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null,
       "landing": {
-        "landed": true,
-        "scroll_y": 329654,
+        "landed": false,
+        "scroll_y": 329670,
         "target_y": 330040,
         "in_view": true,
         "scroll_height": 543512,
         "highlights": 0,
-        "ms": 1869,
-        "checked_at": "2026-11-30T22:10:16Z",
-        "reason": null
+        "ms": 21568,
+        "checked_at": "2026-12-01T01:33:31Z",
+        "reason": "wrong occurrence: Chrome landed on start #2, intended #1",
+        "landed_ordinal": 2,
+        "landed_text": "The Adviser implements its strategy using a quantitative model driven by fundamental and technical stock selection variables. This process seeks to impose strict discipline over stock selection, unimpeded by market or manager psychology. It seeks to maximize compound annual return while controlling risk. The process also takes into account trading costs in an effort to ensure that trades are generated only to the extent they are expected to be profitable on an after-trading-cost basis. Additionally, risk is controlled through diversification constraints which limit exposure to individual companies as well as groups of correlated companies. The investment adviser’s stock selection process is expected to result in investments in companies with both growth and value characteristics.",
+        "selected_text": null,
+        "highlight_text": null,
+        "start_match_count": 2,
+        "intended_ordinal": 1,
+        "intended_block_index": 10117,
+        "fragment_match_count": 1
       }
     },
     {
@@ -9877,22 +9896,15 @@
         "data_point_id": "S000000016",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=BNY%20Mellon%20California%20AMT%2DFree%20Municipal%20Bond%20Fund,Principal%20Investment%20Strategy",
+      "anchor": "#:~:text=These%20costs%2C%20which%20are%20not%20reflected%20in%20annual%20fund%20operating%20expenses%20or%20in%20the%20Example%2C%20affect%20the%20fund%27s%20performance.,To%20pursue%20its%20goal%2C%20the%20fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus",
       "match_count": 2,
       "anchor_type": "range",
       "doc_sha256": "1b7893509302c11376c31ed429f141aafbb2e77e32d5193eddc3f7d4ea0f28e3",
       "reason": null,
-      "landing": {
-        "landed": true,
-        "scroll_y": 712,
-        "target_y": 712,
-        "in_view": true,
-        "scroll_height": 207999,
-        "highlights": 0,
-        "ms": 1038,
-        "checked_at": "2026-11-30T22:58:47Z",
-        "reason": null
-      }
+      "start": "These costs, which are not reflected in annual fund operating expenses or in the Example, affect the fund's performance.",
+      "end": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus",
+      "prefix": null,
+      "suffix": null
     },
     {
       "key": {
@@ -28366,21 +28378,33 @@
         "data_point_id": "S000079855",
         "rule_type": "names_policy"
       },
-      "anchor": "#:~:text=The%20Fund%E2%80%99s%20policy%20to%20invest%2C",
+      "anchor": null,
       "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor_type": "labeled",
       "doc_sha256": "72025b716018cee631094a01cc104aad88ff8b6f2bc461a1e8fd3f7143f23a32",
-      "reason": null,
+      "reason": "re-pin did not land on the intended passage: wrong occurrence: scrolled-to text is not the intended block",
+      "start": null,
+      "end": null,
+      "prefix": null,
+      "suffix": null,
       "landing": {
-        "landed": true,
+        "landed": false,
         "scroll_y": 0,
         "target_y": 391,
         "in_view": true,
         "scroll_height": 1285,
         "highlights": 0,
-        "ms": 416,
-        "checked_at": "2026-11-30T23:02:54Z",
-        "reason": null
+        "ms": 421,
+        "checked_at": "2026-12-01T01:33:33Z",
+        "reason": "wrong occurrence: scrolled-to text is not the intended block",
+        "landed_ordinal": 1,
+        "landed_text": "3.The Fund’s policy to invest, under normal circumstances, at least 80% of its assets (net assets plus the amount of any borrowings for investment purposes) in securities issued by real assets companies, will be revised as follows:",
+        "selected_text": null,
+        "highlight_text": null,
+        "start_match_count": 1,
+        "intended_ordinal": 1,
+        "intended_block_index": 10,
+        "fragment_match_count": 1
       }
     },
     {
