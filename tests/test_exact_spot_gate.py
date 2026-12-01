@@ -176,3 +176,14 @@ def test_enforced_fee_changes_on_published_tree_has_zero_failures():
     assert "Fee Changes" not in {t for t, _ in by}
     fee_f = g.exact_spot_findings(g.adapt_fees(), g.load_anchor_index())
     assert fails(fee_f) == []
+
+
+def test_exact_spot_anchor_missing_stays_in_the_gate():
+    """A merge that drops exact_spot_anchor_missing from the gate must fail CI."""
+    import inspect
+    import source_gate as g
+    assert hasattr(g, "exact_spot_findings"), "exact_spot_findings is missing from source_gate"
+    src = inspect.getsource(g)
+    assert "exact_spot_anchor_missing" in src
+    run = inspect.getsource(g.run_checks)
+    assert "exact_spot_findings" in run, "run_checks no longer calls exact_spot_findings"
