@@ -74,6 +74,27 @@ def test_optional_name_source_is_allowed():
     assert code == 0, "\n".join(lines)
 
 
+def test_link_note_and_link_reason_are_allowed():
+    """Only these two named extra fields are allowed; nothing broader."""
+    row = dict(VALID_ROW)
+    row["link_note"] = "No exact-spot anchor is possible; this link opens the primary document."
+    row["link_reason"] = "surrounding text is not unique"
+    code, lines = check_data(_payload(row), "synthetic-link-fields.json")
+    assert code == 0
+    assert not any("unexpected:" in line for line in lines)
+
+
+def test_other_extra_fields_still_fail():
+    row = dict(VALID_ROW)
+    row["link_note"] = "ok"
+    row["link_reason"] = "ok"
+    row["link_debug"] = "should not be allowed"
+    code, lines = check_data(_payload(row), "synthetic-extra.json")
+    assert code == 1
+    assert any("unexpected: link_debug" in line for line in lines)
+    assert "link_note" not in " ".join(lines) or "unexpected: link_debug" in " ".join(lines)
+
+
 def test_cli_returns_zero_on_current_names(capsys):
     assert main([str(NAMES_JSON)]) == 0
     out = capsys.readouterr().out

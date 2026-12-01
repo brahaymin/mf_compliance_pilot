@@ -46,6 +46,10 @@ REQUIRED_GENERATOR_FIELDS = [
 # Listed in the ops checker; allowed if a future generator adds it.
 OPTIONAL_GENERATOR_FIELDS = [
     "name_source",
+    # Exact-spot link annotations written by apply_names_exact_spot_links.py.
+    # Only these two named fields are added; nothing broader is allowed.
+    "link_note",
+    "link_reason",
 ]
 REQUIRED_FIELDS = BASE_FIELDS + REQUIRED_GENERATOR_FIELDS
 ALLOWED = REQUIRED_FIELDS + OPTIONAL_GENERATOR_FIELDS

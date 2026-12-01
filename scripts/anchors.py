@@ -33,6 +33,28 @@ LABEL = (
     "No exact-spot anchor is possible; this link opens the primary document "
     "without a highlight."
 )
+# Same wording as scripts/fee_currency_review.py; used when an owned pin
+# cannot be verified and the View link must open the primary document only.
+LANDING_PENDING_REASON = "exact-spot link pending verified landing check"
+REASON_NO_80PCT_POLICY = "no_80pct_policy"
+
+# Short generic starts (Names): reject a start with no fund-specific token
+# and at most this many words. "The Fund has adopted a policy" is 6 words.
+GENERIC_START_MAX_WORDS = 8
+GENERIC_START_STOPWORDS = frozenset({
+    "the", "a", "an", "and", "or", "of", "to", "for", "in", "on", "its",
+    "under", "with", "without", "from", "by", "as", "at", "plus",
+    "fund", "funds", "portfolio", "portfolios", "class", "classes",
+    "trust", "inc", "llc", "plc", "etf", "etfs", "lp", "ltd",
+    "has", "have", "having", "adopted", "policy", "policies",
+    "will", "invest", "invests", "investment", "investments",
+    "least", "pursuant", "rule", "normal", "circumstances",
+    "percent", "assets", "net", "borrowings", "purposes",
+    "company", "act", "series", "share", "shares", "equity",
+    "income", "bond", "bonds", "growth", "value", "index",
+    "objective", "principal", "strategy", "strategies",
+    "non", "fundamental", "diversified",
+})
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
 TAG_NAME_RE = re.compile(r"^</?\s*([A-Za-z][A-Za-z0-9:-]*)")
@@ -96,7 +118,7 @@ HEAD_FOLLOW_RE = re.compile(
 # Next fund heading: Title ending in Fund/ETF/Portfolio, then a section cue.
 GENERIC_HEADING_RE = re.compile(
     r"((?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{4,90}?)(?:\s(?:Fund|ETF|Portfolio)))"
-    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|\([A-Z]{2,5}\)))"
+    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|Ticker\b|\([A-Z]{2,5}\)))"
 )
 GENERIC_HEADING_SKIP_RE = re.compile(
     r"^(?:the|this|each|a|an|its|their|our|other|another|such|these|those)\s",
@@ -630,6 +652,484 @@ def intended_passage(
     }
 
 
+
+# Reason codes for check_passage_ownership. A landing pass is not enough:
+# every exact-spot link must also pass this fund-ownership and full-sentence
+# gate before publishing.
+REASON_WRONG_FUND = "wrong_fund"
+REASON_OWNERSHIP_UNDETERMINED = "ownership_undetermined"
+REASON_POLICY_SENTENCE_INCOMPLETE = "policy_sentence_incomplete"
+REASON_COVER_OR_TOC = "cover_or_toc"
+REASON_RESTRICTIONS_SECTION = "restrictions_section"
+REASON_PASSAGE_NOT_FOUND = "passage_not_found"
+
+PASSAGE_OWNERSHIP_REASONS = (
+    REASON_WRONG_FUND,
+    REASON_OWNERSHIP_UNDETERMINED,
+    REASON_POLICY_SENTENCE_INCOMPLETE,
+    REASON_COVER_OR_TOC,
+    REASON_RESTRICTIONS_SECTION,
+    REASON_PASSAGE_NOT_FOUND,
+)
+
+_RESTRICTIONS_HEADING_RE = re.compile(
+    r"(?i)\b(?:(?:fundamental|non-?fundamental)\s+(?:investment\s+)?"
+    r"(?:polic(?:y|ies)|restrictions?|limitations?)|"
+    r"(?:investment|operating)\s+(?:restrictions?|limitations?))\b"
+)
+_RESTRICTIONS_START_RE = re.compile(
+    r"(?i)^(these restrictions can be changed|the fund may not\b|"
+    r"the following (?:are|is) (?:the |this )?(?:fund['’]?s )?"
+    r"(?:fundamental |non-?fundamental )?(?:investment )?restrictions)"
+)
+_BODY_CUE_RE = re.compile(
+    r"(?i)principal investment strateg|investment objective|"
+    r"under normal (?:circumstances|market conditions|conditions)"
+)
+_TOC_LABEL_RE = re.compile(r"(?i)\btable of contents\b")
+_TOC_START_RE = re.compile(
+    r"(?i)(?:^|[\n\x1e]|(?<=[\.\?!;:]))\s*((?:table of )?contents)\b"
+)
+_TOC_ENTRY_RE = re.compile(
+    r"(?:[.]{2,}|[·•⋯…]{2,})\s*\d*[ivxlcdmIVXLCDM]*\s*$"
+    r"|.+\s+\d{1,4}[a-zA-Z]?\s*$"
+)
+_FUND_TITLE_TAIL_RE = re.compile(
+    r"(?i)\b(?:fund|etf|portfolio|trust)\b(?:\s*\(\s*[A-Z]{2,5}\s*\))?\s*$"
+)
+_GATE_HEAD_FOLLOW_RE = re.compile(
+    r"(?is)^\s*(?:\(the\s+[“\"']Fund[”\"']\)|Supplement\b|Summary\b|"
+    r"Ticker\b|seeks\b|Investment Objective|Principal Investment|"
+    r"Class [A-Z]\b|\([A-Z]{2,5}\)|NYSE|Nasdaq|Cboe|"
+    r"has adopted a policy|will invest at least|"
+    r"under normal (?:circumstances|market conditions|conditions))"
+)
+# No comma in the name class, so mid-sentence "circumstances, the Fund" cannot match.
+_GATE_HEAD_NAME_RE = re.compile(
+    r"(?<![A-Za-z])((?:[A-Z][A-Za-z0-9 /®™&'’.()-]{4,90}?)"
+    r"(?:\s(?:Fund|ETF|Portfolio|Trust)))"
+)
+_BAD_TITLE_RE = re.compile(
+    r"(?i)^(under|to pursue|to provide|the fund|this fund|each fund|"
+    r"the series|in accordance|these|a higher|shares|during the|"
+    r"principal investment|operating expenses|the following|"
+    r"if the fund|although|for more|see back|appendix|financial highlights|"
+    r"portfolio turnover|the undersigned)"
+)
+
+
+def _iter_lines(hay: str):
+    """Yield (start, end, text) for lines split on newlines or block separators."""
+    pos = 0
+    for m in re.finditer(r"[\n\x1e]", hay):
+        yield pos, m.start(), hay[pos:m.start()]
+        pos = m.end()
+    yield pos, len(hay), hay[pos:]
+
+
+_FLAT_TOC_ENTRY_RE = re.compile(
+    r"\s*[A-Z][A-Za-z0-9 /®™&'’.,()&:-]{1,80}?"
+    r"(?:[.]{2,}|[·•⋯…]{2,})?"
+    r"\s+\d{1,4}[a-zA-Z]?(?=$|\s|[A-Z])"
+)
+
+
+def _extend_flattened_toc(hay: str, pos: int) -> int:
+    """Advance pos through flattened TOC entries; stop at the first non-entry."""
+    end = pos
+    limit = min(len(hay), pos + 2000)
+    while pos < limit:
+        m = _FLAT_TOC_ENTRY_RE.match(hay, pos)
+        if not m:
+            break
+        pos = m.end()
+        end = pos
+    return end
+
+
+def toc_block_ranges(hay: str) -> list[tuple[int, int]]:
+    """[start, end) ranges of detected TOC blocks, for the gate scan only.
+
+    A TOC block starts at a line reading 'Contents' or 'Table of Contents'
+    (case-insensitive), including a 'Contents' that follows a sentence break
+    in flattened visible text, and continues through following lines that
+    end in page numbers or dot leaders, ending at the first line that doesn't.
+    """
+    ranges: list[tuple[int, int]] = []
+    lines = list(_iter_lines(hay))
+    for m in _TOC_START_RE.finditer(hay):
+        start = m.start(1)
+        end = m.end(1)
+        # Continue with subsequent lines that look like TOC entries.
+        used_lines = False
+        for ls, le, text in lines:
+            if ls < end:
+                continue
+            if _TOC_ENTRY_RE.search(text.strip()):
+                end = le
+                used_lines = True
+            else:
+                break
+        # Flattened visible text has no newlines; consume page-number /
+        # dot-leader entries after Contents, stopping at the first non-entry.
+        if not used_lines:
+            end = _extend_flattened_toc(hay, end)
+        ranges.append((start, max(end, m.end(1))))
+    # Merge overlaps.
+    ranges.sort()
+    merged: list[list[int]] = []
+    for s, e in ranges:
+        if merged and s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return [(s, e) for s, e in merged]
+
+
+def _in_toc_block(pos: int, blocks: list[tuple[int, int]]) -> bool:
+    return any(s <= pos < e for s, e in blocks)
+
+
+def _find_norm_span(hay: str, needle: str) -> tuple[int, int] | None:
+    """First whitespace-tolerant occurrence of needle in hay, or None."""
+    needle = norm_space(needle)
+    if not needle:
+        return None
+    hits = find_spans(hay, needle)
+    if hits:
+        return hits[0]
+    words = needle.split()
+    if len(words) >= 8:
+        hits = find_spans(hay, " ".join(words[:8]))
+        if hits:
+            return hits[0]
+    return None
+
+
+def _locate_passage_span(
+    hay: str,
+    passage: str | None,
+    start: str | None,
+    end: str | None,
+    prefix: str | None,
+    suffix: str | None,
+    fragment: str | None,
+    blocks: list[tuple[int, int]] | None,
+    intended_ordinal: int | None = None,
+) -> tuple[int, int] | None:
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"] or start
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    hits = []
+    if start:
+        hits = fragment_matches(
+            hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks
+        )
+        if not hits:
+            hits = fragment_matches(hay, start, blocks=blocks)
+        if hits:
+            if intended_ordinal and 1 <= intended_ordinal <= len(hits):
+                return hits[intended_ordinal - 1]
+            if passage:
+                pspan = _find_norm_span(hay, passage)
+                if pspan:
+                    for h in hits:
+                        if h[0] <= pspan[0] < h[1] or pspan[0] <= h[0] < pspan[1]:
+                            return h
+            return hits[0]
+    if passage:
+        found = _find_norm_span(hay, passage)
+        if found:
+            return found
+    return None
+
+
+def _start_term_end(hay: str, span_s: int, span_e: int, start: str | None) -> int:
+    """End offset of the start term only, not the whole range."""
+    if start:
+        hits = fragment_matches(hay[span_s:span_e], start)
+        if hits:
+            return span_s + hits[0][1]
+        return min(span_e, span_s + max(len(start) + 20, 80))
+    return min(span_e, span_s + 200)
+
+
+def _start_looks_like_fund_title(text: str, self_names: list[str]) -> bool:
+    t = norm_space(text)
+    if not t or len(t) > 180:
+        return False
+    if POLICY_ASSET_RE.search(t):
+        return False
+    folded = t.casefold()
+    for n in _clean_names(self_names):
+        if n.casefold() in folded or folded in n.casefold():
+            return True
+    return bool(_FUND_TITLE_TAIL_RE.search(t)) and len(t.split()) <= 16
+
+
+def _is_cover_or_toc_span(
+    hay: str, span_s: int, term_e: int, self_names: list[str]
+) -> bool:
+    """True when the START TERM is on a cover page, TOC, or fund-name listing."""
+    start_text = hay[span_s:term_e]
+    if POLICY_ASSET_RE.search(start_text):
+        return False
+    title_like = _start_looks_like_fund_title(start_text, self_names)
+    if not title_like:
+        return False
+    pre = hay[max(0, span_s - 600):span_s]
+    fol = hay[term_e:min(len(hay), term_e + 400)]
+    if _TOC_LABEL_RE.search(pre[-400:] + start_text + fol[:200]):
+        return True
+    if _in_toc_block(span_s, toc_block_ranges(hay)):
+        return True
+    if _is_toc_cluster(hay, term_e):
+        return True
+    if span_s < 8000:
+        return True
+    return False
+
+
+def _is_restrictions_span(hay: str, span_s: int, term_e: int) -> bool:
+    start_text = norm_space(hay[span_s:term_e])
+    if _RESTRICTIONS_START_RE.search(start_text):
+        return True
+    pre = hay[max(0, span_s - 3000):span_s]
+    last = None
+    for m in _RESTRICTIONS_HEADING_RE.finditer(pre):
+        last = m
+    if last is None:
+        return False
+    after = pre[last.end():]
+    if _BODY_CUE_RE.search(after):
+        return False
+    return True
+
+
+def _alias_fold(name: str) -> str:
+    """Gate-only name fold: drop ®/™ and a leading 'VIP ' prefix."""
+    t = norm_space(name).casefold()
+    for ch in ("®", "™", "℠", "(r)", "(tm)"):
+        t = t.replace(ch, "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"^vip\s+", "", t)
+    return t
+
+
+def _title_is_self(title: str, self_names: list[str]) -> bool:
+    t = _alias_fold(title)
+    if not t:
+        return False
+    for n in _clean_names(self_names):
+        n = _alias_fold(n)
+        if not n:
+            continue
+        if t == n or t in n or n in t:
+            return True
+        if min(len(t), len(n)) >= 16 and (t.endswith(n) or n.endswith(t)):
+            return True
+    return False
+
+
+_SENTENCE_BREAK_IN_TITLE_RE = re.compile(r"(?<=[a-z0-9])\.\s+[A-Z]")
+_BARE_THE_FUND_RE = re.compile(r"(?i)\bthe fund$")
+
+
+def _usable_gate_title(title: str) -> bool:
+    title = norm_space(title)
+    if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title) or _BAD_TITLE_RE.search(title):
+        return False
+    if len(title.split()) > 12:
+        return False
+    # Sentence break (. + space after a lowercase/digit), but keep "U.S. Growth Fund".
+    if _SENTENCE_BREAK_IN_TITLE_RE.search(title):
+        return False
+    # Section titles ending in a bare "The Fund", not a name ending in "Fund".
+    if _BARE_THE_FUND_RE.search(title):
+        return False
+    return True
+
+
+def _gate_heading_marks(
+    hay: str,
+    self_names: list[str],
+    other_names: list[str],
+    identities: dict | None,
+) -> list[tuple[int, str, str]]:
+    """Fund-section marks as (offset, 'self'|'other', title). Locator logic is unchanged.
+
+    Heading candidates that sit inside a detected TOC block are skipped.
+    """
+    toc = toc_block_ranges(hay)
+    self_heads = heading_positions(hay, self_names, require_cue=True)
+    if not self_heads:
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+    self_heads = [p for p in self_heads if not _in_toc_block(p, toc)]
+    for p in identity_positions(hay, identities):
+        if _in_toc_block(p, toc):
+            continue
+        if not any(abs(p - h) < 80 for h in self_heads):
+            self_heads.append(p)
+    other_heads: list[int] = []
+    for p in heading_positions(hay, other_names, require_cue=True):
+        if not _in_toc_block(p, toc):
+            other_heads.append(p)
+    if other_names:
+        for p in heading_positions(hay, other_names, require_cue=False):
+            if not _in_toc_block(p, toc) and p not in other_heads:
+                other_heads.append(p)
+    for m in _GATE_HEAD_NAME_RE.finditer(hay):
+        title = norm_space(m.group(1))
+        if not _usable_gate_title(title):
+            continue
+        if _in_toc_block(m.start(), toc):
+            continue
+        if not _GATE_HEAD_FOLLOW_RE.search(hay[m.end():m.end() + 180]):
+            continue
+        pos = m.start()
+        if _title_is_self(title, self_names):
+            if not any(abs(pos - h) < 80 for h in self_heads):
+                self_heads.append(pos)
+        else:
+            if not any(abs(pos - h) < 80 for h in other_heads):
+                other_heads.append(pos)
+    for p, title in generic_heading_positions(hay, self_names):
+        if _in_toc_block(p, toc) or not _usable_gate_title(title):
+            continue
+        if _title_is_self(title, self_names):
+            if not any(abs(p - h) < 80 for h in self_heads):
+                self_heads.append(p)
+            continue
+        if not any(abs(p - h) < 80 for h in other_heads):
+            other_heads.append(p)
+    def _title_at(pos: int) -> str:
+        # Title at this offset only. Do not use a long hay slice: it can
+        # include a later self heading (e.g. VIP ... III then VIP ... I).
+        m = _GATE_HEAD_NAME_RE.match(hay[pos:pos + 120])
+        return norm_space(m.group(1)) if m else ""
+
+    self_heads = sorted(set(self_heads))
+    # Drop an "other" mark only when that heading is this fund restated.
+    other_heads = [
+        p for p in sorted(set(other_heads))
+        if not _title_is_self(_title_at(p), self_names)
+    ]
+    marks = [(p, "self", "") for p in self_heads]
+    marks.extend((p, "other", "") for p in other_heads)
+    marks.sort()
+    return marks
+
+
+def _policy_sentence_complete(
+    hay: str,
+    span_s: int,
+    span_e: int,
+    policy_sentence: str | None,
+) -> bool:
+    """The passage must contain a complete 80% / names-rule sentence.
+
+    Passes when (1) the start term opens the same sentence that holds a
+    complete 80% / names-rule clause, even if "80%" sits after span_e, or
+    (2) that clause starts inside the intended span (a range whose end term
+    is a prefix of the policy). Never takes the next sentence after a
+    heading or a finished sentence. If a stored policy_sentence is not in
+    the span, the landed sentence is evaluated instead.
+    """
+    if policy_sentence and norm_space(policy_sentence):
+        found = _find_norm_span(hay, policy_sentence)
+        if found is not None and span_s <= found[0] < span_e:
+            return True
+    # Unique-start prefix: the start term's own sentence holds the 80% clause.
+    sent_s, sent_e = sentence_at(hay, span_s)
+    if sent_s <= span_s < sent_e and POLICY_ASSET_RE.search(hay[sent_s:sent_e]):
+        return True
+    region_end = min(len(hay), max(span_e, span_s) + 400)
+    for m in POLICY_ASSET_RE.finditer(hay[span_s:region_end]):
+        abs_pos = span_s + m.start()
+        if abs_pos >= span_e:
+            continue
+        _s, e = sentence_at(hay, abs_pos)
+        if e > abs_pos + 20:
+            return True
+    return False
+
+
+def check_passage_ownership(
+    hay: str,
+    passage: str | None = None,
+    *,
+    fund_name: str,
+    self_names: list | None = None,
+    other_names: list | None = None,
+    formerly_named: list | dict | str | None = None,
+    policy_sentence: str | None = None,
+    identities: dict | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    fragment: str | None = None,
+    intended_ordinal: int | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+    require_policy: bool = True,
+) -> dict:
+    """Correctness gate over a stored intended passage and the filing text.
+
+    Passes only when all of the following hold:
+      (a) the passage sits in the target fund's own section, tied to that
+          fund by its name or series heading. In a multi-fund filing the
+          nearest preceding fund heading must be the target fund, and no
+          other fund's heading may sit between that heading and the passage;
+      (b) the passage contains the full policy sentence (the 80% / names-rule
+          sentence from start to end, not cut off). Set require_policy=False
+          to skip (b) when the row has no 80% / names-rule sentence
+          (e.g. an ETF fee or waiver target);
+      (c) the start is not on a cover, TOC, or restrictions /
+          fundamental-policies section.
+
+    Returns {"ok": True, "reason": None} or {"ok": False, "reason": <code>}.
+    Reason codes: wrong_fund, ownership_undetermined, policy_sentence_incomplete,
+    cover_or_toc, restrictions_section, passage_not_found. If ownership cannot
+    be determined, the result is a fail with reason "ownership_undetermined"
+    (no guessing).
+
+    Ops rule: a Chrome landing pass is not enough, and every exact-spot link
+    must also pass this fund-ownership and full-sentence gate before publishing.
+    """
+    self = _clean_names(list(self_names or []) + [fund_name or "", formerly_named])
+    others = _clean_names(other_names or [])
+    span = _locate_passage_span(
+        hay, passage, start, end, prefix, suffix, fragment, blocks,
+        intended_ordinal=intended_ordinal,
+    )
+    if span is None:
+        return {"ok": False, "reason": REASON_PASSAGE_NOT_FOUND}
+    span_s, span_e = span
+    term_e = _start_term_end(hay, span_s, span_e, start)
+    if _is_cover_or_toc_span(hay, span_s, term_e, self):
+        return {"ok": False, "reason": REASON_COVER_OR_TOC}
+    if _is_restrictions_span(hay, span_s, term_e):
+        return {"ok": False, "reason": REASON_RESTRICTIONS_SECTION}
+    marks = _gate_heading_marks(hay, self, others, identities)
+    # Headings inside the intended span still bind the section (e.g. a
+    # supplement that starts at a unique date, then the fund heading, then
+    # the 80% sentence).
+    preceding = [(p, k) for p, k, _t in marks if p < span_e]
+    if not preceding:
+        return {"ok": False, "reason": REASON_OWNERSHIP_UNDETERMINED}
+    nearest_pos, nearest_kind = preceding[-1]
+    if nearest_kind == "other":
+        return {"ok": False, "reason": REASON_WRONG_FUND}
+    if any(p > nearest_pos and p < span_e and k == "other" for p, k, _t in marks):
+        return {"ok": False, "reason": REASON_WRONG_FUND}
+    if require_policy and not _policy_sentence_complete(hay, span_s, span_e, policy_sentence):
+        return {"ok": False, "reason": REASON_POLICY_SENTENCE_INCOMPLETE}
+    return {"ok": True, "reason": None}
+
+
 def annotate_intended(
     rec: dict,
     hay: str,
@@ -714,22 +1214,172 @@ def unique_prefix(
     return text if _unique(text) else None
 
 
-def _clean_names(names: list[str]) -> list[str]:
+_NAME_DICT_KEYS = ("name", "fund_name", "former_name", "sec_list_name")
+
+
+def name_strings(value) -> list[str]:
+    """Extract display names from a string, a dict, or a list of those.
+
+    Names rows store formerly_named as a list of {"name": ..., "years": ...}
+    dicts (e.g. S000030601). A bare dict of that shape is also accepted.
+    Unparsable values are skipped: they are not used as headings and they
+    do not raise (fail closed).
+    """
+    if value is None or value is False:
+        return []
+    if isinstance(value, str):
+        n = norm_space(value)
+        return [n] if n else []
+    if isinstance(value, dict):
+        for key in _NAME_DICT_KEYS:
+            raw = value.get(key)
+            if isinstance(raw, str):
+                n = norm_space(raw)
+                if n:
+                    return [n]
+        return []
+    if isinstance(value, (list, tuple)):
+        out: list[str] = []
+        for item in value:
+            out.extend(name_strings(item))
+        return out
+    return []
+
+
+def _clean_names(names: list | None) -> list[str]:
     out = []
     seen = set()
-    for name in names:
-        n = norm_space(name)
-        if len(n) < 5:
-            continue
-        key = n.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(n)
+    for name in names or []:
+        for n in name_strings(name):
+            if len(n) < 5:
+                continue
+            key = n.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(n)
     return out
 
 
+
+def fund_specific_tokens(item: dict | None) -> set[str]:
+    """Distinctive tokens from the fund's name, former names, tickers, and IDs.
+
+    Generic legal words (Fund, Portfolio, policy, invest, …) are dropped.
+    Tickers and series/class IDs are kept even when short.
+    """
+    item = item or {}
+    raw: list[str] = []
+    raw.extend(name_strings(item.get("fund_name")))
+    raw.extend(name_strings(item.get("sec_list_name")))
+    raw.extend(name_strings(item.get("formerly_named")))
+    tokens: set[str] = set()
+    for name in raw:
+        cleaned = (
+            name.replace("®", " ").replace("™", " ").replace("℠", " ")
+            .replace("–", " ").replace("—", " ").replace("-", " ")
+        )
+        for tok in re.findall(r"[A-Za-z0-9]+", cleaned):
+            folded = tok.casefold()
+            if folded in GENERIC_START_STOPWORDS:
+                continue
+            if len(folded) >= 3:
+                tokens.add(folded)
+    for tkr in item.get("tickers") or []:
+        tkr = (tkr or "").strip()
+        if tkr:
+            tokens.add(tkr.casefold())
+    for cid in item.get("class_contract_ids") or []:
+        cid = (cid or "").strip()
+        if cid:
+            tokens.add(cid.casefold())
+    sid = (item.get("series_id") or item.get("data_point_id") or "").strip()
+    if sid:
+        tokens.add(sid.casefold())
+    return tokens
+
+
+def is_short_generic_start(start: str | None, item: dict | None = None) -> bool:
+    """True when a start has no fund-specific words and is at most 8 words.
+
+    Threshold (documented): a start is short-generic if both (1) none of its
+    tokens is a fund-specific token from fund_specific_tokens (name, former
+    names, tickers, series/class IDs; stopwords such as Fund/policy/invest
+    do not count) and (2) it contains at most GENERIC_START_MAX_WORDS (8)
+    words. Example: "The Fund has adopted a policy" (6 words, no fund-
+    specific token) is rejected. A longer distinctive start such as
+    "The Fund has adopted a policy pursuant to Rule 35d-1 under the 1940
+    Act to" has more than 8 words and is not rejected by this rule alone.
+    A short start that includes a fund-specific token (e.g. "The Innovator
+    Fund invests") is not rejected.
+    """
+    text = (start or "").strip()
+    if not text:
+        return False
+    words = re.findall(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?", text)
+    if len(words) > GENERIC_START_MAX_WORDS:
+        return False
+    specific = fund_specific_tokens(item)
+    return not any(w.casefold() in specific for w in words)
+
+
+def pending_names_label(rec: dict) -> dict:
+    """Strip any pin and mark the row pending a verified owned landing."""
+    out = dict(rec)
+    out["anchor_type"] = "labeled"
+    out["anchor"] = None
+    out["start"] = None
+    out["end"] = None
+    out["prefix"] = None
+    out["suffix"] = None
+    out["reason"] = LANDING_PENDING_REASON
+    out["intended_text"] = None
+    out["intended_ordinal"] = None
+    out["intended_block_index"] = None
+    return out
+
+
+def accept_names_pin(
+    rec: dict,
+    hay: str,
+    item: dict,
+    blocks: list[tuple[int, int]] | None = None,
+) -> tuple[dict, str]:
+    """Keep a Names pin only if it is owned and not a short generic start.
+
+    Returns (rec, detail) where detail is "ok", "short_generic_start",
+    a check_passage_ownership reason code, or "no_pin". Failures are
+    relabeled with LANDING_PENDING_REASON. Never forces a pass.
+    """
+    if not rec.get("anchor") or rec.get("anchor_type") == "labeled":
+        return pending_names_label(rec), (rec.get("reason") or "no_pin")
+    if is_short_generic_start(rec.get("start"), item):
+        return pending_names_label(rec), "short_generic_start"
+    gate = check_passage_ownership(
+        hay,
+        rec.get("intended_text"),
+        fund_name=item.get("fund_name") or "",
+        self_names=[item.get("fund_name") or "", item.get("sec_list_name") or ""],
+        other_names=item.get("sibling_fund_names"),
+        formerly_named=item.get("formerly_named"),
+        policy_sentence=item.get("policy_sentence"),
+        identities=identities_from_item(item),
+        start=rec.get("start"),
+        end=rec.get("end"),
+        prefix=rec.get("prefix"),
+        suffix=rec.get("suffix"),
+        fragment=rec.get("anchor"),
+        intended_ordinal=rec.get("intended_ordinal"),
+        blocks=blocks,
+        require_policy=True,
+    )
+    if not gate.get("ok"):
+        return pending_names_label(rec), (gate.get("reason") or "ownership_undetermined")
+    return rec, "ok"
+
+
 def is_heading_follow(hay: str, end: int) -> bool:
+
     return bool(HEAD_FOLLOW_RE.search(hay[end : end + 240]))
 
 
@@ -745,11 +1395,99 @@ def _is_toc_cluster(hay: str, end: int) -> bool:
     )) and not is_heading_follow(hay, end)
 
 
+def normalize_name(name: str) -> str:
+    """Fold case, punctuation, hyphens, and &/and so fund names match headings."""
+    s = (name or "").replace("®", " ").replace("™", " ").replace("℠", " ")
+    s = s.replace("–", " ").replace("—", " ").replace("-", " ")
+    s = re.sub(r"[&+]", " and ", s)
+    s = re.sub(r"[.'’/(),:]", " ", s)
+    s = re.sub(r"\bvip\b", " ", s, flags=re.I)
+    return norm_space(s).casefold()
+
+
+def name_match_pattern(name: str) -> str | None:
+    """Regex for a fund name, allowing case, hyphen, &/and, and optional ®/VIP."""
+    tokens = normalize_name(name).split()
+    if len(tokens) < 2:
+        return None
+    parts = []
+    for tok in tokens:
+        if tok == "and":
+            parts.append(r"(?:and|&)")
+        else:
+            parts.append(re.escape(tok))
+    # Hyphens, trademarks, and extra spaces may sit between tokens.
+    gap = r"[\s®™℠\-–—/]+(?:(?:funds|inc|incorporated|trust|series|the)[\s®™℠\-–—/]+)?"
+    return r"(?i)(?:vip\s+|:vip\s+)?" + gap.join(parts)
+
+
+_FIND_NAME_SPANS_CACHE: dict[tuple[int, str], list[tuple[int, int]]] = {}
+
+
+def find_name_spans(hay: str, name: str) -> list[tuple[int, int]]:
+    """Case- and punctuation-tolerant fund-name hits in hay."""
+    cache_key = (id(hay), name)
+    cached = _FIND_NAME_SPANS_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    hits = list(find_spans(hay, name))
+    pat = name_match_pattern(name)
+    if not pat:
+        _FIND_NAME_SPANS_CACHE[cache_key] = hits
+        return hits
+    seen = set(hits)
+    for m in re.finditer(pat, hay):
+        key = (m.start(), m.end())
+        if key not in seen:
+            seen.add(key)
+            hits.append(key)
+    hits.sort()
+    _FIND_NAME_SPANS_CACHE[cache_key] = hits
+    return hits
+
+
+def _is_cover_or_toc_heading(hay: str, start: int, end: int) -> bool:
+    """True when a name hit is a cover, TOC, or share-list mention, not a section start."""
+    if _in_toc_block(start, toc_block_ranges(hay)):
+        return True
+    if _is_toc_cluster(hay, end):
+        return True
+    pre = hay[max(0, start - 80):start]
+    fol = hay[end:end + 280]
+    # Hyphen-separated cover list: "Global Fixed Income ETF - BNY Mellon Multi-Sector Income ETF"
+    if re.search(r"(?i)(?:fund|etf|portfolio)\s*[-–—]\s*$", pre):
+        return True
+    if re.search(r"(?i)^\s*[-–—]\s*(?:the\s+)?[A-Z]", fol):
+        return True
+    # Page-number TOC: "Fund of America 6 The Tax-Exempt Bond Fund of America 11"
+    if re.search(r"^\s*\d{1,3}\s+[A-ZThe][A-Za-z].{8,80}\s+\d{1,3}\b", fol):
+        return True
+    if re.search(r"(?i)each of the above is listed|not been approved or disapproved", fol):
+        return True
+    if re.search(r"(?is)^\s*\.\s*No information in the Registrant", fol):
+        return True
+    if re.search(r"(?i)incorporated herein by reference|management contract, dated", fol):
+        return True
+    # Cover / running masthead: "ETF Trust II Prospectus | June 22, 2026" without a section cue.
+    section_cue = re.search(
+        r"(?is)ticker\b|investment objective|principal investment|\bseeks\b|\([A-Z]{2,5}\)",
+        hay[end:end + 80],
+    )
+    if not section_cue and re.search(r"(?i)prospectus\s*[|:]", fol[:160]):
+        return True
+    return False
+
+
+def _is_formerly_parenthetical(hay: str, pos: int) -> bool:
+    """True when pos sits in a '(formerly: Other Fund)' alias, not a new section."""
+    return bool(re.search(r"(?is)formerly\s*:?\s*$", hay[max(0, pos - 24):pos]))
+
+
 def heading_positions(hay: str, names: list[str], require_cue: bool = True) -> list[int]:
     pos = []
     for name in _clean_names(names):
-        for s, e in find_spans(hay, name):
-            if _is_toc_cluster(hay, e):
+        for s, e in find_name_spans(hay, name):
+            if _is_cover_or_toc_heading(hay, s, e):
                 continue
             if not require_cue or is_heading_follow(hay, e):
                 pos.append(s)
@@ -821,10 +1559,49 @@ def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int
         title = norm_space(m.group(1))
         if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title):
             continue
+        nt = normalize_name(title)
+        if nt and any(
+            nt == normalize_name(n) or normalize_name(n) in nt or nt in normalize_name(n)
+            for n in self_keys
+        ):
+            continue
         if title.casefold() in self_keys or any(title.casefold() in n or n in title.casefold() for n in self_keys):
             continue
         out.append((m.start(), title))
     return out
+
+
+def _identity_in_own_section(
+    hay: str,
+    pos: int,
+    self_names: list[str],
+    other_names: list[str],
+    self_span_starts: list[int] | None = None,
+    other_span_starts: list[int] | None = None,
+) -> bool:
+    """True when a ticker/ID hit is in this fund's own heading or class table.
+
+    A ticker in a neighbor fund's table, or a cover/exhibit mention, is rejected
+    so it cannot open a section that then grabs another fund's 80% passage.
+    """
+    if _is_cover_or_toc_heading(hay, pos, pos + 1):
+        return False
+    # Name of this fund nearby (heading or table caption).
+    window = hay[max(0, pos - 240):min(len(hay), pos + 160)]
+    if any(find_name_spans(window, n) for n in _clean_names(self_names)):
+        return True
+    # Nearest preceding fund heading must be self, not a sibling.
+    if self_span_starts is None:
+        self_span_starts = []
+        for n in _clean_names(self_names):
+            self_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    if other_span_starts is None:
+        other_span_starts = []
+        for n in _clean_names(other_names):
+            other_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    prev_self = max((s for s in self_span_starts if s <= pos), default=-1)
+    prev_other = max((s for s in other_span_starts if s <= pos), default=-1)
+    return prev_self > prev_other and prev_self >= 0
 
 
 def section_bounds(
@@ -840,10 +1617,24 @@ def section_bounds(
     """
     self_heads = heading_positions(hay, self_names, require_cue=True)
     if not self_heads:
-        # Fall back to any mention, so a late cover page still binds a section.
+        # Uncued mentions, still skipping cover/TOC and exhibit hits.
         self_heads = heading_positions(hay, self_names, require_cue=False)
-    id_pos = identity_positions(hay, identities)
-    # A ticker or class-ID line can start the section when the fund name was missed.
+    _self_span_starts = []
+    for n in _clean_names(self_names):
+        _self_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    _other_span_starts = []
+    for n in _clean_names(other_names):
+        _other_span_starts.extend(s for s, _e in find_name_spans(hay, n))
+    id_pos = [
+        p for p in identity_positions(hay, identities)
+        if _identity_in_own_section(
+            hay, p, self_names, other_names,
+            self_span_starts=_self_span_starts,
+            other_span_starts=_other_span_starts,
+        )
+    ]
+    # A ticker or class-ID line can start the section when it sits in this
+    # fund's own heading or ticker table, not a neighbor's table.
     for p in id_pos:
         if not any(abs(p - h) < 80 for h in self_heads):
             self_heads.append(p)
@@ -851,7 +1642,11 @@ def section_bounds(
     if not self_heads:
         return []
     other_heads = heading_positions(hay, other_names, require_cue=True)
-    other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
+    other_heads.extend(
+        p for p, title in generic_heading_positions(hay, self_names)
+        if not _is_formerly_parenthetical(hay, p)
+        and is_heading_follow(hay, p + len(title or ""))
+    )
     other_heads = sorted(set(other_heads))
     if id_pos and self_heads:
         confirmed = []
@@ -865,13 +1660,23 @@ def section_bounds(
         # unconfirmed head when it has no cue and a later identity-confirmed
         # head exists (typical TOC / running-header miss).
         if confirmed:
-            cued = heading_positions(hay, self_names, require_cue=True)
+            cued = set(heading_positions(hay, self_names, require_cue=True))
             kept = []
             for h in self_heads:
+                # Keep a cued name heading, or a start confirmed by this fund's
+                # ticker / class ID. Cover/TOC hits are already excluded by
+                # heading_positions, so a cued head is the fund's own summary.
                 if h in confirmed or h in cued:
                     kept.append(h)
             if kept:
                 self_heads = kept
+    # A restated title a few lines later is not a new section.
+    merged_heads = []
+    for h in self_heads:
+        if merged_heads and h - merged_heads[-1] < 400:
+            continue
+        merged_heads.append(h)
+    self_heads = merged_heads
     bounds = []
     for i, start in enumerate(self_heads):
         nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
@@ -975,17 +1780,27 @@ def pick_section_target(
     match_count = len(stored)
     bounds = section_bounds(hay, self_names, other_names, identities=identities)
 
-    in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
+    def _not_restrictions(span: tuple[int, int]) -> bool:
+        return not _is_restrictions_span(hay, span[0], span[1])
+
+    in_section_stored = [
+        (s, e) for s, e in stored if bounds and in_sections(s, bounds) and _not_restrictions((s, e))
+    ]
     if in_section_stored:
-        # Prefer the earliest in-section occurrence (usually the fund summary).
+        # Prefer the earliest in-section summary occurrence, not a later 35d-1.
         return snap_to_policy_sentence(hay, in_section_stored[0], blocks=blocks), match_count, None
 
     if bounds:
         discovered = []
         for s, e in bounds:
-            discovered.extend(discover_policy_spans(hay, s, e))
+            discovered.extend(
+                sp for sp in discover_policy_spans(hay, s, e) if _not_restrictions(sp)
+            )
         if discovered:
             return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+        # Bounds exist but this fund's section has no usable 80% policy
+        # (a fund of funds, or a summary that does not use 80% language).
+        return None, match_count, REASON_NO_80PCT_POLICY
 
     def _in_sibling_section(span: tuple[int, int]) -> bool:
         if not other_names:
@@ -999,10 +1814,9 @@ def pick_section_target(
         prev_self = [p for p in self_heads if p <= s]
         return not prev_self or prev_sib[-1] > prev_self[-1]
 
-    # A unique stored policy is safe to use when section bounds were cut short
-    # by a false heading, unless it clearly sits in a sibling fund's section.
-    if len(stored) == 1 and not _in_sibling_section(stored[0]):
-        return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
+    # Do not fall back to a document-wide unique stored sentence that sits
+    # outside this fund's section (that is how a fund of funds stole a
+    # sibling's 80% policy). no_80pct_policy is the correct miss reason.
 
     if bounds and (other_funds > 0 or other_names) and not stored:
         if not heading_positions(hay, self_names, require_cue=False):
@@ -1010,17 +1824,25 @@ def pick_section_target(
         return (
             None,
             match_count,
-            "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)",
+            REASON_NO_80PCT_POLICY,
         )
 
     # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
     if other_funds <= 0 and not other_names:
-        if len(stored) >= 1:
-            return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
-        discovered = discover_policy_spans(hay, 0, len(hay))
-        if discovered:
-            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
-        return None, match_count, "policy sentence not found"
+        # Only use a document-wide hit if this fund's heading precedes it.
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+        if self_heads and stored:
+            later = [(s, e) for s, e in stored if s >= self_heads[0]]
+            if later:
+                return snap_to_policy_sentence(hay, later[0], blocks=blocks), match_count, None
+            return None, match_count, REASON_NO_80PCT_POLICY
+        if self_heads:
+            discovered = discover_policy_spans(hay, self_heads[0], len(hay))
+            if discovered:
+                return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+            return None, match_count, REASON_NO_80PCT_POLICY
+        # No heading and no section: do not steal another fund's unique 80%.
+        return None, match_count, REASON_NO_80PCT_POLICY
 
     # Multi-fund but no heading for this fund.
     # Keep the old close-name heuristic as a last resort.
@@ -1035,7 +1857,7 @@ def pick_section_target(
             match_count,
             "policy occurrences lie outside this fund's section (after its heading and before the next fund heading)",
         )
-    return None, match_count, "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)"
+    return None, match_count, REASON_NO_80PCT_POLICY
 
 
 
@@ -1951,6 +2773,7 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     self_names = _clean_names([
         item.get("fund_name") or "",
         item.get("sec_list_name") or "",
+        *name_strings(item.get("formerly_named")),
     ])
     other_names = _clean_names(item.get("sibling_fund_names") or [])
     # Do not treat this fund's own aliases as siblings.
