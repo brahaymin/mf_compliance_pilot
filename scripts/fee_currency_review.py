@@ -101,6 +101,36 @@ def load_etf_fee_currency_review(path=None):
     return [normalize_etf_review_row(r) for r in _load_review_file(p)]
 
 
+def load_all_etf_review_rows(path=None):
+    """ETF-tab rows from both review files. Missing file is a no-op.
+
+    When path is given, load only that file (normalized, ETF rows only).
+    With no path, etf11 rows come first, then fee_currency_review.json ETF
+    rows whose class_id is not already in etf11, so first-match lookups
+    keep the already-published etf11 note, fees, and links.
+    """
+    if path is not None:
+        p = Path(path)
+        rows = _load_review_file(p)
+        if p.name == ETF_FEE_REVIEW.name or p.resolve() == ETF_FEE_REVIEW.resolve():
+            return [normalize_etf_review_row(r) for r in rows]
+        return [normalize_etf_review_row(r) for r in rows if (r.get("tab") or "") == "ETF"]
+    etf11 = load_etf_fee_currency_review()
+    seen = {r.get("class_id") for r in etf11 if r.get("class_id")}
+    extra = []
+    for r in _load_review_file(FEE_REVIEW):
+        if (r.get("tab") or "") != "ETF":
+            continue
+        row = normalize_etf_review_row(r)
+        cid = row.get("class_id")
+        if cid and cid in seen:
+            continue
+        extra.append(row)
+        if cid:
+            seen.add(cid)
+    return etf11 + extra
+
+
 def display_note(review_row, shown_date=None):
     """Short on-page note. Always includes the shown filing date when known."""
     row = review_row or {}
@@ -462,3 +492,30 @@ def apply_etf_fee_review(data, review_rows=None, review_path=None, db_path=None,
     if isinstance(meta, dict):
         meta["links_mixed"] = sum("filing_note" in r for r in data.get("rows") or [])
     return stats
+
+def apply_etf_review_notes(data, review_rows=None, review_path=None):
+    """Set currency_note on every matching ETF class that lacks one. Labels only.
+
+    Does not change fee values, links, names, or an existing currency_note.
+    A missing review file is a no-op. Returns how many notes were added.
+    """
+    if review_rows is None:
+        review_rows = load_all_etf_review_rows(review_path)
+    labeled = [
+        r for r in review_rows or []
+        if (r.get("tab") or "ETF") == "ETF"
+        and (r.get("label") or r.get("result") in ("a", "b", "c"))
+    ]
+    n = 0
+    for r in data.get("rows") or []:
+        for c in r.get("classes") or []:
+            if (c.get("currency_note") or "").strip():
+                continue
+            rev = review_for_etf_class(r, c, labeled)
+            if not rev:
+                continue
+            note = display_note(rev, _shown_date_for_display(rev, c, False))
+            if note:
+                c["currency_note"] = note
+                n += 1
+    return n
