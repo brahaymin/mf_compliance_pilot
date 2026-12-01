@@ -2891,7 +2891,8 @@
         "form": "497",
         "date": "2026-06-30",
         "accession": "0000052848-26-000628",
-        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Vanguard%20Extended%20Duration%20Treasury%20ETF%2C%20an%20exchange-traded%20share%20class,Total%20Annual%20Fund%20Operating%20Expenses"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"

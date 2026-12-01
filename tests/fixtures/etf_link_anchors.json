@@ -5407,13 +5407,13 @@
         "data_point_id": "S000018789",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Vanguard%20Extended%20Duration%20Treasury%20ETF%2C%20an%20exchange-traded%20share%20class,Total%20Annual%20Fund%20Operating%20Expenses",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "303e42042f606725c534282726fe94248268f4826859188582d2f9a4b92bd35b",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm#:~:text=Vanguard%20Extended%20Duration%20Treasury%20ETF%2C%20an%20exchange-traded%20share%20class,Total%20Annual%20Fund%20Operating%20Expenses"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/52848/000005284826000628/f45662d1.htm"
     },
     {
       "key": {
