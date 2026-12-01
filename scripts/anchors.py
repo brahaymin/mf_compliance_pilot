@@ -2380,6 +2380,219 @@ def identity_found(hay: str, item: dict) -> bool:
         return True
     return False
 
+REASON_NEIGHBOR_ROW_START = "neighbor_row_start"
+REASON_NEIGHBOR_ROW_END = "neighbor_row_end"
+REASON_CELL_OWNER_UNDETERMINED = "cell_owner_undetermined"
+REASON_CELL_PASSAGE_NOT_FOUND = "passage_not_found"
+
+# Common fee-table class-column / class-row labels.
+_CLASS_LABEL_RE = re.compile(
+    r"(?i)(?:institutional|investor|advisor|retail|service|administrator|"
+    r"retirement|brokerage|wealth|premium|select|r-\d+|etf)\s+class"
+    r"(?:\s+shares)?|class\s+[a-z0-9]{1,4}\b"
+)
+
+
+def _name_positions(hay: str, names: list[str]) -> list[tuple[int, int, str]]:
+    """Word-bounded hits of each name (and its variants) in hay.
+
+    Returns (start, end, original_name) sorted by start, then longer first.
+    """
+    hits: list[tuple[int, int, str]] = []
+    seen: set[tuple[int, int]] = set()
+    for name in names:
+        for variant in _fund_name_variants(name) or [name]:
+            v = (variant or "").strip()
+            if len(v) < 4:
+                continue
+            for s, e in find_spans(hay, v):
+                key = (s, e)
+                if key in seen:
+                    continue
+                seen.add(key)
+                hits.append((s, e, name))
+    hits.sort(key=lambda h: (h[0], -(h[1] - h[0])))
+    return hits
+
+
+def _row_fund_kind(
+    pos: int,
+    self_hits: list[tuple[int, int, str]],
+    other_hits: list[tuple[int, int, str]],
+) -> str | None:
+    """Nearest fund heading that begins at or before pos: 'self', 'other', or None."""
+    preceding: list[tuple[int, int, str]] = []
+    for s, e, _n in self_hits:
+        if s <= pos:
+            preceding.append((s, e, "self"))
+    for s, e, _n in other_hits:
+        if s <= pos:
+            preceding.append((s, e, "other"))
+    if not preceding:
+        return None
+    preceding.sort(key=lambda h: (h[0], h[1]))
+    return preceding[-1][2]
+
+
+def _class_label_kind(
+    hay: str,
+    pos: int,
+    fund_pos: int | None,
+    self_class_names: list[str],
+) -> str | None:
+    """Nearest class label on this row (after the fund heading, at or before pos).
+
+    Returns 'self', 'other', or None if no class label sits on the row.
+    """
+    self_fold = {norm_space(n).casefold() for n in self_class_names if n and n.strip()}
+    window_s = fund_pos if fund_pos is not None else max(0, pos - 400)
+    # Read past pos so a start that IS a class label (e.g. "ETF Class – 0.17%")
+    # can finish matching; only labels that begin at or before pos count.
+    row = hay[window_s:min(len(hay), pos + 40)]
+    last = None
+    for m in _CLASS_LABEL_RE.finditer(row):
+        if window_s + m.start() <= pos:
+            last = m
+    if last is None:
+        return None
+    label = norm_space(last.group(0)).casefold()
+    if label in self_fold:
+        return "self"
+    # "ETF Class Shares" should match a self name of "ETF Class".
+    for s in self_fold:
+        if label == s or label.startswith(s + " ") or s.startswith(label + " "):
+            return "self"
+    return "other"
+
+
+def _endpoint_owner(
+    hay: str,
+    pos: int,
+    self_hits: list[tuple[int, int, str]],
+    other_hits: list[tuple[int, int, str]],
+    self_class_names: list[str],
+) -> str:
+    """'self', 'other', or 'undetermined' for the cell at pos."""
+    kind = _row_fund_kind(pos, self_hits, other_hits)
+    if kind is None:
+        return "undetermined"
+    if kind == "other":
+        return "other"
+    # Self fund row: also reject a neighbor *class* row in the same fund.
+    fund_pos = None
+    preceding_self = [s for s, e, _n in self_hits if s <= pos]
+    if preceding_self:
+        fund_pos = max(preceding_self)
+    class_kind = _class_label_kind(hay, pos, fund_pos, self_class_names)
+    if class_kind == "other":
+        return "other"
+    if class_kind == "self":
+        return "self"
+    # Fund row is self but the class column/row is not marked: fail closed
+    # when the target named a class (we cannot confirm this cell is theirs).
+    if self_class_names:
+        return "undetermined"
+    return "self"
+
+
+def _fragment_endpoints(
+    hay: str,
+    start: str | None,
+    end: str | None,
+    prefix: str | None,
+    suffix: str | None,
+    fragment: str | None,
+    blocks: list[tuple[int, int]] | None,
+) -> tuple[int, int] | None:
+    """Start and end character offsets of the intended fragment in hay."""
+    if fragment and (":~:text=" in fragment or str(fragment).lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = start or parsed.get("start")
+        end = end or parsed.get("end")
+        prefix = prefix or parsed.get("prefix")
+        suffix = suffix or parsed.get("suffix")
+    if not start:
+        return None
+    hits = fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks)
+    if not hits:
+        return None
+    span_s, span_e = hits[0][0], hits[0][1]
+    if end:
+        end_hits = [s for s, e in find_spans(hay, end) if span_s <= s < span_e or (s < span_e <= e) or (s >= span_s and e <= span_e)]
+        if end_hits:
+            return span_s, end_hits[-1]
+        # Fall back to the start of the end term if it ends at span_e.
+        folded_end = end.casefold()
+        tail = hay[span_s:span_e].casefold()
+        at = tail.rfind(folded_end)
+        if at >= 0:
+            return span_s, span_s + at
+    return span_s, span_s
+
+
+def check_table_cell_ownership(
+    hay: str,
+    *,
+    fund_name: str,
+    class_name: str | None = None,
+    tickers: list | None = None,
+    class_ids: list | None = None,
+    other_names: list | None = None,
+    start: str | None = None,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    fragment: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> dict:
+    """ETF / class fee-table ownership gate.
+
+    Passes only when the fragment's start AND end both sit in the target
+    class's own fee-table row or column, matched by class name, ticker, or
+    class ID. A range that starts (or ends) on a neighbor fund's or class's
+    row fails, because it would show another fund's data as this fund's.
+
+    This is the table-cell companion to Names' check_passage_ownership
+    (defined on the Names branch). Fail-closed reason codes:
+      neighbor_row_start, neighbor_row_end, cell_owner_undetermined,
+      passage_not_found.
+    """
+    ends = _fragment_endpoints(hay, start, end, prefix, suffix, fragment, blocks)
+    if ends is None:
+        return {"ok": False, "reason": REASON_CELL_PASSAGE_NOT_FOUND}
+    start_pos, end_pos = ends
+    self_names = _clean_names([fund_name or ""])
+    others = _clean_names(list(other_names or []))
+    # A self name must not also be treated as a neighbor.
+    self_fold = {n.casefold() for n in self_names}
+    others = [n for n in others if n.casefold() not in self_fold]
+    self_hits = _name_positions(hay, self_names)
+    other_hits = _name_positions(hay, others)
+    self_classes = _clean_names([class_name or ""])
+    # Tickers and class IDs can appear as row/column heads; treat them as
+    # additional self class labels when present in the item.
+    for tkr in tickers or []:
+        t = (tkr or "").strip()
+        if t:
+            self_classes.append(t)
+    for cid in class_ids or []:
+        c = (cid or "").strip()
+        if c:
+            self_classes.append(c)
+
+    start_owner = _endpoint_owner(hay, start_pos, self_hits, other_hits, self_classes)
+    if start_owner == "undetermined":
+        return {"ok": False, "reason": REASON_CELL_OWNER_UNDETERMINED}
+    if start_owner == "other":
+        return {"ok": False, "reason": REASON_NEIGHBOR_ROW_START}
+    end_owner = _endpoint_owner(hay, end_pos, self_hits, other_hits, self_classes)
+    if end_owner == "undetermined":
+        return {"ok": False, "reason": REASON_CELL_OWNER_UNDETERMINED}
+    if end_owner == "other":
+        return {"ok": False, "reason": REASON_NEIGHBOR_ROW_END}
+    return {"ok": True, "reason": None}
+
+
 def _pick_fee_line(
     hay: str,
     head: re.Pattern,
