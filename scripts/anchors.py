@@ -702,6 +702,26 @@ def _iter_lines(hay: str):
     yield pos, len(hay), hay[pos:]
 
 
+_FLAT_TOC_ENTRY_RE = re.compile(
+    r"\s*[A-Z][A-Za-z0-9 /®™&'’.,()&:-]{1,80}?"
+    r"(?:[.]{2,}|[·•⋯…]{2,})?"
+    r"\s+\d{1,4}[a-zA-Z]?(?=$|\s|[A-Z])"
+)
+
+
+def _extend_flattened_toc(hay: str, pos: int) -> int:
+    """Advance pos through flattened TOC entries; stop at the first non-entry."""
+    end = pos
+    limit = min(len(hay), pos + 2000)
+    while pos < limit:
+        m = _FLAT_TOC_ENTRY_RE.match(hay, pos)
+        if not m:
+            break
+        pos = m.end()
+        end = pos
+    return end
+
+
 def toc_block_ranges(hay: str) -> list[tuple[int, int]]:
     """[start, end) ranges of detected TOC blocks, for the gate scan only.
 
@@ -716,13 +736,19 @@ def toc_block_ranges(hay: str) -> list[tuple[int, int]]:
         start = m.start(1)
         end = m.end(1)
         # Continue with subsequent lines that look like TOC entries.
+        used_lines = False
         for ls, le, text in lines:
             if ls < end:
                 continue
             if _TOC_ENTRY_RE.search(text.strip()):
                 end = le
+                used_lines = True
             else:
                 break
+        # Flattened visible text has no newlines; consume page-number /
+        # dot-leader entries after Contents, stopping at the first non-entry.
+        if not used_lines:
+            end = _extend_flattened_toc(hay, end)
         ranges.append((start, max(end, m.end(1))))
     # Merge overlaps.
     ranges.sort()
@@ -858,15 +884,33 @@ def _is_restrictions_span(hay: str, span_s: int, term_e: int) -> bool:
     return True
 
 
+def _alias_fold(name: str) -> str:
+    """Gate-only name fold: drop ®/™ and a leading 'VIP ' prefix."""
+    t = norm_space(name).casefold()
+    for ch in ("®", "™", "℠", "(r)", "(tm)"):
+        t = t.replace(ch, "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"^vip\s+", "", t)
+    return t
+
+
 def _title_is_self(title: str, self_names: list[str]) -> bool:
-    t = norm_space(title).casefold()
+    t = _alias_fold(title)
     if not t:
         return False
     for n in _clean_names(self_names):
-        n = n.casefold()
+        n = _alias_fold(n)
+        if not n:
+            continue
         if t == n or t in n or n in t:
             return True
+        if min(len(t), len(n)) >= 16 and (t.endswith(n) or n.endswith(t)):
+            return True
     return False
+
+
+_SENTENCE_BREAK_IN_TITLE_RE = re.compile(r"(?<=[a-z0-9])\.\s+[A-Z]")
+_BARE_THE_FUND_RE = re.compile(r"(?i)\bthe fund$")
 
 
 def _usable_gate_title(title: str) -> bool:
@@ -874,6 +918,12 @@ def _usable_gate_title(title: str) -> bool:
     if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title) or _BAD_TITLE_RE.search(title):
         return False
     if len(title.split()) > 12:
+        return False
+    # Sentence break (. + space after a lowercase/digit), but keep "U.S. Growth Fund".
+    if _SENTENCE_BREAK_IN_TITLE_RE.search(title):
+        return False
+    # Section titles ending in a bare "The Fund", not a name ending in "Fund".
+    if _BARE_THE_FUND_RE.search(title):
         return False
     return True
 
@@ -931,9 +981,10 @@ def _gate_heading_marks(
         if not any(abs(p - h) < 80 for h in other_heads):
             other_heads.append(p)
     self_heads = sorted(set(self_heads))
+    # Drop an "other" mark only when it is this fund restated, not merely nearby.
     other_heads = [
         p for p in sorted(set(other_heads))
-        if not any(abs(p - h) < 200 for h in self_heads)
+        if not _title_is_self(hay[p:p + 120], self_names)
     ]
     marks = [(p, "self", "") for p in self_heads]
     marks.extend((p, "other", "") for p in other_heads)
@@ -947,18 +998,23 @@ def _policy_sentence_complete(
     span_e: int,
     policy_sentence: str | None,
 ) -> bool:
-    """The full 80% / names-rule sentence must start inside the intended span.
+    """The passage must contain a complete 80% / names-rule sentence.
 
-    A range whose end term is a prefix of the policy sentence passes, because
-    the sentence starts inside the match. A range that ends at a heading or
-    sentence *before* the 80% sentence fails. If a provided policy_sentence
-    is not in the span (a packet extract from another fund), a complete 80%
-    / names-rule sentence that does start in the span still satisfies (b).
+    Passes when (1) the start term opens the same sentence that holds a
+    complete 80% / names-rule clause, even if "80%" sits after span_e, or
+    (2) that clause starts inside the intended span (a range whose end term
+    is a prefix of the policy). Never takes the next sentence after a
+    heading or a finished sentence. If a stored policy_sentence is not in
+    the span, the landed sentence is evaluated instead.
     """
     if policy_sentence and norm_space(policy_sentence):
         found = _find_norm_span(hay, policy_sentence)
         if found is not None and span_s <= found[0] < span_e:
             return True
+    # Unique-start prefix: the start term's own sentence holds the 80% clause.
+    sent_s, sent_e = sentence_at(hay, span_s)
+    if sent_s <= span_s < sent_e and POLICY_ASSET_RE.search(hay[sent_s:sent_e]):
+        return True
     region_end = min(len(hay), max(span_e, span_s) + 400)
     for m in POLICY_ASSET_RE.finditer(hay[span_s:region_end]):
         abs_pos = span_s + m.start()
