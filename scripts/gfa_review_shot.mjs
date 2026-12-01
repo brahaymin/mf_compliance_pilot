@@ -16,7 +16,7 @@ const r = await page.evaluate(() => ({
   tierRows: document.querySelectorAll(".gfa-tier tr").length - 2,
   questions: document.querySelectorAll("#gfa-questions li").length,
   noAnchor: [...document.querySelectorAll(".gfa-row")].filter(a => !a.querySelector(".gfa-link a")).map(a => a.dataset.row),
-  scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
+  linkColor: getComputedStyle(document.querySelector("#gfa-meta a")).color, metaDisplay: getComputedStyle(document.getElementById("gfa-meta")).display, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
 }));
 console.log(JSON.stringify(r));
 await page.screenshot({ path: out.replace(".png", "_top.png") });

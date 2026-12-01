@@ -28,4 +28,4 @@
 .hero-card .names-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1.2rem; margin: 0.8rem 0 0; }
 .hero-card .names-meta dt { font-weight: 600; opacity: 0.85; }
 .hero-card .names-meta dd { margin: 0; }
-.hero-card .names-meta a { color: #fff; text-decoration: underline; }
+.hero-card .names-meta a, .hero-card .names-meta a:visited { color: #fff !important; text-decoration: underline; }
