@@ -110,9 +110,25 @@ def primary_url(filing: dict | None) -> str | None:
     return url
 
 
+# Internal markers used in memory only; never written to the fixture.
+_CARRY_VERBATIM = "_carry_verbatim"
+_INTERNAL_KEYS = frozenset({_CARRY_VERBATIM, "_gate_detail"})
+
+
 def _fixture_row(r: dict) -> dict:
-    """Keep landing (and only fixture fields) so untouched --only-keys rows stay identical."""
-    out = {
+    """Serialize one fixture row.
+
+    Rows carried over under --only-keys are returned verbatim (all fields,
+    original key order) so they stay byte-identical. A first-pass whitelist
+    dropped start/end (and would drop any unlisted field) on 17 untouched
+    rows; do not reconstruct those recs.
+    """
+    if r.get(_CARRY_VERBATIM):
+        return {k: v for k, v in r.items() if k not in _INTERNAL_KEYS}
+    # Newly located rows use the standard slim shape. Do not copy
+    # result_row extras (start/end, fragment_match_count, ...) or a
+    # --only-keys rerun will differ from the committed fixture.
+    return {
         "key": r["key"],
         "anchor": r.get("anchor"),
         "match_count": r.get("match_count", 0),
@@ -120,14 +136,6 @@ def _fixture_row(r: dict) -> dict:
         "doc_sha256": r.get("doc_sha256"),
         "reason": r.get("reason"),
     }
-    for extra in (
-        "landing", "start", "end", "prefix", "suffix",
-        "fragment_match_count", "start_match_count",
-        "intended_ordinal", "intended_block_index", "intended_text",
-    ):
-        if extra in r:
-            out[extra] = r[extra]
-    return out
 
 
 def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | None = None) -> dict:
@@ -158,7 +166,9 @@ def run(names_path: Path, db_path: Path, fixture_path: Path, only_keys: set | No
         if only_keys is not None and key2 not in only_keys:
             rec = existing_by_key.get(key2)
             if rec:
-                results.append(rec)
+                carried = dict(rec)
+                carried[_CARRY_VERBATIM] = True
+                results.append(carried)
                 typ = rec.get("anchor_type") or "labeled"
                 counts[typ] = counts.get(typ, 0) + 1
                 continue

@@ -127,3 +127,57 @@ def test_short_generic_start_s000085970_is_rejected():
     assert out["anchor_type"] == "labeled"
     assert out["anchor"] is None
     assert out["reason"] == anchors.LANDING_PENDING_REASON
+
+
+def test_only_keys_keeps_seventeen_untouched_rows_byte_identical(tmp_path):
+    """--only-keys must copy rows it does not relocate verbatim, including
+    start/end. Built from the 17 fixture rows that lost those fields on the
+    first write in the 102-key re-pin. Relocates some other key only.
+    """
+    import copy
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import apply_names_exact_spot_links as apply  # noqa: E402
+
+    fx = _fixture()
+    data = _data()
+
+    def fkey(r):
+        k = r["key"]
+        return (k["accession"], k["data_point_id"])
+
+    seventeen = [r for r in fx["rows"] if "start" in r or "end" in r]
+    assert len(seventeen) == 17
+    seventeen_keys = {fkey(r) for r in seventeen}
+    other = next(r for r in fx["rows"] if fkey(r) not in seventeen_keys)
+    other_key = fkey(other)
+    keep_keys = seventeen_keys | {other_key}
+
+    mini_fx = copy.deepcopy(fx)
+    mini_fx["rows"] = [r for r in fx["rows"] if fkey(r) in keep_keys]
+    # Preserve original dicts (field order) for the 17.
+    before = {fkey(r): copy.deepcopy(r) for r in mini_fx["rows"] if fkey(r) in seventeen_keys}
+
+    names_ids = {r["series_id"] for r in data["rows"]}
+    assert all(k[1] in names_ids or True for k in keep_keys)
+    mini_names = copy.deepcopy(data)
+    mini_names["rows"] = [
+        r for r in data["rows"] if (r["accession"], r["series_id"]) in keep_keys
+    ]
+    assert len(mini_names["rows"]) == 18
+
+    names_path = tmp_path / "names_policy80.json"
+    fixture_path = tmp_path / "names_link_anchors.json"
+    names_path.write_text(json.dumps(mini_names, ensure_ascii=False, indent=2) + "\n")
+    # Write the 17 (+ other) with the same serializer the apply script uses,
+    # after taking the rows from the committed fixture so field order is kept.
+    fixture_path.write_text(json.dumps(mini_fx, ensure_ascii=False, indent=2) + "\n")
+
+    apply.run(names_path, apply.DB_DEFAULT, fixture_path, only_keys={other_key})
+
+    after_fx = json.loads(fixture_path.read_text())
+    after = {fkey(r): r for r in after_fx["rows"]}
+    for k, rec in before.items():
+        got = after[k]
+        assert got == rec, k
+        assert json.dumps(got, ensure_ascii=False) == json.dumps(rec, ensure_ascii=False), k
