@@ -30,7 +30,7 @@ FIELDS = (
     "filing_accession_new", "filing_date_new",
     "filing_accession_prior", "filing_date_prior",
     "form_new", "form_prior", "filing_url_new", "filing_url_prior",
-    "fund_type", "ticker", "doc_url_new", "doc_url_prior",
+    "fund_type", "ticker", "ticker_source", "doc_url_new", "doc_url_prior",
 )
 
 
@@ -125,7 +125,7 @@ def load_forms(root=REPO):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-TICKERS_FILE = "fee_class_tickers.json"  # SEC company_tickers_mf.json, matched by series/class ID only
+TICKERS_FILE = "fee_class_tickers.json"  # v1 DB sec_class_years first, SEC gap fill; series/class ID only
 
 
 def load_tickers(root=REPO):
@@ -161,7 +161,9 @@ def build(feed_path, forms=None):
         out["fund_type"] = fund_type(out["fund_name"])
         # No ticker source in the feed or published pilot data; never guessed.
         tick = load_tickers()
-        out["ticker"] = tick["classes"].get((r.get("class_id") or "").strip())
+        hit = tick["classes"].get((r.get("class_id") or "").strip()) or {}
+        out["ticker"] = hit.get("ticker")
+        out["ticker_source"] = hit.get("source")  # "DB" (v1 DB, read-only) or "SEC" gap fill
         out["field_label"] = FIELD_LABELS.get(out["field"], out["field"])
         rows.append(out)
     rows.sort(key=lambda r: (r["filing_date_new"], r["fund_name"], r["field"]), reverse=True)

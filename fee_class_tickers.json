@@ -1,30 +1,84 @@
 {
  "classes": {
-  "C000193677": "FLOAX",
-  "C000193678": "FLOCX",
-  "C000193679": "FLOTX",
-  "C000199674": "GTAAX",
-  "C000199675": "GLACX",
-  "C000199676": "GTAIX",
-  "C000226943": "DGIBX",
-  "C000229059": "DGITX",
-  "C000229060": "DGINX"
+  "C000193677": {
+   "source": "DB",
+   "ticker": "FLOAX"
+  },
+  "C000193678": {
+   "source": "DB",
+   "ticker": "FLOCX"
+  },
+  "C000193679": {
+   "source": "DB",
+   "ticker": "FLOTX"
+  },
+  "C000199674": {
+   "source": "DB",
+   "ticker": "GTAAX"
+  },
+  "C000199675": {
+   "source": "DB",
+   "ticker": "GLACX"
+  },
+  "C000199676": {
+   "source": "DB",
+   "ticker": "GTAIX"
+  },
+  "C000226943": {
+   "source": "DB",
+   "ticker": "DGIBX"
+  },
+  "C000229059": {
+   "source": "DB",
+   "ticker": "DGITX"
+  },
+  "C000229060": {
+   "source": "DB",
+   "ticker": "DGINX"
+  }
  },
  "series": {
   "S000059058": [
-   "FLOAX",
-   "FLOCX",
-   "FLOTX"
+   {
+    "source": "DB",
+    "ticker": "FLOAX"
+   },
+   {
+    "source": "DB",
+    "ticker": "FLOCX"
+   },
+   {
+    "source": "DB",
+    "ticker": "FLOTX"
+   }
   ],
   "S000061654": [
-   "GLACX",
-   "GTAAX",
-   "GTAIX"
+   {
+    "source": "DB",
+    "ticker": "GTAAX"
+   },
+   {
+    "source": "DB",
+    "ticker": "GLACX"
+   },
+   {
+    "source": "DB",
+    "ticker": "GTAIX"
+   }
   ],
   "S000071589": [
-   "DGIBX",
-   "DGINX",
-   "DGITX"
+   {
+    "source": "DB",
+    "ticker": "DGIBX"
+   },
+   {
+    "source": "DB",
+    "ticker": "DGITX"
+   },
+   {
+    "source": "DB",
+    "ticker": "DGINX"
+   }
   ]
  }
 }

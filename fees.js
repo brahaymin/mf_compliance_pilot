@@ -67,7 +67,7 @@
         var d = r["new"] - r.old;
         return el("tr", {}, [el("td", {}, [document.createTextNode(r.field_label + " "),
           el("span", { cls: "type-badge small", text: r.fund_type }), document.createTextNode(" "),
-          el("span", { cls: "ticker small", text: r.ticker || "no ticker" })]), el("td", { text: pct(r.old), cls: "num" }),
+          el("span", { cls: "ticker small", text: r.ticker ? r.ticker + " (" + r.ticker_source + ")" : "no ticker" })]), el("td", { text: pct(r.old), cls: "num" }),
           el("td", { text: pct(r["new"]), cls: "num" }),
           el("td", { text: (d > 0 ? "+" : "") + d.toFixed(2) + " pts", cls: "num delta " + (d > 0 ? "up" : "down") })]);
       });
@@ -93,14 +93,14 @@
         el("span", { cls: "ticker", text: tickers.length ? tickers.join(", ") : "no ticker" })]), sub,
         el("div", { cls: "fee-table-wrap" }, [table])]);
       card.setAttribute("data-type", r0.fund_type);
-      var tickers = ((data.meta || {}).series_tickers || {})[r0.series_id] || [];
+      var tickers = (((data.meta || {}).series_tickers || {})[r0.series_id] || []).map(function (x) { return x.ticker + " (" + x.source + ")"; });
       card.setAttribute("data-search", (r0.fund_name + " " + tickers.join(" ")).toLowerCase());
       els.list.appendChild(card);
     });
     apply();
     els.status.textContent = rows.length + " confirmed changes. Check each against the SEC filing.";
   }
-  fetch("fee_changes.json?v=20261125-tick")
+  fetch("fee_changes.json?v=20261125-tickdb")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(render)
     .catch(function () { els.status.textContent = "Could not load fee changes."; els.status.className = "notice warn"; });

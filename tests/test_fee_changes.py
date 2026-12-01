@@ -116,7 +116,7 @@ def test_fund_type_split_labels_and_newest_first():
 def test_tickers_never_guessed_and_search_present():
     rows = json.loads((ROOT / "fee_changes.json").read_text(encoding="utf-8"))["rows"]
     tick = json.loads((ROOT / "fee_class_tickers.json").read_text(encoding="utf-8"))
-    allowed = set(tick["classes"].values())
+    allowed = {v["ticker"] for v in tick["classes"].values()}
     assert all(r["ticker"] is None or r["ticker"] in allowed for r in rows)
     js = (ROOT / "fees.js").read_text(encoding="utf-8")
     assert '"no ticker"' in js and "feesSearch" in js and "data-search" in js
@@ -139,4 +139,7 @@ def test_tickers_only_from_sec_id_map():
     for s, ts in data["meta"]["series_tickers"].items():
         assert ts == tick["series"].get(s, [])
     assert sum(1 for t in data["meta"]["series_tickers"].values() if t) == 3
+    for r in data["rows"]:
+        assert (r["ticker"] is None) == (r["ticker_source"] is None)
+        assert r["ticker_source"] in (None, "DB", "SEC")
     assert "class_id" not in json.dumps(data)
