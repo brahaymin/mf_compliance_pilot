@@ -231,3 +231,163 @@ def test_gate_heading_scan_skips_toc_block_entries():
         ),
     )
     assert out == {"ok": True, "reason": None}
+
+
+
+def test_freedom_i_not_forced_pass():
+    """MDB marked PASS; the stored span sits under All-Sector, not Freedom I.
+
+    Expected FAIL. MDB is re-checking its PASS. No forced PASS.
+    """
+    rows = [c for c in CASES.get("recheck") or [] if c["series_id"] == "S000017651"]
+    assert rows, "Freedom I fixture should be in CASES['recheck']"
+    out = _run(rows[0])
+    assert out["ok"] is False
+    assert out["reason"] in ("wrong_fund", "ownership_undetermined")
+
+
+def test_trp_and_blackrock_still_fail_policy_incomplete():
+    by = {c["series_id"]: c for c in CASES["fail"]}
+    for sid in ("S000002132", "S000002344"):
+        out = _run(by[sid])
+        assert out == {"ok": False, "reason": "policy_sentence_incomplete"}, sid
+
+
+def test_criminal_offense_contents_fund_is_not_an_other_heading():
+    """BNY-style boilerplate must not become an 'other' fund heading."""
+    hay = (
+        "BNY Mellon California AMT-Free Municipal Bond Fund seeks tax-exempt income. "
+        "Any representation to the contrary is a criminal offense. Contents Fund "
+        "Summary Fund Summary 1 Fund Details Goal and Approach 6 Investment Risks 7 "
+        "These costs, which are not reflected in annual fund operating expenses "
+        "or in the Example, affect the fund's performance. "
+        "To pursue its goal, the fund normally invests at least 80% of its net "
+        "assets, plus any borrowings for investment purposes, in municipal bonds."
+    )
+    # The flattened TOC after Contents should be detected.
+    ranges = anchors.toc_block_ranges(hay)
+    contents = hay.index("Contents")
+    assert any(s <= contents < e for s, e in ranges)
+    out = anchors.check_passage_ownership(
+        hay,
+        fund_name="BNY Mellon California AMT-Free Municipal Bond Fund",
+        start=(
+            "These costs, which are not reflected in annual fund operating expenses "
+            "or in the Example, affect the fund's performance."
+        ),
+        end="To pursue its goal, the fund normally invests at least 80% of its net assets, plus",
+        policy_sentence=(
+            "To pursue its goal, the fund normally invests at least 80% of its net "
+            "assets, plus any borrowings for investment purposes, in municipal bonds."
+        ),
+    )
+    assert out == {"ok": True, "reason": None}
+
+
+def test_section_title_ending_the_fund_is_not_an_other_heading():
+    hay = (
+        "Polen International Equity ETF (the “Fund”) seeks to achieve long-term "
+        "capital appreciation. "
+        "The Fund is newly organized, and therefore, does not have any "
+        "portfolio turnover history. "
+        "Summary of Principal Investment Strategies The Fund seeks to achieve "
+        "its investment objective by investing in equity securities. "
+        "Under normal market conditions, the Fund invests at least 80% of its net "
+        "assets, at the initial time of purchase, in non-U.S. equity securities."
+    )
+    out = anchors.check_passage_ownership(
+        hay,
+        fund_name="Polen International Equity ETF",
+        start="The Fund is newly organized, and therefore, does not have any",
+        end="Under normal market conditions, the Fund invests at least 80% of its net",
+        policy_sentence=(
+            "Under normal market conditions, the Fund invests at least 80% of its net "
+            "assets, at the initial time of purchase, in non-U.S. equity securities."
+        ),
+    )
+    assert out == {"ok": True, "reason": None}
+
+
+def test_unique_start_prefix_of_same_sentence_80_percent_passes():
+    hay = (
+        "Putnam U.S. Research Fund Investment Goal The fund seeks long-term "
+        "capital appreciation. "
+        "Under normal circumstances, the fund will invest at least 80% of its "
+        "net assets plus the amount of borrowings for investment purposes, if any) "
+        "in equity securities of companies located in the United States."
+    )
+    # Stored policy is a different fund's extract and is not in the span.
+    stored = (
+        "of sustainable environmental, social and economic development impact, "
+        "and invests at least 80% of the value of its net assets in securities "
+        "that meet the Investment Manager’s sustainability criteria."
+    )
+    out = anchors.check_passage_ownership(
+        hay,
+        fund_name="Putnam U.S. Research Fund",
+        start="Under normal circumstances, the fund will",
+        policy_sentence=stored,
+    )
+    assert out == {"ok": True, "reason": None}
+
+
+def test_rbc_style_wrong_stored_policy_uses_landed_sentence():
+    hay = (
+        "A different bond fund seeks income. The Fund seeks to achieve its "
+        "investment objective by investing, under normal circumstances, at least "
+        "80% of its assets in fixed income securities. "
+        "RBC China Equity Fund. The Fund seeks to achieve its investment "
+        "objective by investing, under normal circumstances, at least 80% of "
+        "its assets in equity investments in issuers economically tied to China."
+    )
+    stored = (
+        "The Fund seeks to achieve its investment objective by investing, under "
+        "normal circumstances, at least 80% of its assets in fixed income securities."
+    )
+    out = anchors.check_passage_ownership(
+        hay,
+        fund_name="RBC China Equity Fund",
+        start="The Fund seeks to achieve",
+        passage=(
+            "RBC China Equity Fund. The Fund seeks to achieve its investment "
+            "objective by investing, under normal circumstances, at least 80% of "
+            "its assets in equity investments in issuers economically tied to China."
+        ),
+        policy_sentence=stored,
+        intended_ordinal=2,
+    )
+    assert out == {"ok": True, "reason": None}
+
+
+def test_vip_registered_alias_is_self_and_iii_is_other():
+    hay = (
+        "VIP Freedom Lifetime Income® III Portfolio seeks high total return. "
+        "VIP Freedom Lifetime Income® I Portfolio seeks high total return. "
+        "Normally investing at least 80% of assets in equity securities of this portfolio."
+    )
+    # I is self; III is a different portfolio and must remain other.
+    # A passage under III would fail for the I fund.
+    out_iii = anchors.check_passage_ownership(
+        hay,
+        fund_name="Freedom Lifetime Income I Portfolio",
+        start="VIP Freedom Lifetime Income® III Portfolio seeks high total return.",
+        policy_sentence=None,
+        require_policy=False,
+    )
+    assert out_iii == {"ok": False, "reason": "wrong_fund"}
+    out_i = anchors.check_passage_ownership(
+        hay,
+        fund_name="Freedom Lifetime Income I Portfolio",
+        start="Normally investing at least 80% of assets in equity securities of this portfolio.",
+    )
+    assert out_i == {"ok": True, "reason": None}
+
+
+def test_us_abbreviation_still_a_usable_fund_title():
+    assert anchors._usable_gate_title("Vanguard U.S. Growth Fund") is True
+    assert anchors._usable_gate_title(
+        "Any representation to the contrary is a criminal offense. Contents Fund"
+    ) is False
+    assert anchors._usable_gate_title(
+        "Summary of Principal Investment Strategies The Fund"
+    ) is False
