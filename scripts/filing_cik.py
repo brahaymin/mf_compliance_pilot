@@ -33,6 +33,27 @@ def index_url(accession):
     return f"{EDGAR}{int(cik)}/{accession.replace('-', '')}/{accession}-index.htm"
 
 
+def decide(fund_cik, edgar_ciks, main_cik, passing):
+    """Fail-closed CIK choice for one accession. passing = CIKs whose displayed URLs ALL pass live
+    (200 + normalized text + anchors). Returns (chosen_or_None, reason).
+    agree (fund CIK in filings.edgar_url CIKs): fund CIK if it passes, else main's CIK if it passes (no
+    regression), else pending. disagree: exactly one of {fund, edgar_url CIK} passing -> it; both
+    passing -> main's CIK (kept, never regressed) if it is one of them, else pending; neither -> main's
+    CIK if it passes, else pending."""
+    edgar = set(edgar_ciks)
+    if fund_cik in edgar:
+        if fund_cik in passing:
+            return fund_cik, "agree"
+        return (main_cik, "agree_but_fund_cik_fails_main_kept") if main_cik in passing else (None, "agree_but_fails_live_pending")
+    cands = {fund_cik} | edgar
+    ok = sorted(cands & set(passing))
+    if len(ok) == 1:
+        return ok[0], "disagree_one_passes"
+    if len(ok) > 1:
+        return (main_cik, "disagree_both_pass_main_kept") if main_cik in ok else (None, "disagree_both_pass_ambiguous_pending")
+    return (main_cik, "disagree_none_pass_main_kept") if main_cik in passing else (None, "disagree_none_pass_pending")
+
+
 def site_files():
     out = []
     for f in subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).split("\n"):
