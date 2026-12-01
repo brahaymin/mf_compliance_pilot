@@ -9,6 +9,7 @@ the published file is replaced; on failure nothing is written.
 
 Usage:
   python3 scripts/export_fee_changes.py --feed /path/to/page_feed.csv
+  python3 scripts/export_fee_changes.py --apply-review-notes
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pii_screen  # noqa: E402
+import fee_currency_review as fee_review  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 OUT_NAME = "fee_changes.json"
@@ -33,6 +35,7 @@ FIELDS = (
     "fund_type", "ticker", "ticker_source", "doc_url_new", "doc_url_prior",
     "waiver_url_new", "waiver_url_prior",
 )
+OPTIONAL_FIELDS = ("currency_note", "note")
 
 
 def fund_type(name):
@@ -90,9 +93,14 @@ def shape_errors(data, max_errors=20):
     for i, r in enumerate(rows):
         if len(errors) >= max_errors:
             break
-        if not isinstance(r, dict) or set(r) != set(FIELDS) | {"field_label"}:
+        required = set(FIELDS) | {"field_label"}
+        allowed = required | set(OPTIONAL_FIELDS)
+        if not isinstance(r, dict) or not required <= set(r) or set(r) - allowed:
             errors.append(f"row {i} has unexpected or missing keys")
             continue
+        for opt in OPTIONAL_FIELDS:
+            if opt in r and r[opt] is not None and (not isinstance(r[opt], str) or not r[opt].strip()):
+                errors.append(f"row {i} empty {opt}")
         if not SERIES.match(r["series_id"] or ""):
             errors.append(f"row {i} bad series_id")
         if r["field"] not in FIELD_LABELS:
@@ -295,6 +303,7 @@ def build(feed_path, forms=None, db_path=None):
     for out in rows:
         out["ticker"], out["ticker_source"] = resolve_ticker(
             out["series_id"], out.pop("_class_id"), db_map, tick.get("classes") or {})
+    fee_review.apply_fee_review_notes(rows)
     series_ids = sorted({r["series_id"] for r in rows})
     return {
         "meta": {
@@ -332,11 +341,44 @@ def publish(feed_path, out_dir=REPO, db_path=None):
     return data["meta"]
 
 
+def apply_review_notes_file(out_dir=REPO, review_path=None):
+    """Annotate an already-published fee_changes.json from the review file.
+
+    Used when the unpublished feed is not available. Shape and PII gates run
+    before the file is replaced; on failure nothing is written.
+    """
+    path = Path(out_dir) / OUT_NAME
+    data = json.loads(path.read_text(encoding="utf-8"))
+    n = fee_review.apply_fee_review_notes(data.get("rows") or [], review_path=review_path)
+    problems = shape_errors(data)
+    if problems:
+        raise ExportError("fee shape gate failed; not published: " + "; ".join(problems[:5]))
+    text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, dir=out_dir, encoding="utf-8") as tmp:
+        tmp.write(text)
+    tmp_path = Path(tmp.name)
+    hits, _ = pii_screen.scan_json_file(tmp_path)
+    if hits:
+        tmp_path.unlink()
+        raise ExportError("fee PII screen failed; not published: "
+                          + json.dumps(pii_screen.summarize(hits), sort_keys=True))
+    tmp_path.replace(path)
+    return {"annotated": n, "row_count": len(data.get("rows") or [])}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--feed", required=True, help="Local sanitized page_feed.csv (not committed)")
+    ap.add_argument("--feed", help="Local sanitized page_feed.csv (not committed)")
     ap.add_argument("--out-dir", default=str(REPO))
+    ap.add_argument("--apply-review-notes", action="store_true",
+                    help="Annotate existing fee_changes.json from publish/fee_currency_review.json")
+    ap.add_argument("--review-file", help="Optional review JSON path (default: publish/fee_currency_review.json)")
     args = ap.parse_args(argv)
+    if args.apply_review_notes:
+        print(json.dumps(apply_review_notes_file(Path(args.out_dir), args.review_file), sort_keys=True))
+        return 0
+    if not args.feed:
+        ap.error("--feed is required unless --apply-review-notes is set")
     print(json.dumps(publish(args.feed, Path(args.out_dir)), sort_keys=True))
     return 0
 

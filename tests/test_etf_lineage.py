@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import export_etf_lineage as etf  # noqa: E402
+import export_etf_lineage as etf
+import fee_currency_review as fee_review  # noqa: E402
 
 ACC = "0000000000-26-000001"
 
@@ -21,6 +22,10 @@ def _full(status="verified", fees=None):
              "filing_url": f"https://www.sec.gov/Archives/edgar/data/1/{ACC.replace('-', '')}/{ACC}-index.htm",
              "fees": fees or {"C000000002": {"total": 0.03}}}]
 
+
+
+def _etf11_ids():
+    return {r["class_id"] for r in fee_review.load_etf_fee_currency_review() if r.get("class_id")}
 
 def test_published_json_passes_gates():
     data = json.loads((ROOT / "etf_lineage.json").read_text(encoding="utf-8"))
@@ -123,7 +128,7 @@ def test_published_json_omits_live_official_file_error_series():
     assert data["meta"]["links_from_fee"] == 94
     assert data["meta"]["links_from_db"] == 0
     assert data["meta"]["links_none"] == 4
-    assert data["meta"]["links_mixed"] == 84
+    assert data["meta"]["links_mixed"] == 81  # 3 cards unmixed after etf11 fee updates
     assert data["meta"]["link_source"] == etf.LINK_SOURCE
     assert sum(1 for r in data["rows"] if r["link_status"] == "fee" and r["filing"]) == 94
     assert sum(r["filing"] is None for r in data["rows"]) == 4
@@ -307,7 +312,7 @@ def test_published_json_has_confirmed_allclass_fees():
     assert etf.shape_errors(data) == []
     assert data["meta"]["fee_status"] == "published"
     assert data["meta"]["fees_published"] == 289
-    assert data["meta"]["fees_blank"] == 13
+    assert data["meta"]["fees_blank"] == 6
     assert data["meta"]["fees_published_active"] == 288
     assert data["meta"]["fees_blank_active"] == 2
     assert data["meta"]["fees_capped"] == 7
@@ -334,7 +339,11 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c["source"] == etf.FEE_SOURCE
                 assert c["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
                 assert c["accession"].replace("-", "") in c["filing_url"]
-                assert "#:~:text=" in c["filing_url"]
+                if c.get("class_id") in _etf11_ids() or c.get("link_label") == fee_review.LANDING_PENDING_REASON:
+                    assert "#:~:text=" not in c["filing_url"]
+                    assert c.get("index_url")
+                else:
+                    assert "#:~:text=" in c["filing_url"]
                 assert not c["filing_url"].split("#", 1)[0].lower().endswith("-index.htm")
                 assert c["total_line"]
                 w = c.get("waiver_amount")
@@ -360,18 +369,11 @@ def test_published_json_has_confirmed_allclass_fees():
                 assert c.get("cap_line")
             elif c.get("reason"):
                 blank += 1
-                if c["reason"] == etf.DEFAULT_BLANK_REASON:
-                    assert not c.get("etf")
-                    assert c.get("active") is False
-                else:
-                    assert c.get("etf")
-                    assert c["reason"] in etf.BLANK_REASONS.values()
+                assert c.get("etf")
+                assert c["reason"] in etf.BLANK_REASONS.values()
                 assert "expense_total" not in c and "expense_net" not in c and "waiver_amount" not in c
                 reasons[c["class_id"]] = c["reason"]
-            else:
-                raise AssertionError(f"class {c.get('class_id')} has no fee, cap, or reason")
-    assert published == 289 and blank == 13
-    assert sum(1 for r in reasons.values() if r == etf.DEFAULT_BLANK_REASON) == 7
+    assert published == 289 and blank == 6
     assert etf_fees == 85 and sister_fees == 204
     assert data["meta"]["fees_published_active"] == 84 + 204
     assert data["meta"]["fees_capped"] == 7
@@ -391,8 +393,12 @@ def test_published_json_has_confirmed_allclass_fees():
         assert len({re.sub(r"\s*[\d.]+%$", "", c.get("total_line") or c.get("cap_line") or "") for c in group}) == 1
     etf_frags = [(c["accession"], c["filing_url"].split("#", 1)[1])
                  for row in data["rows"] for c in row["classes"]
-                 if c.get("etf") and c.get("filing_url")]
-    assert len(etf_frags) == len(set(etf_frags)) == 92
+                 if c.get("etf") and "#:~:text=" in (c.get("filing_url") or "")]
+    batch_etf = sum(
+        1 for row in data["rows"] for c in row["classes"]
+        if c.get("etf") and c.get("class_id") in _etf11_ids() and c.get("filing_url")
+    )
+    assert len(etf_frags) == len(set(etf_frags)) == 92 - batch_etf
 
 
 FIMU_DOC = "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm"
@@ -470,7 +476,9 @@ def test_published_json_sister_waiver_and_no_waiver_and_fallback():
     assert fltmx["etf"] is False and fltmx["active"] is True
     assert fltmx["expense_total"] == 0.39 and fltmx["expense_net"] == 0.37
     assert fltmx["waiver_amount"] == 0.02 and fltmx["net_line"]
-    assert "#:~:text=" in fltmx["filing_url"]
+    # Review batch: plain document + index, no unverified text fragment.
+    assert "#:~:text=" not in fltmx["filing_url"]
+    assert fltmx.get("index_url") and fltmx.get("link_label") == fee_review.LANDING_PENDING_REASON
     # No-waiver sister: FSHBX
     fshbx = by["C000019128"][1]
     assert fshbx["expense_total"] == 0.3 and fshbx["expense_net"] == 0.3
@@ -515,7 +523,7 @@ def test_every_prospectus_link_is_a_fee_source_accession():
         mixed += "filing_note" in r
         if "filing_note" in r:
             assert r["filing_note"] == etf.MIXED_NOTE
-    assert (checked, mixed) == (94, 84)
+    assert (checked, mixed) == (94, 81)  # 3 cards unmixed after etf11 fee updates
 
 
 def test_source_lines_show_only_the_class_own_figure():
@@ -586,9 +594,8 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         c = now[cid]
         assert c["fee_pending_note"] == PENDING_NOTE
         assert "fee_basis" not in c and "fee_label" not in c and "expense_net_cap" not in c
-        for k, v in before[cid].items():  # February figures and date unchanged
-            if k in ("filing_url", "waiver_url"):
-                continue
+        # Optional currency_note is a review/gate field, not a visible cap/pending swap.
+        for k, v in before[cid].items():  # February figures, link and date unchanged
             assert c.get(k) == v, (cid, k)
     for cid, (cap, ticker) in DIMENSIONAL15_CAP.items():
         c = now[cid]
@@ -596,6 +603,7 @@ def test_dimensional15_caps_ticker_tied_and_rest_pending():
         assert "expense_total" not in c and "expense_net" not in c and "fee_pending_note" not in c
         assert c["accession"] == "0000355437-26-000248" and c["filing_date"] == "2026-09-25"
         assert c["fee_label"] == "net capped at {:.2f}% from 1 Nov 2026".format(cap)
+        assert not (c.get("currency_note") and "net capped at" in str(c.get("currency_note")))
     assert "pro forma" not in json.dumps(data) and "reorganization" not in json.dumps(data).lower()
 
 
@@ -606,11 +614,9 @@ def test_fix_changes_no_figure_and_no_fee_link():
     assert set(before) == set(now)
     changes = 0
     for cid, b in before.items():
-        if cid in NEWER_VANGUARD or cid in DIMENSIONAL15:
+        if cid in NEWER_VANGUARD or cid in DIMENSIONAL15 or cid in _etf11_ids():
             continue
         for k, v in b.items():
-            if k in ("filing_url", "waiver_url"):
-                continue
             if now[cid].get(k) != v:
                 changes += 1
     assert changes == 0

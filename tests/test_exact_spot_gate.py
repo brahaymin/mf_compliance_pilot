@@ -163,9 +163,10 @@ def test_enforced_names_on_published_tree_has_zero_failures():
     assert fails(all_f) == []
     by = {(f["tab"], f["item"]): f for f in infos(all_f) if f["check"] == "exact_spot_anchor_missing"}
     assert by[("Rules", "not yet enforced")]["shown"].endswith("filing links")
+    assert "historical and Legacy" in by[("Rules", "not yet enforced")]["shown"]
     assert "Names" not in {t for t, _ in by}
-    assert "Fee Changes" not in {t for t, _ in by}
-    assert "ETF" not in {t for t, _ in by}
+    assert by[("Fee Changes", "not yet enforced")]["item"] == "not yet enforced"
+    assert by[("ETF", "not yet enforced")]["item"] == "not yet enforced"
     fee_f = g.exact_spot_findings(g.adapt_fees(), g.load_anchor_index())
     assert fails(fee_f) == []
     etf_f = g.exact_spot_findings(g.adapt_etf(), g.load_anchor_index())

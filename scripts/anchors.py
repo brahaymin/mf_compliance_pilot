@@ -8,13 +8,9 @@ and records per-document parse timing.
 
 Locators implemented now:
   - names_policy: highlight the 80% investment-policy sentence
-  - fee_schedule: this fund or class's own fee table, ending at its Total line
-  - waiver: the fee-waiver / reimbursement line, or a published cap line
-  - etf_prospectus: the card's Latest prospectus link, on that class's fee table
 
-Locators implemented for current Rules rows:
-  - rule_row: that row's source_snippet, with range or affix
-    when many rules share a prospectus
+Locators reserved for later steps (raise NotImplementedError if called):
+  - fee_schedule, waiver, rule_row, etf_prospectus
 
 No EDGAR fetches. Documents are read only from a local cache path.
 """
@@ -25,8 +21,8 @@ import hashlib
 import html as htmllib
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
-from html.parser import HTMLParser
 from typing import Callable
 from urllib.parse import quote, unquote
 
@@ -36,28 +32,76 @@ LABEL = (
 )
 
 TAG_RE = re.compile(r"(?s)<[^>]+>")
-# Block-level tags (and br) become whitespace, matching Chrome innerText.
-# Inline tags (sup, sub, span, b, i, font, a, …) are stripped with no space,
-# so Reimbursement<sup>(2)</sup> becomes Reimbursement(2), not "Reimbursement (2)".
-BLOCK_TAGS = (
-    "address", "article", "aside", "blockquote", "br", "caption", "center",
-    "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer",
-    "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main",
-    "nav", "ol", "p", "pre", "section", "table", "tbody", "td", "tfoot", "th",
-    "thead", "tr", "ul",
-)
-BLOCK_RE = re.compile(r"(?is)</?(?:address|article|aside|blockquote|br|caption|center|dd|div|dl|dt|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>")
+TAG_NAME_RE = re.compile(r"^</?\s*([A-Za-z][A-Za-z0-9:-]*)")
 HIDDEN_RE = re.compile(r"(?is)<ix:hidden\b[^>]*>.*?</ix:hidden>")
 SCRIPT_RE = re.compile(r"(?is)<(script|style|noscript)\b[^>]*>.*?</\1>")
 COMMENT_RE = re.compile(r"(?is)<!--.*?-->")
+
+# Chrome renders these as breaks (whitespace). Inline tags (SUP, SUB, SPAN, B,
+# I, U, EM, STRONG, FONT, A, SMALL, and any other non-block tag) add no space,
+# so footnote markers stay flush: Reimbursement<sup>(2)</sup> -> Reimbursement(2).
+BLOCK_TAGS = frozenset({
+    "address", "article", "aside", "blockquote", "body", "br", "caption",
+    "center", "col", "colgroup", "dd", "dir", "div", "dl", "dt", "fieldset",
+    "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5",
+    "h6", "header", "hr", "html", "legend", "li", "main", "nav", "ol", "p",
+    "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th",
+    "thead", "title", "tr", "ul", "details", "dialog",
+})
+# Chrome matches each text-fragment term inside one block-level box.
+# <td> and <div> count; <br> is a line break, not a term boundary.
+FRAGMENT_BLOCK_TAGS = frozenset(BLOCK_TAGS - {"br", "col", "colgroup"})
+_INLINE_DISPLAY_RE = re.compile(r"(?i)display\s*:\s*inline\b(?!\s*-)")
+_BLOCK_SEP = "\x1e"
 SENT_RE = re.compile(r"(?<=[.?!])\s+(?=[A-Z0-9“\"'(\[])")
 
 MIN_START = 24
 MAX_START = 280
 MAX_RANGE_WINDOW = 900
+# Context prefixes/suffixes stay in a short distinctive window (about 3-8
+# words, immediately before/after the start, same block). Grow only as far
+# as uniqueness needs; never emit 1000+ character prefixes.
+MAX_CONTEXT_WORDS = 8
+MAX_CONTEXT_CHARS = 160
 
-IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "fee_schedule", "waiver", "etf_prospectus", "rule_row"})
-RESERVED_RULE_TYPES = frozenset()
+# A names-rule 80% policy mentions a share of assets, not mere "80% exposure".
+POLICY_ASSET_RE = re.compile(
+    r"(?i)(?:at least|no less than|not less than|minimum of)\s+80\s*%\s+"
+    r"of(?:\s+(?:its|the fund['’]?s))?\s+(?:net\s+)?assets"
+)
+TURNOVER_RE = re.compile(
+    r"(?i)portfolio\s+turnover|average value of (?:its|the fund['’]?s) portfolio|"
+    r"% of the average value|no portfolio turnover|higher portfolio turnover"
+)
+BOILERPLATE_START_RE = re.compile(
+    r"(?i)ask your salesperson|visit your financial intermediary|"
+    r"objective may be changed without shareholder approval"
+)
+MIN_START_CHARS = 8
+MIN_START_WORDS = 2
+GENERIC_START_RE = re.compile(
+    r"(?i)^(the\s+fund['’]?s\s+investment\s+objective|the\s+fund\s+will\s+invest|"
+    r"the\s+fund\s+has\s+adopted)\b"
+)
+
+HEAD_FOLLOW_RE = re.compile(
+    r"(?is)(?:seeks\b|investment objective|principal investment strateg|"
+    r"under normal (?:circumstances|market conditions|conditions)|"
+    r"has adopted a policy|will invest at least|pursues its investment|"
+    r"\([A-Z]{2,5}\)|NYSE|Nasdaq|Cboe|ticker\b)"
+)
+# Next fund heading: Title ending in Fund/ETF/Portfolio, then a section cue.
+GENERIC_HEADING_RE = re.compile(
+    r"((?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{4,90}?)(?:\s(?:Fund|ETF|Portfolio)))"
+    r"(?=\s+(?:seeks\b|Investment Objective|Principal Investment|Class [A-Z]\b|\([A-Z]{2,5}\)))"
+)
+GENERIC_HEADING_SKIP_RE = re.compile(
+    r"^(?:the|this|each|a|an|its|their|our|other|another|such|these|those)\s",
+    re.I,
+)
+
+IMPLEMENTED_RULE_TYPES = frozenset({"names_policy", "rule_row"})
+RESERVED_RULE_TYPES = frozenset({"fee_schedule", "waiver", "etf_prospectus"})
 
 
 def norm_space(text: str) -> str:
@@ -65,11 +109,11 @@ def norm_space(text: str) -> str:
 
 
 # Length-preserving typography fold for snippet search only. Anchor tokens
-# are always sliced from visible_text so they match Chrome innerText.
+# are always sliced from visible text so they match Chrome.
 _TYPO_TABLE = str.maketrans({
-    "\u2018": "'", "\u2019": "'", "\u201b": "'",
-    "\u201c": '"', "\u201d": '"',
-    "\u2013": "-", "\u2014": "-", "\u2212": "-",
+    "‘": "'", "’": "'", "‛": "'",
+    "“": '"', "”": '"',
+    "–": "-", "—": "-", "−": "-",
 })
 
 
@@ -77,8 +121,6 @@ def typography_fold(text: str) -> str:
     return (text or "").translate(_TYPO_TABLE)
 
 
-# typography-folded, case-folded visible text, keyed by id(hay). DocumentCache
-# reuses the same hay string, so this avoids rebuilding a multi-MB copy per row.
 _FOLD_CACHE: dict[int, str] = {}
 
 
@@ -91,83 +133,172 @@ def folded_visible(hay: str) -> str:
     return cached
 
 
-def visible_text(html: str) -> str:
-    """Visible filing text, aligned with Chrome document.body.innerText.
 
-    Only block elements and <br> become whitespace. Inline tags are removed
-    without inserting a space. Keep this as the single normalization entry
-    point (a later rebase may share it with fragment_matches).
+def _tag_to_space_or_empty(match: re.Match) -> str:
+    raw = match.group(0)
+    name_m = TAG_NAME_RE.match(raw)
+    if not name_m:
+        return " "
+    name = name_m.group(1).split(":", 1)[-1].lower()
+    return " " if name in BLOCK_TAGS else ""
+
+
+# Elements Chrome omits from innerText: display:none, visibility:hidden,
+# the hidden attribute, aria-hidden="true", and ixbrl hidden wrappers.
+# The `hidden` alternative must not match the suffix of aria-hidden.
+_HIDDEN_ATTR_RE = re.compile(
+    "|".join(
+        [
+            r"""(?:(?:^|[\s"'])hidden(?:\s*=\s*(?:['"][^'"]*['"]|[^\s>]*))?(?:\s|/|$))""",
+            r"""(?:style\s*=\s*['"][^'"]*?(?:display\s*:\s*none|visibility\s*:\s*hidden))""",
+            r"""(?:aria-hidden\s*=\s*['"]true['"])""",
+            r"""(?:class\s*=\s*['"][^'"]*\bix_hid_content\b)""",
+        ]
+    ),
+    re.I | re.S,
+)
+_VOID_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+_TAG_STREAM_RE = re.compile(
+    r"(?is)<(/)?([a-z][a-z0-9:-]*)\b([^>]*?)(/?)>"
+    r"|<!--.*?-->"
+    r"|<!DOCTYPE[^>]*>"
+)
+
+
+def _strip_hidden_trees(html: str) -> str:
+    """Drop hidden elements and their descendants before visible-text extraction."""
+    out: list[str] = []
+    pos = 0
+    depth = 0
+    stack: list[str] = []
+    for m in _TAG_STREAM_RE.finditer(html):
+        if depth == 0:
+            out.append(html[pos:m.start()])
+        pos = m.end()
+        raw = m.group(0)
+        if raw.startswith("<!"):
+            if depth == 0:
+                out.append(raw)
+            continue
+        closing = bool(m.group(1))
+        name = (m.group(2) or "").lower()
+        attrs = m.group(3) or ""
+        selfclose = bool(m.group(4)) or name in _VOID_TAGS
+        if depth:
+            if selfclose and not closing:
+                continue
+            if closing:
+                if stack and stack[-1] == name:
+                    stack.pop()
+                    depth -= 1
+                elif name in stack:
+                    while stack and stack[-1] != name:
+                        stack.pop()
+                        depth -= 1
+                    if stack:
+                        stack.pop()
+                        depth -= 1
+            else:
+                stack.append(name)
+                depth += 1
+            continue
+        if not closing and _HIDDEN_ATTR_RE.search(attrs):
+            if selfclose:
+                continue
+            stack.append(name)
+            depth = 1
+            continue
+        out.append(raw)
+    if depth == 0:
+        out.append(html[pos:])
+    return "".join(out)
+
+
+def _is_fragment_block_tag(raw: str, name: str) -> bool:
+    if name not in FRAGMENT_BLOCK_TAGS:
+        return False
+    low = raw.lower()
+    if _INLINE_DISPLAY_RE.search(raw) and "inline-block" not in low and "inline-flex" not in low:
+        return False
+    return True
+
+
+def _tag_to_sep_or_space(match: re.Match) -> str:
+    raw = match.group(0)
+    name_m = TAG_NAME_RE.match(raw)
+    if not name_m:
+        return " "
+    name = name_m.group(1).split(":", 1)[-1].lower()
+    if _is_fragment_block_tag(raw, name):
+        return _BLOCK_SEP
+    return " " if name in BLOCK_TAGS else ""
+
+
+def visible_document(html: str) -> tuple[str, list[tuple[int, int]]]:
+    """Visible text plus per-block spans into that text.
+
+    Each span is one Chrome text-fragment block (a td, div, p, ...). Terms
+    that would cross a span do not land in Chromium, even if unique in the
+    concatenated innerText. Hidden subtrees are omitted. Inline tags add no
+    space; <br> and other non-fragment block tags become whitespace.
     """
     text = SCRIPT_RE.sub(" ", html or "")
     text = COMMENT_RE.sub(" ", text)
+    text = _strip_hidden_trees(text)
     text = HIDDEN_RE.sub(" ", text)
-    text = BLOCK_RE.sub(" ", text)
-    text = TAG_RE.sub("", text)
+    text = TAG_RE.sub(_tag_to_sep_or_space, text)
     text = htmllib.unescape(text)
-    return norm_space(text)
+    blocks: list[tuple[int, int]] = []
+    parts: list[str] = []
+    size = 0
+    for piece in text.split(_BLOCK_SEP):
+        piece = norm_space(piece)
+        if not piece:
+            continue
+        start = size + (1 if parts else 0)
+        parts.append(piece)
+        blocks.append((start, start + len(piece)))
+        size = start + len(piece)
+    return " ".join(parts), blocks
 
 
-# Block tags that start a new Chrome text-fragment block. br/hr stay whitespace
-# inside the parent block so a term can still include a line break in one cell.
-_BLOCK_SPLIT = frozenset(tag for tag in BLOCK_TAGS if tag not in {"br"})
+def visible_text(html: str) -> str:
+    """Browser-faithful visible text for text-fragment matching.
 
-
-class _LeafBlockParser(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.blocks: list[str] = []
-        self._buf: list[str] = []
-        self._skip = 0
-
-    def handle_starttag(self, tag: str, attrs) -> None:
-        tag = tag.lower()
-        if tag in {"script", "style", "noscript"} or tag == "ix:hidden" or tag.endswith(":hidden"):
-            self._skip += 1
-            return
-        if self._skip:
-            return
-        if tag in {"br", "hr"}:
-            self._buf.append(" ")
-            return
-        if tag in _BLOCK_SPLIT:
-            self._flush()
-
-    def handle_endtag(self, tag: str) -> None:
-        tag = tag.lower()
-        if tag in {"script", "style", "noscript"} or tag == "ix:hidden" or tag.endswith(":hidden"):
-            self._skip = max(0, self._skip - 1)
-            return
-        if self._skip:
-            return
-        if tag in _BLOCK_SPLIT:
-            self._flush()
-
-    def handle_data(self, data: str) -> None:
-        if not self._skip and data:
-            self._buf.append(data)
-
-    def _flush(self) -> None:
-        text = norm_space("".join(self._buf).replace("\xa0", " ").replace("\xad", ""))
-        self._buf = []
-        if text:
-            self.blocks.append(text)
-
-
-def leaf_blocks(html: str) -> list[str]:
-    """Visible text of each leaf block (td, div, p, li, …).
-
-    Chrome matches each text-fragment term inside a single block; a td or div
-    counts. Inline tags add no space, matching visible_text.
+    Block-level elements and <br> become whitespace; inline tags (including
+    SUP/SUB footnote markers) add none. Hidden subtrees (display:none,
+    visibility:hidden, hidden, aria-hidden, ix_hid_content) are omitted so
+    running headers inside ixbrl wrappers do not leak into prefixes.
+    Entities, including nbsp, are decoded and whitespace is collapsed.
+    Generation and the source gate both use this. Prefer visible_document
+    when block spans are needed.
     """
-    parser = _LeafBlockParser()
-    try:
-        parser.feed(html or "")
-        parser.close()
-    except Exception:
-        parser._flush()
-    else:
-        parser._flush()
-    return parser.blocks
+    return visible_document(html)[0]
+
+
+def block_containing(blocks: list[tuple[int, int]] | None, pos: int) -> tuple[int, int] | None:
+    if not blocks:
+        return None
+    for s, e in blocks:
+        if s <= pos < e:
+            return (s, e)
+    for s, e in blocks:
+        if pos == e:
+            return (s, e)
+    return None
+
+
+def term_in_one_block(blocks: list[tuple[int, int]] | None, start: int, end: int) -> bool:
+    """True if [start, end) sits inside a single block, or no blocks were given."""
+    if not blocks:
+        return True
+    if start >= end:
+        return False
+    box = block_containing(blocks, start)
+    return box is not None and start >= box[0] and end <= box[1]
 
 
 def decode_bytes(raw: bytes) -> str:
@@ -187,10 +318,20 @@ def read_cached_bytes(path) -> bytes:
 
 
 def encode_token(text: str) -> str:
-    return quote(norm_space(text), safe="")
+    """Percent-encode a text-fragment token, including '-', '&' and ','."""
+    # urllib.parse.quote leaves RFC 3986 unreserved characters, including '-',
+    # but text-fragment syntax uses '-', '&' and ',' as delimiters.
+    encoded = quote(norm_space(text), safe="")
+    return encoded.replace("-", "%2D").replace("&", "%26").replace(",", "%2C")
 
 
-def build_fragment(start: str, end: str | None = None, prefix: str | None = None, suffix: str | None = None) -> str:
+def build_fragment(
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+) -> str:
+    """Build #:~:text=[prefix-,]textStart[,textEnd][,-suffix]."""
     frag = "#:~:text="
     if prefix:
         frag += encode_token(prefix) + "-,"
@@ -202,55 +343,57 @@ def build_fragment(start: str, end: str | None = None, prefix: str | None = None
     return frag
 
 
-def parse_fragment(frag: str) -> dict | None:
-    """Split a #:~:text= directive into start, end, prefix, and suffix tokens."""
-    raw = (frag or "").lstrip("#")
-    if raw.startswith(":~:text="):
-        raw = raw[len(":~:text="):]
-    if not raw:
-        return None
-    parts = raw.split(",")
-    prefix = end = suffix = None
-    if parts and parts[0].endswith("-") and len(parts) > 1:
-        prefix = unquote(parts[0][:-1])
-        parts = parts[1:]
-    if parts and parts[-1].startswith("-"):
-        suffix = unquote(parts[-1][1:])
-        parts = parts[:-1]
-    if not parts:
-        return None
-    start = unquote(parts[0])
-    if len(parts) > 1:
-        end = unquote(parts[1])
-    return {"start": start, "end": end, "prefix": prefix, "suffix": suffix}
+def is_word_char(ch: str) -> bool:
+    if not ch:
+        return False
+    cat = unicodedata.category(ch)
+    return cat[0] in ("L", "N") or cat in ("Mn", "Mc", "Me", "Pc")
 
 
-def parse_text_fragment(fragment: str) -> dict:
-    """Alias used by check_landing.py; always returns a token dict."""
-    return parse_fragment(fragment) or {"start": "", "end": None, "prefix": None, "suffix": None}
+def at_word_boundary(text: str, pos: int) -> bool:
+    if pos <= 0 or pos >= len(text):
+        return True
+    return is_word_char(text[pos - 1]) != is_word_char(text[pos])
 
 
-def loose_pattern(text: str) -> re.Pattern | None:
-    """Case-insensitive pattern that allows flexible spaces, including before %."""
-    text = norm_space(text)
-    if not text:
-        return None
-    esc = re.escape(text).replace("%", r"\s*%").replace(r"\ ", r"\s+")
-    return re.compile(esc, re.I)
+def trim_end_to_boundary(hay: str, pos: int, token: str) -> str:
+    """Shrink a token that starts at pos so its end sits on a word boundary."""
+    if not token:
+        return token
+    if pos + len(token) <= len(hay) and hay[pos:pos + len(token)].lower() != token.lower():
+        token = hay[pos:pos + len(token)]
+    while token and not at_word_boundary(hay, pos + len(token)):
+        # Keep a trailing non-word query character (e.g. "0.05%"); Chrome
+        # waives the word-boundary check on that side, same as fragment_matches.
+        if not is_word_char(token[-1]):
+            break
+        token = token[:-1]
+    return token
 
 
-def find_spans_loose(hay: str, needle: str) -> list[tuple[int, int]]:
-    pat = loose_pattern(needle)
-    if not pat:
-        return []
-    return [(m.start(), m.end()) for m in pat.finditer(hay)]
+def _flexible_pattern(needle: str) -> str:
+    """Spaces in a stored string may be absent in Chrome-faithful text (YieldMax ® vs YieldMax®)."""
+    n = norm_space(needle)
+    out = []
+    for ch in n:
+        if ch.isspace():
+            out.append(r"\s*")
+        else:
+            out.append(re.escape(ch))
+    return "".join(out)
 
 
 def find_spans(hay: str, needle: str) -> list[tuple[int, int]]:
     needle_n = norm_space(needle)
     if not needle_n:
         return []
-    return [(m.start(), m.end()) for m in re.finditer(re.escape(needle_n), hay, flags=re.IGNORECASE)]
+    hits = [(m.start(), m.end()) for m in re.finditer(re.escape(needle_n), hay, flags=re.IGNORECASE)]
+    if hits:
+        return hits
+    pat = _flexible_pattern(needle_n)
+    if pat == re.escape(needle_n):
+        return []
+    return [(m.start(), m.end()) for m in re.finditer(pat, hay, flags=re.IGNORECASE)]
 
 
 def unique_in(hay: str, snippet: str, folded: str | None = None) -> bool:
@@ -262,6 +405,279 @@ def unique_in(hay: str, snippet: str, folded: str | None = None) -> bool:
     if i < 0:
         return False
     return text.find(needle, i + 1) < 0
+
+
+def word_bounded_finds(folded: str, needle: str) -> list[tuple[int, int]]:
+    needle = norm_space(needle).lower()
+    if not needle:
+        return []
+    out = []
+    start = 0
+    while True:
+        i = folded.find(needle, start)
+        if i < 0:
+            break
+        j = i + len(needle)
+        # Browser rule: a word-boundary check is waived on a side whose
+        # query character on that side is itself a non-word character
+        # (e.g. "Reimbursement(2)" ends with ')').
+        start_ok = at_word_boundary(folded, i) or not is_word_char(needle[0])
+        end_ok = at_word_boundary(folded, j) or not is_word_char(needle[-1])
+        if start_ok and end_ok:
+            out.append((i, j))
+        start = i + 1
+    return out
+
+
+def _immediate_prefix_ok(folded: str, pos: int, prefix: str) -> bool:
+    prefix = norm_space(prefix).lower()
+    if not prefix:
+        return True
+    i = pos
+    while i > 0 and folded[i - 1].isspace():
+        i -= 1
+    n = len(prefix)
+    if i < n or folded[i - n : i] != prefix:
+        return False
+    return at_word_boundary(folded, i - n) or not is_word_char(prefix[0])
+
+
+def _immediate_suffix_ok(folded: str, pos: int, suffix: str) -> bool:
+    suffix = norm_space(suffix).lower()
+    if not suffix:
+        return True
+    i = pos
+    while i < len(folded) and folded[i].isspace():
+        i += 1
+    n = len(suffix)
+    if i + n > len(folded) or folded[i : i + n] != suffix:
+        return False
+    return at_word_boundary(folded, i + n) or not is_word_char(suffix[-1])
+
+
+def parse_text_fragment(fragment: str) -> dict:
+    """Parse #:~:text=[prefix-,]textStart[,textEnd][,-suffix] into tokens.
+
+    Tokens are split on unencoded commas; '-', '&' and ',' inside a token
+    are percent-encoded. A trailing '-' on the first token marks a prefix;
+    a leading '-' on the last token marks a suffix.
+    """
+    s = (fragment or "").strip()
+    if "#:~:text=" in s:
+        s = s.split("#:~:text=", 1)[1]
+    elif s.lower().startswith("text="):
+        s = s[5:]
+    # One directive only; drop following &text= or other directives.
+    s = re.split(r"&(?:text=|$)", s, maxsplit=1)[0]
+    s = s.split("&", 1)[0]
+    empty = {"start": "", "end": None, "prefix": None, "suffix": None}
+    if not s:
+        return empty
+    parts = s.split(",")
+    prefix = end = suffix = None
+    if parts and parts[0].endswith("-") and len(parts) > 1:
+        prefix = unquote(parts.pop(0)[:-1])
+    if parts and parts[-1].startswith("-") and len(parts) > 1:
+        suffix = unquote(parts.pop()[1:])
+    start = unquote(parts[0]) if parts else ""
+    if len(parts) > 1:
+        end = unquote(parts[1])
+    return {
+        "start": norm_space(start),
+        "end": norm_space(end) if end else None,
+        "prefix": norm_space(prefix) if prefix else None,
+        "suffix": norm_space(suffix) if suffix else None,
+    }
+
+
+def fragment_matches(
+    text: str,
+    fragment: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> list[tuple[int, int]]:
+    """Spans matching a text fragment (case-insensitive, whitespace-normalized, word-bounded).
+
+    `fragment` may be a full #:~:text=[prefix-,]start[,end][,-suffix] directive,
+    or a bare start token (with optional end/prefix/suffix kwargs). Apply
+    visible_text() or visible_document() to HTML before calling; this matcher
+    does not re-parse tags. When `blocks` is provided, each term (prefix,
+    textStart, textEnd, suffix) must sit inside a single block; a term that
+    crosses a td or div is rejected even if it is unique in the concatenated
+    text. A range may still start in one block and end in a later one.
+    """
+    start = fragment
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"]
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    hay = text
+    folded = hay.lower()
+    hits = []
+    for s, e in word_bounded_finds(folded, start):
+        if not term_in_one_block(blocks, s, e):
+            continue
+        if prefix:
+            if not _immediate_prefix_ok(folded, s, prefix):
+                continue
+            pre = norm_space(prefix).lower()
+            i = s
+            while i > 0 and folded[i - 1].isspace():
+                i -= 1
+            if not term_in_one_block(blocks, i - len(pre), i):
+                continue
+            if not term_in_one_block(blocks, i - len(pre), e):
+                continue
+        end_at = e
+        if end:
+            found_end = None
+            for es, ee in word_bounded_finds(folded[e:], end):
+                abs_s, abs_e = e + es, e + ee
+                if term_in_one_block(blocks, abs_s, abs_e):
+                    found_end = abs_e
+                    break
+            if found_end is None:
+                continue
+            end_at = found_end
+        if suffix:
+            if not _immediate_suffix_ok(folded, end_at, suffix):
+                continue
+            suf = norm_space(suffix).lower()
+            i = end_at
+            while i < len(folded) and folded[i].isspace():
+                i += 1
+            if not term_in_one_block(blocks, i, i + len(suf)):
+                continue
+        hits.append((s, end_at))
+    return hits
+
+
+def count_directive_matches(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> int:
+    """Document-wide count of places a text-fragment directive matches.
+
+    Uses the same whitespace-normalized, word-bounded, block-aware matcher
+    as Chrome (fragment_matches). Always pass the full document text, not a
+    section slice. This is the fragment-level count; it is not the
+    policy-sentence match_count some locators store on a result row.
+    """
+    if not start:
+        return 0
+    return len(fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks))
+
+
+def intended_passage(
+    hay: str,
+    start: str,
+    end: str | None = None,
+    prefix: str | None = None,
+    suffix: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+    target: tuple[int, int] | None = None,
+    fragment: str | None = None,
+) -> dict:
+    """Describe the intended match of a directive in the full document.
+
+    Returns fragment_match_count (full directive), start_match_count (the
+    start term alone), intended_ordinal (1-based index among start-term
+    matches), intended_block_index, and intended_text (the target block,
+    or the matched span). A stored match_count of the policy sentence is
+    a different figure and must not be used as this count.
+    """
+    if fragment and (":~:text=" in fragment or fragment.lower().startswith("text=")):
+        parsed = parse_text_fragment(fragment)
+        start = parsed["start"] or start
+        end = parsed["end"] or end
+        prefix = parsed["prefix"] or prefix
+        suffix = parsed["suffix"] or suffix
+    empty = {
+        "fragment_match_count": 0,
+        "start_match_count": 0,
+        "intended_ordinal": None,
+        "intended_block_index": None,
+        "intended_text": None,
+    }
+    if not start:
+        return empty
+    start_hits = fragment_matches(hay, start, blocks=blocks)
+    dir_hits = fragment_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=blocks)
+    chosen = None
+    if target:
+        ts = target[0]
+        # Prefer an exact start at ts; otherwise the latest (tightest) start
+        # whose span covers ts. The first covering range is often a wide
+        # earlier-start-to-same-end match and would record the wrong ordinal.
+        for s, e in dir_hits:
+            if s == ts:
+                chosen = (s, e)
+                break
+        if chosen is None:
+            for s, e in reversed(dir_hits):
+                if s <= ts < e:
+                    chosen = (s, e)
+                    break
+    if chosen is None and len(dir_hits) == 1:
+        chosen = dir_hits[0]
+    ordinal = None
+    block_index = None
+    text = None
+    if chosen:
+        for i, (s, _e) in enumerate(start_hits, 1):
+            if s == chosen[0]:
+                ordinal = i
+                break
+        if blocks:
+            for i, (bs, be) in enumerate(blocks):
+                if bs <= chosen[0] < be:
+                    block_index = i
+                    text = hay[bs:be].strip()
+                    break
+        if not text:
+            text = hay[chosen[0]:chosen[1]].strip()
+    return {
+        "fragment_match_count": len(dir_hits),
+        "start_match_count": len(start_hits),
+        "intended_ordinal": ordinal,
+        "intended_block_index": block_index,
+        "intended_text": text,
+    }
+
+
+def annotate_intended(
+    rec: dict,
+    hay: str,
+    blocks: list[tuple[int, int]] | None = None,
+    target: tuple[int, int] | None = None,
+) -> dict:
+    """Attach fragment-level counts and the intended passage to a locator result."""
+    if rec.get("start"):
+        rec.update(intended_passage(
+            hay,
+            rec.get("start") or "",
+            end=rec.get("end"),
+            prefix=rec.get("prefix"),
+            suffix=rec.get("suffix"),
+            blocks=blocks,
+            target=target,
+            fragment=rec.get("anchor"),
+        ))
+    else:
+        rec.setdefault("fragment_match_count", 0)
+        rec.setdefault("start_match_count", 0)
+        rec.setdefault("intended_ordinal", None)
+        rec.setdefault("intended_block_index", None)
+        rec.setdefault("intended_text", None)
+    return rec
 
 
 def sentence_spans(hay: str) -> list[tuple[int, int, str]]:
@@ -294,24 +710,245 @@ def nearest_sentence_index(spans: list[tuple[int, int, str]], pos: int) -> int:
     return best
 
 
-def unique_prefix(hay: str, text: str, min_len: int = MIN_START, folded: str | None = None) -> str | None:
+def unique_prefix(
+    hay: str,
+    text: str,
+    min_len: int = MIN_START,
+    folded: str | None = None,
+    blocks: list[tuple[int, int]] | None = None,
+) -> str | None:
     text = norm_space(text)
     if not text:
         return None
-    folded = hay.casefold() if folded is None else folded
+    def _unique(cand: str) -> bool:
+        return count_directive_matches(hay, cand, blocks=blocks) == 1
     words = text.split()
     for i in range(1, len(words) + 1):
         cand = " ".join(words[:i])
         if len(cand) < min_len and i < len(words):
             continue
-        if unique_in(hay, cand, folded):
+        if _unique(cand):
             if len(cand) > MAX_START:
                 for j in range(i, 0, -1):
                     trial = " ".join(words[:j])
-                    if len(trial) <= MAX_START and unique_in(hay, trial, folded):
+                    if len(trial) <= MAX_START and _unique(trial):
                         return trial
             return cand
-    return text if unique_in(hay, text, folded) else None
+    return text if _unique(text) else None
+
+
+def _clean_names(names: list[str]) -> list[str]:
+    out = []
+    seen = set()
+    for name in names:
+        n = norm_space(name)
+        if len(n) < 5:
+            continue
+        key = n.casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(n)
+    return out
+
+
+def is_heading_follow(hay: str, end: int) -> bool:
+    return bool(HEAD_FOLLOW_RE.search(hay[end : end + 240]))
+
+
+def _is_toc_cluster(hay: str, end: int) -> bool:
+    """True when the name sits in a list of fund titles, not a fund section start."""
+    fol = hay[end:end + 220]
+    if re.search(r"(?is)seeks\b|investment objective|principal investment", fol):
+        return False
+    # Another Fund/ETF/Portfolio title starts very soon (table of contents / share list).
+    return bool(re.search(
+        r"(?is)^.{0,160}?\b(?:[A-Z][A-Za-z0-9 /®™,&'’.()-]{3,60}\s)?(?:Fund|ETF|Portfolio)\b",
+        fol,
+    )) and not is_heading_follow(hay, end)
+
+
+def heading_positions(hay: str, names: list[str], require_cue: bool = True) -> list[int]:
+    pos = []
+    for name in _clean_names(names):
+        for s, e in find_spans(hay, name):
+            if _is_toc_cluster(hay, e):
+                continue
+            if not require_cue or is_heading_follow(hay, e):
+                pos.append(s)
+    return sorted(set(pos))
+
+
+TICKER_TOKEN_RE = re.compile(r"^[A-Z]{3,5}$")
+CLASS_ID_RE = re.compile(r"^C\d{6,}$")
+SERIES_ID_RE = re.compile(r"^S\d{6,}$")
+IDENTITY_CUE_RE = re.compile(
+    r"(?i)ticker|symbol|nasdaq|nyse|cboe|cusip|class id|series id|"
+    r"class/ticker|share class|ticker symbol"
+)
+
+
+def identities_from_item(item: dict | None) -> dict:
+    """Tickers and series/class IDs from the v1 DB, already attached to a Names row."""
+    item = item or {}
+    tickers: list[str] = []
+    for t in item.get("tickers") or []:
+        t = (t or "").strip().upper()
+        if TICKER_TOKEN_RE.fullmatch(t) and t not in tickers:
+            tickers.append(t)
+    class_ids: list[str] = []
+    for c in list(item.get("class_contract_ids") or []) + list(item.get("class_ids") or []):
+        c = (c or "").strip().upper()
+        if CLASS_ID_RE.fullmatch(c) and c not in class_ids:
+            class_ids.append(c)
+    sid = (item.get("series_id") or "").strip().upper()
+    if not SERIES_ID_RE.fullmatch(sid):
+        sid = ""
+    return {"tickers": tickers, "class_ids": class_ids, "series_id": sid}
+
+
+def _identity_context_ok(hay: str, start: int, end: int) -> bool:
+    """Accept a ticker or SEC id when it sits in a heading or class table, not a random mention."""
+    win = hay[max(0, start - 120):min(len(hay), end + 120)]
+    if IDENTITY_CUE_RE.search(win):
+        return True
+    return is_heading_follow(hay, end)
+
+
+def identity_positions(hay: str, identities: dict | None) -> list[int]:
+    """Locations of this fund's ticker or series/class IDs in headings or class tables."""
+    if not identities:
+        return []
+    pos: list[int] = []
+    sid = identities.get("series_id") or ""
+    if sid:
+        for s, e in find_spans(hay, sid):
+            if _identity_context_ok(hay, s, e):
+                pos.append(s)
+    for cid in identities.get("class_ids") or []:
+        for s, e in find_spans(hay, cid):
+            if _identity_context_ok(hay, s, e):
+                pos.append(s)
+    for tkr in identities.get("tickers") or []:
+        pat = re.compile(rf"(?i)(?<![A-Za-z0-9]){re.escape(tkr)}(?![A-Za-z0-9])")
+        for m in pat.finditer(hay):
+            if _identity_context_ok(hay, m.start(), m.end()):
+                pos.append(m.start())
+    return sorted(set(pos))
+
+
+def generic_heading_positions(hay: str, self_names: list[str]) -> list[tuple[int, str]]:
+    self_keys = {n.casefold() for n in _clean_names(self_names)}
+    out = []
+    for m in GENERIC_HEADING_RE.finditer(hay):
+        title = norm_space(m.group(1))
+        if len(title) < 8 or GENERIC_HEADING_SKIP_RE.search(title):
+            continue
+        if title.casefold() in self_keys or any(title.casefold() in n or n in title.casefold() for n in self_keys):
+            continue
+        out.append((m.start(), title))
+    return out
+
+
+def section_bounds(
+    hay: str,
+    self_names: list[str],
+    other_names: list[str],
+    identities: dict | None = None,
+) -> list[tuple[int, int]]:
+    """[start, end) ranges after this fund's heading and before the next fund's heading.
+
+    The heading may be the fund name or, when a name heading is missing, a
+    class-table / ticker / series-or-class-ID cue from the v1 DB.
+    """
+    self_heads = heading_positions(hay, self_names, require_cue=True)
+    if not self_heads:
+        # Fall back to any mention, so a late cover page still binds a section.
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+    id_pos = identity_positions(hay, identities)
+    # A ticker or class-ID line can start the section when the fund name was missed.
+    for p in id_pos:
+        if not any(abs(p - h) < 80 for h in self_heads):
+            self_heads.append(p)
+    self_heads = sorted(set(self_heads))
+    if not self_heads:
+        return []
+    other_heads = heading_positions(hay, other_names, require_cue=True)
+    other_heads.extend(p for p, _ in generic_heading_positions(hay, self_names))
+    other_heads = sorted(set(other_heads))
+    if id_pos and self_heads:
+        confirmed = []
+        for i, start in enumerate(self_heads):
+            nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
+            nxt_other = min((p for p in other_heads if p > start), default=len(hay))
+            end = min(nxt_self if nxt_self > start else len(hay), nxt_other)
+            if any(start <= p < end for p in id_pos):
+                confirmed.append(start)
+        # Keep name headings that already carry a section cue; only drop an
+        # unconfirmed head when it has no cue and a later identity-confirmed
+        # head exists (typical TOC / running-header miss).
+        if confirmed:
+            cued = heading_positions(hay, self_names, require_cue=True)
+            kept = []
+            for h in self_heads:
+                if h in confirmed or h in cued:
+                    kept.append(h)
+            if kept:
+                self_heads = kept
+    bounds = []
+    for i, start in enumerate(self_heads):
+        nxt_self = self_heads[i + 1] if i + 1 < len(self_heads) else len(hay)
+        nxt_other = min((p for p in other_heads if p > start), default=len(hay))
+        end = min(nxt_self if nxt_self > start else len(hay), nxt_other)
+        # Do not let a same-fund mention that is not a heading shrink the section;
+        # nxt_self may be a TOC repeat. Prefer next other-fund heading when it is
+        # later than a close self mention only if the self mention looks like a heading.
+        # Already using heading_positions for self_heads when cues exist.
+        if end <= start:
+            end = nxt_other
+        bounds.append((start, max(start, end)))
+    # Merge overlapping / adjacent sections.
+    bounds.sort()
+    merged = []
+    for s, e in bounds:
+        if merged and s <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], e))
+        else:
+            merged.append((s, e))
+    return merged
+
+
+def in_sections(pos: int, bounds: list[tuple[int, int]]) -> bool:
+    return any(s <= pos < e for s, e in bounds)
+
+
+def sentence_at(hay: str, pos: int) -> tuple[int, int]:
+    """Expand a position (e.g. an '80%' match) to a sentence span."""
+    sents = sentence_spans(hay)
+    if not sents:
+        return pos, min(len(hay), pos + 1)
+    i = nearest_sentence_index(sents, pos)
+    return sents[i][0], sents[i][1]
+
+
+def discover_policy_spans(hay: str, start: int, end: int) -> list[tuple[int, int]]:
+    region = hay[start:end]
+    spans = []
+    for m in POLICY_ASSET_RE.finditer(region):
+        abs_pos = start + m.start()
+        s, e = sentence_at(hay, abs_pos)
+        # Keep the sentence inside or touching the section.
+        if e <= start or s >= end:
+            continue
+        spans.append((max(s, start), min(e, end)))
+    # Dedup
+    uniq = []
+    seen = set()
+    for s, e in spans:
+        if (s, e) not in seen:
+            seen.add((s, e))
+            uniq.append((s, e))
+    return uniq
 
 
 def pick_occurrence(
@@ -347,87 +984,882 @@ def pick_occurrence(
     return None
 
 
-def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_count: int) -> dict:
-    """unique start, then an EDV-style range from a unique nearby sentence, else labeled."""
+def pick_section_target(
+    hay: str,
+    policy: str,
+    self_names: list[str],
+    other_names: list[str],
+    other_funds: int,
+    blocks: list[tuple[int, int]] | None = None,
+    identities: dict | None = None,
+) -> tuple[tuple[int, int] | None, int, str | None]:
+    """Return (target_span, stored_policy_match_count, reason_if_none)."""
+    stored = find_spans(hay, policy)
+    match_count = len(stored)
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
+
+    in_section_stored = [(s, e) for s, e in stored if in_sections(s, bounds)] if bounds else []
+    if in_section_stored:
+        # Prefer the earliest in-section occurrence (usually the fund summary).
+        return snap_to_policy_sentence(hay, in_section_stored[0], blocks=blocks), match_count, None
+
+    if bounds:
+        discovered = []
+        for s, e in bounds:
+            discovered.extend(discover_policy_spans(hay, s, e))
+        if discovered:
+            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+
+    def _in_sibling_section(span: tuple[int, int]) -> bool:
+        if not other_names:
+            return False
+        sib_heads = heading_positions(hay, other_names, require_cue=True)
+        self_heads = heading_positions(hay, self_names, require_cue=False)
+        s = span[0]
+        prev_sib = [p for p in sib_heads if p <= s]
+        if not prev_sib:
+            return False
+        prev_self = [p for p in self_heads if p <= s]
+        return not prev_self or prev_sib[-1] > prev_self[-1]
+
+    # A unique stored policy is safe to use when section bounds were cut short
+    # by a false heading, unless it clearly sits in a sibling fund's section.
+    if len(stored) == 1 and not _in_sibling_section(stored[0]):
+        return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
+
+    if bounds and (other_funds > 0 or other_names) and not stored:
+        if not heading_positions(hay, self_names, require_cue=False):
+            return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
+        return (
+            None,
+            match_count,
+            "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)",
+        )
+
+    # No section bounds. For a single-fund filing, use the stored sentence or a discovery fallback.
+    if other_funds <= 0 and not other_names:
+        if len(stored) >= 1:
+            return snap_to_policy_sentence(hay, stored[0], blocks=blocks), match_count, None
+        discovered = discover_policy_spans(hay, 0, len(hay))
+        if discovered:
+            return snap_to_policy_sentence(hay, discovered[0], blocks=blocks), match_count, None
+        return None, match_count, "policy sentence not found"
+
+    # Multi-fund but no heading for this fund.
+    # Keep the old close-name heuristic as a last resort.
+    target = pick_occurrence(stored, hay, self_names, other_funds)
+    if target:
+        return snap_to_policy_sentence(hay, target, blocks=blocks), match_count, None
+    if not heading_positions(hay, self_names, require_cue=False) and not find_spans(hay, (self_names or [""])[0] if self_names else ""):
+        return None, match_count, "fund heading not found; cannot bind the policy to this fund's section in a multi-fund filing"
+    if stored:
+        return (
+            None,
+            match_count,
+            "policy occurrences lie outside this fund's section (after its heading and before the next fund heading)",
+        )
+    return None, match_count, "no 80% policy passage in the fund's own section (after its heading and before the next fund heading)"
+
+
+
+def is_turnover_term(text: str) -> bool:
+    return bool(TURNOVER_RE.search(text or ""))
+
+
+def is_weak_start_term(text: str) -> bool:
+    """Reject starts Chrome will not uniquely land: too short, turnover residue, boilerplate."""
+    t = (text or "").strip()
+    if len(t) < MIN_START_CHARS or len(t.split()) < MIN_START_WORDS:
+        return True
+    if is_turnover_term(t) or BOILERPLATE_START_RE.search(t):
+        return True
+    return False
+
+
+def is_distinctive_unique_start(
+    hay: str,
+    text: str,
+    blocks: list[tuple[int, int]] | None = None,
+) -> bool:
+    """True when `text` is safe to use as a unique start in this document.
+
+    Unique fee amounts such as '0.05%' or '1.68%' are allowed even though
+    is_weak_start_term would reject them as a single short token. A
+    repeating label is not distinctive.
+    """
+    t = (text or "").strip()
+    if not t or is_turnover_term(t) or BOILERPLATE_START_RE.search(t):
+        return False
+    if count_directive_matches(hay, t, blocks=blocks) != 1:
+        return False
+    if not is_weak_start_term(t):
+        return True
+    return bool(re.search(r"\d", t) and len(t) >= 4)
+
+
+def snap_to_policy_sentence(
+    hay: str,
+    span: tuple[int, int],
+    blocks: list[tuple[int, int]] | None = None,
+) -> tuple[int, int]:
+    """Move a stored/discovered span so it starts at the 80% policy sentence, not turnover residue.
+
+    If the sentence begins in a prior heading block (e.g. "Principal Investment
+    Strategies" then the 80% paragraph), start at the block that contains the 80%.
+    """
+    s, e = span
+    if e <= s:
+        return span
+    m = POLICY_ASSET_RE.search(hay[s:min(e + 400, len(hay))])
+    if not m:
+        return span
+    pos = s + m.start()
+    ss, se = sentence_at(hay, pos)
+    box = block_containing(blocks, pos)
+    if box and box[0] > ss:
+        ss = box[0]
+        se = max(se, min(box[1], e if e > pos else box[1]))
+    if is_turnover_term(hay[ss:min(ss + 80, se)]):
+        ss, se = sentence_at(hay, pos)
+        if box and box[0] > ss:
+            ss = box[0]
+    return ss, se
+
+
+def _clip_to_block(hay: str, start: int, end: int, blocks: list[tuple[int, int]] | None) -> str:
+    """Return hay[start:end] clipped to the block that contains start."""
+    box = block_containing(blocks, start)
+    limit = min(end, box[1] if box else end, start + MAX_START)
+    raw = hay[start:limit]
+    return (trim_end_to_boundary(hay, start, raw) or raw).strip()
+
+
+def block_heading_positions(
+    hay: str,
+    names: list[str],
+    blocks: list[tuple[int, int]] | None,
+) -> list[int]:
+    """Fund name at the start of a visible block (e.g. an <h1>), even if a TOC heuristic skipped it."""
+    pos = []
+    for name in _clean_names(names):
+        for s, _e in find_spans(hay, name):
+            box = block_containing(blocks, s)
+            if box and not hay[box[0]:s].strip():
+                pos.append(s)
+    return sorted(set(pos))
+
+
+def heading_start_term(
+    hay: str,
+    heading_pos: int,
+    self_names: list[str],
+    blocks: list[tuple[int, int]] | None,
+) -> str | None:
+    """A one-block start term at the fund heading (the fund name, or the heading line)."""
+    box = block_containing(blocks, heading_pos)
+    block_end = box[1] if box else min(len(hay), heading_pos + MAX_START)
+    for name in _clean_names(self_names):
+        end = heading_pos + len(name)
+        if end <= len(hay) and hay[heading_pos:end].casefold() == name.casefold():
+            if term_in_one_block(blocks, heading_pos, end) and not is_weak_start_term(hay[heading_pos:end]):
+                return hay[heading_pos:end]
+    slice_ = hay[heading_pos:min(block_end, heading_pos + MAX_START)]
+    if not slice_.strip():
+        return None
+    # Drop a trailing exchange listing; en-dashes in "(NYSE Arca, Inc. – FECM)" often miss in Chrome.
+    slice_ = re.sub(
+        r"\s*\((?:NYSE|Nasdaq|Cboe|Arca)[^)]*\)\s*$",
+        "",
+        slice_.strip(),
+        flags=re.I,
+    ) or slice_
+    words = slice_.split()
+    # Prefer a short heading (up to 16 words) that stays in this block; never a 1-letter start.
+    for i in range(min(len(words), 16), 1, -1):
+        cand = " ".join(words[:i])
+        clipped = trim_end_to_boundary(hay, heading_pos, cand) or cand
+        if (
+            clipped
+            and not is_weak_start_term(clipped)
+            and term_in_one_block(blocks, heading_pos, heading_pos + len(clipped))
+        ):
+            return clipped
+    return None
+
+
+def policy_end_term(
+    hay: str,
+    ts: int,
+    te: int,
+    blocks: list[tuple[int, int]] | None,
+) -> str | None:
+    """An 80%-policy end term in one block. Do not use a unique_prefix of hay[ts:]
+    only — that can yield a generic heading like "Principal Investment Strategies"
+    that is common earlier in the filing and makes heading ranges non-unique.
+    """
+    region_end = min(len(hay), max(te, ts) + 400)
+    m = POLICY_ASSET_RE.search(hay[ts:region_end])
+    pos = ts + m.start() if m else ts
+    box = block_containing(blocks, pos) or block_containing(blocks, ts)
+    start = box[0] if box else pos
+    # Prefer the 80% block, even if ts still sits on a prior heading line.
+    if box and pos >= box[0]:
+        start = box[0]
+    limit = min(box[1] if box else te, start + MAX_START)
+    slice_ = hay[start:limit]
+    if not slice_.strip():
+        return None
+    words = slice_.split()
+    # Prefer a term that includes "80%", long enough to be the policy, one block.
+    for n in range(min(16, len(words)), 5, -1):
+        cand = " ".join(words[:n])
+        cand = trim_end_to_boundary(hay, start, cand) or cand
+        if "80%" in cand and term_in_one_block(blocks, start, start + len(cand)):
+            return cand
+    cand = " ".join(words[:12]) if words else slice_
+    cand = trim_end_to_boundary(hay, start, cand) or cand
+    if cand and term_in_one_block(blocks, start, start + len(cand)):
+        return cand
+    return _clip_to_block(hay, start, limit, blocks) or None
+
+
+def range_from_section_heading(
+    hay: str,
+    target: tuple[int, int],
+    self_names: list[str],
+    other_names: list[str],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+    identities: dict | None = None,
+) -> dict | None:
+    """Range from the fund's own heading (one block) to the 80% sentence (one block)."""
     ts, te = target
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    heading_pos = None
+    if sec:
+        heading_pos = sec[0]
+    heads = (
+        heading_positions(hay, self_names, require_cue=True)
+        or heading_positions(hay, self_names, require_cue=False)
+        or block_heading_positions(hay, self_names, blocks)
+    )
+    before = [h for h in heads if h <= ts]
+    # Prefer a block heading immediately before the policy if section bounds missed it.
+    if before:
+        if heading_pos is None or heading_pos >= ts or before[-1] > heading_pos:
+            heading_pos = before[-1]
+    if heading_pos is None or heading_pos >= ts:
+        # Heading must start before the policy so the range lands in this section.
+        return None
+    start_term = heading_start_term(hay, heading_pos, self_names, blocks)
+    end_term = policy_end_term(hay, ts, te, blocks)
+    if not start_term or not end_term or is_weak_start_term(start_term):
+        return None
+    if not term_in_one_block(blocks, heading_pos, heading_pos + len(start_term)):
+        return None
+    hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+    if len(hits) != 1:
+        # Try a longer heading line if the bare name is too common.
+        box = block_containing(blocks, heading_pos)
+        if box:
+            longer = _clip_to_block(hay, heading_pos, min(box[1], heading_pos + MAX_START), blocks)
+            if longer and longer != start_term and not is_turnover_term(longer):
+                hits = fragment_matches(hay, longer, end=end_term, blocks=blocks)
+                if len(hits) == 1:
+                    start_term = longer
+    if len(hits) != 1:
+        return None
+    # The range must land at this heading (or at least in the same section after it).
+    if hits[0][0] < heading_pos:
+        return None
+    return {
+        "anchor_type": "range",
+        "start": start_term,
+        "end": end_term,
+        "prefix": None,
+        "suffix": None,
+        "anchor": build_fragment(start_term, end_term),
+        "match_count": match_count,
+        "reason": None,
+    }
+
+
+
+def range_from_identity(
+    hay: str,
+    target: tuple[int, int],
+    self_names: list[str],
+    other_names: list[str],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+    identities: dict | None,
+) -> dict | None:
+    """Range from a unique in-section ticker or series/class-ID line to the 80% policy."""
+    if not identities:
+        return None
+    ts, te = target
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    start_at = sec[0] if sec else None
+    if start_at is None:
+        heads = heading_positions(hay, self_names, require_cue=True) or heading_positions(hay, self_names, require_cue=False)
+        before = [h for h in heads if h <= ts]
+        start_at = before[-1] if before else None
+    if start_at is None:
+        return None
+    end_term = policy_end_term(hay, ts, te, blocks)
+    if not end_term:
+        return None
+    id_pos = [p for p in identity_positions(hay, identities) if start_at <= p < ts]
+    for p in id_pos[:24]:
+        box = block_containing(blocks, p)
+        b0 = max(box[0] if box else p, start_at)
+        b1 = box[1] if box else min(len(hay), p + 40)
+        cand = _clip_to_block(hay, b0, b1, blocks)
+        if not cand or is_weak_start_term(cand):
+            # Prefer a short "Ticker Symbol: ABCD" style term in this block.
+            words = hay[b0:b1].split()
+            cand = None
+            for n in (4, 5, 6, 8, 10):
+                if n > len(words):
+                    break
+                gram = " ".join(words[:n])
+                gram = trim_end_to_boundary(hay, b0, gram) or gram
+                if gram and not is_weak_start_term(gram) and term_in_one_block(blocks, b0, b0 + len(gram)):
+                    cand = gram
+                    break
+        if not cand or is_weak_start_term(cand):
+            continue
+        if cand.casefold() in end_term.casefold() or end_term.casefold() in cand.casefold():
+            continue
+        hits = fragment_matches(hay, cand, end=end_term, blocks=blocks)
+        if len(hits) == 1 and hits[0][0] >= start_at:
+            return {
+                "anchor_type": "range",
+                "start": cand,
+                "end": end_term,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(cand, end_term),
+                "match_count": match_count,
+                "reason": None,
+            }
+    return None
+
+
+def range_from_section_lead(
+    hay: str,
+    target: tuple[int, int],
+    self_names: list[str],
+    other_names: list[str],
+    match_count: int,
+    blocks: list[tuple[int, int]] | None,
+    identities: dict | None = None,
+) -> dict | None:
+    """Range from a non-turnover sentence in this fund's section to the 80% sentence.
+
+    Unlike unique_start_or_range, this is not capped at MAX_RANGE_WINDOW, so a
+    lead sentence after the heading can still pin a policy that follows a long fee table.
+    """
+    ts, te = target
+    bounds = section_bounds(hay, self_names, other_names, identities=identities)
+    sec = next(((s, e) for s, e in bounds if s <= ts < e), None)
+    heads = (
+        heading_positions(hay, self_names, require_cue=True)
+        or heading_positions(hay, self_names, require_cue=False)
+        or block_heading_positions(hay, self_names, blocks)
+    )
+    for p in identity_positions(hay, identities):
+        if p not in heads:
+            heads.append(p)
+    heads = sorted(set(heads))
+    before = [h for h in heads if h <= ts]
+    start_at = before[-1] if before else (sec[0] if sec else None)
+    if start_at is None:
+        return None
+    end_term = policy_end_term(hay, ts, te, blocks)
+    if not end_term:
+        return None
+
+    def _is_fee_or_share_boilerplate(start_term: str) -> bool:
+        low = start_term.casefold()
+        needles = (
+            "class/ticker",
+            "fees and expenses",
+            "this table describes the fees",
+            "important additional information",
+            "annual fund operating expenses",
+            "contingent deferred sales charge",
+            "shareholder fees",
+            "example this example",
+        )
+        return any(n in low for n in needles)
+
+    def _emit(start_term: str) -> dict | None:
+        if not start_term or is_weak_start_term(start_term):
+            return None
+        if start_term.casefold() in end_term.casefold() or end_term.casefold() in start_term.casefold():
+            return None
+        hits = fragment_matches(hay, start_term, end=end_term, blocks=blocks)
+        if len(hits) == 1 and hits[0][0] >= start_at:
+            return {
+                "anchor_type": "range",
+                "start": start_term,
+                "end": end_term,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(start_term, end_term),
+                "match_count": match_count,
+                "reason": None,
+            }
+        return None
+
+    # Walk visible blocks in the fund section, not sentence starts. A sentence
+    # often begins before the heading ("PROSPECTUS 7 FUND NAME The Fund’s
+    # investment objective is…") and would be skipped if we required s >= heading.
+    # Prefer an objective / policy-adjacent unique start over fee-table or
+    # share-class boilerplate; fall back to those only if nothing better pins.
+    preferred = None
+    fallback = None
+
+    def _consider(start_term: str) -> None:
+        nonlocal preferred, fallback
+        rec = _emit(start_term)
+        if not rec:
+            return
+        if preferred is None and not _is_fee_or_share_boilerplate(start_term):
+            preferred = rec
+        elif fallback is None:
+            fallback = rec
+
+    # Only the first blocks after the heading (objective / summary) and the
+    # last blocks just before the 80% policy. Walking every intervening fee or
+    # statutory block on a 1MB single-fund filing makes fragment_matches too
+    # expensive and is also a worse pin.
+    in_section = [
+        box for box in (blocks or [])
+        if box[1] > start_at and box[0] < ts
+    ]
+    head_n, tail_n = 40, 25
+    if len(in_section) <= head_n + tail_n:
+        candidates = in_section
+    else:
+        seen: set[tuple[int, int]] = set()
+        candidates = []
+        for box in in_section[:head_n] + in_section[-tail_n:]:
+            if box not in seen:
+                seen.add(box)
+                candidates.append(box)
+
+    for box in candidates:
+        if preferred:
+            break
+        b0 = max(box[0], start_at)
+        cand = _clip_to_block(hay, b0, box[1], blocks)
+        _consider(cand)
+        if preferred:
+            break
+        words = hay[b0:box[1]].split()
+        for n in (8, 10, 12, 16):
+            if n > len(words):
+                break
+            gram = " ".join(words[:n])
+            gram = trim_end_to_boundary(hay, b0, gram) or gram
+            _consider(gram)
+            if preferred:
+                break
+    return preferred or fallback
+
+
+def refine_generic_unique_start(
+    hay: str,
+    rec: dict,
+    target: tuple[int, int],
+    blocks: list[tuple[int, int]] | None,
+) -> dict:
+    """Pin a short or generic unique_start with an in-block prefix/suffix."""
+    if rec.get("anchor_type") != "unique_start":
+        return rec
+    start = rec.get("start") or ""
+    if not GENERIC_START_RE.search(start):
+        return rec
+    pinned = pin_with_context(hay, target, rec.get("match_count") or 1, blocks=blocks)
+    # Keep a context pin only when it still lands on the same start.
+    if pinned.get("anchor_type") == "context" and (pinned.get("prefix") or pinned.get("suffix")):
+        if (pinned.get("start") or "").casefold().startswith(start[:24].casefold()) or pinned.get("start") == start:
+            return pinned
+        return pinned
+    # Lengthen a generic unique_start so Chrome does not hit an earlier look-alike.
+    ts, te = target
+    box = block_containing(blocks, ts)
+    limit = min(te, box[1] if box else te)
+    longer = (trim_end_to_boundary(hay, ts, hay[ts:limit]) or hay[ts:limit]).strip()
+    if longer and len(longer) > len(start) and not is_weak_start_term(longer) and unique_in(hay, longer) and term_in_one_block(blocks, ts, ts + len(longer)):
+        rec = dict(rec)
+        rec["start"] = longer
+        rec["anchor"] = build_fragment(longer)
+        return rec
+    return rec
+
+
+def unique_start_or_range(hay: str, policy: str, target: tuple[int, int], match_count: int, blocks: list[tuple[int, int]] | None = None) -> dict:
+    """unique start, then an EDV-style range from a unique nearby sentence, else labeled.
+
+    Each emitted term stays inside one block. A target that spans table cells
+    or line-divs becomes a range (first-block label, then a later-block end).
+    A range start that repeats in the document must be pinned with a
+    same-block prefix (at most MAX_CONTEXT_WORDS / MAX_CONTEXT_CHARS) or
+    replaced by a unique start; a bare non-unique start is not emitted.
+    """
+    ts, te = target
+    first = block_containing(blocks, ts)
+    last = block_containing(blocks, te - 1) if te > ts else first
+    start_limit = min(te, first[1]) if first else te
     policy_slice = hay[ts:te]
-    folded = hay.casefold()
-    start = unique_prefix(hay, policy_slice, folded=folded)
+    first_slice = hay[ts:start_limit]
+    start = unique_prefix(hay, first_slice, blocks=blocks)
     if start:
-        return {
-            "anchor_type": "unique_start",
-            "start": start,
-            "end": None,
-            "anchor": build_fragment(start),
+        start = trim_end_to_boundary(hay, ts, start)
+        if (
+            start
+            and not is_weak_start_term(start)
+            and count_directive_matches(hay, start, blocks=blocks) == 1
+            and at_word_boundary(hay, ts)
+            and term_in_one_block(blocks, ts, ts + len(start))
+        ):
+            rec = {
+                "anchor_type": "unique_start",
+                "start": start,
+                "end": None,
+                "prefix": None,
+                "suffix": None,
+                "anchor": build_fragment(start),
+                "match_count": match_count,
+                "reason": None,
+            }
+            return annotate_intended(rec, hay, blocks, target)
+
+    def _same_block_prefix(n: int, pos: int) -> str | None:
+        box = block_containing(blocks, pos)
+        before = hay[box[0]:pos] if box and pos > box[0] else hay[:pos]
+        words = before.split()
+        if n <= 0 or not words:
+            return None
+        words = words[-n:]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[1:]
+            text = " ".join(words)
+        if not text:
+            return None
+        # Prefix must sit in the same block as the start term.
+        if box and not _immediate_prefix_ok(hay.lower(), pos, text):
+            return None
+        return text
+
+    def emit_range(start_term: str, end_term: str | None, prefix: str | None = None) -> dict | None:
+        if not start_term or not end_term:
+            return None
+        start_term = start_term.strip()
+        end_term = end_term.strip()
+        if not start_term or not end_term:
+            return None
+        if is_weak_start_term(start_term):
+            return None
+        # A range whose end is already inside the start wraps two policy
+        # copies (first 80% sentence, then the next) and lands on the wrong fund.
+        sl, el = start_term.casefold(), end_term.casefold()
+        if sl.startswith(el) or el in sl:
+            return None
+        start_n = count_directive_matches(hay, start_term, blocks=blocks)
+        if start_n != 1 and not prefix:
+            # Try a same-block prefix of at most 8 words / 160 chars.
+            box = block_containing(blocks, ts)
+            before = (hay[box[0]:ts] if box and ts > box[0] else "")
+            max_p = min(len(before.split()), MAX_CONTEXT_WORDS)
+            for n in range(1, max_p + 1):
+                cand = _same_block_prefix(n, ts)
+                if not cand:
+                    continue
+                rec = emit_range(start_term, end_term, prefix=cand)
+                if rec:
+                    return rec
+            return None
+        hits = fragment_matches(hay, start_term, end=end_term, prefix=prefix, blocks=blocks)
+        if len(hits) != 1:
+            return None
+        hs, he = hits[0]
+        if hs != ts and not (hs <= ts < he):
+            return None
+        rec = {
+            "anchor_type": "range",
+            "start": start_term,
+            "end": end_term,
+            "prefix": prefix,
+            "suffix": None,
+            "anchor": build_fragment(start_term, end_term, prefix=prefix),
             "match_count": match_count,
             "reason": None,
         }
+        return annotate_intended(rec, hay, blocks, target)
+
+    if last:
+        end_slice = hay[max(ts, last[0]):min(te, last[1])]
+        end_pos = max(ts, last[0])
+    else:
+        end_slice = policy_slice
+        end_pos = ts
+    end_token = unique_prefix(hay[end_pos:], end_slice, blocks=None) or " ".join(end_slice.split()[-12:] or policy_slice.split()[:12])
+    # unique_prefix on a slice would mis-count document-wide uniqueness; take a
+    # boundary-trimmed end token and rely on emit_range's full-document check.
+    if end_token:
+        end_token = trim_end_to_boundary(hay, end_pos, end_token) or end_token
+        if blocks and not term_in_one_block(blocks, end_pos, end_pos + len(end_token)):
+            end_token = trim_end_to_boundary(hay, end_pos, end_slice) or end_slice
+
+    # When the target crosses cells (a fee-table label + amount), a unique
+    # amount in the last cell is a valid exact-spot start. Do not use this
+    # for a single-block policy sentence, where a heading-to-policy range
+    # is preferred.
+    if (
+        first and last and first != last
+        and end_token
+        and is_distinctive_unique_start(hay, end_token, blocks=blocks)
+    ):
+        rec = {
+            "anchor_type": "unique_start",
+            "start": end_token,
+            "end": None,
+            "prefix": None,
+            "suffix": None,
+            "anchor": build_fragment(end_token),
+            "match_count": match_count,
+            "reason": None,
+        }
+        return annotate_intended(rec, hay, blocks, target)
+
+    if first and last and first != last and end_token:
+        label = trim_end_to_boundary(hay, ts, first_slice) or first_slice
+        rec = emit_range(label, end_token)
+        if rec:
+            return rec
+        # A repeating table-cell label often fills its block, so there is no
+        # same-block prefix. Fall back to a unique previous block (a fund
+        # heading, a distinctive line) as the range start.
+        if blocks:
+            for bs, be in reversed(blocks):
+                if be > ts:
+                    continue
+                if ts - bs > MAX_RANGE_WINDOW:
+                    break
+                cand = trim_end_to_boundary(hay, bs, hay[bs:be].strip()) or hay[bs:be].strip()
+                if not cand or not is_distinctive_unique_start(hay, cand, blocks=blocks):
+                    continue
+                rec = emit_range(cand, end_token)
+                if rec:
+                    return rec
+        words = first_slice.split()
+        for i in range(1, len(words) + 1):
+            cand = " ".join(words[:i])
+            if len(cand) < min(MIN_START, len(first_slice)) and i < len(words):
+                continue
+            rec = emit_range(cand, end_token)
+            if rec:
+                return rec
+
     sents = sentence_spans(hay)
     si = nearest_sentence_index(sents, ts)
-    end_token = unique_prefix(hay[ts:], policy_slice, folded=folded[ts:]) or " ".join(policy_slice.split()[:12])
     for back in range(1, 12):
         idx = si - back
         if idx < 0:
             break
-        start_s = sents[idx][0]
+        start_s, end_s = sents[idx][0], sents[idx][1]
         if ts - start_s > MAX_RANGE_WINDOW:
             break
-        end_of_pre = sents[si - 1][1] if si > 0 else sents[idx][1]
-        cand = hay[start_s:end_of_pre].strip()
-        if len(cand) < MIN_START:
+        # One sentence, one block. Multi-sentence starts cross cells/divs
+        # and Chrome will not match them (e.g. a turnover sentence used as start).
+        cand = _clip_to_block(hay, start_s, end_s, blocks)
+        if len(cand) < MIN_START or is_weak_start_term(cand):
             continue
-        if len(cand) > MAX_START:
-            cand = unique_prefix(hay, cand, folded=folded) or cand[:MAX_START].rsplit(" ", 1)[0]
-        if unique_in(hay, cand, folded):
-            return {
-                "anchor_type": "range",
-                "start": cand,
-                "end": end_token,
-                "anchor": build_fragment(cand, end_token),
-                "match_count": match_count,
-                "reason": None,
-            }
+        rec = emit_range(cand, end_token)
+        if rec:
+            return rec
     if si > 0:
-        prev = sents[si - 1][2]
-        words = prev.split()
-        for i in range(1, len(words) + 1):
-            cand = " ".join(words[-i:])
-            if len(cand) < MIN_START:
-                continue
-            if unique_in(hay, cand, folded):
-                return {
-                    "anchor_type": "range",
-                    "start": cand,
-                    "end": end_token,
-                    "anchor": build_fragment(cand, end_token),
-                    "match_count": match_count,
-                    "reason": None,
-                }
-    # Walk backward word-by-word from the policy; a unique nearby phrase is
-    # an EDV-style range start even when sentence splits fail.
-    before = hay[max(0, ts - MAX_RANGE_WINDOW):ts].strip()
+        prev_s, prev_e, prev = sents[si - 1][0], sents[si - 1][1], sents[si - 1][2]
+        if not is_turnover_term(prev):
+            words = prev.split()
+            for i in range(1, len(words) + 1):
+                cand = " ".join(words[-i:])
+                if len(cand) < MIN_START:
+                    continue
+                # Keep the candidate inside the previous sentence's block.
+                cand = _clip_to_block(hay, max(prev_s, prev_e - len(cand) - 8), prev_e, blocks) or cand
+                if is_weak_start_term(cand):
+                    continue
+                rec = emit_range(cand, end_token)
+                if rec:
+                    return rec
+    before_start = max(0, ts - MAX_RANGE_WINDOW)
+    before = hay[before_start:ts].strip()
     words = before.split()
     for i in range(1, len(words) + 1):
         cand = " ".join(words[-i:])
-        if len(cand) < MIN_START:
+        if len(cand) < MIN_START or is_weak_start_term(cand):
             continue
-        if unique_in(hay, cand, folded):
-            return {
-                "anchor_type": "range",
-                "start": cand,
-                "end": end_token,
-                "anchor": build_fragment(cand, end_token),
-                "match_count": match_count,
-                "reason": None,
-            }
-    return {
+        rec = emit_range(cand, end_token)
+        if rec:
+            return rec
+    rec = {
         "anchor_type": "labeled",
         "start": None,
         "end": None,
+        "prefix": None,
+        "suffix": None,
         "anchor": None,
         "match_count": match_count,
         "reason": "no unique nearby sentence",
     }
+    return annotate_intended(rec, hay, blocks, target)
+
+
+def _start_token(hay: str, ts: int, te: int) -> str:
+    slice_ = hay[ts:te]
+    words = slice_.split()
+    cand = []
+    for w in words:
+        cand.append(w)
+        text = " ".join(cand)
+        if len(text) < MIN_START and w is not words[-1]:
+            continue
+        if len(text) > MAX_START:
+            cand.pop()
+            text = " ".join(cand)
+            break
+        if hay[ts:ts + len(text)].lower() != text.lower():
+            text = hay[ts:ts + len(text)]
+        text = trim_end_to_boundary(hay, ts, text)
+        if text and len(text) >= min(MIN_START, te - ts) and at_word_boundary(hay, ts):
+            return text
+    raw = trim_end_to_boundary(hay, ts, slice_[:MAX_START])
+    return raw or slice_
+
+
+def _words_before(hay: str, pos: int) -> list[str]:
+    return hay[:pos].split()
+
+
+def _words_after(hay: str, pos: int) -> list[str]:
+    return hay[pos:].split()
+
+
+def pin_with_context(hay: str, target: tuple[int, int], match_count: int, blocks: list[tuple[int, int]] | None = None) -> dict:
+    """Pin a non-unique passage with #:~:text=[prefix-,]start[,-suffix].
+
+    Prefix and suffix stay in the same block as the start term (3-8 words,
+    immediately before/after). Chrome will not highlight a prefix that
+    crosses a div or paragraph.
+    """
+    ts, te = target
+    box = block_containing(blocks, ts)
+    te_clip = min(te, box[1]) if box else te
+    start = _start_token(hay, ts, te_clip)
+    if hay[ts:ts + len(start)].lower() != start.lower():
+        start = hay[ts:min(te_clip, ts + max(MIN_START, min(MAX_START, te_clip - ts)))]
+    if box and not term_in_one_block(blocks, ts, ts + len(start)):
+        start = trim_end_to_boundary(hay, ts, hay[ts:box[1]]) or hay[ts:box[1]]
+    if is_weak_start_term(start):
+        return annotate_intended({
+            "anchor_type": "labeled",
+            "start": None,
+            "end": None,
+            "prefix": None,
+            "suffix": None,
+            "anchor": None,
+            "match_count": match_count,
+            "reason": "start term is too short, boilerplate, or turnover residue",
+        }, hay, blocks, target)
+    start_end = ts + len(start)
+    if box:
+        before = hay[box[0]:ts].split() if ts > box[0] else []
+        after = hay[start_end:box[1]].split() if start_end < box[1] else []
+    else:
+        before = _words_before(hay, ts)
+        after = _words_after(hay, start_end)
+
+    def prefix_of(n: int) -> str | None:
+        if n <= 0 or not before:
+            return None
+        words = before[-n:]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[1:]
+            text = " ".join(words)
+        return text or None
+
+    def suffix_of(n: int) -> str | None:
+        if n <= 0 or not after:
+            return None
+        words = after[:n]
+        text = " ".join(words)
+        while words and len(text) > MAX_CONTEXT_CHARS:
+            words = words[:-1]
+            text = " ".join(words)
+        return text or None
+
+    def try_combo(prefix: str | None, suffix: str | None) -> dict | None:
+        if not prefix and not suffix:
+            return None
+        hits = fragment_matches(hay, start, prefix=prefix, suffix=suffix, blocks=blocks)
+        if len(hits) != 1:
+            return None
+        hs, he = hits[0]
+        if hs != ts:
+            return None
+        return annotate_intended({
+            "anchor_type": "context",
+            "start": start,
+            "end": None,
+            "prefix": prefix,
+            "suffix": suffix,
+            "anchor": build_fragment(start, prefix=prefix, suffix=suffix),
+            "match_count": match_count,
+            "reason": None,
+        }, hay, blocks, target)
+
+    max_p = min(len(before), MAX_CONTEXT_WORDS)
+    max_s = min(len(after), MAX_CONTEXT_WORDS)
+
+    for n in range(1, max_p + 1):
+        rec = try_combo(prefix_of(n), None)
+        if rec:
+            return rec
+    for n in range(1, max_s + 1):
+        rec = try_combo(None, suffix_of(n))
+        if rec:
+            return rec
+    limit = max(max_p, max_s)
+    for n in range(1, limit + 1):
+        p = prefix_of(min(n, max_p)) if max_p else None
+        s = suffix_of(min(n, max_s)) if max_s else None
+        rec = try_combo(p, s)
+        if rec:
+            return rec
+
+    return annotate_intended({
+        "anchor_type": "labeled",
+        "start": None,
+        "end": None,
+        "prefix": None,
+        "suffix": None,
+        "anchor": None,
+        "match_count": match_count,
+        "reason": (
+            f"surrounding text is not unique within a short "
+            f"{MAX_CONTEXT_WORDS}-word prefix or suffix window "
+            f"({match_count} occurrences share the same nearby text)"
+        ),
+    }, hay, blocks, target)
 
 
 @dataclass
@@ -437,7 +1869,7 @@ class CachedDocument:
     text: str
     parse_seconds: float
     nbytes: int
-    blocks: list[str] = field(default_factory=list)
+    blocks: list[tuple[int, int]] = field(default_factory=list)
 
 
 @dataclass
@@ -452,9 +1884,7 @@ class DocumentCache:
             t0 = time.perf_counter()
             raw = read_cached_bytes(path)
             sha = hashlib.sha256(raw).hexdigest()
-            html = decode_bytes(raw)
-            text = visible_text(html)
-            blocks = leaf_blocks(html)
+            text, blocks = visible_document(decode_bytes(raw))
             elapsed = time.perf_counter() - t0
             self.docs[key] = CachedDocument(
                 path=key, sha256=sha, text=text, parse_seconds=elapsed, nbytes=len(raw),
@@ -487,15 +1917,25 @@ def make_key(accession: str, tab: str, data_point_id: str, rule_type: str) -> di
 
 
 def result_row(key: dict, doc: CachedDocument | None, located: dict) -> dict:
+    located = dict(located)
+    if doc is not None:
+        annotate_intended(located, doc.text, doc.blocks)
     return {
         "key": key,
         "anchor": located.get("anchor"),
         "match_count": located.get("match_count", 0),
+        "fragment_match_count": located.get("fragment_match_count"),
+        "start_match_count": located.get("start_match_count"),
+        "intended_ordinal": located.get("intended_ordinal"),
+        "intended_block_index": located.get("intended_block_index"),
+        "intended_text": located.get("intended_text"),
         "anchor_type": located.get("anchor_type", "labeled"),
         "doc_sha256": doc.sha256 if doc else None,
         "reason": located.get("reason"),
         "start": located.get("start"),
         "end": located.get("end"),
+        "prefix": located.get("prefix"),
+        "suffix": located.get("suffix"),
     }
 
 
@@ -503,391 +1943,51 @@ def locate_names_policy(doc: CachedDocument, item: dict) -> dict:
     """Highlight the 80% policy sentence for one Names row."""
     hay = doc.text
     policy = item.get("policy_sentence") or ""
-    spans = find_spans(hay, policy)
-    match_count = len(spans)
-    names = [item.get("fund_name") or "", item.get("sec_list_name") or ""]
+    self_names = _clean_names([
+        item.get("fund_name") or "",
+        item.get("sec_list_name") or "",
+    ])
+    other_names = _clean_names(item.get("sibling_fund_names") or [])
+    # Do not treat this fund's own aliases as siblings.
+    self_keys = {n.casefold() for n in self_names}
+    other_names = [n for n in other_names if n.casefold() not in self_keys]
     other = item.get("other_funds_count") or 0
-    target = pick_occurrence(spans, hay, names, other)
+    identities = identities_from_item(item)
+    target, match_count, miss_reason = pick_section_target(
+        hay, policy, self_names, other_names, other, blocks=doc.blocks, identities=identities
+    )
     if not target:
         return {
             "anchor_type": "labeled",
             "start": None,
             "end": None,
+            "prefix": None,
+            "suffix": None,
             "anchor": None,
             "match_count": match_count,
-            "reason": "policy sentence not found" if not spans else "could not pick occurrence",
+            "reason": miss_reason or "policy sentence not found",
         }
-    return unique_start_or_range(hay, policy, target, match_count)
-
-
-def _ws_only_between(a: str) -> bool:
-    return a == "" or a.isspace()
-
-
-def count_directive_matches(
-    hay: str,
-    start: str,
-    end: str | None = None,
-    prefix: str | None = None,
-    suffix: str | None = None,
-    folded: str | None = None,
-) -> int:
-    """Count Chrome-like text-fragment candidates (case-insensitive, space-collapsed)."""
-    folded = hay.casefold() if folded is None else folded
-    s = norm_space(start).casefold()
-    e = norm_space(end).casefold() if end else None
-    p = norm_space(prefix).casefold() if prefix else None
-    u = norm_space(suffix).casefold() if suffix else None
-    if not s:
-        return 0
-    count = 0
-    i = 0
-    while True:
-        j = folded.find(s, i)
-        if j < 0:
-            break
-        after = j + len(s)
-        end_pos = after
-        if e:
-            k = folded.find(e, after)
-            if k < 0:
-                i = after
-                continue
-            end_pos = k + len(e)
-        if p:
-            before = folded[:j].rstrip()
-            if not before.endswith(p):
-                i = after
-                continue
-            gap = folded[len(before):j]
-            if not _ws_only_between(gap):
-                i = after
-                continue
-        if u:
-            rest = folded[end_pos:]
-            stripped = rest.lstrip()
-            if not stripped.startswith(u):
-                i = after
-                continue
-            gap = rest[: len(rest) - len(stripped)]
-            if not _ws_only_between(gap):
-                i = after
-                continue
-        count += 1
-        i = after
-    return count
-
-
-def affix_fragment(hay: str, start_off: int, end_off: int, start: str, end: str | None = None) -> dict | None:
-    """prefix-/-suffix context that uniquely pins start (and optional end)."""
-    folded = hay.casefold()
-    pre = norm_space(hay[:start_off]).split()
-    post = norm_space(hay[end_off:]).split()
-    # prefix only, suffix only, then both, shortest first
-    for plen in range(0, min(12, len(pre)) + 1):
-        prefix = " ".join(pre[-plen:]) if plen else None
-        max_s = min(12, len(post)) if plen == 0 else min(8, len(post))
-        for slen in range(0, max_s + 1):
-            if plen == 0 and slen == 0:
-                continue
-            suffix = " ".join(post[:slen]) if slen else None
-            n = count_directive_matches(hay, start, end, prefix=prefix, suffix=suffix, folded=folded)
-            if n == 1:
-                return {
-                    "anchor_type": "affix",
-                    "start": start,
-                    "end": end,
-                    "prefix": prefix,
-                    "suffix": suffix,
-                    "anchor": build_fragment(start, end, prefix=prefix, suffix=suffix),
-                    "reason": None,
-                }
-    return None
-
-
-def unique_start_range_or_affix(hay: str, target: tuple[int, int], match_count: int) -> dict:
-    """Unique start, EDV-style range to the target line, then prefix-/-suffix."""
-    result = unique_start_or_range(hay, hay[target[0]:target[1]], target, match_count)
-    if result.get("anchor_type") != "labeled":
-        return result
-    start = norm_space(hay[target[0]:target[1]])
-    words = start.split()
-    start_tok = " ".join(words[:12]) if len(words) > 12 else start
-    pinned = affix_fragment(hay, target[0], target[1], start_tok)
-    if pinned:
-        pinned["match_count"] = match_count
-        return pinned
-    result["reason"] = result.get("reason") or "no unique start, range, or affix"
-    return result
-
-
-_PCT = re.compile(r"[\d.]+")
-_TOTAL_HEAD = re.compile(r"Total Annual Fund Operating Expenses(?!\s+[Aa]fter)", re.I)
-_WAIVER_HEAD = re.compile(
-    r"Fee Waiver(?:s)?(?:\s+and(?:/or)?\s+(?:Reimbursement|Expense Reimbursements?)|/Expense Reimbursement)?",
-    re.I,
-)
-_ONE_PCT = r"\(?\s*[\d.]+\s*(?:%\)|\)\s*%|%)"
-_FOOTNOTE = r"(?:\s*(?:\(\d+\)|\d{1,2}(?![.\d%])))*"
-_TAIL_PCTS = re.compile(rf"{_FOOTNOTE}(?P<pcts>(?:\s+{_ONE_PCT})+)")
-
-
-def _values_ok(pcts: list[float], wanted: list[float]) -> bool:
-    if not wanted:
-        return True
-    return any(any(abs(p - w) < 0.005 for w in wanted) for p in pcts)
-
-
-def _line_spans(hay: str, head: re.Pattern, wanted: list[float]) -> list[tuple[int, int]]:
-    out = []
-    for m in head.finditer(hay):
-        tail = hay[m.end(): m.end() + 160]
-        tm = _TAIL_PCTS.match(tail)
-        if not tm:
-            continue
-        pcts = [float(x) for x in _PCT.findall(tm.group("pcts"))]
-        if not _values_ok(pcts, wanted):
-            continue
-        out.append((m.start(), m.end() + tm.end()))
-    return out
-
-
-def _fund_window(hay: str, fund_name: str) -> tuple[int, int]:
-    """Window around this fund's fee table, skipping table-of-contents mentions."""
-    names = _fund_name_variants(fund_name) or ([fund_name] if fund_name else [])
-    if not names:
-        return (0, len(hay))
-    candidates: list[tuple[int, int, int]] = []
-    for v in names:
-        spans = find_spans_loose(hay, v) or find_spans(hay, v)
-        for s, e in spans:
-            after = hay[e:e + 900].casefold()
-            score = 0
-            if "annual fund operating expenses" in after or "annual operating expenses" in after:
-                score += 6
-            if "fees and expenses" in after:
-                score += 3
-            if "institutional class" in after or "etf class" in after or "etf shares" in after:
-                score += 2
-            if "expense limitation" in after:
-                score += 4
-            candidates.append((score, s, e))
-    if not candidates:
-        return (0, len(hay))
-    candidates.sort(key=lambda x: (x[0], -x[1]), reverse=True)
-    start = candidates[0][1]
-    return (start, min(len(hay), start + 20000))
-
-
-def _pick_line(hay: str, head: re.Pattern, wanted: list[float], fund_name: str) -> tuple[list[tuple[int, int]], tuple[int, int] | None]:
-    lo, hi = _fund_window(hay, fund_name)
-    window_spans = _line_spans(hay[lo:hi], head, wanted)
-    window_spans = [(s + lo, e + lo) for s, e in window_spans]
-    all_spans = _line_spans(hay, head, wanted)
-    chosen = window_spans or all_spans
-    target = chosen[0] if chosen else None
-    return all_spans, target
-
-
-def locate_fee_schedule(doc: CachedDocument, item: dict) -> dict:
-    """Highlight this fund/class's own fee table, ending at its Total line."""
-    hay = doc.text
-    totals = [float(x) for x in (item.get("totals") or [])]
-    spans, target = _pick_line(hay, _TOTAL_HEAD, totals, item.get("fund_name") or "")
-    if not target:
-        return {
-            "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
-            "match_count": 0,
-            "reason": "fee table Total line not found for this fund",
-        }
-    return unique_start_range_or_affix(hay, target, len(spans))
-
-
-
-def _spans_for_trimmed_fee_line(hay: str, line: str) -> list[tuple[int, int]]:
-    """A published own-figure line may have been trimmed from a multi-class row."""
-    m = re.search(r"^(.*?)\s+(\d+(?:\.\d+)?)\s*%\s*$", norm_space(line))
-    if not m:
-        return []
-    label, fig = m.group(1), m.group(2)
-    out = []
-    for ls, le in find_spans_loose(hay, label):
-        # Look ahead on this row (~200 chars) for this class's figure.
-        window = hay[le:le + 220]
-        fm = loose_pattern(fig + "%")
-        if fm and fm.search(window):
-            end = le + fm.search(window).end()
-            out.append((ls, end))
-    return out
-
-
-def locate_waiver(doc: CachedDocument, item: dict) -> dict:
-    """Highlight the waiver / reimbursement line, or a published cap line."""
-    hay = doc.text
-    if item.get("fee_basis") == "cap" or item.get("cap_pct") is not None or item.get("expense_net_cap") is not None:
-        return locate_cap(doc, item)
-    if item.get("cap_line") and "Expense Limitation" in (item.get("cap_line") or ""):
-        return locate_cap(doc, item)
-    waivers = [abs(float(x)) for x in (item.get("waivers") or [])]
-    # Prefer a stored net/waiver line when it is in the document.
-    for key in ("net_line", "waiver_line"):
-        line = (item.get(key) or "").strip()
-        if line:
-            spans = find_spans_loose(hay, line)
-            if not spans:
-                spans = _spans_for_trimmed_fee_line(hay, line)
-            if spans:
-                return unique_start_range_or_affix(hay, spans[0], len(spans))
-    spans, target = _pick_line(hay, _WAIVER_HEAD, waivers, item.get("fund_name") or "")
-    if not target:
-        return {
-            "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
-            "match_count": 0,
-            "reason": "waiver line not found for this fund",
-        }
-    return unique_start_range_or_affix(hay, target, len(spans))
-
-
-def _fund_name_variants(name: str) -> list[str]:
-    name = (name or "").strip()
-    if not name:
-        return []
-    variants = [name]
-    titled = name.title().replace("Etf", "ETF").replace("Us ", "U.S. ").replace("U.S. ", "U.S. ")
-    # Common SEC style: U.S. Core Equity 1 Portfolio
-    if titled != name:
-        variants.append(titled)
-    # Filing typo used in the Dimensional 000248 cap table
-    if name.upper() == "U.S. SMALL CAP VALUE PORTFOLIO":
-        variants.append("U.S Small Cap Value Portfolio")
-    # Vanguard Mega Cap filings omit the "300" used in the SEC class list name.
-    if re.search(r"\s+300\s+", name):
-        variants.append(re.sub(r"\s+300\s+", " ", name, count=1))
-    # Some Vanguard headings drop a trailing "Fund": "Vanguard FTSE All-World ex-US Index (the “Fund”)".
-    if re.search(r"\s+Fund$", name, re.I):
-        variants.append(re.sub(r"\s+Fund$", "", name, count=1, flags=re.I))
-    # Dedup preserve order
-    out, seen = [], set()
-    for v in variants:
-        k = v.casefold()
-        if k not in seen:
-            seen.add(k)
-            out.append(v)
-    return out
-
-
-def locate_cap(doc: CachedDocument, item: dict) -> dict:
-    """Pin the Nov-1 (or stored) expense-limitation cap for this fund/class."""
-    hay = doc.text
-    fund = item.get("fund_name") or ""
-    cap_pct = item.get("cap_pct")
-    if cap_pct is None:
-        cap_pct = item.get("expense_net_cap")
-    class_name = item.get("class_name") or "ETF Class"
-    if cap_pct is None:
-        return {
-            "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
-            "match_count": 0,
-            "reason": "cap line not found for this fund",
-        }
-    pct = f"{float(cap_pct):.2f}%"
-    # Prefer a fund-name occurrence that is immediately followed by class cap figures
-    # (the cap table), not a table-of-contents mention.
-    row = None
-    for v in _fund_name_variants(fund):
-        for s, e in find_spans_loose(hay, v):
-            after = hay[e:e + 400]
-            fig_hits = []
-            for dash in ("–", "-", "—"):
-                for needle in (f"{class_name} {dash} {pct}", f"{class_name}{dash} {pct}"):
-                    fig_hits.extend(find_spans_loose(after, needle))
-            if not fig_hits:
-                continue
-            # If this window also contains "as of 11/1/26" earlier, prefer the figure after it.
-            marker = after.casefold().rfind("as of 11/1/26")
-            later = [h for h in fig_hits if marker < 0 or h[0] >= marker] or fig_hits
-            fe = e + later[-1][1]  # last matching cap figure in this row (the as-of-11/1 amount)
-            row = (s, fe)
-            break
-        if row:
-            break
-    if not row:
-        return {
-            "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
-            "match_count": 0,
-            "reason": "cap line not found for this fund",
-        }
-    result = unique_start_range_or_affix(hay, row, 1)
-    # Keep the cap figure in the highlight when a short unique start would omit it.
-    if result.get("anchor_type") == "unique_start" and pct not in (result.get("start") or ""):
-        end = hay[row[0]:row[1]]
-        # Prefer a short end token equal to this class's cap figure.
-        for dash in ("–", "-", "—"):
-            token = f"{class_name} {dash} {pct}"
-            if token in end or find_spans_loose(end, token):
-                end = next((end[s:e] for s, e in find_spans_loose(end, token)), token)
-                break
-        result = {
-            "anchor_type": "range",
-            "start": result["start"],
-            "end": end,
-            "anchor": build_fragment(result["start"], end),
-            "match_count": 1,
-            "reason": None,
-        }
-    return result
-
-
-
-def locate_etf_prospectus(doc: CachedDocument, item: dict) -> dict:
-    """Exact spot on this class's fee table for the card-level prospectus link."""
-    reuse = (item.get("reuse_anchor") or "").strip()
-    if reuse:
-        parsed = parse_fragment(reuse)
-        if parsed:
-            n = count_directive_matches(
-                doc.text, parsed["start"], parsed["end"], parsed["prefix"], parsed["suffix"]
-            )
-            if n == 1:
-                typ = "unique_start"
-                if parsed["prefix"] or parsed["suffix"]:
-                    typ = "affix"
-                elif parsed["end"]:
-                    typ = "range"
-                return {
-                    "anchor_type": typ,
-                    "start": parsed["start"],
-                    "end": parsed["end"],
-                    "prefix": parsed["prefix"],
-                    "suffix": parsed["suffix"],
-                    "anchor": reuse if reuse.startswith("#") else "#" + reuse,
-                    "match_count": 1,
-                    "reason": None,
-                }
-    return locate_fee_schedule(doc, item)
-
-
-def fragment_matches(
-    hay: str,
-    start: str,
-    end: str | None = None,
-    prefix: str | None = None,
-    suffix: str | None = None,
-) -> int:
-    """Count browser-style text-fragment matches in already-visible text."""
-    return count_directive_matches(hay, start, end, prefix, suffix)
+    rec = unique_start_or_range(hay, policy, target, match_count, blocks=doc.blocks)
+    if rec["anchor_type"] == "unique_start":
+        return refine_generic_unique_start(hay, rec, target, doc.blocks)
+    headed = range_from_section_heading(
+        hay, target, self_names, other_names, match_count, doc.blocks, identities=identities
+    )
+    if headed:
+        return headed
+    ident = range_from_identity(
+        hay, target, self_names, other_names, match_count, doc.blocks, identities
+    )
+    if ident:
+        return ident
+    lead = range_from_section_lead(
+        hay, target, self_names, other_names, match_count, doc.blocks, identities=identities
+    )
+    if lead:
+        return lead
+    if rec["anchor_type"] != "labeled":
+        return rec
+    return pin_with_context(hay, target, match_count, blocks=doc.blocks)
 
 
 def _snippet_candidates(item: dict) -> list[str]:
@@ -898,6 +1998,8 @@ def _snippet_candidates(item: dict) -> list[str]:
             out.append(val)
     return out
 
+
+_JOIN_CACHE: dict[int, tuple] = {}
 
 _JOIN_CACHE: dict[int, tuple] = {}
 
@@ -1008,92 +2110,6 @@ _HEADING_HINT_RE = re.compile(
     r"(?i)\b(?:waivers?|discounts?|available at|sales charge|letters? of intent|"
     r"rights of accumulation|breakpoints?|investment objective|prospectus)\b"
 )
-
-
-def has_ascii_hyphen(text: str) -> bool:
-    return ASCII_HYPHEN in (text or "")
-
-
-def hyphen_free_spans(text: str) -> list[str]:
-    """Maximal word-spans of text that contain no ASCII hyphen-minus."""
-    words = norm_space(text).split()
-    spans: list[str] = []
-    cur: list[str] = []
-    for w in words:
-        if ASCII_HYPHEN in w:
-            if cur:
-                spans.append(" ".join(cur))
-                cur = []
-        else:
-            cur.append(w)
-    if cur:
-        spans.append(" ".join(cur))
-    return spans
-
-
-def is_weak_start_term(text: str) -> bool:
-    t = norm_space(text)
-    words = t.split()
-    # Allow short but distinctive three-word headings such as "Alpha Bond Fund".
-    if len(t) < 12:
-        return True
-    if len(words) < 3 and len(t) < MIN_START:
-        return True
-    return False
-
-
-def pick_safe_term(hay: str, text: str, min_len: int = MIN_START,
-                   require_unique: bool = True, allow_short: bool = False) -> str | None:
-    """Hyphen-free, word-bounded term taken from text.
-
-    unique_start terms must be unique by themselves. Range/affix terms only
-    have to appear in the text; the combination is checked by fragment_matches.
-    """
-    text = norm_space(text)
-    if not text:
-        return None
-    folded = typography_fold(hay).casefold()
-    floor = 3 if allow_short else 12
-
-    def ok(cand: str) -> bool:
-        cand = norm_space(cand)
-        if not cand or has_ascii_hyphen(cand):
-            return False
-        if len(cand) < floor:
-            return False
-        if not allow_short and is_weak_start_term(cand):
-            return False
-        needle = typography_fold(cand).casefold()
-        if folded.find(needle) < 0:
-            return False
-        if require_unique and not unique_in(hay, cand, folded):
-            return False
-        return True
-
-    def from_span(span: str) -> str | None:
-        clipped = _clip_term(span)
-        if ok(clipped):
-            return clipped
-        words = norm_space(span).split()
-        # Prefer longer windows; try from both the start and other offsets
-        # so a generic prefix ("Purchases of Class") is not the only attempt.
-        for length in range(len(words), 2, -1):
-            for i in range(0, len(words) - length + 1):
-                cand = _clip_term(" ".join(words[i:i + length]))
-                if len(cand) < min_len and length < len(words):
-                    continue
-                if ok(cand):
-                    return cand
-        return None
-
-    if not has_ascii_hyphen(text):
-        return from_span(text)
-    for span in sorted(hyphen_free_spans(text), key=len, reverse=True):
-        got = from_span(span)
-        if got:
-            return got
-    return None
-
 
 def _identity_needles(item: dict) -> list[str]:
     raw: list[str] = []
@@ -1211,74 +2227,111 @@ def _clip_term(text: str, max_len: int = 180) -> str:
     return " ".join(out) if out else text[:max_len]
 
 
-def _terms_are_safe(start: str, end: str | None = None,
-                    prefix: str | None = None, suffix: str | None = None) -> bool:
-    for term in (start, end, prefix, suffix):
-        if term and has_ascii_hyphen(term):
+MIN_SAFE_TERM = 16
+_HEADING_HINT_RE = re.compile(
+    r"(?i)\b(?:waivers?|discounts?|available at|sales charge|letters? of intent|"
+    r"rights of accumulation|breakpoints?|investment objective|prospectus)\b"
+)
+
+
+def _string_blocks(doc: "CachedDocument") -> list[str]:
+    """Leaf texts from the shared visible_document offset spans."""
+    hay = doc.text or ""
+    if doc.blocks:
+        return [hay[s:e] for s, e in doc.blocks]
+    return [hay] if hay else []
+
+
+def pick_block_term(hay: str, text: str, min_len: int = MIN_START,
+                    require_unique: bool = True, allow_short: bool = False,
+                    offset_blocks: list[tuple[int, int]] | None = None) -> str | None:
+    """Word-bounded term taken from one block, hyphens allowed (encoded by encode_token)."""
+    text = norm_space(text)
+    if not text:
+        return None
+    floor = 3 if allow_short else 12
+
+    def ok(cand: str) -> bool:
+        cand = norm_space(cand)
+        if not cand:
             return False
-    return bool(start)
+        if len(cand) < floor:
+            return False
+        if not allow_short and is_weak_start_term(cand):
+            return False
+        if typography_fold(hay).casefold().find(typography_fold(cand).casefold()) < 0:
+            return False
+        if require_unique and count_directive_matches(hay, cand, blocks=offset_blocks) != 1:
+            return False
+        return True
+
+    clipped = _clip_term(text)
+    if ok(clipped):
+        return clipped
+    words = norm_space(text).split()
+    for length in range(len(words), 2, -1):
+        for i in range(0, len(words) - length + 1):
+            cand = _clip_term(" ".join(words[i:i + length]))
+            if len(cand) < min_len and length < len(words):
+                continue
+            if ok(cand):
+                return cand
+    return None
 
 
 def _finalize_terms(hay: str, start: str, end: str | None = None,
-                    prefix: str | None = None, suffix: str | None = None) -> dict:
-    if not _terms_are_safe(start, end, prefix, suffix):
+                    prefix: str | None = None, suffix: str | None = None,
+                    offset_blocks: list[tuple[int, int]] | None = None) -> dict:
+    if not start:
         return {
             "anchor_type": "labeled", "start": None, "end": None, "anchor": None,
             "prefix": None, "suffix": None, "match_count": 0,
-            "reason": "start term would contain an ASCII hyphen", "unique": False,
+            "reason": "no start term", "unique": False,
         }
-    n = fragment_matches(hay, start, end, prefix, suffix)
+    n = count_directive_matches(hay, start, end=end, prefix=prefix, suffix=suffix, blocks=offset_blocks)
     if end or prefix or suffix:
         atype = "affix" if (prefix or suffix) else "range"
         return {
             "anchor_type": atype,
-            "start": start,
-            "end": end,
-            "prefix": prefix,
-            "suffix": suffix,
+            "start": start, "end": end, "prefix": prefix, "suffix": suffix,
             "anchor": build_fragment(start, end, prefix, suffix),
-            "match_count": n,
-            "reason": None,
-            "unique": n == 1,
+            "match_count": n, "reason": None, "unique": n == 1,
         }
     return {
         "anchor_type": "unique_start",
-        "start": start,
-        "end": None,
-        "prefix": None,
-        "suffix": None,
+        "start": start, "end": None, "prefix": None, "suffix": None,
         "anchor": build_fragment(start),
-        "match_count": n,
-        "reason": None,
-        "unique": n == 1,
+        "match_count": n, "reason": None, "unique": n == 1,
     }
 
 
 def _try_heading_range(hay: str, blocks: list[str], bi: int, snippet_block: str,
-                       fund_needles: list[str] | None = None) -> dict | None:
-    """Range from a heading-scoped, hyphen-free start to the snippet end."""
+                       fund_needles: list[str] | None = None,
+                       offset_blocks: list[tuple[int, int]] | None = None) -> dict | None:
+    """Range from a heading-scoped start to the snippet end."""
     hj = _heading_index(blocks, bi, fund_needles)
     if hj is None or hj == bi:
         return None
-    start = pick_safe_term(hay, blocks[hj], require_unique=False)
-    end = pick_safe_term(hay, snippet_block, require_unique=False, allow_short=True)
+    start = pick_block_term(hay, blocks[hj], require_unique=False, offset_blocks=offset_blocks)
+    end = pick_block_term(hay, snippet_block, require_unique=False, allow_short=True, offset_blocks=offset_blocks)
     if not start or not end:
         return None
     if typography_fold(start).casefold() == typography_fold(end).casefold():
         return None
-    loc = _finalize_terms(hay, start, end)
+    loc = _finalize_terms(hay, start, end, offset_blocks=offset_blocks)
     if loc.get("match_count", 0) == 1 and loc.get("anchor"):
         return loc
     return None
 
 
 def _fragment_in_blocks(hay: str, blocks: list[str], span: tuple[int, int, int, int],
-                        fund_needles: list[str] | None = None) -> dict:
+                        fund_needles: list[str] | None = None,
+                        offset_blocks: list[tuple[int, int]] | None = None) -> dict:
     """Build a fragment whose every term sits inside one block.
 
     A row or multi-cell passage is a range from the label cell to the value cell.
     Prefix and suffix, when used, also come from a single neighboring block.
-    Terms never include ASCII hyphen-minus, which Chrome will not land on.
+    Hyphens stay in the term and are percent-encoded by encode_token.
     """
     bi, b_off, bj, e_off = span
     first = blocks[bi]
@@ -1296,69 +2349,71 @@ def _fragment_in_blocks(hay: str, blocks: list[str], span: tuple[int, int, int, 
         if loc.get("anchor_type") == "unique_start" and loc.get("match_count") != 1:
             return None
         if loc.get("anchor_type") in {"range", "affix"} and loc.get("match_count") != 1:
-            # Prefer a uniquely landing range; allow >=1 only as last resort below.
             return loc if loc.get("match_count") >= 1 else None
         return loc
 
+    def fin(start, end=None, prefix=None, suffix=None):
+        return accept(_finalize_terms(hay, start, end, prefix, suffix, offset_blocks=offset_blocks))
+
     if bi == bj:
         raw = first[b_off:e_off] or first
-        # Prefer a hyphen-free unique start from the whole block (not a mid-sentence clip).
         for source in (first, raw):
-            start = pick_safe_term(hay, source)
+            start = pick_block_term(hay, source, offset_blocks=offset_blocks)
             if start:
-                loc = accept(_finalize_terms(hay, start))
+                loc = fin(start)
                 if loc and loc["anchor_type"] == "unique_start":
                     return loc
-        # Two hyphen-free spans in the same block can form a range.
-        spans = hyphen_free_spans(raw if raw else first)
-        if len(spans) >= 2:
-            s = pick_safe_term(hay, spans[0], min_len=MIN_SAFE_TERM, require_unique=False)
-            e = pick_safe_term(hay, spans[-1], min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True)
+        words = norm_space(raw if raw else first).split()
+        if len(words) >= 4:
+            mid = max(2, len(words) // 2)
+            s = pick_block_term(hay, " ".join(words[:mid]), min_len=MIN_SAFE_TERM, require_unique=False, offset_blocks=offset_blocks)
+            e = pick_block_term(hay, " ".join(words[mid:]), min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True, offset_blocks=offset_blocks)
             if s and e and typography_fold(s).casefold() != typography_fold(e).casefold():
-                loc = accept(_finalize_terms(hay, s, e))
+                loc = fin(s, e)
                 if loc and loc.get("match_count") == 1:
                     return loc
-        headed = _try_heading_range(hay, blocks, bi, first, fund_needles)
+        headed = _try_heading_range(hay, blocks, bi, first, fund_needles, offset_blocks=offset_blocks)
         if headed:
             return headed
-        start = pick_safe_term(hay, first) or pick_safe_term(hay, raw, min_len=MIN_SAFE_TERM)
+        start = (pick_block_term(hay, first, offset_blocks=offset_blocks)
+                 or pick_block_term(hay, raw, min_len=MIN_SAFE_TERM, offset_blocks=offset_blocks))
         if start and bi > 0:
-            prefix = pick_safe_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False)
+            prefix = pick_block_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False, offset_blocks=offset_blocks)
             if prefix:
-                loc = accept(_finalize_terms(hay, start, prefix=prefix))
+                loc = fin(start, prefix=prefix)
                 if loc and loc.get("match_count") == 1:
                     return loc
         if start and bj + 1 < len(blocks):
-            suffix = pick_safe_term(hay, blocks[bj + 1], min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True)
+            suffix = pick_block_term(hay, blocks[bj + 1], min_len=MIN_SAFE_TERM, require_unique=False, allow_short=True, offset_blocks=offset_blocks)
             if suffix:
-                loc = accept(_finalize_terms(hay, start, suffix=suffix))
+                loc = fin(start, suffix=suffix)
                 if loc and loc.get("match_count") == 1:
                     return loc
-        labeled["reason"] = "no unique hyphen-free single-block start for this rule row"
+        labeled["reason"] = "no unique single-block start for this rule row"
         return labeled
 
     start = (
-        pick_safe_term(hay, first[b_off:] or first, require_unique=False)
-        or pick_safe_term(hay, first, require_unique=False)
+        pick_block_term(hay, first[b_off:] or first, require_unique=False, offset_blocks=offset_blocks)
+        or pick_block_term(hay, first, require_unique=False, offset_blocks=offset_blocks)
     )
     end = (
-        pick_safe_term(hay, last[:e_off] or last, require_unique=False, allow_short=True)
-        or pick_safe_term(hay, last, require_unique=False, allow_short=True)
+        pick_block_term(hay, last[:e_off] or last, require_unique=False, allow_short=True, offset_blocks=offset_blocks)
+        or pick_block_term(hay, last, require_unique=False, allow_short=True, offset_blocks=offset_blocks)
     )
     if start and end and typography_fold(start).casefold() != typography_fold(end).casefold():
-        loc = accept(_finalize_terms(hay, start, end))
+        loc = fin(start, end)
         if loc and loc.get("match_count") == 1:
             return loc
-    headed = _try_heading_range(hay, blocks, bi, last, fund_needles)
+    headed = _try_heading_range(hay, blocks, bi, last, fund_needles, offset_blocks=offset_blocks)
     if headed:
         return headed
     if start and end and bi > 0:
-        prefix = pick_safe_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False)
+        prefix = pick_block_term(hay, blocks[bi - 1], min_len=MIN_SAFE_TERM, require_unique=False, offset_blocks=offset_blocks)
         if prefix:
-            loc = accept(_finalize_terms(hay, start, end, prefix=prefix))
+            loc = fin(start, end, prefix=prefix)
             if loc and loc.get("match_count") == 1:
                 return loc
-    labeled["reason"] = "no unique hyphen-free single-block range for this rule row"
+    labeled["reason"] = "no unique single-block range for this rule row"
     return labeled
 
 
@@ -1367,10 +2422,11 @@ def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
 
     Scope the search to the fund's own section when the fund name, ticker, or
     series/class ID can be matched to a heading, then prefer a heading-scoped
-    range. Every term is hyphen-free so headless Chrome can land on it.
+    range. Hyphens in a term are kept and encoded (%2D) by encode_token.
     """
     hay = doc.text
-    blocks = doc.blocks or ([hay] if hay else [])
+    blocks = _string_blocks(doc)
+    offset_blocks = doc.blocks or None
     fund_needles = _identity_needles(item)
     used_span = None
     section = _section_slice(blocks, item)
@@ -1395,56 +2451,33 @@ def locate_rule_row(doc: CachedDocument, item: dict) -> dict:
     if used_span is None:
         return {
             "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
+            "start": None, "end": None, "anchor": None,
             "match_count": 0,
             "reason": "source snippet not found in the cached filing text",
         }
-    loc = _fragment_in_blocks(hay, blocks, used_span, fund_needles=fund_needles)
+    loc = _fragment_in_blocks(hay, blocks, used_span, fund_needles=fund_needles, offset_blocks=offset_blocks)
     if not loc.get("anchor") or loc.get("match_count", 0) == 0:
         return {
             "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
+            "start": None, "end": None, "anchor": None,
             "match_count": 0,
             "reason": loc.get("reason") or "no unique start, range, or affix for this rule row",
         }
-    terms = [loc.get("start"), loc.get("end"), loc.get("prefix"), loc.get("suffix")]
-    if any(has_ascii_hyphen(term) for term in terms if term):
-        return {
-            "anchor_type": "labeled",
-            "start": None,
-            "end": None,
-            "anchor": None,
-            "match_count": 0,
-            "reason": "a fragment term would contain an ASCII hyphen",
-        }
-    folded_blocks = [typography_fold(b).casefold() for b in blocks]
-    for term in terms:
-        if not term:
-            continue
-        ft = typography_fold(term).casefold()
-        if not any(ft in fb for fb in folded_blocks):
-            return {
-                "anchor_type": "labeled",
-                "start": None,
-                "end": None,
-                "anchor": None,
-                "match_count": 0,
-                "reason": "a fragment term would cross a block or cell boundary",
-            }
     loc["reason"] = None
     return loc
 
 
+
+def _reserved(doc: CachedDocument, item: dict) -> dict:
+    raise NotImplementedError("locator reserved for a later tab step")
+
+
 LOCATORS: dict[str, Callable] = {
     "names_policy": locate_names_policy,
-    "fee_schedule": locate_fee_schedule,
-    "waiver": locate_waiver,
+    "fee_schedule": _reserved,
+    "waiver": _reserved,
     "rule_row": locate_rule_row,
-    "etf_prospectus": locate_etf_prospectus,
+    "etf_prospectus": _reserved,
 }
 
 

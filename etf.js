@@ -18,13 +18,27 @@
     if (c.filing_url) {
       srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
       srcKids.push(" ");
-      if (c.waiver_url) {
-        srcKids.push(el("a", { cls: "waiver-link", text: c.fee_basis === "cap" ? "cap" : "waiver", href: c.waiver_url }));
-        srcKids.push(" ");
-      }
-      if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date + " " }));
+      if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date }));
     }
+    if (c.index_url) {
+      srcKids.push(el("span", { text: " · " }));
+      srcKids.push(el("a", { cls: "index-link", text: "EDGAR index", href: c.index_url }));
+      if (c.filing_date) {
+        srcKids.push(" ");
+        srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date }));
+      }
+    }
+    if (c.link_label) {
+      srcKids.push(el("span", { cls: "link-label", text: " · " + c.link_label }));
+    }
+    srcKids.push(" ");
     srcKids.push(el("span", { cls: "fee-source", text: "source: v1 MF DB" + (c.accession ? " · " + c.accession : "") }));
+    if (c.fee_not_current_note) {
+      srcKids.push(el("span", { cls: "fee-not-current", text: " · " + c.fee_not_current_note }));
+    }
+    if (c.currency_note) {
+      srcKids.push(el("p", { cls: "notice info currency-note", text: c.currency_note }));
+    }
     return srcKids;
   }
   function feeCells(c) {
@@ -122,7 +136,10 @@
           href: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=" + r.series_id })]),
         el("div", { cls: "fee-table-wrap" }, [t])]);
       card.dataset.status = r.status;
-      card.dataset.q = (r.fund_name + " " + r.series_id + " " + (r.classes || []).map(function (c) { return (c.ticker || "") + " " + c.name; }).join(" ")).toLowerCase();
+      card.dataset.q = (r.fund_name + " " + r.series_id + " " + (r.classes || []).map(function (c) {
+        return (c.ticker || "") + " " + c.name + " " + (c.class_id || "") + " " + (c.currency_note || "");
+      }).join(" ")).toLowerCase();
+      if ((r.classes || []).some(function (c) { return c.currency_note; })) card.setAttribute("data-has-currency-note", "1");
       cards.push(card); list.appendChild(card);
     });
     status.textContent = (d.rows || []).length + " fund series. Read the full filing. Check each item against the SEC filing.";
@@ -138,6 +155,6 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261130-dfa15c").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("etf_lineage.json?v=20261130-etf11").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();

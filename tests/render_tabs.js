@@ -159,7 +159,15 @@ async function runTab(tab) {
       }
       if (!line || !(line.textContent || "").trim()) errors.push(new Error(ticker + " missing exact filing line"));
       const href = a && a.getAttribute("href") || "";
-      if (href.indexOf("#:~:text=") < 0) errors.push(new Error(ticker + " missing class-specific highlight link"));
+      const pending = (tr.textContent || "").indexOf("exact-spot link pending verified landing check") >= 0;
+      if (pending) {
+        if (href.indexOf("#:~:text=") >= 0) errors.push(new Error(ticker + " has an unverified fragment link"));
+        if (!tr.querySelector("a.index-link")) errors.push(new Error(ticker + " missing EDGAR index link"));
+        if (!tr.querySelector(".currency-note")) errors.push(new Error(ticker + " missing currency note"));
+        if (!tr.querySelector(".fee-date")) errors.push(new Error(ticker + " missing filing date"));
+      } else if (href.indexOf("#:~:text=") < 0) {
+        errors.push(new Error(ticker + " missing class-specific highlight link"));
+      }
     }
     assertFeeRow("FLTMX", "0.39%", "0.37%", true);
     assertFeeRow("FSHBX", "0.30%", "0.30%", false);
@@ -195,8 +203,15 @@ async function runTab(tab) {
       }
     });
     if (proForma !== 0) errors.push(new Error("etf expected no pro forma labels, got " + proForma));
-    const pend = window.document.querySelectorAll(".fee-pending").length;
-    if (pend !== 8) errors.push(new Error("etf expected 8 fee-pending notes, got " + pend));
+    // Count the existing Dimensional pending wording exactly (8). Extra currency
+    // labels, if a later publish go adds them, may use other text and must not
+    // break this check. The 7 cap labels stay an exact count of that wording.
+    const DIMENSIONAL_PENDING = "Fee update pending: a later filing may change this fee; not yet tied to this share class by ID or ticker.";
+    let dimensionalPend = 0;
+    window.document.querySelectorAll(".fee-pending").forEach(function (n) {
+      if ((n.textContent || "").trim() === DIMENSIONAL_PENDING) dimensionalPend++;
+    });
+    if (dimensionalPend !== 8) errors.push(new Error("etf expected 8 Dimensional fee-pending notes, got " + dimensionalPend));
     if (capLabels !== 7) errors.push(new Error("etf expected 7 cap labels, got " + capLabels));
     if (capAsNet) errors.push(new Error("etf rendered a cap as an exact Net"));
     const frifx = rowByTicker("FRIFX");
@@ -267,7 +282,7 @@ async function runTab(tab) {
       if (!!note !== (feeAccs.size > 1)) errors.push(new Error("etf mixed-filing note mismatch: " + card.querySelector("h2").textContent));
       linkChecked++;
     });
-    if (linkChecked !== 94 || mixedNotes !== 84) errors.push(new Error("etf expected 94 linked cards / 84 mixed notes, got " + linkChecked + "/" + mixedNotes));
+    if (linkChecked !== 94 || mixedNotes !== 81) errors.push(new Error("etf expected 94 linked cards / 81 mixed notes, got " + linkChecked + "/" + mixedNotes));
     // Every displayed filing date equals the v1 DB filings.filing_date for the linked accession.
     const dbDates = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "fixtures", "etf_filing_dates_db.json"), "utf8"));
     let dateChecked = 0;
