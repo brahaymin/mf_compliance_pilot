@@ -4942,13 +4942,13 @@
         "data_point_id": "S000007186",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=0.31%20%25",
-      "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "b43946055a6821c989765432d8b23d04f2f20d64eb073d20ab86429ad3817cb0",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm#:~:text=0.31%20%25"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm"
     },
     {
       "key": {
@@ -4957,13 +4957,13 @@
         "data_point_id": "S000007192",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=BOn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.94%25",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "7250a388ed2729b34b174a011ae6bf2c197318e4e537687cff5f9eb2c19c648a",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=BOn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.94%25"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm"
     },
     {
       "key": {
@@ -4972,13 +4972,13 @@
         "data_point_id": "S000007007",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=COn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.50%25",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "29073e56801ce2e0c145803371e7d26705b96dc5e1a2a2b4b91c7416906e1e76",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=COn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.50%25"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm"
     },
     {
       "key": {
@@ -4987,13 +4987,13 @@
         "data_point_id": "S000020012",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Ticker%20ETF%20Class%E2%80%93NGIF,Total%20Annual%20Fund%20Operating%20Expenses",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "9566b889832f3d91702d14ed735a5a999dff344c69eb816a272e8c7049a5fa86",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526252383/d898313d497k.htm#:~:text=Ticker%20ETF%20Class%E2%80%93NGIF,Total%20Annual%20Fund%20Operating%20Expenses"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526252383/d898313d497k.htm"
     },
     {
       "key": {
@@ -5047,13 +5047,13 @@
         "data_point_id": "S000011846",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Other%20Expenses,1.29%25",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "7da7780c1b1bc41fe6f7bd0b0f83aab0bc57e3ea0f267dcb80a93a7be29fd8e7",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Other%20Expenses,1.29%25"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm"
     },
     {
       "key": {
@@ -5422,13 +5422,13 @@
         "data_point_id": "S000002841",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
-      "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "31e2e004f626c754234cd40c919a5fe8ea0f2201a270a321185c7aa759e2d732",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm#:~:text=Total%20Annual%20Fund%20Operating"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm"
     },
     {
       "key": {
@@ -6037,13 +6037,13 @@
         "data_point_id": "S000030018",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Vanguard%20S%26P%20Small%2DCap%20600%20Growth%20ETF%2C%20an%20exchange%2Dtraded%20share%20class%20of%20Vanguard%20S%26P%20Small%2DCap%20600%20Growth,Total%20Annual%20Fund%20Operating%20Expenses1",
-      "match_count": 1,
-      "anchor_type": "range",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "497ead3dde0ee20f2decb75ccc93b30917c11e53911c7aee4966fe778301c221",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm#:~:text=Vanguard%20S%26P%20Small%2DCap%20600%20Growth%20ETF%2C%20an%20exchange%2Dtraded%20share%20class%20of%20Vanguard%20S%26P%20Small%2DCap%20600%20Growth,Total%20Annual%20Fund%20Operating%20Expenses1"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm"
     },
     {
       "key": {
@@ -6217,13 +6217,13 @@
         "data_point_id": "S000035729",
         "rule_type": "etf_prospectus"
       },
-      "anchor": "#:~:text=Total%20Annual%20Fund%20Operating",
-      "match_count": 1,
-      "anchor_type": "unique_start",
+      "anchor": null,
+      "match_count": 0,
+      "anchor_type": "labeled",
       "doc_sha256": "3898a64cd1e68d174902fee8a524d35ba65e7db772350d51d4c0787dfa55eb6c",
-      "reason": null,
-      "unique": true,
-      "url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm#:~:text=Total%20Annual%20Fund%20Operating"
+      "reason": "exact-spot link pending verified landing check",
+      "unique": false,
+      "url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm"
     },
     {
       "key": {

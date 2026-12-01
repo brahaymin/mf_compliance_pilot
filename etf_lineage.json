@@ -347,7 +347,8 @@
         "form": "485BPOS",
         "date": "2026-06-11",
         "accession": "0000215829-26-000051",
-        "url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm#:~:text=0.31%20%25"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/215829/000021582926000051/filing12344.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -488,7 +489,8 @@
         "form": "497K",
         "date": "2026-09-28",
         "accession": "0000754510-26-000241",
-        "url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm#:~:text=BOn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.94%25"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/754510/000075451026000241/filing13117.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -634,7 +636,8 @@
         "form": "497K",
         "date": "2026-10-29",
         "accession": "0000035315-26-000786",
-        "url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm#:~:text=COn%20Class%20C%20shares%20redeemed%20less%20than%20one%20year%20after%20purchase.,0.50%25"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000786/filing13335.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -756,7 +759,8 @@
         "form": "497K",
         "date": "2026-06-02",
         "accession": "0001193125-26-252383",
-        "url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526252383/d898313d497k.htm#:~:text=Ticker%20ETF%20Class%E2%80%93NGIF,Total%20Annual%20Fund%20Operating%20Expenses"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/820892/000119312526252383/d898313d497k.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -1190,7 +1194,8 @@
         "form": "497K",
         "date": "2026-04-01",
         "accession": "0001999371-26-007522",
-        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm#:~:text=Other%20Expenses,1.29%25"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/816153/000199937126007522/thornburg-497k_040126.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -3010,7 +3015,8 @@
         "form": "497K",
         "date": "2026-04-28",
         "accession": "0000036405-26-000223",
-        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm#:~:text=Total%20Annual%20Fund%20Operating"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000223/f44888d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
@@ -5672,7 +5678,8 @@
         "form": "485BPOS",
         "date": "2025-12-19",
         "accession": "0001193125-25-325143",
-        "url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm#:~:text=Vanguard%20S%26P%20Small%2DCap%20600%20Growth%20ETF%2C%20an%20exchange%2Dtraded%20share%20class%20of%20Vanguard%20S%26P%20Small%2DCap%20600%20Growth,Total%20Annual%20Fund%20Operating%20Expenses1"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/891190/000119312525325143/f43635d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee"
@@ -6704,7 +6711,8 @@
         "form": "497K",
         "date": "2026-02-27",
         "accession": "0001193125-26-077548",
-        "url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm#:~:text=Total%20Annual%20Fund%20Operating"
+        "link_label": "exact-spot link pending verified landing check",
+        "url": "https://www.sec.gov/Archives/edgar/data/1532203/000119312526077548/f44087d1.htm"
       },
       "source": "v1 MF DB (read-only): sec_class_years classes/tickers; series_primary_document for the prospectus/primary-document link; series_data_quality (flag=official_file_error) to omit official-file-error series",
       "link_status": "fee",
