@@ -558,12 +558,22 @@ def main() -> int:
                 break
     finally:
         try:
-            if proc.stdin:
+            if proc.stdin and proc.poll() is None:
                 proc.stdin.write(json.dumps({"cmd": "close"}) + "\n")
                 proc.stdin.flush()
-            proc.wait(timeout=15)
+            if proc.poll() is None:
+                proc.wait(timeout=15)
         except Exception:
-            proc.kill()
+            try:
+                proc.kill()
+            except Exception:
+                pass
+        for stream in (proc.stdin, proc.stdout, proc.stderr):
+            try:
+                if stream:
+                    stream.close()
+            except Exception:
+                pass
         httpd.shutdown()
 
     elapsed = time.time() - t0
