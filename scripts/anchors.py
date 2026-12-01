@@ -1037,8 +1037,9 @@ def check_passage_ownership(
     passage: str | None = None,
     *,
     fund_name: str,
-    self_names: list[str] | None = None,
-    other_names: list[str] | None = None,
+    self_names: list | None = None,
+    other_names: list | None = None,
+    formerly_named: list | dict | str | None = None,
     policy_sentence: str | None = None,
     identities: dict | None = None,
     start: str | None = None,
@@ -1073,7 +1074,7 @@ def check_passage_ownership(
     Ops rule: a Chrome landing pass is not enough, and every exact-spot link
     must also pass this fund-ownership and full-sentence gate before publishing.
     """
-    self = _clean_names(list(self_names or []) + [fund_name or ""])
+    self = _clean_names(list(self_names or []) + [fund_name or "", formerly_named])
     others = _clean_names(other_names or [])
     span = _locate_passage_span(
         hay, passage, start, end, prefix, suffix, fragment, blocks,
@@ -1188,18 +1189,50 @@ def unique_prefix(
     return text if _unique(text) else None
 
 
-def _clean_names(names: list[str]) -> list[str]:
+_NAME_DICT_KEYS = ("name", "fund_name", "former_name", "sec_list_name")
+
+
+def name_strings(value) -> list[str]:
+    """Extract display names from a string, a dict, or a list of those.
+
+    Names rows store formerly_named as a list of {"name": ..., "years": ...}
+    dicts (e.g. S000030601). A bare dict of that shape is also accepted.
+    Unparsable values are skipped: they are not used as headings and they
+    do not raise (fail closed).
+    """
+    if value is None or value is False:
+        return []
+    if isinstance(value, str):
+        n = norm_space(value)
+        return [n] if n else []
+    if isinstance(value, dict):
+        for key in _NAME_DICT_KEYS:
+            raw = value.get(key)
+            if isinstance(raw, str):
+                n = norm_space(raw)
+                if n:
+                    return [n]
+        return []
+    if isinstance(value, (list, tuple)):
+        out: list[str] = []
+        for item in value:
+            out.extend(name_strings(item))
+        return out
+    return []
+
+
+def _clean_names(names: list | None) -> list[str]:
     out = []
     seen = set()
-    for name in names:
-        n = norm_space(name)
-        if len(n) < 5:
-            continue
-        key = n.casefold()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(n)
+    for name in names or []:
+        for n in name_strings(name):
+            if len(n) < 5:
+                continue
+            key = n.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(n)
     return out
 
 

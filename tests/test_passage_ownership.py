@@ -391,3 +391,60 @@ def test_us_abbreviation_still_a_usable_fund_title():
     assert anchors._usable_gate_title(
         "Summary of Principal Investment Strategies The Fund"
     ) is False
+
+
+
+# Real formerly_named shape from names_policy80.json, S000030601
+# (Voya Multi-Manager International Equity Fund, 0000895430-26-000043).
+_VOYA_FORMERLY_NAMED = [
+    {"name": "International Growth Fund", "years": "2011"},
+    {"name": "ING International Growth Fund", "years": "2012–2013"},
+    {"name": "ING Multi-Manager International Equity Fund", "years": "2014"},
+]
+
+
+def test_formerly_named_list_of_dicts_does_not_crash():
+    """A list of {name, years} dicts must not raise; names are extracted."""
+    names = anchors._clean_names(
+        ["Voya Multi-Manager International Equity Fund", *_VOYA_FORMERLY_NAMED]
+    )
+    assert "Voya Multi-Manager International Equity Fund" in names
+    assert "International Growth Fund" in names
+    assert "ING International Growth Fund" in names
+    assert "ING Multi-Manager International Equity Fund" in names
+    # years are not names
+    assert not any(n == "2011" or n.startswith("2012") for n in names)
+
+    extracted = anchors.name_strings(_VOYA_FORMERLY_NAMED)
+    assert extracted == [
+        "International Growth Fund",
+        "ING International Growth Fund",
+        "ING Multi-Manager International Equity Fund",
+    ]
+    # Bare dict of the same shape.
+    assert anchors.name_strings(_VOYA_FORMERLY_NAMED[0]) == ["International Growth Fund"]
+    # Unparsable dict is skipped, not raised (fail closed).
+    assert anchors.name_strings({"years": "2011"}) == []
+    assert anchors._clean_names([{"years": "2011"}, 123, None]) == []
+
+    hay = (
+        "Voya Multi-Manager International Equity Fund seeks long-term capital "
+        "appreciation. "
+        "Under normal circumstances, the Fund will invest at least 80% of its "
+        "net assets in equity securities of issuers located outside the U.S."
+    )
+    start = (
+        "Under normal circumstances, the Fund will invest at least 80% of its "
+        "net assets in equity securities of issuers located outside the U.S."
+    )
+    # Passing the raw dict list as self_names must not raise.
+    out = anchors.check_passage_ownership(
+        hay,
+        fund_name="Voya Multi-Manager International Equity Fund",
+        self_names=["Voya Multi-Manager International Equity Fund", *_VOYA_FORMERLY_NAMED],
+        formerly_named=_VOYA_FORMERLY_NAMED,
+        start=start,
+        policy_sentence=start,
+    )
+    assert out["ok"] is True
+    assert out["reason"] is None
