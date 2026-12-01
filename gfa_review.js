@@ -77,11 +77,14 @@
         c.appendChild(el("p", "gfa-summary", r.summary));
         c.appendChild(el("blockquote", "gfa-text", r.exact_text));
         var lp = el("p", "gfa-link");
-        if (r.anchor_fragment) {
+        if (r.pending_reason) {
+          lp.appendChild(el("span", "gfa-flag", "Exact-spot link pending")); lp.appendChild(document.createTextNode(" " + r.pending_reason + " "));
+          var pa = el("a", null, "Open filing (no highlight)"); pa.href = d.doc_url; pa.target = "_blank"; pa.rel = "noopener"; lp.appendChild(pa);
+        } else if (r.anchor_fragment) {
           var a = el("a", null, "Open filing at this spot"); a.href = d.doc_url + r.anchor_fragment; a.target = "_blank"; a.rel = "noopener";
           lp.appendChild(a); lp.appendChild(document.createTextNode(" "));
           lp.appendChild(el("code", null, d.doc_url + r.anchor_fragment));
-          if (r.landing !== "landed") { lp.appendChild(document.createTextNode(" ")); lp.appendChild(el("span", "gfa-flag", "Won't land: " + (r.landing || "untested") + (r.landing_note ? " (" + r.landing_note + ")" : ""))); }
+          if (r.landing !== "landed") { lp.appendChild(document.createTextNode(" ")); lp.appendChild(el("span", "gfa-flag", "Not verified: " + (r.landing || "untested") + (r.landing_note ? " (" + r.landing_note + ")" : ""))); }
         } else lp.textContent = "Exact-spot link: missing";
         c.appendChild(lp);
         s.appendChild(c);
@@ -100,8 +103,9 @@
     });
     var st = document.getElementById("status");
     var L = d.landing_summary || {};
-    st.textContent = d.row_count + " rows. Exact-spot links open the filing's primary document at the anchor given. Headless-Chrome landing check on the cached copy: " + (L.landed || 0) + " landed, " + (L.failed || 0) + " failed, " + (L.untested || 0) + " untested." + ((L.failed || L.untested) ? " Rows marked \"Won't land\" did not land; do not rely on their highlight." : "");
-    st.className = (L.failed || L.untested) ? "notice warn" : "notice info";
+    var bad = (L.failed || 0) + (L.untested || 0) + (L.pending || 0);
+    st.textContent = d.row_count + " rows. Ordinal-verified headless-Chrome landing check on the cached filing: " + (L.landed || 0) + " verified landed, " + (L.failed || 0) + " failed, " + (L.untested || 0) + " untested, " + (L.pending || 0) + " link pending." + (bad ? " Rows marked \"Not verified\" or \"pending\" are not confirmed to highlight the intended passage." : "");
+    st.className = bad ? "notice warn" : "notice info";
   }
   fetch("gfa_review.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render).catch(function (e) {
     var st = document.getElementById("status"); st.textContent = "Could not load gfa_review.json: " + e; st.className = "notice error";

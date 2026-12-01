@@ -1,0 +1,6 @@
+{
+ "7": {
+  "pending_reason": "No unique single-block anchor exists: the bullet's text is printed twice in the prospectus and its neighbours are identical in both copies. The only anchor the shared core offers is a range starting on the page-36 footer, so the link stays pending.",
+  "tsv_anchor_fragment": "#:~:text=for%20nonprofit%2C%20charitable%20or%20educational%20organizations%2C%20or%20any,organizations%2C%20their%20endowments%2C%20or%20their%20foundations%3B-,%C2%B7%20for%20participant%20accounts%20of%20a%20403%28b%29%20plan%20that%20is%20treated%20as%20an%20employer%2Dsponsored%20plan%20for%20s... (malformed: end term carries a trailing dash; failed to land)"
+ }
+}

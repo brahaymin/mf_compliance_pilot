@@ -33,6 +33,12 @@ for i, r in enumerate(csv.DictReader(open(TSV, encoding="utf-8"), delimiter="\t"
                  "charge_type": r["charge_type"], "plan_types": pt, "summary": r["summary"],
                  "exact_text": r["exact_text"], "anchor_fragment": r["anchor_fragment"],
                  "issue": r["regulator_issue"], "cite": r["regulator_cite"]})
+OV = Path(__file__).resolve().parent.parent / "gfa_review_overrides.json"
+for k, o in (json.loads(OV.read_text()) if OV.exists() else {}).items():  # preview-only overrides; the TSV is never edited
+    r = rows[int(k) - 1]
+    r["tsv_anchor_fragment"] = r["anchor_fragment"]
+    r["anchor_fragment"] = o.get("anchor_fragment", "")
+    r["pending_reason"] = o.get("pending_reason", "")
 cnt = Counter(r["issue"] for r in rows)
 groups = []
 for issue, n in sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0])):
@@ -52,7 +58,7 @@ data = {"fund": "Growth Fund of America", "series_id": "S000009228", "accession"
         "filing_date": "2026-10-30", "index_url": INDEX, "doc_url": DOC, "banner": "Pilot review: ungraded, not published.",
         "row_count": len(rows), "groups": groups, "tiers": tiers, "open_questions": oq}
 OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-missing = {f: [r["row"] for r in rows if not str(r[f]).strip()] for f in FIELDS}
+missing = {f: [r["row"] for r in rows if not str(r.get(f, "")).strip()] for f in FIELDS}
 print(len(rows), "rows;", len(groups), "groups;", len(tiers), "tiers;", sum(len(s["items"]) for s in oq), "open items")
 for f, v in missing.items():
     if v: print("blank", f, len(v), v if len(v) < 20 else v[:20])
