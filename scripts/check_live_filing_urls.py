@@ -9,6 +9,11 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gfa_filing_urls as U  # noqa: E402
 
+sys.path.insert(0, "/workspace/mf_compliance/scripts")  # read-only import of the pipeline's declared identity
+from sec_identity import require_identity  # noqa: E402
+
+PER_SECOND = 4  # another job may also be using sec.gov; the Director cap is 5/s
+
 ROOT = Path(__file__).resolve().parent.parent
 MF = Path("/workspace/mf_compliance")
 
@@ -25,7 +30,11 @@ def main():
             if r["anchor_fragment"]:
                 rows_by_url.setdefault(data["doc_url"], []).append(r["row"])
     expected = {data["index_url"]: None, data["doc_url"]: want}
-    res = U.check_urls(expected)
+    ident = require_identity()  # never printed, logged or written
+    res = U.check_urls(expected, lambda u: U.http_fetch(u, ident), per_second=PER_SECOND)
+    for v in res.values():
+        if v["reason"] and ident in v["reason"]:
+            v["reason"] = "error (redacted)"
     bad = {u: v for u, v in res.items() if not v["ok"]}
     cnt = {"urls": len(res), "http200": sum(1 for v in res.values() if v["status"] == 200),
            "http404": sum(1 for v in res.values() if v["status"] == 404),
@@ -40,4 +49,9 @@ def main():
     sys.exit(1 if bad else 0)
 
 
-main()
+if "--site" in sys.argv:  # site-wide fund-CIK gate (R57)
+    sys.argv.remove("--site")
+    import check_site_filing_urls as S
+    S.main()
+else:
+    main()

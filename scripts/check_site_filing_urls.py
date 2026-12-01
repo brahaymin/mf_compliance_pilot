@@ -30,7 +30,9 @@ def main():
             na += 1
         expected[u] = want
         assert int(re.search(r"/data/(\d+)/", u).group(1)) == F.cik_for(a), u
-    res = U.check_urls(expected, per_second=4)
+    from sec_identity import require_identity  # path set by check_live_filing_urls (read-only import)
+    ident = require_identity()  # never printed, logged or written
+    res = U.check_urls(expected, lambda u: U.http_fetch(u, ident), per_second=4)
     bad = {u: v for u, v in res.items() if not v["ok"]}
     cnt = {"urls": len(res), "http200": sum(v["status"] == 200 for v in res.values()),
            "non200": sum(v["status"] != 200 for v in res.values()),
@@ -44,4 +46,5 @@ def main():
     sys.exit(1 if bad else 0)
 
 
-main()
+if __name__ == "__main__":
+    main()
