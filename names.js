@@ -89,7 +89,7 @@
         "Fund names are taken from the linked filing. Where the SEC yearly series list still differs, that list name is noted on the row. Earlier series-list names are shown as “formerly named.” " +
           "Every policy sentence on this page was checked word for word against its filing, and every link was checked to open the filing with that sentence highlighted (" +
           checked.toLocaleString("en-US") + " of " + ver.rows.toLocaleString("en-US") + ", " + (ver.checked_at || "") + "). " +
-          "A person's 20-row review of this version is pending and is not yet published as a score."
+          "A 20-row review of this version by a person is pending and is not yet published as a score."
       );
       return;
     }

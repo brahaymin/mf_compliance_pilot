@@ -92,7 +92,7 @@ def names_accuracy(names_json: Path) -> str:
             "({} of {}, {}). ".format(
                 f"{ver.get('highlight_checked', 0):,}", f"{ver['rows']:,}", ver.get("checked_at", "")
             )
-            + "A person's 20-row review of this version is pending and is not yet published as a score."
+            + "A 20-row review of this version by a person is pending and is not yet published as a score."
         )
     policy = review.get("policy_sentence_score")
     policy_bit = (
