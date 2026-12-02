@@ -124,7 +124,16 @@ def highlight(hay: str, blocks, ts: int, te: int) -> tuple[str | None, str, int]
         f, spans = try_fragment(hay, blocks, ts, te, start, end)
         if f:
             return f, "unique_range", 1
-        for k in (3, 5, 8, 12):
+        for k in (3, 5, 8, 12, 20, 40, 10**6):
+            k = min(k, max(len(pre_words), len(post_words)))
+            if k == 0:
+                break
+            if len(pre_words) >= k and len(post_words) >= k:
+                prefix = hay[pre_words[-k][0]:pre_words[-1][1]]
+                suffix = hay[post_words[0][0]:post_words[k - 1][1]]
+                f, _ = try_fragment(hay, blocks, ts, te, start, end, prefix=prefix, suffix=suffix)
+                if f:
+                    return f, "context_range", 1
             if len(pre_words) >= k:
                 prefix = hay[pre_words[-k][0]:pre_words[-1][1]]
                 f, _ = try_fragment(hay, blocks, ts, te, start, end, prefix=prefix)
@@ -244,7 +253,17 @@ def main(argv=None) -> int:
         "superseded_rows": len(review),
     })
     meta.pop("extractor_sha256", None)
-    meta.pop("review_score", None)
+    # meta.review_score stays as the record of the 18 Nov person review of the earlier data.
+    meta["verification"] = {
+        "checked_at": now[:10],
+        "rows": len(kept),
+        "quote_checked": len(kept),
+        "highlight_checked": len(kept),
+        "person_review": "pending",
+        "note": ("Every policy sentence matched its filing word for word, and every link was checked to "
+                 "open the filing with that sentence highlighted. A person's 20-row review of this "
+                 "version is pending."),
+    }
     names_out = {"meta": meta, "rows": kept}
     NAMES.write_text(json.dumps(names_out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     FIXTURE.write_text(json.dumps({

@@ -79,7 +79,7 @@ TEXT_FRAG = "#:~:text="
 EXACT_SPOT_LABEL = "No exact-spot anchor is possible"
 # Per-tab enforcement. Off tabs stay listed so main stays green until each is fixed.
 EXACT_SPOT_TABS = {
-    "Names": False,  # enforced on the Names exact-spot PR, not this Fee Changes PR
+    "Names": True,  # enforced since the 2 Dec 2026 rebuild: every Names link highlights its sentence
     "Fee Changes": True,
     "ETF": False,
     "Rules": False,

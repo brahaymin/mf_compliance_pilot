@@ -47,7 +47,13 @@ def test_accuracy_status_is_honest():
             assert 'data-accuracy="graded"' in acc
             assert "Fund names are taken from the linked filing" in acc
             assert "formerly named" in acc
-            assert "1.00" in acc and "Nov 18" in acc
+            if isinstance(meta.get("verification"), dict):
+                # Since the 2 Dec 2026 rebuild: report this version's checks, not the Nov 18 grade.
+                assert "checked word for word" in acc and "highlighted" in acc
+                assert f"{meta['verification']['rows']:,}" in acc
+                assert "Nov 18" not in acc
+            else:
+                assert "1.00" in acc and "Nov 18" in acc
             assert "not yet published as a score" in acc
             assert f"{score:.2f}" not in acc  # do not present the stale 0.90 names grade
         elif page == "fees.html":
@@ -77,11 +83,17 @@ def test_check_mode_detects_stale_page(tmp_path):
     for page in PAGES + ["names_policy80.json"]:
         (tmp_path / page).write_bytes((ROOT / page).read_bytes())
     data = json.loads((tmp_path / "names_policy80.json").read_text(encoding="utf-8"))
-    data["meta"]["review_score"]["policy_sentence_score"] = 0.5
+    if isinstance(data["meta"].get("verification"), dict):
+        data["meta"]["verification"]["rows"] = 12345
+        data["meta"]["verification"]["highlight_checked"] = 12345
+        expect = "12,345"
+    else:
+        data["meta"]["review_score"]["policy_sentence_score"] = 0.5
+        expect = "0.50"
     (tmp_path / "names_policy80.json").write_text(json.dumps(data), encoding="utf-8")
     assert site_chrome.apply(tmp_path, check=True) == ["index.html"]
     site_chrome.apply(tmp_path)
-    assert "0.50" in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert expect in (tmp_path / "index.html").read_text(encoding="utf-8")
 
 
 def test_no_contact_address_or_form_anywhere():

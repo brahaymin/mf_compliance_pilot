@@ -13,27 +13,39 @@ DATA = json.loads((ROOT / "names_policy80.json").read_text(encoding="utf-8"))
 INV = json.loads((ROOT / "tests" / "fixtures" / "names_pre_filing_invariants.json").read_text(encoding="utf-8"))
 
 
+REVIEW_PATH = ROOT / "publish" / "names_review_2026-12.json"
+REVIEW = json.loads(REVIEW_PATH.read_text(encoding="utf-8")) if REVIEW_PATH.exists() else {"rows": []}
+REVIEWED = {r["series_id"] for r in REVIEW["rows"]}
+
+
 def _rows_by_sid(sid: str):
     return [r for r in DATA["rows"] if r["series_id"] == sid]
 
 
+def _on_page_or_reviewed(sid: str):
+    """Rows for sid on the page; a series left off the page must be listed for review instead."""
+    rows = _rows_by_sid(sid)
+    assert rows or sid in REVIEWED, sid
+    return rows
+
+
 def test_three_known_renames_use_filing_names():
-    krane = _rows_by_sid("S000106178")
-    northern = _rows_by_sid("S000107709")
-    roundhill = _rows_by_sid("S000102868")
-    assert krane and all("Photonic and Optical ETF" in r["fund_name"] for r in krane)
+    krane = _on_page_or_reviewed("S000106178")
+    northern = _on_page_or_reviewed("S000107709")
+    roundhill = _on_page_or_reviewed("S000102868")
+    assert krane or northern or roundhill
+    assert all("Photonic and Optical ETF" in r["fund_name"] for r in krane)
     assert all(r["name_class"] == "rename" for r in krane)
     assert all("Optical AI Infrastructure ETF" in r["name_note"] for r in krane)
-    assert northern and all("INTERMEDIATE TAX" in r["fund_name"].upper().replace("‑", "-") for r in northern)
+    assert all("INTERMEDIATE TAX" in r["fund_name"].upper().replace("‑", "-") for r in northern)
     assert all(r["name_class"] == "rename" for r in northern)
     assert all("TAX-EXEMPT BOND ETF" in r["name_note"] and "INTERMEDIATE" not in r["name_note"] for r in northern)
-    assert roundhill and all(r["fund_name"] == "Roundhill Dow Target 75,000 2030 ETF" for r in roundhill)
+    assert all(r["fund_name"] == "Roundhill Dow Target 75,000 2030 ETF" for r in roundhill)
     assert all("Dow 75,000 Target" in r["name_note"] for r in roundhill)
 
 
 def test_typography_case_has_filing_marks_and_no_rename_note():
-    rows = _rows_by_sid("S000006986")
-    assert rows
+    rows = _on_page_or_reviewed("S000006986")
     for r in rows:
         assert r["name_class"] == "typography"
         assert r["name_note"] == ""
@@ -56,14 +68,21 @@ def test_formerly_named_example_shows_old_names_and_years():
 
 
 def test_policy_sentences_and_other_row_fields_unchanged():
+    """Every row is one of the 1,397 pre-fix rows, with its filing fields unchanged. Since the
+    2 Dec 2026 rebuild the policy sentence and link come from the quote-checked extraction, and
+    every pre-fix row is either on the page or listed for review."""
     now = {(r["accession"], r["series_id"]): r for r in DATA["rows"]}
-    assert len(now) == len(INV) == 1397
-    for old in INV:
-        key = (old["accession"], old["series_id"])
-        assert key in now
-        row = now[key]
-        for field in ("policy_sentence", "filing_date", "form", "sec_filing_url", "other_funds_count", "note"):
-            assert row[field] == old[field], field
+    assert len(INV) == 1397
+    old_by_key = {(o["accession"], o["series_id"]): o for o in INV}
+    assert set(now) <= set(old_by_key)
+    reviewed = {(r["accession"], r["series_id"]) for r in REVIEW["rows"]}
+    assert set(old_by_key) == set(now) | reviewed
+    rebuilt = isinstance(DATA["meta"].get("verification"), dict)
+    fields = ("filing_date", "form", "other_funds_count", "note") if rebuilt else \
+        ("policy_sentence", "filing_date", "form", "sec_filing_url", "other_funds_count", "note")
+    for key, row in now.items():
+        for field in fields:
+            assert row[field] == old_by_key[key][field], field
 
 
 def test_renames_carry_list_note_and_every_row_has_a_filing_date():
@@ -107,22 +126,25 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
     (async () => {
       await wait(300);
       const body = window.document.body.textContent || "";
+      const present = new Set(process.env.PRESENT_SIDS.split(","));
+      const rebuilt = process.env.REBUILT === "1";
       const checks = [
-        ["photonic", /Photonic and Optical ETF/],
-        ["list note", /SEC series list shows:\s*KraneShares Optical AI Infrastructure ETF/],
-        ["northern", /NORTHERN TRUST NEW YORK INTERMEDIATE TAX/],
-        ["roundhill", /Roundhill Dow Target 75,000 2030 ETF/],
-        ["typography marks", /State Street\s*®\s*SPDR/],
-        ["formerly", /Formerly named:[\s\S]*QuantShares/],
-        ["formerly years", /2018–2022|2018-2022/],
-        ["honest accuracy", /not yet published as a score/],
-      ];
+        ["photonic", /Photonic and Optical ETF/, "S000106178"],
+        ["list note", /SEC series list shows:\s*KraneShares Optical AI Infrastructure ETF/, "S000106178"],
+        ["northern", /NORTHERN TRUST NEW YORK INTERMEDIATE TAX/, "S000107709"],
+        ["roundhill", /Roundhill Dow Target 75,000 2030 ETF/, "S000102868"],
+        ["typography marks", /State Street\s*®\s*SPDR/, "S000006986"],
+        ["formerly", /Formerly named:[\s\S]*QuantShares/, "S000033013"],
+        ["formerly years", /2018–2022|2018-2022/, "S000033013"],
+        ["honest accuracy", /not yet published as a score/, null],
+      ].filter(([, , sid]) => sid === null || present.has(sid));
       const missing = checks.filter(([, re]) => !re.test(body)).map(([n]) => n);
       const metaText = (window.document.getElementById("names-meta") && window.document.getElementById("names-meta").textContent) || "";
       if (/Review score/.test(metaText) || /\b0\.90\b/.test(metaText) || /Gate result/.test(metaText)) {
         missing.push("stale banner score");
       }
-      if (!/Policy sentences were graded 1\.00/.test(metaText) || !/not yet published as a score/.test(metaText)) {
+      const graded = rebuilt ? /checked word for word against its filing/ : /Policy sentences were graded 1\.00/;
+      if (!graded.test(metaText) || !/not yet published as a score/.test(metaText)) {
         missing.push("honest banner wording");
       }
       if (errors.length) missing.push("jsdom " + errors.join("; "));
@@ -137,6 +159,9 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
     """
     env = os.environ.copy()
     env["NODE_PATH"] = str(JSDOM / "node_modules")
+    # Example rows checked only while their series is on the page (left-off rows are on the review list).
+    env["PRESENT_SIDS"] = ",".join(sorted({r["series_id"] for r in DATA["rows"]}))
+    env["REBUILT"] = "1" if isinstance(DATA["meta"].get("verification"), dict) else "0"
     proc = subprocess.run(
         ["node", "-e", script],
         cwd=ROOT,

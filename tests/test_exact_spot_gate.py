@@ -172,8 +172,10 @@ def test_enforced_fee_changes_on_published_tree_has_zero_failures():
     by = {(f["tab"], f["item"]): f for f in infos(all_f) if f["check"] == "exact_spot_anchor_missing"}
     assert by[("ETF", "not yet enforced")]["shown"].endswith("filing links")
     assert by[("Rules", "not yet enforced")]["shown"].endswith("filing links")
-    assert by[("Names", "not yet enforced")]["shown"].endswith("filing links")
+    # Names is enforced since the 2 Dec 2026 rebuild, like Fee Changes: no "not yet enforced" line.
+    assert "Names" not in {t for t, _ in by}
     assert "Fee Changes" not in {t for t, _ in by}
+    assert fails(g.exact_spot_findings(g.adapt_names(), g.load_anchor_index())) == []
     fee_f = g.exact_spot_findings(g.adapt_fees(), g.load_anchor_index())
     assert fails(fee_f) == []
 

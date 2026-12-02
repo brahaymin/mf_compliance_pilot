@@ -76,6 +76,24 @@ def names_accuracy(names_json: Path) -> str:
         raise ChromeError("names_policy80.json meta.review_score.score_both_correct is missing")
     # Do not present the Nov 18 fund-name score (0.90) as the current grade;
     # the published names have changed and a new sample is being graded.
+    names_line = (
+        "Fund names are taken from the linked filing. Where the SEC yearly series list "
+        "still differs, that list name is noted on the row. Earlier series-list names "
+        "are shown as “formerly named.” "
+    )
+    ver = (data.get("meta") or {}).get("verification")
+    if isinstance(ver, dict) and isinstance(ver.get("rows"), int):
+        # Since the 2 Dec 2026 rebuild the Nov 18 sentence grade describes earlier data; report the
+        # automated checks of this version instead, and say a person's review is still pending.
+        return (
+            names_line
+            + "Every policy sentence on this page was checked word for word against its filing, "
+            "and every link was checked to open the filing with that sentence highlighted "
+            "({} of {}, {}). ".format(
+                f"{ver.get('highlight_checked', 0):,}", f"{ver['rows']:,}", ver.get("checked_at", "")
+            )
+            + "A person's 20-row review of this version is pending and is not yet published as a score."
+        )
     policy = review.get("policy_sentence_score")
     policy_bit = (
         "Policy sentences were graded {:.2f} on a {}-row sample (Nov 18). ".format(
