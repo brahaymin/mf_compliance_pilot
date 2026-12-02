@@ -46,6 +46,11 @@ REQUIRED_GENERATOR_FIELDS = [
 # Listed in the ops checker; allowed if a future generator adds it.
 OPTIONAL_GENERATOR_FIELDS = [
     "name_source",
+    # Status labels and filing history (scripts/names_labels.py; rules in meta.labels and the
+    # master list of rules and labels), since 2 Dec 2026.
+    "row_role",
+    "labels",
+    "status_note",
 ]
 REQUIRED_FIELDS = BASE_FIELDS + REQUIRED_GENERATOR_FIELDS
 ALLOWED = REQUIRED_FIELDS + OPTIONAL_GENERATOR_FIELDS

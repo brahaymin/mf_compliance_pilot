@@ -82,3 +82,13 @@
   opacity: 0.9;
 }
 .names-table .fund-formerly { display: block; }
+
+/* Status labels (rules: meta.labels in names_policy80.json and the master list of rules and labels) */
+.names-table .row-labels { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.names-table .row-label { font-size: 0.75rem; line-height: 1.3; padding: 0.1rem 0.45rem; border-radius: 999px;
+  border: 1px solid #c9ced6; background: #f3f5f8; color: #2b3340; white-space: nowrap; }
+.names-table .label-liquidating, .names-table .label-may_deviate { background: #fdecea; border-color: #f1b0a8; color: #8a1f11; }
+.names-table .label-merger, .names-table .label-policy_change_pending { background: #fff4e0; border-color: #f0c987; color: #7a4b00; }
+.names-table .label-earlier_filing, .names-table .label-same_text_as_earlier { background: #f3f5f8; color: #555e6b; }
+.names-table .row-notice { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; color: #8a1f11; }
+.names-table .status-note { margin-top: 0.3rem; font-size: 0.8rem; color: #555e6b; }

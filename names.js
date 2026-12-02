@@ -112,6 +112,28 @@
     );
   }
 
+  var labelText = {};   // label id -> short label, from meta.labels (rules in the master list)
+
+  function labelsOf(row) {
+    return (Array.isArray(row.labels) ? row.labels : []).map(function (id) { return labelText[id] || id; });
+  }
+
+  function policyCell(row) {
+    var td = el("td", { className: "policy" });
+    if (row.row_role === "notice") td.appendChild(el("div", { className: "row-notice", text: "Notice (not the policy itself):" }));
+    td.appendChild(el("div", { className: "policy-text", text: row.policy_sentence || "—" }));
+    var labels = labelsOf(row);
+    if (labels.length) {
+      var chips = el("div", { className: "row-labels" });
+      labels.forEach(function (name, i) {
+        chips.appendChild(el("span", { className: "row-label label-" + row.labels[i], text: name }));
+      });
+      td.appendChild(chips);
+    }
+    if (row.status_note) td.appendChild(el("div", { className: "status-note", text: row.status_note }));
+    return td;
+  }
+
   function rowMatches(row, query) {
     if (!query) return true;
     var former = "";
@@ -129,7 +151,9 @@
       row.policy_sentence,
       row.note,
       row.name_note,
-      former
+      former,
+      labelsOf(row).join(" "),
+      row.status_note
     ].join(" ").toLowerCase();
     return hay.indexOf(query) !== -1;
   }
@@ -216,7 +240,7 @@
       { label: "Series ID", className: "series" },
       { label: "Filing date", className: "date" },
       { label: "Form", className: "form" },
-      { label: "Policy sentence", className: "policy" },
+      { label: "Policy sentence or notice", className: "policy" },
       { label: "EDGAR", className: "edgar" }
     ].forEach(function (h) {
       headRow.appendChild(el("th", { className: h.className, text: h.label }));
@@ -237,7 +261,7 @@
       tr.appendChild(stackedCell(row.series_id, "series"));
       tr.appendChild(el("td", { className: "date", text: row.filing_date || "—" }));
       tr.appendChild(el("td", { className: "form", text: row.form || "—" }));
-      tr.appendChild(el("td", { className: "policy", text: row.policy_sentence || "—" }));
+      tr.appendChild(policyCell(row));
       var linkCell = el("td", { className: "edgar" });
       linkCell.appendChild(filingLink(row.sec_filing_url));
       tr.appendChild(linkCell);
@@ -258,6 +282,8 @@
 
   function render(data) {
     allRows = (data && data.rows) || [];
+    var defs = (data && data.meta && data.meta.labels) || {};
+    Object.keys(defs).forEach(function (id) { labelText[id] = defs[id] && defs[id].label ? defs[id].label : id; });
     renderMeta(data && data.meta);
     applyFilter();
   }
