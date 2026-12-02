@@ -136,7 +136,7 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
         ["typography marks", /State Street\s*®\s*SPDR/, "S000006986"],
         ["formerly", /Formerly named:[\s\S]*QuantShares/, "S000033013"],
         ["formerly years", /2018–2022|2018-2022/, "S000033013"],
-        ["honest accuracy", /not yet published as a score/, null],
+        ["honest accuracy", /not yet published as a score|of 20 correct/, null],
       ].filter(([, , sid]) => sid === null || present.has(sid));
       const missing = checks.filter(([, re]) => !re.test(body)).map(([n]) => n);
       const metaText = (window.document.getElementById("names-meta") && window.document.getElementById("names-meta").textContent) || "";
@@ -144,7 +144,7 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
         missing.push("stale banner score");
       }
       const graded = rebuilt ? /checked word for word against its filing/ : /Policy sentences were graded 1\.00/;
-      if (!graded.test(metaText) || !/not yet published as a score/.test(metaText)) {
+      if (!graded.test(metaText) || !/not yet published as a score|of 20 correct/.test(metaText)) {
         missing.push("honest banner wording");
       }
       if (errors.length) missing.push("jsdom " + errors.join("; "));

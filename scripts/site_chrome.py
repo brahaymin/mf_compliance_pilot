@@ -69,6 +69,14 @@ class ChromeError(RuntimeError):
     pass
 
 
+def _person_review_line(ver: dict) -> str:
+    pr = ver.get("person_review")
+    if isinstance(pr, dict) and isinstance(pr.get("n"), int) and isinstance(pr.get("correct"), int):
+        return "A person checked {} random rows against the filings on {}: {} of {} correct.".format(
+            pr["n"], pr.get("checked_at", ""), pr["correct"], pr["n"])
+    return "A 20-row review of this version by a person is pending and is not yet published as a score."
+
+
 def names_accuracy(names_json: Path) -> str:
     data = json.loads(names_json.read_text(encoding="utf-8"))
     review = (data.get("meta") or {}).get("review_score")
@@ -92,7 +100,7 @@ def names_accuracy(names_json: Path) -> str:
             "({} of {}, {}). ".format(
                 f"{ver.get('highlight_checked', 0):,}", f"{ver['rows']:,}", ver.get("checked_at", "")
             )
-            + "A 20-row review of this version by a person is pending and is not yet published as a score."
+            + _person_review_line(ver)
         )
     policy = review.get("policy_sentence_score")
     policy_bit = (

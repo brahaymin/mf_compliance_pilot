@@ -104,7 +104,13 @@
    "rows": 1154,
    "quote_checked": 1154,
    "highlight_checked": 1154,
-   "person_review": "pending",
+   "person_review": {
+    "n": 20,
+    "correct": 20,
+    "checked_at": "2026-12-02",
+    "seed": 20261202,
+    "method": "20 random rows; for each, the link was opened and the sentence and fund checked against the filing."
+   },
    "note": "Every policy sentence matched its filing word for word, and every link was checked to open the filing with that sentence highlighted. A person's 20-row review of this version is pending."
   }
  },

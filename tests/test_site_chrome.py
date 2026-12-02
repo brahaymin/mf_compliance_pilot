@@ -54,7 +54,11 @@ def test_accuracy_status_is_honest():
                 assert "Nov 18" not in acc
             else:
                 assert "1.00" in acc and "Nov 18" in acc
-            assert "not yet published as a score" in acc
+            pr = (meta.get("verification") or {}).get("person_review")
+            if isinstance(pr, dict):
+                assert f"{pr['correct']} of {pr['n']} correct" in acc
+            else:
+                assert "not yet published as a score" in acc
             assert f"{score:.2f}" not in acc  # do not present the stale 0.90 names grade
         elif page == "fees.html":
             assert 'data-accuracy="supervised"' in acc
