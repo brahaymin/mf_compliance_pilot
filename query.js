@@ -60,6 +60,18 @@
         return wanted.some(function (w) { return have.indexOf(w) !== -1; });
       };
     }
+    if (t === "token") {
+      // whole-word match on a list field (e.g. tickers), ignoring case; "a, b c" asks for any of them
+      var tokens = [];
+      asList(value).forEach(function (v) {
+        v.split(/[ \t\r\n,]+/).forEach(function (w) { if (w) tokens.push(w.toUpperCase()); });
+      });
+      if (!tokens.length) return null;
+      return function (row) {
+        var have = asList(row[f.field]).map(function (x) { return x.toUpperCase(); });
+        return tokens.some(function (w) { return have.indexOf(w) !== -1; });
+      };
+    }
     if (t === "equals") {
       var eq = String(value);
       return function (row) { return str(row[f.field]) === eq; };

@@ -83,6 +83,21 @@
 }
 .names-table .fund-formerly { display: block; }
 
+/* SEC identifiers under the fund name (tickers; trust, CIK, 811- number) */
+.names-table .fund-tickers {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.names-table .fund-trust {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
 /* Status labels (rules: meta.labels in names_policy80.json and the master list of rules and labels) */
 .names-table .row-labels { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .names-table .row-label { font-size: 0.75rem; line-height: 1.3; padding: 0.1rem 0.45rem; border-radius: 999px;

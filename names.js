@@ -166,6 +166,18 @@
     var td = el("td", { className: "fund" });
     var name = row && row.fund_name != null ? String(row.fund_name).trim() : "";
     td.appendChild(el("div", { className: "names-item", text: name || "—" }));
+    // SEC identifiers (blank when the fund could not be tied to its series; never guessed)
+    if (Array.isArray(row.tickers) && row.tickers.length) {
+      td.appendChild(el("div", {
+        className: "fund-tickers",
+        text: (row.tickers.length === 1 ? "Ticker: " : "Tickers: ") + row.tickers.join(", ")
+      }));
+    }
+    var ids = [];
+    if (row.trust) ids.push(String(row.trust));
+    if (row.cik) ids.push("CIK " + row.cik);
+    if (row.file_no_811) ids.push(String(row.file_no_811));
+    if (ids.length) td.appendChild(el("div", { className: "fund-trust", text: "Trust: " + ids.join(" · ") }));
     var others = row && row.other_funds_count;
     if (typeof others === "number" && others > 0) {
       td.appendChild(el("div", {
@@ -295,6 +307,13 @@
       } else if (f.type === "exclude_label") {
         input = document.createElement("input");
         input.type = "checkbox";
+      } else if (f.type === "token") {
+        input = document.createElement("input");
+        input.type = "search";
+        input.placeholder = "e.g. FIFGX";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.addEventListener("input", applyFilter);
       } else {
         return;
       }
@@ -336,7 +355,7 @@
     params.forEach(function (value, key) {
       var f = filterById(key);
       if (!f) return;
-      if (f.type === "any_of") (out[key] = out[key] || []).push(value);
+      if (f.type === "any_of" || f.type === "token") (out[key] = out[key] || []).push(value);
       else if (f.type === "exclude_label") out[key] = value === "1" || value === "true";
       else out[key] = value;
     });
@@ -363,6 +382,7 @@
       var v = state[id];
       if (c.type === "checkbox") c.checked = !!v;
       else if (Array.isArray(v) && v.length > 1 && c.tagName === "SELECT") c.value = addMultiOption(c, filterById(id), v);
+      else if (Array.isArray(v) && c.tagName === "INPUT") c.value = v.join(", ");
       else c.value = Array.isArray(v) ? (v[0] || "") : v;
     });
   }

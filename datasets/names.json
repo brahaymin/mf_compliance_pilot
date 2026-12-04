@@ -5,7 +5,7 @@
  "page": "https://mfcompliancepilot.vercel.app/index.html",
  "data": "names_policy80.json",
  "rows_path": "rows",
- "data_sha256": "299e3171f3696d7fad8bf0dd35d16a5bea85e778485d9a19aa457a7ac3d1c3a5",
+ "data_sha256": "431643f54858f04c1cd29e8a930e04a16df21385c7e3a2b567f6280c480ab55f",
  "generated_at": "2026-12-02T06:27:17+00:00",
  "row_count": 1154,
  "key": [
@@ -98,6 +98,36 @@
    "name": "name_class",
    "type": "text",
    "description": "How the shown name relates to the SEC list name (same / typography / rename)."
+  },
+  {
+   "name": "trust",
+   "type": "text",
+   "description": "Registrant (trust) that filed for the fund, from the filing's SEC header. Blank if not matched."
+  },
+  {
+   "name": "cik",
+   "type": "text",
+   "description": "SEC CIK of the trust (digits). Blank if not matched."
+  },
+  {
+   "name": "file_no_811",
+   "type": "text",
+   "description": "Investment Company Act file number of the trust (811-...). Blank if not matched or not in the filing header."
+  },
+  {
+   "name": "share_classes",
+   "type": "list",
+   "description": "Share classes of the fund: class_contract_id (C000...), class_name, ticker (blank if none), source (header or sec_ticker_file)."
+  },
+  {
+   "name": "tickers",
+   "type": "list",
+   "description": "Tickers of the fund's share classes (uppercase). Empty if none or not matched."
+  },
+  {
+   "name": "id_match",
+   "type": "text",
+   "description": "How the fund was tied to its SEC series for these identifiers: 'header' (the filing's SEC header), 'sec_list' (exact name on the SEC fund list) or blank (not matched; identifiers left blank)."
   }
  ],
  "labels": {
@@ -135,7 +165,7 @@
    "id": "q",
    "type": "text",
    "label": "Search",
-   "help": "Fund name, series ID, date, form, policy wording, label or note.",
+   "help": "Fund name, ticker, trust, CIK, series ID, date, form, policy wording, label or note.",
    "fields": [
     "fund_name",
     "sec_list_name",
@@ -148,8 +178,19 @@
     "formerly_named[].name",
     "formerly_named[].years",
     "labels@label",
-    "status_note"
+    "status_note",
+    "tickers",
+    "trust",
+    "cik",
+    "file_no_811"
    ]
+  },
+  {
+   "id": "ticker",
+   "type": "token",
+   "label": "Ticker",
+   "field": "tickers",
+   "help": "One or more tickers (any case, separated by commas or spaces); rows of funds with any of them."
   },
   {
    "id": "label",

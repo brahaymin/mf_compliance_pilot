@@ -45,13 +45,22 @@ NAMES_FIELDS = [
     ("formerly_named", "list", "Earlier SEC series-list names, with years."),
     ("other_funds_count", "number", "Other funds described in the same filing document."),
     ("name_class", "text", "How the shown name relates to the SEC list name (same / typography / rename)."),
+    ("trust", "text", "Registrant (trust) that filed for the fund, from the filing's SEC header. Blank if not matched."),
+    ("cik", "text", "SEC CIK of the trust (digits). Blank if not matched."),
+    ("file_no_811", "text", "Investment Company Act file number of the trust (811-...). Blank if not matched or not in the filing header."),
+    ("share_classes", "list", "Share classes of the fund: class_contract_id (C000...), class_name, ticker (blank if none), source (header or sec_ticker_file)."),
+    ("tickers", "list", "Tickers of the fund's share classes (uppercase). Empty if none or not matched."),
+    ("id_match", "text", "How the fund was tied to its SEC series for these identifiers: 'header' (the filing's SEC header), 'sec_list' (exact name on the SEC fund list) or blank (not matched; identifiers left blank)."),
 ]
 
 NAMES_FILTERS = [
     {"id": "q", "type": "text", "label": "Search",
-     "help": "Fund name, series ID, date, form, policy wording, label or note.",
+     "help": "Fund name, ticker, trust, CIK, series ID, date, form, policy wording, label or note.",
      "fields": ["fund_name", "sec_list_name", "series_id", "filing_date", "form", "policy_sentence", "note",
-                "name_note", "formerly_named[].name", "formerly_named[].years", "labels@label", "status_note"]},
+                "name_note", "formerly_named[].name", "formerly_named[].years", "labels@label", "status_note",
+                "tickers", "trust", "cik", "file_no_811"]},
+    {"id": "ticker", "type": "token", "label": "Ticker", "field": "tickers",
+     "help": "One or more tickers (any case, separated by commas or spaces); rows of funds with any of them."},
     {"id": "label", "type": "any_of", "label": "Label", "field": "labels", "options_from": "labels",
      "help": "Rows that carry any of these labels."},
     {"id": "form", "type": "equals", "label": "Form", "field": "form", "options": ["485BPOS", "497"]},
@@ -128,7 +137,7 @@ def main(argv=None) -> int:
                 stale.append(str(p.relative_to(REPO)))
         else:
             OUT.mkdir(exist_ok=True)
-            p.write_text(text, encoding="utf-8")
+            p.write_text(text, encoding="utf-8", newline="\n")
     if a.check:
         print(json.dumps({"stale": stale}))
         return 1 if stale else 0

@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -84,6 +85,12 @@ def _make_test(f: dict, value: Any, definition: dict):
         if not wanted:
             return None
         return lambda row: any(w in _as_list(row.get(f["field"])) for w in wanted)
+    if t == "token":
+        # whole-word match on a list field (e.g. tickers), ignoring case; "a, b c" asks for any of them
+        tokens = [w.upper() for v in _as_list(value) for w in re.split(r"[ \t\r\n,]+", v) if w]
+        if not tokens:
+            return None
+        return lambda row: any(w in [x.upper() for x in _as_list(row.get(f["field"]))] for w in tokens)
     if t == "equals":
         eq = _js_str(value)
         return lambda row: _js_str(row.get(f["field"])) == eq
