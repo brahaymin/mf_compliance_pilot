@@ -10,6 +10,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import filing_cik as F, filing_text as FT, check_live_filing_urls as C, gfa_filing_urls as U  # noqa: E402
+import sec_rate  # noqa: E402
 
 FIXTURE = "tests/fixtures/names_pre_filing_invariants.json"
 
@@ -38,7 +39,8 @@ def main():
     sys.path.insert(0, "/workspace/mf_compliance/scripts")
     from sec_identity import require_identity
     ident = require_identity()  # never printed, logged or written
-    res = FT.check_docs(probe, lambda u: U.http_fetch(u, ident), per_second=4)
+    with sec_rate.SecGate():  # SEC fair access: 1 request per second, one SEC script per machine (R59)
+        res = FT.check_docs(probe, lambda u: U.http_fetch(u, ident), per_second=sec_rate.MAX_PER_SECOND)
     log, red, changes = [], [], {}
     for a, (f, main_cik, cands, urls) in sorted(plan.items()):
         passing = {c for c in cands if all(res[u.replace(f"/data/{f}/", f"/data/{c}/")]["verdict"] in ("pass", "pass_boilerplate") for u in urls)}

@@ -58,14 +58,14 @@ def test_gate_fails_on_404_the_51931_case():
 def test_gate_fails_on_hash_mismatch_and_network_error_and_rate_limits():
     a, b = "https://www.sec.gov/a", "https://www.sec.gov/b"
     sleeps = []
-    r = U.check_urls({a: U.sha256(GOOD), b: None}, _fetch({a: (200, GOOD + b" "), b: OSError("down")}), per_second=5, sleep=sleeps.append)
+    r = U.check_urls({a: U.sha256(GOOD), b: None}, _fetch({a: (200, GOOD + b" "), b: OSError("down")}), sleep=sleeps.append)
     assert not r[a]["ok"] and "hash mismatch" in r[a]["reason"]
     assert not r[b]["ok"] and r[b]["reason"].startswith("error")
-    assert sleeps == [0.2]
+    assert sleeps == [1.0]                    # 1 request per second (sec_rate, rule R59)
 
 
 def test_no_identity_or_email_hardcoded_and_rate_cap():
     src = (Path(__file__).resolve().parent.parent / "scripts")
     text = (src / "gfa_filing_urls.py").read_text() + (src / "check_live_filing_urls.py").read_text()
     assert "@" not in text.replace("brahaymin@users", "")  # no email-style identity in code
-    assert "USER_AGENT" not in text and "PER_SECOND = 4" in text
+    assert "USER_AGENT" not in text and "PER_SECOND = 1 " in text

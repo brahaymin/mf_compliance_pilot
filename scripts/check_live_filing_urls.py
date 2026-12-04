@@ -10,9 +10,10 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import filing_text as FT  # noqa: E402
+import sec_rate  # noqa: E402
 import gfa_filing_urls as U  # noqa: E402
 
-PER_SECOND = 4
+PER_SECOND = 1  # SEC fair access (rule R59, scripts/sec_rate.py)
 ROOT = Path(__file__).resolve().parent.parent
 MF = Path("/workspace/mf_compliance")
 LIVE_CACHE = "/tmp/mf_live_bodies"  # scratch copy of live bodies for offline diagnosis; never committed
@@ -77,7 +78,8 @@ def main():
     sys.path.insert(0, "/workspace/mf_compliance/scripts")  # read-only import of the pipeline's declared identity
     from sec_identity import require_identity
     ident = require_identity()  # never printed, logged or written
-    res = FT.check_docs(items, lambda u: U.http_fetch(u, ident), per_second=PER_SECOND, save_dir=LIVE_CACHE)
+    with sec_rate.SecGate(PER_SECOND):  # one SEC script per machine
+        res = FT.check_docs(items, lambda u: U.http_fetch(u, ident), per_second=PER_SECOND, save_dir=LIVE_CACHE)
     V = collections.Counter(v["verdict"] for v in res.values())
     cnt = {"urls": len(res), "http200": sum(v["status"] == 200 for v in res.values()),
            "non200": sum(v["status"] != 200 for v in res.values()),
