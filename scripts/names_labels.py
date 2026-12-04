@@ -126,22 +126,12 @@ def label_row(row: dict, text: str, today: date) -> tuple[str, list[str], list[s
     return role, labels, notes
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--docs", required=True)
-    ap.add_argument("--today", default=date.today().isoformat())
-    ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args(argv)
-    today = date.fromisoformat(a.today)
-    data = json.loads(NAMES.read_text(encoding="utf-8"))
-    rows = data["rows"]
-    cache = anchors.DocumentCache()
-    for r in rows:
-        text = cache.get(doc_path(Path(a.docs), r["sec_filing_url"])).text
-        r["row_role"], r["labels"], notes = label_row(r, text, today)
-        r["_notes"] = notes
+HISTORY = ("same_text_as_earlier", "earlier_filing")
 
-    # history per fund: latest filing first; earlier ones labeled; repeated text labeled
+
+def add_history(rows: list[dict]) -> None:
+    """History labels per fund (rows carry labels and a _notes list): latest filing first; earlier ones
+    labeled "earlier_filing"; a policy sentence word for word as in an older filing "same_text_as_earlier"."""
     by_series = collections.defaultdict(list)
     for r in rows:
         by_series[r["series_id"]].append(r)
@@ -158,6 +148,48 @@ def main(argv=None) -> int:
                 r["labels"].append("earlier_filing")
                 r["_notes"].append(f"A later filing ({group[0]['filing_date']} {group[0]['form']}) is shown "
                                    f"for this fund.")
+
+
+HISTORY_NOTE = re.compile(r"\s*(?:Same policy text as the \d{4}-\d{2}-\d{2} \S+ filing\.|"
+                          r"A later filing \(\d{4}-\d{2}-\d{2} \S+\) is shown for this fund\.)")
+PENDING_NOTE = re.compile(r"Policy change announced (\d{4}-\d{2}-\d{2}), effective about (\d{4}-\d{2}-\d{2})\.")
+
+
+def without_history(row: dict) -> tuple[list[str], list[str]]:
+    """(labels, notes) of a published row without its history part, for add_history to redo."""
+    labels = [x for x in row["labels"] if x not in HISTORY]
+    note = HISTORY_NOTE.sub("", row.get("status_note") or "").strip()
+    return labels, ([note] if note else [])
+
+
+def roll_pending(row: dict, today: date) -> bool:
+    """A pending policy change whose effective date has passed becomes "in effect" (no document needed:
+    the date is in the row's own note). Returns True if the row changed."""
+    m = PENDING_NOTE.search(row.get("status_note") or "")
+    if "policy_change_pending" not in row["labels"] or not m or date.fromisoformat(m.group(2)) > today:
+        return False
+    row["labels"] = ["policy_change_effective" if x == "policy_change_pending" else x for x in row["labels"]]
+    row["status_note"] = row["status_note"].replace(
+        m.group(0), f"Policy change announced {m.group(1)}, effective {m.group(2)}.")
+    return True
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--docs", required=True)
+    ap.add_argument("--today", default=date.today().isoformat())
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    today = date.fromisoformat(a.today)
+    data = json.loads(NAMES.read_text(encoding="utf-8"))
+    rows = data["rows"]
+    cache = anchors.DocumentCache()
+    for r in rows:
+        text = cache.get(doc_path(Path(a.docs), r["sec_filing_url"])).text
+        r["row_role"], r["labels"], notes = label_row(r, text, today)
+        r["_notes"] = notes
+
+    add_history(rows)
     counts = collections.Counter()
     for r in rows:
         r["status_note"] = " ".join(r.pop("_notes"))

@@ -146,11 +146,12 @@
   "labels_as_of": "2026-12-02",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
-   "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer). Otherwise left blank, never guessed.",
+   "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
    "rows_matched": 1149,
-   "rows_trust_only": 276,
-   "rows_with_tickers": 707,
-   "distinct_tickers": 1467
+   "rows_trust_only": 0,
+   "rows_with_tickers": 915,
+   "distinct_tickers": 1859,
+   "rows_series_classes": 276
   }
  },
  "rows": [
@@ -694,9 +695,16 @@
    "trust": "AB Active ETFs, Inc.",
    "cik": "1496608",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277581",
+     "class_name": "AB Equity Income ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "AB Equity Income ETF",
@@ -836,9 +844,60 @@
    "trust": "AB FIXED INCOME SHARES INC",
    "cik": "862021",
    "file_no_811": "811-06068",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000032709",
+     "class_name": "Class AB",
+     "ticker": "MYMXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172512",
+     "class_name": "Advisor Class",
+     "ticker": "AEYXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172513",
+     "class_name": "Class 1",
+     "ticker": "AGRXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172514",
+     "class_name": "Class A",
+     "ticker": "AEAXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172515",
+     "class_name": "Class C",
+     "ticker": "AECXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172516",
+     "class_name": "Class I",
+     "ticker": "AIEXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172520",
+     "class_name": "Institutional Class",
+     "ticker": "GMOXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MYMXX",
+    "AEYXX",
+    "AGRXX",
+    "AEAXX",
+    "AECXX",
+    "AIEXX",
+    "GMOXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AB International Value Fund",
@@ -991,9 +1050,18 @@
    "trust": "AB CORPORATE SHARES",
    "cik": "1274676",
    "file_no_811": "811-21497",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000270957",
+     "class_name": "AB Municipal Income Shares N",
+     "ticker": "MISNX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MISNX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AB New York Portfolio",
@@ -2423,9 +2491,18 @@
    "trust": "ALLSPRING FUNDS TRUST",
    "cik": "1081400",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000281857",
+     "class_name": "ETF Class",
+     "ticker": "ASTM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ASTM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Allspring Strategic Municipal Bond Fund",
@@ -2932,9 +3009,18 @@
    "trust": "AMERICAN CENTURY ETF TRUST",
    "cik": "1710607",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000218645",
+     "class_name": "American Century Mid Cap Growth Impact ETF",
+     "ticker": "MID",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MID"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "American Century ® Mid Cap Growth Insights ETF",
@@ -2960,9 +3046,18 @@
    "trust": "AMERICAN CENTURY ETF TRUST",
    "cik": "1710607",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000218645",
+     "class_name": "American Century Mid Cap Growth Insights ETF",
+     "ticker": "ACMG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ACMG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "American Century ® Mid Cap Growth Insights ETF",
@@ -2989,9 +3084,18 @@
    "trust": "AMERICAN CENTURY ETF TRUST",
    "cik": "1710607",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000218645",
+     "class_name": "American Century Mid Cap Growth Impact ETF",
+     "ticker": "MID",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MID"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "American Century ® Small Cap Growth Insights ETF",
@@ -3087,9 +3191,137 @@
    "trust": "American Funds Core Plus Bond Fund",
    "cik": "2064871",
    "file_no_811": "811-24077",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000261842",
+     "class_name": "Class R-6",
+     "ticker": "AFPSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261843",
+     "class_name": "Class 529-A",
+     "ticker": "AFPBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261844",
+     "class_name": "Class R-5",
+     "ticker": "AFPRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261845",
+     "class_name": "Class R-4",
+     "ticker": "AFPPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261846",
+     "class_name": "Class R-3",
+     "ticker": "AFPOX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261847",
+     "class_name": "Class R-2E",
+     "ticker": "AFPNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261848",
+     "class_name": "Class R-2",
+     "ticker": "AFPMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261849",
+     "class_name": "Class R-1",
+     "ticker": "AFPLX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261850",
+     "class_name": "Class F-3",
+     "ticker": "CPAFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261851",
+     "class_name": "Class F-2",
+     "ticker": "AFCFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261852",
+     "class_name": "Class F-1",
+     "ticker": "AFAEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261853",
+     "class_name": "Class C",
+     "ticker": "AFACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261854",
+     "class_name": "Class A",
+     "ticker": "AFCPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261855",
+     "class_name": "Class 529-F-3",
+     "ticker": "AFPHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261856",
+     "class_name": "Class 529-F-2",
+     "ticker": "AFPGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261858",
+     "class_name": "Class 529-E",
+     "ticker": "AFPEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261859",
+     "class_name": "Class 529-C",
+     "ticker": "AFPDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000261860",
+     "class_name": "Class R-5E",
+     "ticker": "AFPQX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AFPSX",
+    "AFPBX",
+    "AFPRX",
+    "AFPPX",
+    "AFPOX",
+    "AFPNX",
+    "AFPMX",
+    "AFPLX",
+    "CPAFX",
+    "AFCFX",
+    "AFAEX",
+    "AFACX",
+    "AFCPX",
+    "AFPHX",
+    "AFPGX",
+    "AFPEX",
+    "AFPDX",
+    "AFPQX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AMERICAN FUNDS CORPORATE BOND FUND",
@@ -3113,9 +3345,137 @@
    "trust": "AMERICAN FUNDS CORPORATE BOND FUND",
    "cik": "1553195",
    "file_no_811": "811-22744",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000120242",
+     "class_name": "Class A",
+     "ticker": "BFCAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120244",
+     "class_name": "Class R-1",
+     "ticker": "RCBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120245",
+     "class_name": "Class R-2",
+     "ticker": "RCBBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120246",
+     "class_name": "Class R-3",
+     "ticker": "RCBCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120247",
+     "class_name": "Class R-4",
+     "ticker": "RCBDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120248",
+     "class_name": "Class R-5",
+     "ticker": "RCBEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120249",
+     "class_name": "Class R-6",
+     "ticker": "RCBFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120251",
+     "class_name": "Class C",
+     "ticker": "BFCCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120252",
+     "class_name": "Class F-1",
+     "ticker": "BFCFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120253",
+     "class_name": "Class F-2",
+     "ticker": "BFCGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120254",
+     "class_name": "Class 529-A",
+     "ticker": "COBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120256",
+     "class_name": "Class 529-C",
+     "ticker": "COBCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120257",
+     "class_name": "Class 529-E",
+     "ticker": "COBEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000148464",
+     "class_name": "Class R-2E",
+     "ticker": "RCBGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000164799",
+     "class_name": "Class R-5E",
+     "ticker": "RCBHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000179949",
+     "class_name": "Class F-3",
+     "ticker": "CFBFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222346",
+     "class_name": "Class 529-F-2",
+     "ticker": "FFBBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222347",
+     "class_name": "Class 529-F-3",
+     "ticker": "FBCDX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BFCAX",
+    "RCBAX",
+    "RCBBX",
+    "RCBCX",
+    "RCBDX",
+    "RCBEX",
+    "RCBFX",
+    "BFCCX",
+    "BFCFX",
+    "BFCGX",
+    "COBAX",
+    "COBCX",
+    "COBEX",
+    "RCBGX",
+    "RCBHX",
+    "CFBFX",
+    "FFBBX",
+    "FBCDX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "American Funds Mortgage Fund",
@@ -3139,9 +3499,137 @@
    "trust": "AMERICAN FUNDS MORTGAGE FUND",
    "cik": "1496998",
    "file_no_811": "811-22449",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000092896",
+     "class_name": "Class A",
+     "ticker": "MFAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092898",
+     "class_name": "Class R-1",
+     "ticker": "RMAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092899",
+     "class_name": "Class R-2",
+     "ticker": "RMABX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092900",
+     "class_name": "Class R-3",
+     "ticker": "RMACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092901",
+     "class_name": "Class R-4",
+     "ticker": "RMAEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092902",
+     "class_name": "Class R-5",
+     "ticker": "RMAFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092903",
+     "class_name": "Class R-6",
+     "ticker": "RMAGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092905",
+     "class_name": "Class C",
+     "ticker": "MFACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092906",
+     "class_name": "Class F-1",
+     "ticker": "MFAEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092907",
+     "class_name": "Class F-2",
+     "ticker": "MFAFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092908",
+     "class_name": "Class 529-A",
+     "ticker": "CMFAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092910",
+     "class_name": "Class 529-C",
+     "ticker": "CMFCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092911",
+     "class_name": "Class 529-E",
+     "ticker": "CMFEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000148445",
+     "class_name": "Class R-2E",
+     "ticker": "RMBEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000164806",
+     "class_name": "Class R-5E",
+     "ticker": "RMAHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000180009",
+     "class_name": "Class F-3",
+     "ticker": "AFFMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000224553",
+     "class_name": "Class 529-F-2",
+     "ticker": "FFMFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000224554",
+     "class_name": "Class 529-F-3",
+     "ticker": "FMMFX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MFAAX",
+    "RMAAX",
+    "RMABX",
+    "RMACX",
+    "RMAEX",
+    "RMAFX",
+    "RMAGX",
+    "MFACX",
+    "MFAEX",
+    "MFAFX",
+    "CMFAX",
+    "CMFCX",
+    "CMFEX",
+    "RMBEX",
+    "RMAHX",
+    "AFFMX",
+    "FFMFX",
+    "FMMFX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AMERICAN FUNDS SHORT-TERM TAX-EXEMPT BOND FUND",
@@ -3304,9 +3792,137 @@
    "trust": "American Funds U.S. Small & Mid Cap Equity Fund",
    "cik": "2026099",
    "file_no_811": "811-23979",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000253807",
+     "class_name": "Class 529-A",
+     "ticker": "CMDDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253808",
+     "class_name": "Class R-5E",
+     "ticker": "RMDKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253809",
+     "class_name": "Class R-5",
+     "ticker": "RMDLX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253810",
+     "class_name": "Class R-4",
+     "ticker": "RMDJX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253811",
+     "class_name": "Class R-3",
+     "ticker": "RMDHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253812",
+     "class_name": "Class R-2E",
+     "ticker": "RMDGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253813",
+     "class_name": "Class R-2",
+     "ticker": "RMDEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253814",
+     "class_name": "Class R-1",
+     "ticker": "RMDDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253815",
+     "class_name": "Class F-3",
+     "ticker": "SMDNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253816",
+     "class_name": "Class F-2",
+     "ticker": "SMDKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253817",
+     "class_name": "Class F-1",
+     "ticker": "SMDJX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253818",
+     "class_name": "Class C",
+     "ticker": "SMDGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253819",
+     "class_name": "Class A",
+     "ticker": "SMDEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253821",
+     "class_name": "Class 529-F-3",
+     "ticker": "CMDOX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253822",
+     "class_name": "Class 529-F-2",
+     "ticker": "CMDNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253824",
+     "class_name": "Class 529-E",
+     "ticker": "CMDJX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253825",
+     "class_name": "Class 529-C",
+     "ticker": "CMDHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000253826",
+     "class_name": "Class R-6",
+     "ticker": "RMDMX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CMDDX",
+    "RMDKX",
+    "RMDLX",
+    "RMDJX",
+    "RMDHX",
+    "RMDGX",
+    "RMDEX",
+    "RMDDX",
+    "SMDNX",
+    "SMDKX",
+    "SMDJX",
+    "SMDGX",
+    "SMDEX",
+    "CMDOX",
+    "CMDNX",
+    "CMDJX",
+    "CMDHX",
+    "RMDMX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AMF LARGE CAP EQUITY FUND",
@@ -3330,9 +3946,25 @@
    "trust": "ASSET MANAGEMENT FUND",
    "cik": "705318",
    "file_no_811": "811-03541",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000041028",
+     "class_name": "Class AMF",
+     "ticker": "IICAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000072278",
+     "class_name": "Class H",
+     "ticker": "IICHX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "IICAX",
+    "IICHX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "AMG Boston Common Global Impact Fund",
@@ -4665,9 +5297,16 @@
    "trust": "Tidal Trust III",
    "cik": "1722388",
    "file_no_811": "811-23312",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277711",
+     "class_name": "Aura AI Photonics ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "AXS Knowledge Leaders ETF",
@@ -5636,9 +6275,40 @@
    "trust": "BlackRock Advantage SMID Cap Fund, Inc.",
    "cik": "230382",
    "file_no_811": "811-02809",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000006079",
+     "class_name": "Investor A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006081",
+     "class_name": "Investor C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006082",
+     "class_name": "Institutional",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006083",
+     "class_name": "Class R",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000199765",
+     "class_name": "Class K",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BlackRock California Municipal Opportunities Fund",
@@ -5875,9 +6545,34 @@
    "trust": "BLACKROCK EMERGING MARKETS FUND, INC.",
    "cik": "849402",
    "file_no_811": "811-05723",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000005814",
+     "class_name": "Investor A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005816",
+     "class_name": "Investor C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005817",
+     "class_name": "Institutional",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000198223",
+     "class_name": "Class K",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BlackRock Energy Opportunities Fund",
@@ -6586,9 +7281,34 @@
    "trust": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
    "cik": "1097293",
    "file_no_811": "811-09651",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000006151",
+     "class_name": "Investor A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006153",
+     "class_name": "Investor C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006154",
+     "class_name": "Institutional",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000213874",
+     "class_name": "Class K",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BlackRock Large Cap Focus Growth Fund",
@@ -6619,9 +7339,34 @@
    "trust": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
    "cik": "1097293",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000006151",
+     "class_name": "Investor A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006153",
+     "class_name": "Investor C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000006154",
+     "class_name": "Institutional",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000213874",
+     "class_name": "Class K",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BlackRock Large Cap Focus Value Fund",
@@ -7542,9 +8287,40 @@
    "trust": "BLACKROCK MUNICIPAL SERIES TRUST",
    "cik": "799113",
    "file_no_811": "811-04802",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000011339",
+     "class_name": "Investor A1",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000011342",
+     "class_name": "Institutional",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000038983",
+     "class_name": "Investor A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000038984",
+     "class_name": "Investor C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000199785",
+     "class_name": "Class K",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BlackRock Sustainable Aware Advantage International Equity Fund",
@@ -8084,9 +8860,18 @@
    "trust": "DREYFUS GOVERNMENT CASH MANAGEMENT FUNDS",
    "cik": "740766",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000223301",
+     "class_name": "Dreyfus Government Cash Management - Service Shares",
+     "ticker": "DGUXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DGUXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Money Market Fund",
@@ -8121,9 +8906,18 @@
    "trust": "Dreyfus Institutional Reserves Funds",
    "cik": "1423799",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000280489",
+     "class_name": "Capital Shares",
+     "ticker": "BCSXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BCSXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Money Market Fund",
@@ -8219,9 +9013,25 @@
    "trust": "Dreyfus Institutional Reserves Funds",
    "cik": "1423799",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000061453",
+     "class_name": "Institutional Shares",
+     "ticker": "DSVXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000061454",
+     "class_name": "Hamilton Shares",
+     "ticker": "DSHXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DSVXX",
+    "DSHXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund",
@@ -8256,9 +9066,16 @@
    "trust": "DREYFUS INSTITUTIONAL PREFERRED MONEY MARKET FUNDS",
    "cik": "1038520",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000007598",
+     "class_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund-Institutional Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund",
@@ -8293,9 +9110,16 @@
    "trust": "DREYFUS INSTITUTIONAL PREFERRED MONEY MARKET FUNDS",
    "cik": "1038520",
    "file_no_811": "811-08211",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000007598",
+     "class_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund-Institutional Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Treasury Obligations Fund",
@@ -8387,9 +9211,25 @@
    "trust": "CITIZENSSELECT FUNDS",
    "cik": "1167368",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000000975",
+     "class_name": "Hamilton Shares",
+     "ticker": "CEAXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000167188",
+     "class_name": "Institutional Shares",
+     "ticker": "CEIXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CEAXX",
+    "CEIXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon California AMT-Free Municipal Bond Fund",
@@ -8418,9 +9258,46 @@
    "trust": "BNY MELLON CALIFORNIA AMT-FREE MUNICIPAL BOND FUND, INC.",
    "cik": "720064",
    "file_no_811": "811-03757",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000000023",
+     "class_name": "Class Z",
+     "ticker": "DRCAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001376",
+     "class_name": "Class C",
+     "ticker": "DCACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001378",
+     "class_name": "Class A",
+     "ticker": "DCAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000073387",
+     "class_name": "Class I",
+     "ticker": "DCMIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130450",
+     "class_name": "Class Y",
+     "ticker": "DCAYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DRCAX",
+    "DCACX",
+    "DCAAX",
+    "DCMIX",
+    "DCAYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Dynamic Value Fund",
@@ -8451,9 +9328,39 @@
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000001358",
+     "class_name": "Class A",
+     "ticker": "DAGVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001360",
+     "class_name": "Class C",
+     "ticker": "DCGVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001361",
+     "class_name": "Class I",
+     "ticker": "DRGVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130427",
+     "class_name": "Class Y",
+     "ticker": "DRGYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DAGVX",
+    "DCGVX",
+    "DRGVX",
+    "DRGYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Emerging Markets Debt ETF",
@@ -8517,9 +9424,39 @@
    "trust": "BNY Mellon Investment Funds III",
    "cik": "53808",
    "file_no_811": "811-00524",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000034167",
+     "class_name": "Class A",
+     "ticker": "DQIAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000034168",
+     "class_name": "Class C",
+     "ticker": "DQICX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000034169",
+     "class_name": "Class I",
+     "ticker": "DQIRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130467",
+     "class_name": "Class Y",
+     "ticker": "DQIYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DQIAX",
+    "DQICX",
+    "DQIRX",
+    "DQIYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Global Fixed Income ETF",
@@ -8593,9 +9530,39 @@
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000001288",
+     "class_name": "Class A",
+     "ticker": "DMCVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000064720",
+     "class_name": "Class C",
+     "ticker": "DVLCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000064721",
+     "class_name": "Class I",
+     "ticker": "DVLIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130426",
+     "class_name": "Class Y",
+     "ticker": "DMCYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DMCVX",
+    "DVLCX",
+    "DVLIX",
+    "DMCYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Opportunistic Municipal Securities Fund",
@@ -8624,9 +9591,46 @@
    "trust": "BNY Mellon Opportunistic Municipal Securities Fund",
    "cik": "797923",
    "file_no_811": "811-04764",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000000131",
+     "class_name": "Class A",
+     "ticker": "PTEBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000000133",
+     "class_name": "Class C",
+     "ticker": "DMBCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001400",
+     "class_name": "Class Z",
+     "ticker": "DMBZX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000173299",
+     "class_name": "Class Y",
+     "ticker": "DMBYX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000173300",
+     "class_name": "Class I",
+     "ticker": "DMBVX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PTEBX",
+    "DMBCX",
+    "DMBZX",
+    "DMBYX",
+    "DMBVX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Short Term Municipal Bond Fund",
@@ -8661,9 +9665,39 @@
    "trust": "BNY MELLON SHORT TERM MUNICIPAL BOND FUND",
    "cik": "810305",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000000147",
+     "class_name": "Class D",
+     "ticker": "DSIBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000073380",
+     "class_name": "Class I",
+     "ticker": "DIMIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000079007",
+     "class_name": "Class A Shares",
+     "ticker": "DMBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130293",
+     "class_name": "Class Y",
+     "ticker": "DMYBX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DSIBX",
+    "DIMIX",
+    "DMBAX",
+    "DMYBX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Short Term Municipal Bond Fund",
@@ -8698,9 +9732,39 @@
    "trust": "BNY MELLON SHORT TERM MUNICIPAL BOND FUND",
    "cik": "810305",
    "file_no_811": "811-05021",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000000147",
+     "class_name": "Class D",
+     "ticker": "DSIBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000073380",
+     "class_name": "Class I",
+     "ticker": "DIMIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000079007",
+     "class_name": "Class A Shares",
+     "ticker": "DMBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000130293",
+     "class_name": "Class Y",
+     "ticker": "DMYBX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DSIBX",
+    "DIMIX",
+    "DMBAX",
+    "DMYBX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon Sustainable U.S. Equity Fund",
@@ -8803,9 +9867,39 @@
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000001368",
+     "class_name": "Class A",
+     "ticker": "DTGRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001370",
+     "class_name": "Class C",
+     "ticker": "DTGCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000001371",
+     "class_name": "Class I",
+     "ticker": "DGVRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000174007",
+     "class_name": "Class Y",
+     "ticker": "DTEYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DTGRX",
+    "DTGCX",
+    "DGVRX",
+    "DTEYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "BNY Mellon US Large Cap Equity Growth ETF",
@@ -9098,9 +10192,16 @@
    "trust": "Northern Lights Fund Trust IV",
    "cik": "1644419",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000244761",
+     "class_name": "Brookstone Yield ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Brown Advisory Growth Equity Fund",
@@ -9670,9 +10771,18 @@
    "trust": "Capital Group Conservative Equity ETF",
    "cik": "2008359",
    "file_no_811": "811-23933",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000249177",
+     "class_name": "Share Class",
+     "ticker": "CGCV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGCV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group Core Equity ETF",
@@ -9736,9 +10846,18 @@
    "trust": "Capital Group Dividend Growers ETF",
    "cik": "1969489",
    "file_no_811": "811-23866",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000243249",
+     "class_name": "Share Class",
+     "ticker": "CGDG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGDG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group Dividend Value ETF",
@@ -9762,9 +10881,18 @@
    "trust": "Capital Group Dividend Value ETF",
    "cik": "1870128",
    "file_no_811": "811-23736",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000231858",
+     "class_name": "Share Class",
+     "ticker": "CGDV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGDV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group Global Equity ETF",
@@ -9788,9 +10916,18 @@
    "trust": "Capital Group Global Equity ETF",
    "cik": "2008374",
    "file_no_811": "811-23934",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000249175",
+     "class_name": "Share Class",
+     "ticker": "CGGE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGGE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group Global Growth Equity ETF",
@@ -9814,9 +10951,18 @@
    "trust": "Capital Group Global Growth Equity ETF",
    "cik": "1870116",
    "file_no_811": "811-23737",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000231859",
+     "class_name": "Share Class",
+     "ticker": "CGGO",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGGO"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group Growth ETF",
@@ -9875,9 +11021,18 @@
    "trust": "Capital Group International Core Equity ETF",
    "cik": "2008516",
    "file_no_811": "811-23935",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000249179",
+     "class_name": "Share Class",
+     "ticker": "CGIC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGIC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group International Equity ETF",
@@ -9901,9 +11056,18 @@
    "trust": "Capital Group International Equity ETF",
    "cik": "1969445",
    "file_no_811": "811-23865",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000243251",
+     "class_name": "Share Class",
+     "ticker": "CGIE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGIE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group International Focus Equity ETF",
@@ -9927,9 +11091,18 @@
    "trust": "Capital Group International Focus Equity ETF",
    "cik": "1870130",
    "file_no_811": "811-23734",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000231857",
+     "class_name": "Share Class",
+     "ticker": "CGXU",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGXU"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group New Geography Equity ETF",
@@ -9953,9 +11126,18 @@
    "trust": "Capital Group New Geography Equity ETF",
    "cik": "2008517",
    "file_no_811": "811-23936",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000249181",
+     "class_name": "Share Class",
+     "ticker": "CGNG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CGNG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Capital Group U.S. Small and Mid Cap ETF",
@@ -10446,9 +11628,52 @@
    "trust": "Legg Mason Global Asset Management Trust",
    "cik": "1474103",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000154769",
+     "class_name": "Class A",
+     "ticker": "MACEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154771",
+     "class_name": "Class C",
+     "ticker": "MCECX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154772",
+     "class_name": "Class FI",
+     "ticker": "MEFIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154773",
+     "class_name": "Class R",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154774",
+     "class_name": "Class I",
+     "ticker": "MCEIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154775",
+     "class_name": "Class IS",
+     "ticker": "MCEMX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MACEX",
+    "MCECX",
+    "MEFIX",
+    "MCEIX",
+    "MCEMX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "CLEARBRIDGE LARGE CAP GROWTH SELECT ETF",
@@ -10841,9 +12066,18 @@
    "trust": "CoinShares ETF Trust",
    "cik": "1877493",
    "file_no_811": "811-23725",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000233855",
+     "class_name": "CoinShares Bitcoin Mining and Digital Power ETF",
+     "ticker": "WGMI",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "WGMI"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "CoinShares Bitcoin Mining ETF",
@@ -10875,9 +12109,18 @@
    "trust": "CoinShares ETF Trust",
    "cik": "1877493",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000233855",
+     "class_name": "CoinShares Bitcoin Mining ETF",
+     "ticker": "WGMI",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "WGMI"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Colterpoint Net Lease Real Estate ETF",
@@ -11791,9 +13034,18 @@
    "trust": "TRUST FOR PROFESSIONAL MANAGERS",
    "cik": "1141819",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000233104",
+     "class_name": "Convergence Long/Short Equity ETF",
+     "ticker": "CLSE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CLSE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Core Bond Fund",
@@ -12293,9 +13545,18 @@
    "trust": "CYBER HORNET TRUST",
    "cik": "1345125",
    "file_no_811": "811-21836",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000146106",
+     "class_name": "No Load Shares",
+     "ticker": "INDEX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "INDEX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "DAKOTA ACTIVE EQUITY ETF",
@@ -12533,9 +13794,16 @@
    "trust": "WILLIAMSBURG INVESTMENT TRUST",
    "cik": "842512",
    "file_no_811": "811-05685",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000246245",
+     "class_name": "Davenport Insider Buying Fund",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "DAVIDSON MULTI-CAP EQUITY FUND",
@@ -12842,9 +14110,18 @@
    "trust": "Tidal Trust IV",
    "cik": "2043390",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000260516",
+     "class_name": "Defiance AI Hyperscale Leaders ETF",
+     "ticker": "AIHY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AIHY"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Defiance AI Hyperscale Leaders ETF",
@@ -12870,9 +14147,18 @@
    "trust": "Tidal Trust IV",
    "cik": "2043390",
    "file_no_811": "811-24061",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000260516",
+     "class_name": "Defiance AI Hyperscale Leaders ETF",
+     "ticker": "AIHY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AIHY"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "DEFIANCE AI MAGNIFICENT 10 ETF",
@@ -13009,9 +14295,18 @@
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000209826",
+     "class_name": "Defiance Space and Connective Tech ETF",
+     "ticker": "UFOX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "UFOX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "DEFIANCE DAILY TARGET 2X LONG CBRS ETF",
@@ -13171,9 +14466,18 @@
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "811-22668",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000265575",
+     "class_name": "Defiance DRAM Option Income ETF",
+     "ticker": "DRM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DRM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Defiance Drone and Modern Warfare ETF",
@@ -13269,9 +14573,18 @@
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277977",
+     "class_name": "Defiance Inference AI Chip ETF",
+     "ticker": "AINF",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AINF"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Defiance Inference AI Chip ETF",
@@ -13297,9 +14610,18 @@
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "811-22668",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277977",
+     "class_name": "Defiance Inference AI Chip ETF",
+     "ticker": "AINF",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AINF"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Defiance KSM Israel 120 ETF",
@@ -14049,9 +15371,18 @@
    "trust": "GLENMEDE FUND INC",
    "cik": "835663",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000195215",
+     "class_name": "Disciplined U.S. Value Equity Portfolio",
+     "ticker": "GQLVX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GQLVX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Disciplined U.S. Value Equity Portfolio",
@@ -14083,9 +15414,18 @@
    "trust": "GLENMEDE FUND INC",
    "cik": "835663",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000195215",
+     "class_name": "Disciplined U.S. Value Equity Portfolio",
+     "ticker": "GQLVX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GQLVX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "DoubleLine Securitized Credit ETF",
@@ -14955,9 +16295,28 @@
    "trust": "James Alpha Funds Trust",
    "cik": "1829774",
    "file_no_811": "811-23611",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000273895",
+     "class_name": "Class I",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000273896",
+     "class_name": "Class A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000273897",
+     "class_name": "Class C",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "EATON VANCE ATLANTA CAPITAL FOCUSED GROWTH FUND",
@@ -14983,9 +16342,39 @@
    "trust": "Eaton Vance Growth Trust",
    "cik": "102816",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000014177",
+     "class_name": "Eaton Vance Atlanta Capital Focused Growth Fund Class A",
+     "ticker": "EAALX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000014178",
+     "class_name": "Eaton Vance Atlanta Capital Focused Growth Fund Class I",
+     "ticker": "EILGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000102330",
+     "class_name": "Eaton Vance Atlanta Capital Focused Growth Fund Class C",
+     "ticker": "EAGCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000243416",
+     "class_name": "Eaton Vance Atlanta Capital Focused Growth Fund Class R6",
+     "ticker": "ERLGX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "EAALX",
+    "EILGX",
+    "EAGCX",
+    "ERLGX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Eaton Vance Dividend Builder Fund",
@@ -15011,9 +16400,32 @@
    "trust": "Eaton Vance Special Investment Trust",
    "cik": "31266",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000014213",
+     "class_name": "Eaton Vance Dividend Builder Fund Class A",
+     "ticker": "EVTMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000014215",
+     "class_name": "Eaton Vance Dividend Builder Fund Class C",
+     "ticker": "ECTMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000014216",
+     "class_name": "Eaton Vance Dividend Builder Fund Class I",
+     "ticker": "EIUTX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "EVTMX",
+    "ECTMX",
+    "EIUTX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Eaton Vance Dividend Builder Fund",
@@ -15824,9 +17236,32 @@
    "trust": "EntrepreneurShares Series Trust",
    "cik": "1495922",
    "file_no_811": "811-22436",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000092398",
+     "class_name": "Retail Class",
+     "ticker": "ENTRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000092399",
+     "class_name": "Institutional Class",
+     "ticker": "ENTIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000096915",
+     "class_name": "Class A",
+     "ticker": "ENTAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ENTRX",
+    "ENTIX",
+    "ENTAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "EUCLIDEAN FUNDAMENTAL VALUE ETF",
@@ -15920,9 +17355,18 @@
    "trust": "Strategy Shares",
    "cik": "1506213",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000252108",
+     "class_name": "Eventide High Dividend ETF",
+     "ticker": "ELCV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ELCV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Eventide Large Cap Focus Fund",
@@ -15946,9 +17390,39 @@
    "trust": "MUTUAL FUND SERIES TRUST",
    "cik": "1355064",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000236479",
+     "class_name": "Eventide Large Cap Focus Fund Class N",
+     "ticker": "ETLNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000236480",
+     "class_name": "Eventide Large Cap Focus Fund Class A",
+     "ticker": "ETLAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000236481",
+     "class_name": "Eventide Large Cap Focus Fund Class C",
+     "ticker": "ETLCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000236482",
+     "class_name": "Eventide Large Cap Focus Fund Class I",
+     "ticker": "ETLIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ETLNX",
+    "ETLAX",
+    "ETLCX",
+    "ETLIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "F/m Accumulator BDC Fund",
@@ -16005,9 +17479,16 @@
    "trust": "RBB FUND, INC.",
    "cik": "831114",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000262933",
+     "class_name": "F/m Compoundr U.S. Aggregate Bond ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "F/m Ultrashort Tax-Free Municipal ETF",
@@ -16036,9 +17517,18 @@
    "trust": "RBB FUND, INC.",
    "cik": "831114",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000259209",
+     "class_name": "F/m Ultrashort Tax-Free Municipal ETF",
+     "ticker": "ZMUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ZMUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FAM DIVIDEND FOCUS FUND",
@@ -16648,9 +18138,18 @@
    "trust": "Federated Hermes MDT Series",
    "cik": "1363526",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000035045",
+     "class_name": "Institutional Shares",
+     "ticker": "QIACX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QIACX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Federated Hermes MDT Large Cap Value Fund",
@@ -17505,9 +19004,60 @@
    "trust": "Federated Hermes Money Market Obligations Trust",
    "cik": "856517",
    "file_no_811": "811-05950",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000026171",
+     "class_name": "Service Shares",
+     "ticker": "TISXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000026172",
+     "class_name": "Institutional Shares",
+     "ticker": "UTIXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242772",
+     "class_name": "Premier Shares",
+     "ticker": "UTPXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242773",
+     "class_name": "Administrative Shares",
+     "ticker": "UTDXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242774",
+     "class_name": "Advisor Shares",
+     "ticker": "UTVXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242775",
+     "class_name": "Select Shares",
+     "ticker": "UTEXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000259499",
+     "class_name": "Cash Reserve Shares",
+     "ticker": "UTRXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TISXX",
+    "UTIXX",
+    "UTPXX",
+    "UTDXX",
+    "UTVXX",
+    "UTEXX",
+    "UTRXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Fidelity Advisor Industrials Fund",
@@ -19283,9 +20833,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000272533",
+     "class_name": "First Trust Flexible Income ETF",
+     "ticker": "FFLX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FFLX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "First Trust Flexible Municipal High Income ETF",
@@ -20414,9 +21973,58 @@
    "trust": "Putnam Target Date Funds",
    "cik": "1295293",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000011141",
+     "class_name": "Class A Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000011143",
+     "class_name": "Class C Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000011145",
+     "class_name": "Class R Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000011146",
+     "class_name": "Class Y Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000174674",
+     "class_name": "Class R6 Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222431",
+     "class_name": "Class R4 Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222432",
+     "class_name": "Class R5 Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222433",
+     "class_name": "Class R3 Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "FRANKLIN SHORT DURATION U.S. GOVERNMENT ETF",
@@ -20684,9 +22292,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND",
    "cik": "1329377",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000261438",
+     "class_name": "FT Vest Bitcoin Strategy Floor15 ETF - July",
+     "ticker": "BFJL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BFJL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Bitcoin Strategy Floor15 ETF – October",
@@ -20710,9 +22327,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND",
    "cik": "1329377",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000264342",
+     "class_name": "FT Vest Bitcoin Strategy Floor15 ETF - October",
+     "ticker": "BFOC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BFOC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest DJIA ® Dogs 10 Target Income ETF",
@@ -20741,9 +22367,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND IV",
    "cik": "1517936",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000241798",
+     "class_name": "FT Vest DJIA Dogs 10 Target Income ETF",
+     "ticker": "DOGG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DOGG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – June",
@@ -20767,9 +22402,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276152",
+     "class_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF - June",
+     "ticker": "DQJN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DQJN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – September",
@@ -20795,9 +22439,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276154",
+     "class_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF - September",
+     "ticker": "DQSE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DQSE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – September",
@@ -20823,9 +22476,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276154",
+     "class_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF - September",
+     "ticker": "DQSE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DQSE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Buffer ETF – June",
@@ -20858,9 +22520,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000227832",
+     "class_name": "FT Vest Nasdaq-100 Buffer ETF - June",
+     "ticker": "QJUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QJUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Buffer ETF – September",
@@ -20893,9 +22564,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000230294",
+     "class_name": "FT Vest Nasdaq-100 Buffer ETF - September",
+     "ticker": "QSPT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QSPT"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Conservative Buffer ETF – July",
@@ -20919,9 +22599,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000248808",
+     "class_name": "FT Vest Nasdaq-100 Conservative Buffer ETF - July",
+     "ticker": "QCJL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QCJL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Conservative Buffer ETF – October",
@@ -20945,9 +22634,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000248809",
+     "class_name": "FT Vest Nasdaq-100 Conservative Buffer ETF - October",
+     "ticker": "QCOC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QCOC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Moderate Buffer ETF – August",
@@ -20971,9 +22669,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000248798",
+     "class_name": "FT Vest Nasdaq-100 Moderate Buffer ETF - August",
+     "ticker": "QMAG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "QMAG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest NVDA & Target Income ETF",
@@ -21102,9 +22809,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276572",
+     "class_name": "FT Vest U.S. Equity Buffer & Digital Return ETF - July",
+     "ticker": "DGJL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DGJL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Digital Return ETF – July",
@@ -21130,9 +22846,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276572",
+     "class_name": "FT Vest U.S. Equity Buffer & Digital Return ETF - July",
+     "ticker": "DGJL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DGJL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Digital Return ETF – October",
@@ -21156,9 +22881,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000263952",
+     "class_name": "FT Vest U.S. Equity Buffer & Digital Return ETF - October",
+     "ticker": "DGOC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DGOC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Premium Income ETF – June",
@@ -21182,9 +22916,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000250352",
+     "class_name": "FT Vest U.S. Equity Buffer & Premium Income ETF - June",
+     "ticker": "XIJN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XIJN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Premium Income ETF – September",
@@ -21208,9 +22951,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000244790",
+     "class_name": "FT Vest U.S. Equity Buffer & Premium Income ETF - September",
+     "ticker": "XISE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XISE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – August",
@@ -21243,9 +22995,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000211017",
+     "class_name": "FT Vest U.S. Equity Buffer ETF - August",
+     "ticker": "FAUG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FAUG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – July",
@@ -21274,9 +23035,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000220040",
+     "class_name": "FT Vest U.S. Equity Buffer ETF - July",
+     "ticker": "FJUL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FJUL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – June",
@@ -21305,9 +23075,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000219662",
+     "class_name": "FT Vest U.S. Equity Buffer ETF - June",
+     "ticker": "FJUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FJUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – October",
@@ -21336,9 +23115,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000222135",
+     "class_name": "FT Vest U.S. Equity Buffer ETF - October",
+     "ticker": "FOCT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FOCT"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – September",
@@ -21367,9 +23155,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000221308",
+     "class_name": "FT Vest U.S. Equity Buffer ETF - September",
+     "ticker": "FSEP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FSEP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – August",
@@ -21402,9 +23199,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000211018",
+     "class_name": "FT Vest U.S. Equity Deep Buffer ETF - August",
+     "ticker": "DAUG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DAUG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – July",
@@ -21433,9 +23239,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000220038",
+     "class_name": "FT Vest U.S. Equity Deep Buffer ETF - July",
+     "ticker": "DJUL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DJUL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – June",
@@ -21464,9 +23279,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000219664",
+     "class_name": "FT Vest U.S. Equity Deep Buffer ETF - June",
+     "ticker": "DJUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DJUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – October",
@@ -21495,9 +23319,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000222137",
+     "class_name": "FT Vest U.S. Equity Deep Buffer ETF - October",
+     "ticker": "DOCT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DOCT"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – September",
@@ -21526,9 +23359,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000221311",
+     "class_name": "FT Vest U.S. Equity Deep Buffer ETF - September",
+     "ticker": "DSEP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DSEP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Dual Directional Buffer ETF – August",
@@ -21552,9 +23394,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000263943",
+     "class_name": "FT Vest U.S. Equity Dual Directional Buffer ETF - August",
+     "ticker": "DLAG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DLAG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – August",
@@ -21583,9 +23434,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000243421",
+     "class_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - August",
+     "ticker": "XAUG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XAUG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – July",
@@ -21614,9 +23474,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000243422",
+     "class_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - July",
+     "ticker": "XJUL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XJUL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – June",
@@ -21645,9 +23514,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000224911",
+     "class_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - June",
+     "ticker": "XJUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XJUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – October",
@@ -21671,9 +23549,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000245577",
+     "class_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - October",
+     "ticker": "XOCT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XOCT"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – September",
@@ -21702,9 +23589,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000237796",
+     "class_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - September",
+     "ticker": "XSEP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XSEP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Equal Weight Buffer ETF – June",
@@ -21728,9 +23624,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000250280",
+     "class_name": "FT Vest U.S. Equity Equal Weight Buffer ETF - June",
+     "ticker": "RSJN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RSJN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Equal Weight Buffer ETF – September",
@@ -21754,9 +23659,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000252372",
+     "class_name": "FT Vest U.S. Equity Equal Weight Buffer ETF - September",
+     "ticker": "RSSE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RSSE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – August",
@@ -21780,9 +23694,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000252052",
+     "class_name": "FT Vest U.S. Equity Max Buffer ETF - August",
+     "ticker": "AUGM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AUGM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – July",
@@ -21806,9 +23729,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000251231",
+     "class_name": "FT Vest U.S. Equity Max Buffer ETF - July",
+     "ticker": "JULM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "JULM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – June",
@@ -21832,9 +23764,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000250354",
+     "class_name": "FT Vest U.S. Equity Max Buffer ETF - June",
+     "ticker": "JUNM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "JUNM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – October",
@@ -21858,9 +23799,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000254279",
+     "class_name": "FT Vest U.S. Equity Max Buffer ETF - October",
+     "ticker": "OCTM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "OCTM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – September",
@@ -21884,9 +23834,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000252053",
+     "class_name": "FT Vest U.S. Equity Max Buffer ETF - September",
+     "ticker": "SEPM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SEPM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – August",
@@ -21915,9 +23874,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242927",
+     "class_name": "FT Vest U.S. Equity Moderate Buffer ETF - August",
+     "ticker": "GAUG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GAUG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – July",
@@ -21946,9 +23914,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242928",
+     "class_name": "FT Vest U.S. Equity Moderate Buffer ETF - July",
+     "ticker": "GJUL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GJUL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – June",
@@ -21977,9 +23954,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242929",
+     "class_name": "FT Vest U.S. Equity Moderate Buffer ETF - June",
+     "ticker": "GJUN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GJUN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – October",
@@ -22008,9 +23994,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242936",
+     "class_name": "FT Vest U.S. Equity Moderate Buffer ETF - October",
+     "ticker": "GOCT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GOCT"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – September",
@@ -22039,9 +24034,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242937",
+     "class_name": "FT Vest U.S. Equity Moderate Buffer ETF - September",
+     "ticker": "GSEP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GSEP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 15 Buffer ETF",
@@ -22253,9 +24257,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000254589",
+     "class_name": "FT Vest U.S. Equity Quarterly 2.5 to 15 Buffer ETF",
+     "ticker": "DHDG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DHDG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 20 Barrier ETF",
@@ -22281,9 +24294,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276558",
+     "class_name": "FT Vest U.S. Equity Quarterly 20 Barrier ETF",
+     "ticker": "SQBR",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SQBR"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 20 Barrier ETF",
@@ -22382,9 +24404,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000254587",
+     "class_name": "FT Vest U.S. Equity Quarterly Dynamic Buffer ETF",
+     "ticker": "FHDG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FHDG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
@@ -22482,9 +24513,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000261996",
+     "class_name": "FT Vest U.S. Equity Uncapped Accelerator ETF - July",
+     "ticker": "UXJL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "UXJL"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FT Vest U.S. Equity Uncapped Accelerator ETF – October",
@@ -22508,9 +24548,18 @@
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000252366",
+     "class_name": "FT Vest U.S. Equity Uncapped Accelerator ETF - October",
+     "ticker": "UXOC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "UXOC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "FULLERTHALER BEHAVIORAL GROWTH ETF",
@@ -23191,9 +25240,18 @@
    "trust": "GOLDMAN SACHS TRUST",
    "cik": "822977",
    "file_no_811": "811-05349",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000274228",
+     "class_name": "SEI Class Shares",
+     "ticker": "SEIXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SEIXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Goldman Sachs Municipal Income Completion Fund",
@@ -23488,9 +25546,16 @@
    "trust": "GraniteShares ETF Trust",
    "cik": "1689873",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277842",
+     "class_name": "GraniteShares Autocallable DRAM ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "GraniteShares Autocallable DRAM ETF",
@@ -23516,9 +25581,16 @@
    "trust": "GraniteShares ETF Trust",
    "cik": "1689873",
    "file_no_811": "811-23214",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277842",
+     "class_name": "GraniteShares Autocallable DRAM ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "GraniteShares Autocallable SPCX ETF",
@@ -23748,9 +25820,18 @@
    "trust": "Grayscale Funds Trust",
    "cik": "1976672",
    "file_no_811": "811-23876",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000256698",
+     "class_name": "Grayscale Bitcoin Miners ETF",
+     "ticker": "MNRS",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MNRS"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Grayscale Bitcoin Miners ETF",
@@ -23982,9 +26063,16 @@
    "trust": "VANGUARD VARIABLE INSURANCE FUNDS",
    "cik": "857490",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000012157",
+     "class_name": "Growth Portfolio",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Guggenheim Core Bond Fund",
@@ -24795,9 +26883,32 @@
    "trust": "Horizon Funds",
    "cik": "1643174",
    "file_no_811": "811-23063",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000173471",
+     "class_name": "Investor Class",
+     "ticker": "HNDDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000173472",
+     "class_name": "Institutional Class",
+     "ticker": "HIDDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000182199",
+     "class_name": "Advisor Class",
+     "ticker": "HADUX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HNDDX",
+    "HIDDX",
+    "HADUX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "HORIZON HIGH INCOME ETF",
@@ -24821,9 +26932,16 @@
    "trust": "Horizon Funds",
    "cik": "1643174",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277840",
+     "class_name": "HORIZON HIGH INCOME ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Hotchkis & Wiley Global Value Fund",
@@ -24901,9 +27019,31 @@
    "trust": "HOTCHKIS & WILEY FUNDS /DE/",
    "cik": "1145022",
    "file_no_811": "811-10487",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000017123",
+     "class_name": "Class I",
+     "ticker": "HWCIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000017124",
+     "class_name": "Class A",
+     "ticker": "HWCAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000205766",
+     "class_name": "Class Z",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HWCIX",
+    "HWCAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Hotchkis and Wiley Funds LARGE CAP DISCIPLINED VALUE FUND",
@@ -25359,9 +27499,18 @@
    "trust": "Spinnaker ETF Series",
    "cik": "1484018",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000255012",
+     "class_name": "Indexperts Gorilla Aggressive Growth ETF",
+     "ticker": "RILA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RILA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Indexperts Quality Earnings Focused ETF",
@@ -25466,9 +27615,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000219606",
+     "class_name": "Innovator 20+ Year Treasury Bond 5 Floor ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator 20+ Year Treasury Bond 5 Floor ETF - Quarterly",
@@ -25499,9 +27655,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000219606",
+     "class_name": "Innovator 20+ Year Treasury Bond 5 Floor ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator 20+ Year Treasury Bond 9 Buffer ETF™ – July",
@@ -25525,9 +27688,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000219603",
+     "class_name": "Innovator 20+ Year Treasury Bond 9 Buffer ETF - July",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Emerging Markets 10 Buffer ETF™ – Quarterly",
@@ -25553,9 +27723,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250977",
+     "class_name": "Innovator Emerging Markets 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Emerging Markets 10 Buffer ETF™ – Quarterly",
@@ -25581,9 +27758,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250977",
+     "class_name": "Innovator Emerging Markets 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Emerging Markets Power Buffer ETF™ – July",
@@ -25612,9 +27796,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000211381",
+     "class_name": "Innovator Emerging Markets Power Buffer ETF - July",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Emerging Markets Power Buffer ETF™ – October",
@@ -25643,9 +27834,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000214792",
+     "class_name": "Innovator Emerging Markets Power Buffer ETF - October",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 10 Buffer ETF™ – August",
@@ -25671,9 +27869,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000264327",
+     "class_name": "Innovator Equity Dual Directional 10 Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 10 Buffer ETF™ – August",
@@ -25699,9 +27904,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "811-22135",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000264327",
+     "class_name": "Innovator Equity Dual Directional 10 Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 15 Buffer ETF™ – August",
@@ -25727,9 +27939,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000264328",
+     "class_name": "Innovator Equity Dual Directional 15 Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 15 Buffer ETF™ – August",
@@ -25755,9 +27974,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "811-22135",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000264328",
+     "class_name": "Innovator Equity Dual Directional 15 Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 5 Buffer ETF™ – Quarterly",
@@ -25783,9 +28009,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000269807",
+     "class_name": "Innovator Equity Dual Directional 5 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 5 Buffer ETF™ – Quarterly",
@@ -25811,9 +28044,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000269807",
+     "class_name": "Innovator Equity Dual Directional 5 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed 10 Buffer ETF™ – Quarterly",
@@ -25839,9 +28079,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250976",
+     "class_name": "Innovator International Developed 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed 10 Buffer ETF™ – Quarterly",
@@ -25867,9 +28114,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250976",
+     "class_name": "Innovator International Developed 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – August",
@@ -25893,9 +28147,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000244695",
+     "class_name": "Innovator International Developed Power Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – July",
@@ -25924,9 +28185,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000211378",
+     "class_name": "Innovator International Developed Power Buffer ETF - July",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – November",
@@ -25950,9 +28218,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000244688",
+     "class_name": "Innovator International Developed Power Buffer ETF - November",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – October",
@@ -25981,9 +28256,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000214791",
+     "class_name": "Innovator International Developed Power Buffer ETF - October",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – September",
@@ -26007,9 +28289,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000244687",
+     "class_name": "Innovator International Developed Power Buffer ETF - September",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap 10 Buffer ETF™ – Quarterly",
@@ -26035,9 +28324,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250975",
+     "class_name": "Innovator U.S. Small Cap 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap 10 Buffer ETF™ – Quarterly",
@@ -26063,9 +28359,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000250975",
+     "class_name": "Innovator U.S. Small Cap 10 Buffer ETF - Quarterly",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – August",
@@ -26089,9 +28392,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251366",
+     "class_name": "Innovator U.S. Small Cap Power Buffer ETF - August",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – July",
@@ -26120,9 +28430,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000220092",
+     "class_name": "Innovator U.S. Small Cap Power Buffer ETF - July",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – November",
@@ -26146,9 +28463,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251370",
+     "class_name": "Innovator U.S. Small Cap Power Buffer ETF - November",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – October",
@@ -26181,9 +28505,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000211375",
+     "class_name": "Innovator U.S. Small Cap Power Buffer ETF - October",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – September",
@@ -26207,9 +28538,16 @@
    "trust": "Innovator ETFs Trust",
    "cik": "1415726",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251368",
+     "class_name": "Innovator U.S. Small Cap Power Buffer ETF - September",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Innovator Uncapped Bitcoin 20 Floor ETF - Quarterly",
@@ -26731,9 +29069,53 @@
    "trust": "AIM COUNSELOR SERIES TRUST (INVESCO COUNSELOR SERIES TRUST)",
    "cik": "1112996",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000084376",
+     "class_name": "CLASS A",
+     "ticker": "ACGIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000084378",
+     "class_name": "CLASS C",
+     "ticker": "ACGKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000084379",
+     "class_name": "CLASS Y",
+     "ticker": "ACGMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000084380",
+     "class_name": "CLASS R5",
+     "ticker": "ACGQX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000084381",
+     "class_name": "CLASS R",
+     "ticker": "ACGLX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000120779",
+     "class_name": "Class R6",
+     "ticker": "GIFFX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ACGIX",
+    "ACGKX",
+    "ACGMX",
+    "ACGQX",
+    "ACGLX",
+    "GIFFX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Invesco Nasdaq International Innovators 100 ETF",
@@ -26797,9 +29179,22 @@
    "trust": "AIM VARIABLE INSURANCE FUNDS (INVESCO VARIABLE INSURANCE FUNDS)",
    "cik": "896435",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000084651",
+     "class_name": "SERIES I",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000084652",
+     "class_name": "SERIES II",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "ISHARES A.I. INNOVATION AND TECH ACTIVE ETF",
@@ -26828,9 +29223,16 @@
    "trust": "BlackRock ETF Trust",
    "cik": "1761055",
    "file_no_811": "811-23402",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251727",
+     "class_name": "iShares A.I. Innovation and Tech Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "ISHARES DEFENSE INDUSTRIALS AND TECH ACTIVE ETF",
@@ -27047,9 +29449,16 @@
    "trust": "BlackRock ETF Trust",
    "cik": "1761055",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277279",
+     "class_name": "iShares Enhanced Large Cap Value Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iShares Future Robotics and Related Technologies Active ETF",
@@ -27073,9 +29482,16 @@
    "trust": "BlackRock ETF Trust",
    "cik": "1761055",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000278508",
+     "class_name": "iShares Future Robotics and Related Technologies Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iSHARES FUTURE ROBOTICS AND RELATED TECHNOLOGIES ACTIVE ETF",
@@ -27276,9 +29692,16 @@
    "trust": "BlackRock ETF Trust II",
    "cik": "1804196",
    "file_no_811": "811-23511",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000262359",
+     "class_name": "iShares Mortgage-Backed Securities Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iShares Russell 1000 Large-Cap Index Fund",
@@ -27311,9 +29734,28 @@
    "trust": "BlackRock Funds III",
    "cik": "893818",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000098723",
+     "class_name": "Investor A Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000098724",
+     "class_name": "Institutional Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000098725",
+     "class_name": "Class K shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iShares Securitized Income Active ETF",
@@ -27339,9 +29781,16 @@
    "trust": "BlackRock ETF Trust II",
    "cik": "1804196",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000260348",
+     "class_name": "iShares Securitized Income Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iSHARES SECURITIZED INCOME ACTIVE ETF",
@@ -27405,9 +29854,16 @@
    "trust": "BlackRock ETF Trust",
    "cik": "1761055",
    "file_no_811": "811-23402",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251728",
+     "class_name": "iShares Technology Opportunities Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "iSHARES ® 1-5 YEAR INVESTMENT GRADE CORPORATE BOND ETF",
@@ -29601,9 +32057,18 @@
    "trust": "GLENMEDE FUND INC",
    "cik": "835663",
    "file_no_811": "811-05577",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000280443",
+     "class_name": "Knollbrook Disciplined International Equity ETF",
+     "ticker": "KDEV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "KDEV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KraneShares Asia AI Technology ETF",
@@ -29769,9 +32234,16 @@
    "trust": "Krane Shares Trust",
    "cik": "1547576",
    "file_no_811": "811-22698",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277012",
+     "class_name": "KraneShares Optical AI Infrastructure ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "KraneShares Public-Private AI & Technology ETF",
@@ -29842,9 +32314,18 @@
    "trust": "Krane Shares Trust",
    "cik": "1547576",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000250789",
+     "class_name": "KraneShares Public-Private AI & Technology ETF",
+     "ticker": "AGIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AGIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KraneShares SSE STAR Market 50 Index ETF",
@@ -29868,9 +32349,18 @@
    "trust": "Krane Shares Trust",
    "cik": "1547576",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000220718",
+     "class_name": "KraneShares SSE STAR Market 50 Index ETF",
+     "ticker": "KSTR",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "KSTR"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV EQUITY OPTION INCOME ETF",
@@ -29927,9 +32417,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000260529",
+     "class_name": "Kurv Gold Enhanced Income ETF",
+     "ticker": "KGLD",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "KGLD"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV MEMORY SELECT ETF",
@@ -29990,9 +32489,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000275271",
+     "class_name": "Kurv SK Hynix Enhanced Income ETF",
+     "ticker": "SKH",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SKH"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV SK HYNIX ENHANCED INCOME ETF",
@@ -30018,9 +32526,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "811-23473",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000275271",
+     "class_name": "Kurv SK Hynix Enhanced Income ETF",
+     "ticker": "SKH",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SKH"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV SPACE INFRASTRUCTURE ETF",
@@ -30044,9 +32561,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "811-23473",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276162",
+     "class_name": "Kurv Space Infrastructure ETF",
+     "ticker": "KSPC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "KSPC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Kurv SpaceX (SPAX) Enhanced Income ETF",
@@ -30072,9 +32598,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000274879",
+     "class_name": "Kurv SpaceX Enhanced Income ETF",
+     "ticker": "XSHP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XSHP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Kurv SpaceX (SPAX) Enhanced Income ETF",
@@ -30100,9 +32635,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "811-23473",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000274879",
+     "class_name": "Kurv SpaceX Enhanced Income ETF",
+     "ticker": "XSHP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XSHP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV TECHNOLOGY TITANS SELECT ETF",
@@ -30168,9 +32712,18 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000251590",
+     "class_name": "Kurv Yield Premium Strategy Amazon (AMZN) ETF",
+     "ticker": "AMZP",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AMZP"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "KURV YIELD PREMIUM STRATEGY AMAZON (AMZN) ETF",
@@ -30196,9 +32749,16 @@
    "trust": "Kurv ETF Trust",
    "cik": "1782952",
    "file_no_811": "811-23473",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000251590",
+     "class_name": "Kurv Yield Premium Strategy Amazon (AMZN) ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Lazard Emerging Markets Opportunities ETF",
@@ -30702,9 +33262,32 @@
    "trust": "LORD ABBETT US GOV & GOV SPONSORED ENTERPR MONEY MARKET FUND",
    "cik": "311635",
    "file_no_811": "811-02924",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000018564",
+     "class_name": "Class I",
+     "ticker": "LAYXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000018565",
+     "class_name": "Class A",
+     "ticker": "LACXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000018567",
+     "class_name": "Class C",
+     "ticker": "LCCXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "LAYXX",
+    "LACXX",
+    "LCCXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "LVIP MFS International Growth Fund",
@@ -30772,9 +33355,16 @@
    "trust": "Ultimus Managers Trust",
    "cik": "1545440",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000278960",
+     "class_name": "Lyrical International Value Equity ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "M+ INCOME MOMENTUM AUTOCALL ETF",
@@ -32039,9 +34629,18 @@
    "trust": "MP63 FUND INC",
    "cik": "1071873",
    "file_no_811": "811-09053",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000013263",
+     "class_name": "MP63 Fund",
+     "ticker": "DRIPX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DRIPX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "MuniCash",
@@ -32659,9 +35258,18 @@
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000271309",
+     "class_name": "Nicholas Nuclear Income ETF",
+     "ticker": "NUKX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NUKX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "NINEPOINT ENERGY INCOME ETF",
@@ -32685,9 +35293,18 @@
    "trust": "Tidal Trust III",
    "cik": "1722388",
    "file_no_811": "811-23312",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000254664",
+     "class_name": "Ninepoint Energy Income ETF",
+     "ticker": "NPEI",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NPEI"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Nomura Core Equity Fund",
@@ -33417,9 +36034,16 @@
    "trust": "NORTHERN FUNDS",
    "cik": "916620",
    "file_no_811": "811-08236",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000278660",
+     "class_name": "Northern Trust New York Intermediate Tax-Exempt Bond ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Nuance Mid Cap Value Fund",
@@ -33744,9 +36368,53 @@
    "trust": "TIAA-CREF FUNDS",
    "cik": "1084380",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000171516",
+     "class_name": "Class I",
+     "ticker": "TIBNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171517",
+     "class_name": "Class R6",
+     "ticker": "TIBWX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171518",
+     "class_name": "Premier Class",
+     "ticker": "TIBLX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171519",
+     "class_name": "Class A",
+     "ticker": "TIBEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171520",
+     "class_name": "Retirement Class",
+     "ticker": "TIBVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000202768",
+     "class_name": "Class W",
+     "ticker": "TIBUX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TIBNX",
+    "TIBWX",
+    "TIBLX",
+    "TIBEX",
+    "TIBVX",
+    "TIBUX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Nuveen International Bond Fund",
@@ -34348,9 +37016,46 @@
    "trust": "NEW YORK LIFE INVESTMENTS FUNDS TRUST",
    "cik": "1469192",
    "file_no_811": "811-22321",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000216482",
+     "class_name": "Class C",
+     "ticker": "VCRCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000216483",
+     "class_name": "Class I",
+     "ticker": "VCRIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000216484",
+     "class_name": "Class R6",
+     "ticker": "VCRQX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000216485",
+     "class_name": "Investor Class",
+     "ticker": "VCRVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000216486",
+     "class_name": "Class A",
+     "ticker": "VCRAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VCRCX",
+    "VCRIX",
+    "VCRQX",
+    "VCRVX",
+    "VCRAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "NYLI Epoch Global Equity Yield Fund",
@@ -34453,9 +37158,46 @@
    "trust": "NEW YORK LIFE INVESTMENTS FUNDS TRUST",
    "cik": "1469192",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000087295",
+     "class_name": "Investor Class",
+     "ticker": "ICELX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000087296",
+     "class_name": "Class A",
+     "ticker": "ICEVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000087297",
+     "class_name": "Class C",
+     "ticker": "ICEWX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000087298",
+     "class_name": "Class I",
+     "ticker": "ICEUX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000221657",
+     "class_name": "SIMPLE Class",
+     "ticker": "ICERX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ICELX",
+    "ICEVX",
+    "ICEWX",
+    "ICEUX",
+    "ICERX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "NYLI MacKay Strategic Bond Fund",
@@ -34682,9 +37424,18 @@
    "trust": "New York Life Investments Active ETF Trust",
    "cik": "1426439",
    "file_no_811": "811-22739",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000257922",
+     "class_name": "NYLI MacKay Muni Short Duration ETF",
+     "ticker": "MMSD",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MMSD"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "NYLIM WMC Enduring Capital Fund",
@@ -36126,9 +38877,18 @@
    "trust": "PGIM ETF TRUST",
    "cik": "1727074",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000246883",
+     "class_name": "PGIM Jennison International Opportunities ETF",
+     "ticker": "PJIO",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PJIO"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PGIM Jennison Mid-Cap Growth Fund",
@@ -36569,9 +39329,18 @@
    "trust": "PGIM Rock ETF Trust",
    "cik": "1992104",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000255814",
+     "class_name": "PGIM Nasdaq-100 Buffer 12 ETF - January",
+     "ticker": "PQJA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PQJA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PGIM Nasdaq-100 Buffer 12 ETF – JANUARY",
@@ -36597,9 +39366,18 @@
    "trust": "PGIM Rock ETF Trust",
    "cik": "1992104",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000255814",
+     "class_name": "PGIM Nasdaq-100 Buffer 12 ETF - January",
+     "ticker": "PQJA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PQJA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PGIM National Muni Fund",
@@ -36686,9 +39464,18 @@
    "trust": "PGIM Rock ETF Trust",
    "cik": "1992104",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000255810",
+     "class_name": "PGIM S&P 500 Max Buffer ETF - January",
+     "ticker": "PMJA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PMJA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PGIM S&P 500 Max Buffer ETF – JANUARY",
@@ -36714,9 +39501,18 @@
    "trust": "PGIM Rock ETF Trust",
    "cik": "1992104",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000255810",
+     "class_name": "PGIM S&P 500 Max Buffer ETF - January",
+     "ticker": "PMJA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PMJA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PGIM Ultra Short Bond ETF",
@@ -36784,9 +39580,18 @@
    "trust": "PIMCO ETF Trust",
    "cik": "1450011",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000089019",
+     "class_name": "PIMCO 0-5 Year High Yield Corporate Bond Index Exchange-Traded Fund",
+     "ticker": "HYS",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HYS"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PIMCO Commodity Strategy Active Exchange-Traded Fund",
@@ -37018,9 +39823,38 @@
    "trust": "PIMCO Equity Series",
    "cik": "1479360",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000154278",
+     "class_name": "Institutional Class",
+     "ticker": "PKAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154279",
+     "class_name": "I-2",
+     "ticker": "PKAPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154282",
+     "class_name": "Class A",
+     "ticker": "PKAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000203310",
+     "class_name": "I-3",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PKAIX",
+    "PKAPX",
+    "PKAAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PIMCO US Stocks PLUS Active Bond Exchange-Traded Fund",
@@ -37114,9 +39948,32 @@
    "trust": "WISCONSIN CAPITAL FUNDS INC",
    "cik": "1395397",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000049546",
+     "class_name": "Investor Shares",
+     "ticker": "PLBEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000221189",
+     "class_name": "Institutional Shares",
+     "ticker": "PLIEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000225467",
+     "class_name": "Class A Shares",
+     "ticker": "PLAEX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PLBEX",
+    "PLIEX",
+    "PLAEX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "PLUMB EQUITY FUND",
@@ -37367,9 +40224,16 @@
    "trust": "RBB Fund Trust",
    "cik": "1618627",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277002",
+     "class_name": "Polen International Dividend Income ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Polen International Equity ETF",
@@ -37426,9 +40290,39 @@
    "trust": "Popular U.S. Government Money Market Fund, LLC",
    "cik": "1947660",
    "file_no_811": "811-23868",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000243299",
+     "class_name": "Class A Withholding Shares",
+     "ticker": "MMYXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000243300",
+     "class_name": "Class I Institutional Withholding Shares",
+     "ticker": "MMFXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000248258",
+     "class_name": "Class A Non-Withholding Shares",
+     "ticker": "MMTXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000248259",
+     "class_name": "Class I Institutional Non-Withholding Shares",
+     "ticker": "MMGXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MMYXX",
+    "MMFXX",
+    "MMTXX",
+    "MMGXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Principal Equity Premium Income ETF",
@@ -37522,9 +40416,16 @@
    "trust": "PROSHARES TRUST",
    "cik": "1174610",
    "file_no_811": "811-21114",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000274068",
+     "class_name": "ProShares Ultra Anthropic",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "ProShares Ultra QQQ Equal Weight",
@@ -37548,9 +40449,16 @@
    "trust": "PROSHARES TRUST",
    "cik": "1174610",
    "file_no_811": "811-21114",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000275988",
+     "class_name": "ProShares Ultra QQQ Equal Weight",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "ProShares Ultra SK hynix",
@@ -37576,9 +40484,18 @@
    "trust": "PROSHARES TRUST",
    "cik": "1174610",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277027",
+     "class_name": "ProShares Ultra SK hynix",
+     "ticker": "SKHU",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SKHU"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "ProShares Ultra SK hynix",
@@ -37604,9 +40521,16 @@
    "trust": "PROSHARES TRUST",
    "cik": "1174610",
    "file_no_811": "811-21114",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000277027",
+     "class_name": "ProShares Ultra SK hynix",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "ProShares Ultra SpaceX",
@@ -37630,9 +40554,18 @@
    "trust": "PROSHARES TRUST",
    "cik": "1174610",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000274073",
+     "class_name": "ProShares Ultra SpaceX",
+     "ticker": "SPCF",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SPCF"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam BDC Income ETF",
@@ -37661,9 +40594,16 @@
    "trust": "Putnam ETF Trust",
    "cik": "1845809",
    "file_no_811": "811-23643",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000237307",
+     "class_name": "-",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Core Equity Fund",
@@ -37692,9 +40632,40 @@
    "trust": "PUTNAM FUNDS TRUST",
    "cik": "1005942",
    "file_no_811": "811-07513",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000091525",
+     "class_name": "CLASS A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000091527",
+     "class_name": "CLASS C",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000091529",
+     "class_name": "CLASS R",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000091530",
+     "class_name": "CLASS Y",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000203066",
+     "class_name": "Class R6 Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Dynamic Asset Allocation Equity Fund",
@@ -37725,9 +40696,22 @@
    "trust": "PUTNAM FUNDS TRUST",
    "cik": "1005942",
    "file_no_811": "811-07513",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000073568",
+     "class_name": "Class A",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000170451",
+     "class_name": "Class P Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Dynamic Asset Allocation Equity Fund",
@@ -37804,9 +40788,42 @@
    "trust": "PUTNAM FUNDS TRUST",
    "cik": "1005942",
    "file_no_811": "811-07513",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000002279",
+     "class_name": "Class C shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000002281",
+     "class_name": "Class R shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000002282",
+     "class_name": "Class Y shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000002283",
+     "class_name": "Class A shares",
+     "ticker": "PFLRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000203062",
+     "class_name": "Class R6 Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PFLRX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Focused U.S. Research ETF",
@@ -37863,9 +40880,51 @@
    "trust": "PUTNAM INTERNATIONAL EQUITY FUND",
    "cik": "868648",
    "file_no_811": "811-06190",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000017024",
+     "class_name": "Class A Shares",
+     "ticker": "POVSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000017026",
+     "class_name": "Class C Shares",
+     "ticker": "PIGCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000017028",
+     "class_name": "Class R Shares",
+     "ticker": "PIERX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000017029",
+     "class_name": "Class Y Shares",
+     "ticker": "POVYX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000118015",
+     "class_name": "Class R5",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000118016",
+     "class_name": "Class R6",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "POVSX",
+    "PIGCX",
+    "PIERX",
+    "POVYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Small Cap Value Fund",
@@ -37889,9 +40948,44 @@
    "trust": "PUTNAM INVESTMENT FUNDS",
    "cik": "932101",
    "file_no_811": "811-07237",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000010787",
+     "class_name": "Class A Shares",
+     "ticker": "PSLAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000010789",
+     "class_name": "Class C Shares",
+     "ticker": "PSLCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000010791",
+     "class_name": "Class Y Shares",
+     "ticker": "PYSVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000049250",
+     "class_name": "CLASS R",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000135941",
+     "class_name": "Class R6",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PSLAX",
+    "PSLCX",
+    "PYSVX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam Sustainable Leaders Fund",
@@ -38062,9 +41156,22 @@
    "trust": "PUTNAM VARIABLE TRUST",
    "cik": "822671",
    "file_no_811": "811-05346",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000010863",
+     "class_name": "Class IA Shares",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000010864",
+     "class_name": "Class IB Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Putnam VT U.S. Research Fund",
@@ -38216,9 +41323,18 @@
    "trust": "Exchange Listed Funds Trust",
    "cik": "1547950",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000211433",
+     "class_name": "QRAFT AI-Enhanced U.S. Large Cap Momentum ETF",
+     "ticker": "AMOM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AMOM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Quantified Tactical Fixed Income Fund",
@@ -38446,9 +41562,18 @@
    "trust": "Advisor Managed Portfolios",
    "cik": "1970751",
    "file_no_811": "811-23859",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000262126",
+     "class_name": "Reckoner Yield Enhanced AAA CLO ETF",
+     "ticker": "RAAA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RAAA"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Redwheel International Growth ETF",
@@ -38875,9 +42000,18 @@
    "trust": "Elevation Series Trust",
    "cik": "1936157",
    "file_no_811": "811-23812",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000260041",
+     "class_name": "RiverNorth Market Neutral ETF",
+     "ticker": "RNMN",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RNMN"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "RiverNorth Patriot ETF",
@@ -38901,9 +42035,18 @@
    "trust": "Elevation Series Trust",
    "cik": "1936157",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000260042",
+     "class_name": "RiverNorth Patriot ETF",
+     "ticker": "FLDZ",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FLDZ"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill Ball Metaverse ETF",
@@ -38927,9 +42070,18 @@
    "trust": "Listed Funds Trust",
    "cik": "1683471",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000228445",
+     "class_name": "Roundhill Ball Metaverse ETF",
+     "ticker": "METV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "METV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill Dow Target 75,000 2030 ETF",
@@ -39267,9 +42419,18 @@
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "811-23887",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000253544",
+     "class_name": "Roundhill Russell 2000 0DTE Covered Call Strategy ETF",
+     "ticker": "RDTE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RDTE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill Russell 2000 0DTE Covered Call Strategy ETF",
@@ -39296,9 +42457,18 @@
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000253544",
+     "class_name": "Roundhill Russell 2000 0DTE Covered Call Strategy ETF",
+     "ticker": "RDTE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RDTE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill S&P 500 0DTE Covered Call Strategy ETF",
@@ -39322,9 +42492,18 @@
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "811-23887",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000247826",
+     "class_name": "Roundhill S&P 500 0DTE Covered Call Strategy ETF",
+     "ticker": "XDTE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XDTE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill S&P 500 ® Defensive Income ETF",
@@ -39348,9 +42527,16 @@
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "811-23887",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000276764",
+     "class_name": "Roundhill S&P 500(R) Defensive Income ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "Roundhill Sports Betting & iGaming ETF",
@@ -39444,9 +42630,18 @@
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000269780",
+     "class_name": "Roundhill Ultra Short Duration No Dividend Target ETF",
+     "ticker": "XBOX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "XBOX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Royce Smaller-Companies Growth Fund",
@@ -39475,9 +42670,32 @@
    "trust": "ROYCE FUND",
    "cik": "709364",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000026026",
+     "class_name": "Institutional Class",
+     "ticker": "RVPIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000026028",
+     "class_name": "Service Class",
+     "ticker": "RYVPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000038083",
+     "class_name": "Investment Class",
+     "ticker": "RVPHX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RVPIX",
+    "RYVPX",
+    "RVPHX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "SA Columbia Focused Value Portfolio",
@@ -39853,9 +43071,18 @@
    "trust": "SCHWAB STRATEGIC TRUST",
    "cik": "1454889",
    "file_no_811": "811-22311",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000236174",
+     "class_name": "Schwab Crypto Thematic ETF",
+     "ticker": "STCE",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "STCE"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Schwab ® Fundamental Emerging Markets Equity ETF",
@@ -39998,9 +43225,18 @@
    "trust": "LAUDUS TRUST",
    "cik": "832545",
    "file_no_811": "811-05547",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000076665",
+     "class_name": "Schwab Select Large Cap Growth Fund",
+     "ticker": "LGILX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "LGILX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Schwab ® Target 2010 Index Fund",
@@ -40203,9 +43439,18 @@
    "trust": "SEI INSTITUTIONAL INVESTMENTS TRUST",
    "cik": "939934",
    "file_no_811": "811-07257",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000102014",
+     "class_name": "SIIT Multi-Asset Real Return Fund - Class A",
+     "ticker": "SEIAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SEIAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Simplify US Equity PLUS Upside Convexity ETF",
@@ -40229,9 +43474,18 @@
    "trust": "Simplify Exchange Traded Funds",
    "cik": "1810747",
    "file_no_811": "811-23570",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000220988",
+     "class_name": "Simplify US Equity PLUS Upside Convexity ETF",
+     "ticker": "SPUC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SPUC"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Siren DIVCON Leaders Dividend ETF",
@@ -40404,9 +43658,18 @@
    "trust": "SIT MID CAP GROWTH FUND INC",
    "cik": "356787",
    "file_no_811": "811-03342",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000032269",
+     "class_name": "SIT MID CAP GROWTH FUND INC",
+     "ticker": "NBNGX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NBNGX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Sit Quality Income Fund",
@@ -40894,9 +44157,18 @@
    "trust": "SPDR SERIES TRUST",
    "cik": "1064642",
    "file_no_811": "811-08839",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000278649",
+     "class_name": "State Street(R) SPDR(R) UC Investments 90/10 Endowment Strategy Index ETF",
+     "ticker": "UCBG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "UCBG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "State Street(R) SPDR(R) Portfolio S&P 500(R) ETF",
@@ -40997,9 +44269,24 @@
    "trust": "SPDR SERIES TRUST",
    "cik": "1064642",
    "file_no_811": "811-08839",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000019036",
+     "class_name": "State Street(R) SPDR(R) Portfolio S&P 500(R) ETF",
+     "ticker": "SPYM",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000276840",
+     "class_name": "State Street(R) S&P(R) 500 Index Fund - Institutional Shares",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SPYM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "State Street® S&P 500® Consumer Discretionary Market Sector SPDR ETF",
@@ -41091,9 +44378,18 @@
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000253665",
+     "class_name": "STKd 100% Bitcoin & 100% Gold ETF",
+     "ticker": "BTGD",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BTGD"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "STRIVE EMERGING MARKETS EX-CHINA ETF",
@@ -41745,9 +45041,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000194849",
+     "class_name": "T. Rowe Price California Municipal Bond Fund",
+     "ticker": "PRXCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000194850",
+     "class_name": "T. Rowe Price California Municipal Bond Fund-I Class",
+     "ticker": "TCFEX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRXCX",
+    "TCFEX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Corporate Income Fund",
@@ -41771,9 +45083,32 @@
    "trust": "T. Rowe Price Corporate Income Fund, Inc.",
    "cik": "949820",
    "file_no_811": "811-07353",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005519",
+     "class_name": "T. Rowe Price Corporate Income Fund, Inc.",
+     "ticker": "PRPIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000166313",
+     "class_name": "T. Rowe Price Corporate Income Fund-I Class",
+     "ticker": "TICCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000225817",
+     "class_name": "T. Rowe Price Corporate Income Fund-Z Class",
+     "ticker": "TRZCX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRPIX",
+    "TICCX",
+    "TRZCX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Credit Opportunities Fund",
@@ -41797,9 +45132,32 @@
    "trust": "T. Rowe Price Credit Opportunities Fund, Inc.",
    "cik": "1600600",
    "file_no_811": "811-22939",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000141380",
+     "class_name": "T. Rowe Price Credit Opportunities Fund, Inc.",
+     "ticker": "PRCPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000141381",
+     "class_name": "T. Rowe Price Credit Opportunities Fund-Advisor Class",
+     "ticker": "PAOPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000177210",
+     "class_name": "T. Rowe Price Credit Opportunities Fund-I Class",
+     "ticker": "TCRRX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRCPX",
+    "PAOPX",
+    "TCRRX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Floating Rate Fund",
@@ -41823,9 +45181,39 @@
    "trust": "T. Rowe Price Floating Rate Fund, Inc.",
    "cik": "1520245",
    "file_no_811": "811-22557",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000103068",
+     "class_name": "T. Rowe Price Floating Rate Fund",
+     "ticker": "PRFRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000103069",
+     "class_name": "T. Rowe Price Floating Rate Fund-Advisor Class",
+     "ticker": "PAFRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000177200",
+     "class_name": "T. Rowe Price Floating Rate Fund-I Class",
+     "ticker": "TFAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000219333",
+     "class_name": "T. Rowe Price Floating Rate Fund-Z Class",
+     "ticker": "TRIZX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRFRX",
+    "PAFRX",
+    "TFAIX",
+    "TRIZX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Georgia Tax-Free Bond Fund",
@@ -41854,9 +45242,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005545",
+     "class_name": "T. Rowe Price Georgia Municipal Bond Fund",
+     "ticker": "GTFBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193183",
+     "class_name": "T. Rowe Price Georgia Municipal Bond Fund-I Class",
+     "ticker": "TBGAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GTFBX",
+    "TBGAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Global Multi-Sector Bond Fund",
@@ -41885,9 +45289,32 @@
    "trust": "T. Rowe Price Global Multi-Sector Bond Fund, Inc.",
    "cik": "1447346",
    "file_no_811": "811-22243",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000072749",
+     "class_name": "T. Rowe Price Global Multi-Sector Bond Fund, Inc.",
+     "ticker": "PRSNX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000072750",
+     "class_name": "T. Rowe Price Global Multi-Sector Bond Fund--Advisor Class",
+     "ticker": "PRSAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000169957",
+     "class_name": "T. Rowe Price Global Multi-Sector Bond Fund--I Class",
+     "ticker": "PGMSX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRSNX",
+    "PRSAX",
+    "PGMSX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Government Money Fund",
@@ -41916,9 +45343,25 @@
    "trust": "T. Rowe Price Government Money Fund, Inc.",
    "cik": "316968",
    "file_no_811": "811-02603",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005535",
+     "class_name": "T. Rowe Price Government Money Fund, Inc.",
+     "ticker": "PRRXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000190629",
+     "class_name": "T. Rowe Price Government Money Fund- I Class",
+     "ticker": "TTGXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRRXX",
+    "TTGXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. ROWE PRICE Hedged Equity Fund",
@@ -41942,9 +45385,32 @@
    "trust": "T. Rowe Price Equity Funds, Inc.",
    "cik": "1012968",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000242902",
+     "class_name": "T. Rowe Price Hedged Equity Fund",
+     "ticker": "PHEFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242903",
+     "class_name": "T. Rowe Price Hedged Equity Fund-Z Class",
+     "ticker": "PZHEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000242904",
+     "class_name": "T. Rowe Price Hedged Equity Fund-I Class",
+     "ticker": "PHEIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PHEFX",
+    "PZHEX",
+    "PHEIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Inflation Protected Bond Fund",
@@ -41968,9 +45434,32 @@
    "trust": "T. Rowe Price Inflation Protected Bond Fund, Inc.",
    "cik": "1181628",
    "file_no_811": "811-21185",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005526",
+     "class_name": "T. Rowe Price Inflation Protected Bond Fund, Inc.",
+     "ticker": "PRIPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000166332",
+     "class_name": "T. Rowe Price Inflation Protected Bond Fund-I Class",
+     "ticker": "TIIPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000225818",
+     "class_name": "T. Rowe Price Inflation Protected Bond Fund-Z Class",
+     "ticker": "TRZHX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRIPX",
+    "TIIPX",
+    "TRZHX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Institutional High Yield Fund",
@@ -41994,9 +45483,18 @@
    "trust": "T. Rowe Price Institutional Income Funds, Inc.",
    "cik": "1169187",
    "file_no_811": "811-21055",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005527",
+     "class_name": "T. Rowe Price Institutional High Yield Fund",
+     "ticker": "TRHYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TRHYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Intermediate Tax-Free High Yield Fund",
@@ -42020,9 +45518,25 @@
    "trust": "T. Rowe Price Intermediate Tax-Free High Yield Fund, Inc.",
    "cik": "1608530",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000144520",
+     "class_name": "T. Rowe Price Intermediate High Yield Municipal Bond Fund",
+     "ticker": "PRIHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193185",
+     "class_name": "T. Rowe Price Intermediate High Yield Municipal Bond Fund-I Class",
+     "ticker": "TFHAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRIHX",
+    "TFHAX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Limited-Duration Inflation Focused Bond Fund",
@@ -42055,9 +45569,32 @@
    "trust": "T. Rowe Price Limited-Duration Inflation Focused Bond Fund, Inc.",
    "cik": "1368135",
    "file_no_811": "811-21919",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000036131",
+     "class_name": "T. Rowe Price Limited Duration Inflation Focused Bond Fund, Inc.",
+     "ticker": "TRBFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000161061",
+     "class_name": "T. Rowe Price Limited Duration Inflation Focused Bond Fund-I Class",
+     "ticker": "TRLDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000219321",
+     "class_name": "T. Rowe Price Limited Duration Inflation Focused Bond Fund-Z Class",
+     "ticker": "TRPZX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TRBFX",
+    "TRLDX",
+    "TRPZX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Maryland Short-Term Tax-Free Bond Fund",
@@ -42086,9 +45623,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005543",
+     "class_name": "T. Rowe Price Maryland Short-Term Municipal Bond Fund",
+     "ticker": "PRMDX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193182",
+     "class_name": "T. Rowe Price Maryland Short-Term Municipal Bond Fund-I Class",
+     "ticker": "TRMUX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRMDX",
+    "TRMUX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Maryland Tax-Free Bond Fund",
@@ -42117,9 +45670,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005540",
+     "class_name": "T. Rowe Price Maryland Municipal Bond Fund",
+     "ticker": "MDXBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193179",
+     "class_name": "T. Rowe Price Maryland Municipal Bond Fund-I Class",
+     "ticker": "TFBIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MDXBX",
+    "TFBIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Maryland Tax-Free Money Fund",
@@ -42148,9 +45717,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005546",
+     "class_name": "T. Rowe Price Maryland Municipal Money Fund",
+     "ticker": "TMDXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193184",
+     "class_name": "T. Rowe Price Maryland Municipal Money Fund-I Class",
+     "ticker": "TWNXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TMDXX",
+    "TWNXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Mortgage-Backed Securities Multi-Sector Account Portfolio",
@@ -42174,9 +45759,18 @@
    "trust": "T. Rowe Price Multi-Sector Account Portfolios, Inc.",
    "cik": "1533490",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000111140",
+     "class_name": "T. Rowe Price Mortgage-Backed Securities Multi-Sector Account Portfolio",
+     "ticker": "TMBSX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TMBSX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price New Income Fund",
@@ -42200,9 +45794,46 @@
    "trust": "T. Rowe Price New Income Fund, Inc.",
    "cik": "80249",
    "file_no_811": "811-02396",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005529",
+     "class_name": "T. Rowe Price New Income Fund, Inc.",
+     "ticker": "PRCIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005530",
+     "class_name": "T. Rowe Price New Income Fund-Advisor Class",
+     "ticker": "PANIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005531",
+     "class_name": "T. Rowe Price New Income Fund-R Class",
+     "ticker": "RRNIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000159679",
+     "class_name": "T. Rowe Price New Income Fund-I Class",
+     "ticker": "PRXEX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000219349",
+     "class_name": "T. Rowe Price New Income Fund-Z Class",
+     "ticker": "TRVZX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRCIX",
+    "PANIX",
+    "RRNIX",
+    "PRXEX",
+    "TRVZX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price New Jersey Tax-Free Bond Fund",
@@ -42231,9 +45862,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005542",
+     "class_name": "T. Rowe Price New Jersey Municipal Bond Fund",
+     "ticker": "NJTFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193181",
+     "class_name": "T. Rowe Price New Jersey Municipal Bond Fund-I Class",
+     "ticker": "TRJIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NJTFX",
+    "TRJIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price New York Tax-Free Bond Fund",
@@ -42262,9 +45909,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005539",
+     "class_name": "T. Rowe Price New York Municipal Bond Fund",
+     "ticker": "PRNYX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193178",
+     "class_name": "T. Rowe Price New York Municipal Bond Fund-I Class",
+     "ticker": "TRYIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRNYX",
+    "TRYIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Short-Term Bond Fund",
@@ -42288,9 +45951,39 @@
    "trust": "T. Rowe Price Short-Term Bond Fund, Inc.",
    "cik": "731890",
    "file_no_811": "811-03894",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005536",
+     "class_name": "T. Rowe Price Short-Term Bond Fund, Inc.",
+     "ticker": "PRWBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005537",
+     "class_name": "T. Rowe Price Short-Term Bond Fund-Advisor Class",
+     "ticker": "PASHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000166333",
+     "class_name": "T. Rowe Price Short-Term Bond Fund-I Class",
+     "ticker": "TBSIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000225824",
+     "class_name": "T. Rowe Price Short-Term Bond Fund-Z Class",
+     "ticker": "TRZOX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRWBX",
+    "PASHX",
+    "TBSIX",
+    "TRZOX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Summit Municipal Income Fund",
@@ -42314,9 +46007,32 @@
    "trust": "T. Rowe Price Summit Municipal Funds, Inc.",
    "cik": "912029",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005553",
+     "class_name": "T. Rowe Price Core Plus Municipal Bond Fund",
+     "ticker": "PRINX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117204",
+     "class_name": "T. Rowe Price Core Plus Municipal Bond Fund-Advisor Class",
+     "ticker": "PAIMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000211686",
+     "class_name": "T. Rowe Price Core Plus Municipal Bond Fund-I Class",
+     "ticker": "PRIMX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRINX",
+    "PAIMX",
+    "PRIMX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Tax-Exempt Money Fund",
@@ -42340,9 +46056,25 @@
    "trust": "T. Rowe Price Tax-Exempt Money Fund, Inc.",
    "cik": "315748",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005557",
+     "class_name": "T. Rowe Price Municipal Money Fund, Inc.",
+     "ticker": "PTEXX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193189",
+     "class_name": "T. Rowe Price Municipal Money Fund-I Class",
+     "ticker": "TERXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PTEXX",
+    "TERXX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free High Yield Fund",
@@ -42366,9 +46098,32 @@
    "trust": "T. Rowe Price Tax-Free High Yield Fund, Inc.",
    "cik": "758003",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005558",
+     "class_name": "T. Rowe Price High Yield Municipal Bond Fund",
+     "ticker": "PRFHX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117193",
+     "class_name": "T. Rowe Price High Yield Municipal Bond Fund-Advisor Class",
+     "ticker": "PATFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000177208",
+     "class_name": "T. Rowe Price High Yield Municipal Bond Fund-I Class",
+     "ticker": "PTYIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRFHX",
+    "PATFX",
+    "PTYIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free Income Fund",
@@ -42392,9 +46147,32 @@
    "trust": "T. Rowe Price Tax-Free Income Fund, Inc.",
    "cik": "202927",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005559",
+     "class_name": "T. Rowe Price Core Municipal Bond Fund, Inc.",
+     "ticker": "PRTAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000005560",
+     "class_name": "T. Rowe Price Core Municipal Bond Fund-Advisor Class",
+     "ticker": "PATAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193190",
+     "class_name": "T. Rowe Price Core Municipal Bond Fund-I Class",
+     "ticker": "TFILX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRTAX",
+    "PATAX",
+    "TFILX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free Short-Intermediate Fund",
@@ -42418,9 +46196,32 @@
    "trust": "T. Rowe Price Tax-Free Short-Intermediate Fund, Inc.",
    "cik": "730200",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005562",
+     "class_name": "T. Rowe Price Short-Intermediate Municipal Bond Fund, Inc.",
+     "ticker": "PRFSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117196",
+     "class_name": "T. Rowe Price Short-Intermediate Municipal Bond Fund-Advisor Class",
+     "ticker": "PATIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000177206",
+     "class_name": "T. Rowe Price Short-Intermediate Municipal Bond Fund-I Class",
+     "ticker": "TTSIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRFSX",
+    "PATIX",
+    "TTSIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Total Return Fund",
@@ -42444,9 +46245,32 @@
    "trust": "T. Rowe Price Total Return Fund, Inc.",
    "cik": "1681576",
    "file_no_811": "811-23180",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000174964",
+     "class_name": "T. Rowe Price Total Return Fund",
+     "ticker": "PTTFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000174965",
+     "class_name": "T. Rowe Price Total Return Fund--Advisor Class",
+     "ticker": "PTATX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000174966",
+     "class_name": "T. Rowe Price Total Return Fund--I Class",
+     "ticker": "PTKIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PTTFX",
+    "PTATX",
+    "PTKIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. ROWE PRICE U.S. Limited Duration TIPS Index Fund",
@@ -42470,9 +46294,32 @@
    "trust": "T. Rowe Price Index Trust, Inc.",
    "cik": "858581",
    "file_no_811": "811-05986",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000222750",
+     "class_name": "T. Rowe Price U.S. Limited Duration TIPS Index Fund-Z Class",
+     "ticker": "TLDZX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222751",
+     "class_name": "T. Rowe Price U.S. Limited Duration TIPS Index Fund",
+     "ticker": "TLDTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000222752",
+     "class_name": "T. Rowe Price U.S. Limited Duration TIPS Index Fund-I Class",
+     "ticker": "TLDUX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TLDZX",
+    "TLDTX",
+    "TLDUX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "T. Rowe Price Virginia Tax-Free Bond Fund",
@@ -42501,9 +46348,25 @@
    "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
    "cik": "795384",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000005541",
+     "class_name": "T. Rowe Price Virginia Municipal Bond Fund",
+     "ticker": "PRVAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000193180",
+     "class_name": "T. Rowe Price Virginia Municipal Bond Fund-I Class",
+     "ticker": "TFBVX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRVAX",
+    "TFBVX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "TappAlpha Cboe Magnificent 10 Growth & Daily Income ETF",
@@ -43960,9 +47823,39 @@
    "trust": "THORNBURG INVESTMENT TRUST",
    "cik": "816153",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000032380",
+     "class_name": "Thornburg Investment Income Builder Fund - Class A",
+     "ticker": "TIBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000032381",
+     "class_name": "Thornburg Investment Income Builder Fund - Class C",
+     "ticker": "TIBCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000032382",
+     "class_name": "Thornburg Investment Income Builder Fund - Class I",
+     "ticker": "TIBIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000177479",
+     "class_name": "Thornburg Investment Income Builder Fund - Class R6",
+     "ticker": "TIBOX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TIBAX",
+    "TIBCX",
+    "TIBIX",
+    "TIBOX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Thornburg Investment Income Builder Fund",
@@ -43988,9 +47881,32 @@
    "trust": "THORNBURG INVESTMENT TRUST",
    "cik": "816153",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000042675",
+     "class_name": "Thornburg Investment Income Builder Fund - Class R3",
+     "ticker": "TIBRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000047041",
+     "class_name": "Thornburg Investment Income Builder Fund - Class R5",
+     "ticker": "TIBMX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000058461",
+     "class_name": "Thornburg Investment Income Builder Fund - Class R4",
+     "ticker": "TIBGX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TIBRX",
+    "TIBMX",
+    "TIBGX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "TOEWS MANAGED RISK EQUITY FUND",
@@ -44415,9 +48331,18 @@
    "trust": "EA Series Trust",
    "cik": "1592900",
    "file_no_811": "811-22961",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000262035",
+     "class_name": "Towle Value ETF",
+     "ticker": "TCV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TCV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Transamerica International Equity",
@@ -44532,9 +48457,32 @@
    "trust": "TRANSAMERICA FUNDS",
    "cik": "787623",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000171805",
+     "class_name": "R",
+     "ticker": "TLORX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171806",
+     "class_name": "R4",
+     "ticker": "TLOFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171807",
+     "class_name": "I3",
+     "ticker": "TLOTX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "TLORX",
+    "TLOFX",
+    "TLOTX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Transamerica Small Cap Growth",
@@ -44558,9 +48506,67 @@
    "trust": "TRANSAMERICA FUNDS",
    "cik": "787623",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000117711",
+     "class_name": "A",
+     "ticker": "ASGTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117712",
+     "class_name": "C",
+     "ticker": "CSGTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117713",
+     "class_name": "I",
+     "ticker": "ISCGX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000117714",
+     "class_name": "I2",
+     "ticker": "TSPIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171820",
+     "class_name": "R",
+     "ticker": "TSPRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171821",
+     "class_name": "R4",
+     "ticker": "TSPFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000171822",
+     "class_name": "I3",
+     "ticker": "TSPTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000172147",
+     "class_name": "R6",
+     "ticker": "RTSGX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ASGTX",
+    "CSGTX",
+    "ISCGX",
+    "TSPIX",
+    "TSPRX",
+    "TSPFX",
+    "TSPTX",
+    "RTSGX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Transamerica TSW International Equity VP",
@@ -44893,9 +48899,16 @@
    "trust": "Corgi ETF Trust I",
    "cik": "2078265",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000274992",
+     "class_name": "Corgi U.S. Equities 15% Structured Buffer ETF - September Series",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "U.S. Core Equity 2 Portfolio",
@@ -45993,9 +50006,18 @@
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277036",
+     "class_name": "VanEck U.S. Equity Buffer ETF - July",
+     "ticker": "JULV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "JULV"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "VanEck U.S. Equity Buffer ETF - July",
@@ -46869,9 +50891,32 @@
    "trust": "VICTORY PORTFOLIOS III",
    "cik": "908695",
    "file_no_811": "811-07852",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000034886",
+     "class_name": "Victory California Bond Fund Shares",
+     "ticker": "USCBX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000220628",
+     "class_name": "Victory California Bond Fund Class A",
+     "ticker": "UXABX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000220629",
+     "class_name": "Victory California Bond Fund Institutional Shares",
+     "ticker": "UCBIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "USCBX",
+    "UXABX",
+    "UCBIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Victory Mid-Cap Core Growth",
@@ -46900,9 +50945,39 @@
    "trust": "VICTORY PORTFOLIOS",
    "cik": "802716",
    "file_no_811": "811-04852",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000144972",
+     "class_name": "Class A",
+     "ticker": "MGOAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000144973",
+     "class_name": "Class C",
+     "ticker": "MGOTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000144975",
+     "class_name": "Class R6",
+     "ticker": "MGOSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000144976",
+     "class_name": "Class Y",
+     "ticker": "MGOYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MGOAX",
+    "MGOTX",
+    "MGOSX",
+    "MGOYX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Victory Pioneer Bond",
@@ -47187,9 +51262,18 @@
    "trust": "Victory Portfolios II",
    "cik": "1547580",
    "file_no_811": "811-22696",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000210925",
+     "class_name": "VictoryShares US Value Momentum ETF formerly VictoryShares USAA MSCI USA Value Momentum ETF",
+     "ticker": "ULVM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ULVM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Virtus Ceredex Large-Cap Value Equity Fund",
@@ -47530,9 +51614,16 @@
    "trust": "Virtus ETF Trust II",
    "cik": "1648403",
    "file_no_811": "",
-   "share_classes": [],
+   "share_classes": [
+    {
+     "class_contract_id": "C000272913",
+     "class_name": "Virtus Zevenbergen Innovative Growth ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
    "tickers": [],
-   "id_match": "header_filer"
+   "id_match": "header_series"
   },
   {
    "fund_name": "VistaShares Shield(TM) International Enhanced Protection ETF",
@@ -47591,9 +51682,18 @@
    "trust": "Tidal Trust III",
    "cik": "1722388",
    "file_no_811": "811-23312",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277217",
+     "class_name": "VistaShares Space Supercycle ETF",
+     "ticker": "GALX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "GALX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "VistaShares Target 15 Berkshire Select Income ETF",
@@ -47661,9 +51761,25 @@
    "trust": "Voya INVESTORS TRUST",
    "cik": "837276",
    "file_no_811": "811-05629",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000047545",
+     "class_name": "Class ADV",
+     "ticker": "IBRAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000047546",
+     "class_name": "Class I",
+     "ticker": "IBRIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "IBRAX",
+    "IBRIX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Voya Multi-Manager International Equity Fund",
@@ -47829,9 +51945,18 @@
    "trust": "Tidal Trust IV",
    "cik": "2043390",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000264872",
+     "class_name": "Voya Ultra Short Income ETF",
+     "ticker": "VUSI",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VUSI"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Voya Ultra Short Income ETF",
@@ -47857,9 +51982,18 @@
    "trust": "Tidal Trust IV",
    "cik": "2043390",
    "file_no_811": "811-24061",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000264872",
+     "class_name": "Voya Ultra Short Income ETF",
+     "ticker": "VUSI",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VUSI"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Wahed FTSE USA Shariah ETF",
@@ -47918,9 +52052,18 @@
    "trust": "WASATCH FUNDS TRUST",
    "cik": "806633",
    "file_no_811": "811-04920",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000276554",
+     "class_name": "Wasatch Small/Mid Cap ETF",
+     "ticker": "WSMD",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "WSMD"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "WATER ISLAND CREDIT OPPORTUNITIES FUND",
@@ -48481,9 +52624,32 @@
    "trust": "WILLIAM BLAIR FUNDS",
    "cik": "822632",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000023523",
+     "class_name": "Class N",
+     "ticker": "WBGSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000023524",
+     "class_name": "Class I",
+     "ticker": "BGFIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000211716",
+     "class_name": "Class R6",
+     "ticker": "BGFRX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "WBGSX",
+    "BGFIX",
+    "BGFRX"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "WILMINGTON LARGE-CAP STRATEGY",
@@ -48835,9 +53001,18 @@
    "trust": "Listed Funds Trust",
    "cik": "1683471",
    "file_no_811": "",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000278464",
+     "class_name": "xETFs Korea AI Semiconductor ETF",
+     "ticker": "KSMH",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "KSMH"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "XRP ETF",
@@ -48899,9 +53074,18 @@
    "trust": "DBX ETF TRUST",
    "cik": "1503123",
    "file_no_811": "811-22487",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000196638",
+     "class_name": "Xtrackers MSCI EAFE Selection Equity ETF",
+     "ticker": "EASG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "EASG"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "Xtrackers Municipal Infrastructure Revenue Bond Active ETF",
@@ -48934,9 +53118,18 @@
    "trust": "DBX ETF TRUST",
    "cik": "1503123",
    "file_no_811": "811-22487",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000125719",
+     "class_name": "Xtrackers Municipal Infrastructure Revenue Bond ETF",
+     "ticker": "RVNU",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RVNU"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "YA MarketVector Bitcoin and Ether Strategic Momentum Index ETF",
@@ -49065,9 +53258,18 @@
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000271822",
+     "class_name": "YieldMax(R) Memory and Storage Portfolio Option Income ETF",
+     "ticker": "YRAM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "YRAM"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "YIELDMAX ® SPACE AND SATELLITE PORTFOLIO OPTION INCOME ETF",
@@ -49091,9 +53293,18 @@
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000271819",
+     "class_name": "YieldMax(R) Space and Satellite Portfolio Option Income ETF",
+     "ticker": "CSHY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "CSHY"
+   ],
+   "id_match": "header_series"
   },
   {
    "fund_name": "YieldMax ® SPCX Option Income Strategy ETF",
@@ -49117,9 +53328,18 @@
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",
-   "share_classes": [],
-   "tickers": [],
-   "id_match": "header_filer"
+   "share_classes": [
+    {
+     "class_contract_id": "C000277211",
+     "class_name": "YieldMax(R) SPCX Option Income Strategy ETF",
+     "ticker": "YSPC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "YSPC"
+   ],
+   "id_match": "header_series"
   }
  ]
 }

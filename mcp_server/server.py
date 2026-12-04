@@ -175,8 +175,9 @@ def find_names_policy(fund: str | None = None, series_id: str | None = None, tic
     Search by fund name (any part of it, or a former name), by SEC series ID (S000...), or by ticker of
     any of the fund's share classes (e.g. "FIFGX"; any case; several separated by commas). Each row also
     gives the fund's trust, CIK, 811- number, share classes and tickers from the filing's SEC header
-    (id_match says where they come from; 'header_filer' rows have trust and CIK but no tickers; blank
-    when not known, never guessed). A fund without tickers cannot be found by ticker: try its name.
+    (id_match says where they come from; 'header_filer' rows have trust and CIK but no tickers;
+    'header_series' rows add the classes the header lists under the series ID; blank when not known, never
+    guessed). A fund without tickers cannot be found by ticker: try its name.
     latest_only=True (default) gives each fund's latest filing; False includes earlier filings, i.e. the
     fund's history."""
     filters: dict[str, Any] = {"latest_only": latest_only}

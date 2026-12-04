@@ -44,7 +44,8 @@ opens the SEC filing at that sentence.
 Every Names row also carries the fund's SEC identifiers from the filing's own header: trust, CIK,
 811- number, share classes and tickers (`id_match` says where they come from). Where the fund could only
 be tied to its trust (the filing has a single filer, `header_filer`), trust and CIK are given without
-tickers; otherwise they are blank (never guessed). A fund without tickers is found by name, not by ticker. The `ticker` filter
+tickers; where the header also lists share classes under the fund's series ID (`header_series`), those
+classes and tickers are given too; otherwise they are blank (never guessed). A fund without tickers is found by name, not by ticker. The `ticker` filter
 matches whole tickers, any case, one or several (`{"ticker": "fifgx"}`, `{"ticker": "FIFGX, FSKAX"}`).
 
 A question the data cannot answer (unknown filter, unknown dataset) is refused with a message listing

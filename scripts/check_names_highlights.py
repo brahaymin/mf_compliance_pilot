@@ -12,7 +12,7 @@ With --live N, N random documents are fetched again from sec.gov (SEC_USER_AGENT
 1 request per second, scripts/sec_rate.py) and must return HTTP 200 with the same content as the cache (R57).
 The identity value is never printed or written.
 
-  python scripts/check_names_highlights.py --docs DIR [--live 25] --out publish/names_highlight_check.json
+  python scripts/check_names_highlights.py --docs DIR [--live 25] [--only-new] --out publish/names_highlight_check.json
 Exit 0 only if every row passes.
 """
 from __future__ import annotations
@@ -49,8 +49,16 @@ def main(argv=None) -> int:
     ap.add_argument("--docs", required=True)
     ap.add_argument("--live", type=int, default=0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--only-new", action="store_true",
+                    help="check only the rows the last daily update added (publish/names_daily_new_rows.json)")
     a = ap.parse_args(argv)
     rows = json.loads((REPO / "names_policy80.json").read_text(encoding="utf-8"))["rows"]
+    if a.only_new:
+        new = {tuple(k) for k in json.loads((REPO / "publish" / "names_daily_new_rows.json")
+                                            .read_text(encoding="utf-8"))["rows"]}
+        rows = [r for r in rows if (r["series_id"], r["accession"]) in new]
+        if len(rows) != len(new):
+            raise SystemExit(f"{len(new) - len(rows)} new rows are missing from names_policy80.json")
     cache = anchors.DocumentCache()
     fails, counts, per_doc = [], {"unique": 0, "first_of_several": 0}, {}
     for r in rows:
