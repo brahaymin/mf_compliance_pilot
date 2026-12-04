@@ -154,6 +154,9 @@ def _ensure_jsdom():
     ("?label=liquidating", {"label": ["liquidating"]}),
     ("?q=federated&latest_only=1", {"q": "federated", "latest_only": True}),
     ("?form=497&filed_from=2026-10-01", {"form": "497", "filed_from": "2026-10-01"}),
+    # several values of one filter, as the MCP's site_link writes them (list_names_events with a list)
+    ("?label=policy_change_pending&label=merger&filed_to=2026-11-30",
+     {"label": ["policy_change_pending", "merger"], "filed_to": "2026-11-30"}),
 ])
 def test_page_with_filters_in_address_shows_the_same_rows(address, question):
     jsdom = _ensure_jsdom()

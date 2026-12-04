@@ -320,7 +320,7 @@
       var f = filterById(id);
       if (!f) return;
       if (c.type === "checkbox") { if (c.checked) state[id] = true; }
-      else if (f.type === "any_of") { if (c.value) state[id] = [c.value]; }
+      else if (f.type === "any_of") { if (c.value) state[id] = c.value.split(MULTI_SEP); }
       else if (c.value && String(c.value).trim()) state[id] = c.value;
     });
     // filters with no control on the page (e.g. series ID) are kept from the address
@@ -343,12 +343,26 @@
     return out;
   }
 
+  // A link may ask for several values of one filter (e.g. ?label=merger&label=liquidating, as the MCP's
+  // site_link does). The dropdown holds one choice, so add one choice that stands for all of them;
+  // picking any other choice replaces it.
+  var MULTI_SEP = "\n";
+  function addMultiOption(select, f, values) {
+    var names = {};
+    optionsFor(f).forEach(function (o) { names[o.value] = o.text; });
+    var opt = el("option", { text: values.map(function (v) { return names[v] || v; }).join(" + ") });
+    opt.value = values.join(MULTI_SEP);
+    select.appendChild(opt);
+    return opt.value;
+  }
+
   function setControls(state) {
     Object.keys(state).forEach(function (id) {
       var c = controls[id];
       if (!c) return;
       var v = state[id];
       if (c.type === "checkbox") c.checked = !!v;
+      else if (Array.isArray(v) && v.length > 1 && c.tagName === "SELECT") c.value = addMultiOption(c, filterById(id), v);
       else c.value = Array.isArray(v) ? (v[0] || "") : v;
     });
   }
