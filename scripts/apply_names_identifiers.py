@@ -6,10 +6,15 @@ Source: the full site comparison run in the private mf_compliance repo
 header and the SEC's mutual fund ticker list, and accepted.jsonl, whose match_status says how each
 extracted fund was tied to its SEC series.
 
-A Names row (one fund = SEC series, one filing = accession) gets identifiers only when both hold:
-  - identifiers.json has an entry for exactly that accession and series ID, and
-  - accepted.jsonl tied a policy from that filing to that series by the filing's SEC header
-    ("header") or by an exact name match on the SEC fund list ("sec_list").
+A Names row (one fund = SEC series, one filing = accession) gets identifiers in one of two ways:
+  1. Full identifiers (trust, CIK, 811-, share classes, tickers) when identifiers.json has an entry for
+     exactly that accession and series ID, and accepted.jsonl tied a policy from that filing to that
+     series by the filing's SEC header ("header") or an exact name match on the SEC fund list
+     ("sec_list").
+  2. Otherwise trust, CIK and 811- only ("header_filer") when that filing's SEC header lists the row's
+     series and names exactly one filer: a single registrant files for every series it lists, so the
+     trust is certain. Share classes and tickers stay blank (the header data kept for this run does not
+     tie classes to such rows). A filing made jointly by several registrants gives no trust.
 Every other row keeps the fields blank. Nothing is guessed or carried over from another filing.
 
 Fields written on every row (blank when not matched):
@@ -19,7 +24,7 @@ Fields written on every row (blank when not matched):
   share_classes  [{class_contract_id, class_name, ticker, source}] in header order; ticker "" if none;
                  source "header" or "sec_ticker_file"
   tickers        the share classes' tickers (uppercase, no duplicates), for search and the ticker filter
-  id_match       how the fund was tied to its series: "header", "sec_list", or "" (not matched)
+  id_match       "header", "sec_list" (way 1), "header_filer" (way 2), or "" (blank)
 
 Re-running with the same inputs gives the same file. No network requests.
 
@@ -52,7 +57,7 @@ def blank() -> dict:
     return {"trust": "", "cik": "", "file_no_811": "", "share_classes": [], "tickers": [], "id_match": ""}
 
 
-def load(results: Path) -> tuple[dict, dict]:
+def load(results: Path) -> tuple[dict, dict, dict]:
     idf = json.loads((results / "identifiers.json").read_text(encoding="utf-8"))
     series = {}
     for s in idf["series"]:
@@ -67,15 +72,34 @@ def load(results: Path) -> tuple[dict, dict]:
                 r = json.loads(line)
                 if r.get("series_id"):
                     status[(r["accession"], r["series_id"])].add(r.get("match_status") or "")
-    return series, status
+    return series, status, idf.get("filings") or {}
 
 
-def identifiers_for(row: dict, series: dict, status: dict) -> dict:
+def from_single_filer(row: dict, filings: dict) -> dict:
+    """Way 2: trust, CIK and 811- from the filing's SEC header, when it lists this series and has one filer."""
+    f = filings.get(row["accession"]) or {}
+    filers = f.get("filers") or []
+    if row["series_id"] not in (f.get("header_series") or []) or len(filers) != 1:
+        return blank()
+    one = filers[0]
+    name = (one.get("name") or "").strip()
+    cik = one.get("cik")
+    if not name or cik in (None, ""):
+        return blank()
+    fno = (one.get("file_no_811") or "").strip()
+    if fno and not FILE_NO.match(fno):
+        raise IdentifierError(f"{row['accession']}: unexpected 811 number {fno!r}")
+    out = blank()
+    out.update(trust=name, cik=str(int(cik)), file_no_811=fno, id_match="header_filer")
+    return out
+
+
+def identifiers_for(row: dict, series: dict, status: dict, filings: dict | None = None) -> dict:
     key = (row["accession"], row["series_id"])
     s = series.get(key)
     how = status.get(key) or set()
     if s is None or len(how) != 1 or next(iter(how)) not in MATCHES:
-        return blank()
+        return from_single_filer(row, filings or {})
     out = blank()
     out["id_match"] = next(iter(how))
     out["trust"] = (s.get("registrant_name") or "").strip()
@@ -99,11 +123,14 @@ def identifiers_for(row: dict, series: dict, status: dict) -> dict:
     return out
 
 
-def apply(data: dict, series: dict, status: dict) -> collections.Counter:
+def apply(data: dict, series: dict, status: dict, filings: dict | None = None) -> collections.Counter:
     counts = collections.Counter()
     owner = {}
+    trust_of = {}
     for row in data["rows"]:
-        ids = identifiers_for(row, series, status)
+        ids = identifiers_for(row, series, status, filings)
+        if ids["cik"] and trust_of.setdefault(row["series_id"], ids["cik"]) != ids["cik"]:
+            raise IdentifierError(f"{row['series_id']}: two CIKs ({trust_of[row['series_id']]}, {ids['cik']})")
         row.update(ids)
         counts["rows"] += 1
         counts["matched_" + (ids["id_match"] or "none")] += 1
@@ -115,9 +142,12 @@ def apply(data: dict, series: dict, status: dict) -> collections.Counter:
     data["meta"]["identifiers"] = {
         "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and "
                   "the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
-        "rule": "Filled only when the fund was tied to this filing's series by the SEC header or an exact "
-                "SEC fund-list name match; otherwise left blank, never guessed.",
+        "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact "
+                "SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only "
+                "when the filing's SEC header lists the series and has a single filer (header_filer). "
+                "Otherwise left blank, never guessed.",
         "rows_matched": counts["rows"] - counts["matched_none"],
+        "rows_trust_only": counts["matched_header_filer"],
         "rows_with_tickers": counts["rows_with_tickers"],
         "distinct_tickers": counts["distinct_tickers"],
     }
@@ -132,8 +162,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     path = Path(a.names)
     data = json.loads(path.read_text(encoding="utf-8"))
-    series, status = load(Path(a.results))
-    counts = apply(data, series, status)
+    series, status, filings = load(Path(a.results))
+    counts = apply(data, series, status, filings)
     print(json.dumps(dict(sorted(counts.items())), indent=1))
     if not a.dry_run:
         # newline="\n": the published file uses Unix line ends on every OS (its sha256 is in the definition)

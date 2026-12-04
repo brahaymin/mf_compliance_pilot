@@ -45,12 +45,12 @@ NAMES_FIELDS = [
     ("formerly_named", "list", "Earlier SEC series-list names, with years."),
     ("other_funds_count", "number", "Other funds described in the same filing document."),
     ("name_class", "text", "How the shown name relates to the SEC list name (same / typography / rename)."),
-    ("trust", "text", "Registrant (trust) that filed for the fund, from the filing's SEC header. Blank if not matched."),
-    ("cik", "text", "SEC CIK of the trust (digits). Blank if not matched."),
+    ("trust", "text", "Registrant (trust) of the fund, from the filing's SEC header. Blank if not known (see id_match)."),
+    ("cik", "text", "SEC CIK of the trust (digits). Blank if not known (see id_match)."),
     ("file_no_811", "text", "Investment Company Act file number of the trust (811-...). Blank if not matched or not in the filing header."),
     ("share_classes", "list", "Share classes of the fund: class_contract_id (C000...), class_name, ticker (blank if none), source (header or sec_ticker_file)."),
-    ("tickers", "list", "Tickers of the fund's share classes (uppercase). Empty if none or not matched."),
-    ("id_match", "text", "How the fund was tied to its SEC series for these identifiers: 'header' (the filing's SEC header), 'sec_list' (exact name on the SEC fund list) or blank (not matched; identifiers left blank)."),
+    ("tickers", "list", "Tickers of the fund's share classes (uppercase). Empty if none or not known (see id_match)."),
+    ("id_match", "text", "Where the identifiers come from: 'header' (fund tied to its series by the filing's SEC header) or 'sec_list' (exact name on the SEC fund list): all identifiers; 'header_filer' (the filing's SEC header lists the series and has a single filer): trust, CIK and 811- only, no share classes or tickers; blank: none (never guessed)."),
 ]
 
 NAMES_FILTERS = [

@@ -5,7 +5,7 @@
  "page": "https://mfcompliancepilot.vercel.app/index.html",
  "data": "names_policy80.json",
  "rows_path": "rows",
- "data_sha256": "431643f54858f04c1cd29e8a930e04a16df21385c7e3a2b567f6280c480ab55f",
+ "data_sha256": "f5c534932f2024b1bd17035e20aa77a7708e338b6d18dfa8e546c6b7b0f6413a",
  "generated_at": "2026-12-02T06:27:17+00:00",
  "row_count": 1154,
  "key": [
@@ -102,12 +102,12 @@
   {
    "name": "trust",
    "type": "text",
-   "description": "Registrant (trust) that filed for the fund, from the filing's SEC header. Blank if not matched."
+   "description": "Registrant (trust) of the fund, from the filing's SEC header. Blank if not known (see id_match)."
   },
   {
    "name": "cik",
    "type": "text",
-   "description": "SEC CIK of the trust (digits). Blank if not matched."
+   "description": "SEC CIK of the trust (digits). Blank if not known (see id_match)."
   },
   {
    "name": "file_no_811",
@@ -122,12 +122,12 @@
   {
    "name": "tickers",
    "type": "list",
-   "description": "Tickers of the fund's share classes (uppercase). Empty if none or not matched."
+   "description": "Tickers of the fund's share classes (uppercase). Empty if none or not known (see id_match)."
   },
   {
    "name": "id_match",
    "type": "text",
-   "description": "How the fund was tied to its SEC series for these identifiers: 'header' (the filing's SEC header), 'sec_list' (exact name on the SEC fund list) or blank (not matched; identifiers left blank)."
+   "description": "Where the identifiers come from: 'header' (fund tied to its series by the filing's SEC header) or 'sec_list' (exact name on the SEC fund list): all identifiers; 'header_filer' (the filing's SEC header lists the series and has a single filer): trust, CIK and 811- only, no share classes or tickers; blank: none (never guessed)."
   }
  ],
  "labels": {

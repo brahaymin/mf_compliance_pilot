@@ -33,12 +33,15 @@ def row(acc, sid):
     return {"fund_name": "x", "series_id": sid, "accession": acc}
 
 
-def results(tmp_path, entries, accepted):
+def results(tmp_path, entries, accepted, filings=None):
+    """(series, status); the filings part of load() is used by the single-filer tests below."""
     d = tmp_path / "results"
     d.mkdir()
-    (d / "identifiers.json").write_text(json.dumps({"filings": {}, "series": entries}), encoding="utf-8")
+    (d / "identifiers.json").write_text(json.dumps({"filings": filings or {}, "series": entries}),
+                                        encoding="utf-8")
     (d / "accepted.jsonl").write_text("".join(json.dumps(r) + "\n" for r in accepted), encoding="utf-8")
-    return A.load(d)
+    series, status, _ = A.load(d)
+    return series, status
 
 
 def acc(accession, sid, status):
@@ -103,6 +106,46 @@ def test_one_ticker_on_two_funds_stops_the_run(tmp_path):
         A.apply(data, series, status)
 
 
+# ------------------------------------------------------------------ way 2: the filing's single filer
+
+ONE_FILER = {"0000000002-26-000002": {"filers": [{"cik": 7654321, "name": "Solo Trust", "file_no_811": None}],
+                                      "header_series": ["S000000005", "S000000006"]},
+             "0000000003-26-000003": {"filers": [{"cik": 1, "name": "Trust One", "file_no_811": "811-00001"},
+                                                 {"cik": 2, "name": "Trust Two", "file_no_811": "811-00002"}],
+                                      "header_series": ["S000000005"]}}
+
+
+def test_single_filer_gives_trust_and_cik_only():
+    out = A.identifiers_for(row("0000000002-26-000002", "S000000005"), {}, {}, ONE_FILER)
+    assert out == dict(A.blank(), trust="Solo Trust", cik="7654321", id_match="header_filer")
+
+
+@pytest.mark.parametrize("accession,sid,which", [
+    ("0000000003-26-000003", "S000000005", "filed jointly by two trusts: which one owns the fund is not known"),
+    ("0000000002-26-000002", "S000000009", "series not listed in this filing's header"),
+    ("0000000009-26-000009", "S000000005", "filing not in the identifiers run"),
+])
+def test_single_filer_rule_never_guesses(accession, sid, which):
+    assert A.identifiers_for(row(accession, sid), {}, {}, ONE_FILER) == A.blank(), which
+
+
+def test_fund_level_match_wins_over_single_filer(tmp_path):
+    e = dict(ENTRY, accession="0000000002-26-000002", series_id="S000000005")
+    series, status = results(tmp_path, [e], [acc("0000000002-26-000002", "S000000005", "header")])
+    out = A.identifiers_for(row("0000000002-26-000002", "S000000005"), series, status, ONE_FILER)
+    assert out["id_match"] == "header" and out["tickers"] == ["ALFAX", "ALFIX"]
+
+
+def test_one_fund_two_ciks_stops_the_run():
+    filings = {"0000000002-26-000002": ONE_FILER["0000000002-26-000002"],
+               "0000000004-26-000004": {"filers": [{"cik": 99, "name": "Other Trust", "file_no_811": None}],
+                                        "header_series": ["S000000005"]}}
+    data = {"meta": {}, "rows": [row("0000000002-26-000002", "S000000005"),
+                                 row("0000000004-26-000004", "S000000005")]}
+    with pytest.raises(A.IdentifierError, match="two CIKs"):
+        A.apply(data, {}, {}, filings)
+
+
 # ------------------------------------------------------------------ the published file
 
 DATA = json.loads((ROOT / "names_policy80.json").read_text(encoding="utf-8"))
@@ -115,6 +158,7 @@ def test_published_rows_all_carry_the_fields_and_pass_the_gate():
     meta = DATA["meta"]["identifiers"]
     assert meta["rows_matched"] == sum(1 for r in DATA["rows"] if r["id_match"])
     assert meta["rows_with_tickers"] == sum(1 for r in DATA["rows"] if r["tickers"])
+    assert meta["rows_trust_only"] == sum(1 for r in DATA["rows"] if r["id_match"] == "header_filer")
 
 
 def test_a_ticker_belongs_to_one_fund():
@@ -130,6 +174,9 @@ def test_a_ticker_belongs_to_one_fund():
     ({"cik": "12a"}, "bad cik"),
     ({"file_no_811": "812-1"}, "bad file_no_811"),
     ({"tickers": ["ALFAX"]}, "tickers do not match the share classes"),
+    ({"id_match": "header_filer"}, "header_filer row has share classes or tickers"),
+    ({"id_match": "header_filer", "share_classes": [], "tickers": [], "cik": ""},
+     "header_filer row is missing trust or cik"),
 ])
 def test_gate_rejects_bad_identifiers(change, msg):
     good = dict(A.blank(), id_match="header", trust="Example Trust", cik="1", file_no_811="811-01234",

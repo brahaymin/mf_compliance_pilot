@@ -146,8 +146,9 @@
   "labels_as_of": "2026-12-02",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
-   "rule": "Filled only when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match; otherwise left blank, never guessed.",
-   "rows_matched": 873,
+   "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer). Otherwise left blank, never guessed.",
+   "rows_matched": 1149,
+   "rows_trust_only": 276,
    "rows_with_tickers": 707,
    "distinct_tickers": 1467
   }
@@ -690,12 +691,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "AB Active ETFs, Inc.",
+   "cik": "1496608",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AB Equity Income ETF",
@@ -832,12 +833,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "AB FIXED INCOME SHARES INC",
+   "cik": "862021",
+   "file_no_811": "811-06068",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AB International Value Fund",
@@ -987,12 +988,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "AB CORPORATE SHARES",
+   "cik": "1274676",
+   "file_no_811": "811-21497",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AB New York Portfolio",
@@ -2419,12 +2420,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-11-02 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "ALLSPRING FUNDS TRUST",
+   "cik": "1081400",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Allspring Strategic Municipal Bond Fund",
@@ -2928,12 +2929,12 @@
     "earlier_filing"
    ],
    "status_note": "Policy change announced 2026-07-15, effective 2026-10-12. A later filing (2026-10-22 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "AMERICAN CENTURY ETF TRUST",
+   "cik": "1710607",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "American Century ® Mid Cap Growth Insights ETF",
@@ -2956,12 +2957,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-10-09 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "AMERICAN CENTURY ETF TRUST",
+   "cik": "1710607",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "American Century ® Mid Cap Growth Insights ETF",
@@ -2985,12 +2986,12 @@
     "earlier_filing"
    ],
    "status_note": "Same policy text as the 2026-07-15 497 filing. A later filing (2026-10-22 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "AMERICAN CENTURY ETF TRUST",
+   "cik": "1710607",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "American Century ® Small Cap Growth Insights ETF",
@@ -3083,12 +3084,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "American Funds Core Plus Bond Fund",
+   "cik": "2064871",
+   "file_no_811": "811-24077",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AMERICAN FUNDS CORPORATE BOND FUND",
@@ -3109,12 +3110,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "AMERICAN FUNDS CORPORATE BOND FUND",
+   "cik": "1553195",
+   "file_no_811": "811-22744",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "American Funds Mortgage Fund",
@@ -3135,12 +3136,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "AMERICAN FUNDS MORTGAGE FUND",
+   "cik": "1496998",
+   "file_no_811": "811-22449",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AMERICAN FUNDS SHORT-TERM TAX-EXEMPT BOND FUND",
@@ -3300,12 +3301,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "American Funds U.S. Small & Mid Cap Equity Fund",
+   "cik": "2026099",
+   "file_no_811": "811-23979",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AMF LARGE CAP EQUITY FUND",
@@ -3326,12 +3327,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "ASSET MANAGEMENT FUND",
+   "cik": "705318",
+   "file_no_811": "811-03541",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AMG Boston Common Global Impact Fund",
@@ -4661,12 +4662,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust III",
+   "cik": "1722388",
+   "file_no_811": "811-23312",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "AXS Knowledge Leaders ETF",
@@ -5632,12 +5633,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BlackRock Advantage SMID Cap Fund, Inc.",
+   "cik": "230382",
+   "file_no_811": "811-02809",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BlackRock California Municipal Opportunities Fund",
@@ -5871,12 +5872,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BLACKROCK EMERGING MARKETS FUND, INC.",
+   "cik": "849402",
+   "file_no_811": "811-05723",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BlackRock Energy Opportunities Fund",
@@ -6582,12 +6583,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-06-26 497 filing.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
+   "cik": "1097293",
+   "file_no_811": "811-09651",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BlackRock Large Cap Focus Growth Fund",
@@ -6615,12 +6616,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-09-25 485BPOS) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "BLACKROCK LARGE CAP FOCUS GROWTH FUND, INC.",
+   "cik": "1097293",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BlackRock Large Cap Focus Value Fund",
@@ -7538,12 +7539,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BLACKROCK MUNICIPAL SERIES TRUST",
+   "cik": "799113",
+   "file_no_811": "811-04802",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BlackRock Sustainable Aware Advantage International Equity Fund",
@@ -8080,12 +8081,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "DREYFUS GOVERNMENT CASH MANAGEMENT FUNDS",
+   "cik": "740766",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Money Market Fund",
@@ -8117,12 +8118,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-09-08 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Dreyfus Institutional Reserves Funds",
+   "cik": "1423799",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Money Market Fund",
@@ -8215,12 +8216,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-09-11 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Dreyfus Institutional Reserves Funds",
+   "cik": "1423799",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund",
@@ -8252,12 +8253,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-29 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "DREYFUS INSTITUTIONAL PREFERRED MONEY MARKET FUNDS",
+   "cik": "1038520",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Government Plus Money Market Fund",
@@ -8289,12 +8290,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-03 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "DREYFUS INSTITUTIONAL PREFERRED MONEY MARKET FUNDS",
+   "cik": "1038520",
+   "file_no_811": "811-08211",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Dreyfus Institutional Preferred Treasury Obligations Fund",
@@ -8383,12 +8384,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "CITIZENSSELECT FUNDS",
+   "cik": "1167368",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon California AMT-Free Municipal Bond Fund",
@@ -8414,12 +8415,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BNY MELLON CALIFORNIA AMT-FREE MUNICIPAL BOND FUND, INC.",
+   "cik": "720064",
+   "file_no_811": "811-03757",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Dynamic Value Fund",
@@ -8447,12 +8448,12 @@
     "policy_change_pending"
    ],
    "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
-   "trust": "",
-   "cik": "",
+   "trust": "BNY Mellon Advantage Funds, Inc.",
+   "cik": "914775",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Emerging Markets Debt ETF",
@@ -8513,12 +8514,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BNY Mellon Investment Funds III",
+   "cik": "53808",
+   "file_no_811": "811-00524",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Global Fixed Income ETF",
@@ -8589,12 +8590,12 @@
     "policy_change_pending"
    ],
    "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
-   "trust": "",
-   "cik": "",
+   "trust": "BNY Mellon Advantage Funds, Inc.",
+   "cik": "914775",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Opportunistic Municipal Securities Fund",
@@ -8620,12 +8621,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BNY Mellon Opportunistic Municipal Securities Fund",
+   "cik": "797923",
+   "file_no_811": "811-04764",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Short Term Municipal Bond Fund",
@@ -8657,12 +8658,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-29 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "BNY MELLON SHORT TERM MUNICIPAL BOND FUND",
+   "cik": "810305",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Short Term Municipal Bond Fund",
@@ -8694,12 +8695,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-03 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BNY MELLON SHORT TERM MUNICIPAL BOND FUND",
+   "cik": "810305",
+   "file_no_811": "811-05021",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon Sustainable U.S. Equity Fund",
@@ -8799,12 +8800,12 @@
     "policy_change_pending"
    ],
    "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
-   "trust": "",
-   "cik": "",
+   "trust": "BNY Mellon Advantage Funds, Inc.",
+   "cik": "914775",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "BNY Mellon US Large Cap Equity Growth ETF",
@@ -9094,12 +9095,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Northern Lights Fund Trust IV",
+   "cik": "1644419",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Brown Advisory Growth Equity Fund",
@@ -9666,12 +9667,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group Conservative Equity ETF",
+   "cik": "2008359",
+   "file_no_811": "811-23933",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group Core Equity ETF",
@@ -9732,12 +9733,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group Dividend Growers ETF",
+   "cik": "1969489",
+   "file_no_811": "811-23866",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group Dividend Value ETF",
@@ -9758,12 +9759,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group Dividend Value ETF",
+   "cik": "1870128",
+   "file_no_811": "811-23736",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group Global Equity ETF",
@@ -9784,12 +9785,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group Global Equity ETF",
+   "cik": "2008374",
+   "file_no_811": "811-23934",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group Global Growth Equity ETF",
@@ -9810,12 +9811,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group Global Growth Equity ETF",
+   "cik": "1870116",
+   "file_no_811": "811-23737",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group Growth ETF",
@@ -9871,12 +9872,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group International Core Equity ETF",
+   "cik": "2008516",
+   "file_no_811": "811-23935",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group International Equity ETF",
@@ -9897,12 +9898,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group International Equity ETF",
+   "cik": "1969445",
+   "file_no_811": "811-23865",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group International Focus Equity ETF",
@@ -9923,12 +9924,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group International Focus Equity ETF",
+   "cik": "1870130",
+   "file_no_811": "811-23734",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group New Geography Equity ETF",
@@ -9949,12 +9950,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Capital Group New Geography Equity ETF",
+   "cik": "2008517",
+   "file_no_811": "811-23936",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Capital Group U.S. Small and Mid Cap ETF",
@@ -10442,12 +10443,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Legg Mason Global Asset Management Trust",
+   "cik": "1474103",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "CLEARBRIDGE LARGE CAP GROWTH SELECT ETF",
@@ -10837,12 +10838,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-06-12 497 filing.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "CoinShares ETF Trust",
+   "cik": "1877493",
+   "file_no_811": "811-23725",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "CoinShares Bitcoin Mining ETF",
@@ -10871,12 +10872,12 @@
     "earlier_filing"
    ],
    "status_note": "Policy change announced 2026-06-12, effective 2026-08-11. A later filing (2026-08-18 485BPOS) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "CoinShares ETF Trust",
+   "cik": "1877493",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Colterpoint Net Lease Real Estate ETF",
@@ -11787,12 +11788,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "TRUST FOR PROFESSIONAL MANAGERS",
+   "cik": "1141819",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Core Bond Fund",
@@ -12289,12 +12290,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "CYBER HORNET TRUST",
+   "cik": "1345125",
+   "file_no_811": "811-21836",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "DAKOTA ACTIVE EQUITY ETF",
@@ -12529,12 +12530,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-06 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "WILLIAMSBURG INVESTMENT TRUST",
+   "cik": "842512",
+   "file_no_811": "811-05685",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "DAVIDSON MULTI-CAP EQUITY FUND",
@@ -12838,12 +12839,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-07 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Tidal Trust IV",
+   "cik": "2043390",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Defiance AI Hyperscale Leaders ETF",
@@ -12866,12 +12867,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-09 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust IV",
+   "cik": "2043390",
+   "file_no_811": "811-24061",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "DEFIANCE AI MAGNIFICENT 10 ETF",
@@ -13005,12 +13006,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "ETF Series Solutions",
+   "cik": "1540305",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "DEFIANCE DAILY TARGET 2X LONG CBRS ETF",
@@ -13167,12 +13168,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "ETF Series Solutions",
+   "cik": "1540305",
+   "file_no_811": "811-22668",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Defiance Drone and Modern Warfare ETF",
@@ -13265,12 +13266,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-08-10 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "ETF Series Solutions",
+   "cik": "1540305",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Defiance Inference AI Chip ETF",
@@ -13293,12 +13294,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-13 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "ETF Series Solutions",
+   "cik": "1540305",
+   "file_no_811": "811-22668",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Defiance KSM Israel 120 ETF",
@@ -14045,12 +14046,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-16 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "GLENMEDE FUND INC",
+   "cik": "835663",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Disciplined U.S. Value Equity Portfolio",
@@ -14079,12 +14080,12 @@
     "earlier_filing"
    ],
    "status_note": "Reorganization or merger notice filed 2026-07-16 (this fund may be the one acquired or the one acquiring; see the filing). A later filing (2026-09-14 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "GLENMEDE FUND INC",
+   "cik": "835663",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "DoubleLine Securitized Credit ETF",
@@ -14951,12 +14952,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "James Alpha Funds Trust",
+   "cik": "1829774",
+   "file_no_811": "811-23611",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "EATON VANCE ATLANTA CAPITAL FOCUSED GROWTH FUND",
@@ -14979,12 +14980,12 @@
     "policy_change_effective"
    ],
    "status_note": "Policy change announced 2026-09-01, effective 2026-11-01.",
-   "trust": "",
-   "cik": "",
+   "trust": "Eaton Vance Growth Trust",
+   "cik": "102816",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Eaton Vance Dividend Builder Fund",
@@ -15007,12 +15008,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-10-05 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Eaton Vance Special Investment Trust",
+   "cik": "31266",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Eaton Vance Dividend Builder Fund",
@@ -15820,12 +15821,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "EntrepreneurShares Series Trust",
+   "cik": "1495922",
+   "file_no_811": "811-22436",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "EUCLIDEAN FUNDAMENTAL VALUE ETF",
@@ -15916,12 +15917,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Strategy Shares",
+   "cik": "1506213",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Eventide Large Cap Focus Fund",
@@ -15942,12 +15943,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "MUTUAL FUND SERIES TRUST",
+   "cik": "1355064",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "F/m Accumulator BDC Fund",
@@ -16001,12 +16002,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "RBB FUND, INC.",
+   "cik": "831114",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "F/m Ultrashort Tax-Free Municipal ETF",
@@ -16032,12 +16033,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "RBB FUND, INC.",
+   "cik": "831114",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FAM DIVIDEND FOCUS FUND",
@@ -16644,12 +16645,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Federated Hermes MDT Series",
+   "cik": "1363526",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Federated Hermes MDT Large Cap Value Fund",
@@ -17501,12 +17502,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Federated Hermes Money Market Obligations Trust",
+   "cik": "856517",
+   "file_no_811": "811-05950",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Fidelity Advisor Industrials Fund",
@@ -19279,12 +19280,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "First Trust Flexible Municipal High Income ETF",
@@ -20410,12 +20411,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Putnam Target Date Funds",
+   "cik": "1295293",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FRANKLIN SHORT DURATION U.S. GOVERNMENT ETF",
@@ -20680,12 +20681,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND",
+   "cik": "1329377",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Bitcoin Strategy Floor15 ETF – October",
@@ -20706,12 +20707,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND",
+   "cik": "1329377",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest DJIA ® Dogs 10 Target Income ETF",
@@ -20737,12 +20738,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND IV",
+   "cik": "1517936",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – June",
@@ -20763,12 +20764,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – September",
@@ -20791,12 +20792,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-09-08 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 Dual Directional Buffer ETF – September",
@@ -20819,12 +20820,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-09-21 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Buffer ETF – June",
@@ -20854,12 +20855,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Buffer ETF – September",
@@ -20889,12 +20890,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Conservative Buffer ETF – July",
@@ -20915,12 +20916,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Conservative Buffer ETF – October",
@@ -20941,12 +20942,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest Nasdaq-100 ® Moderate Buffer ETF – August",
@@ -20967,12 +20968,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest NVDA & Target Income ETF",
@@ -21098,12 +21099,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Digital Return ETF – July",
@@ -21126,12 +21127,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-20 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Digital Return ETF – October",
@@ -21152,12 +21153,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Premium Income ETF – June",
@@ -21178,12 +21179,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer & Premium Income ETF – September",
@@ -21204,12 +21205,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – August",
@@ -21239,12 +21240,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – July",
@@ -21270,12 +21271,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – June",
@@ -21301,12 +21302,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – October",
@@ -21332,12 +21333,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Buffer ETF – September",
@@ -21363,12 +21364,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – August",
@@ -21398,12 +21399,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – July",
@@ -21429,12 +21430,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – June",
@@ -21460,12 +21461,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – October",
@@ -21491,12 +21492,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Deep Buffer ETF – September",
@@ -21522,12 +21523,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Dual Directional Buffer ETF – August",
@@ -21548,12 +21549,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – August",
@@ -21579,12 +21580,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – July",
@@ -21610,12 +21611,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – June",
@@ -21641,12 +21642,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – October",
@@ -21667,12 +21668,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF – September",
@@ -21698,12 +21699,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Equal Weight Buffer ETF – June",
@@ -21724,12 +21725,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Equal Weight Buffer ETF – September",
@@ -21750,12 +21751,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – August",
@@ -21776,12 +21777,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – July",
@@ -21802,12 +21803,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – June",
@@ -21828,12 +21829,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – October",
@@ -21854,12 +21855,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Max Buffer ETF – September",
@@ -21880,12 +21881,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – August",
@@ -21911,12 +21912,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – July",
@@ -21942,12 +21943,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – June",
@@ -21973,12 +21974,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – October",
@@ -22004,12 +22005,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Moderate Buffer ETF – September",
@@ -22035,12 +22036,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 15 Buffer ETF",
@@ -22249,12 +22250,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-19 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 20 Barrier ETF",
@@ -22277,12 +22278,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-10-19 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly 20 Barrier ETF",
@@ -22378,12 +22379,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
@@ -22478,12 +22479,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FT Vest U.S. Equity Uncapped Accelerator ETF – October",
@@ -22504,12 +22505,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "FULLERTHALER BEHAVIORAL GROWTH ETF",
@@ -23187,12 +23188,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "GOLDMAN SACHS TRUST",
+   "cik": "822977",
+   "file_no_811": "811-05349",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Goldman Sachs Municipal Income Completion Fund",
@@ -23484,12 +23485,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-08-21 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "GraniteShares ETF Trust",
+   "cik": "1689873",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "GraniteShares Autocallable DRAM ETF",
@@ -23512,12 +23513,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-11-04 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "GraniteShares ETF Trust",
+   "cik": "1689873",
+   "file_no_811": "811-23214",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "GraniteShares Autocallable SPCX ETF",
@@ -23744,12 +23745,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Grayscale Funds Trust",
+   "cik": "1976672",
+   "file_no_811": "811-23876",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Grayscale Bitcoin Miners ETF",
@@ -23978,12 +23979,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "VANGUARD VARIABLE INSURANCE FUNDS",
+   "cik": "857490",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Guggenheim Core Bond Fund",
@@ -24791,12 +24792,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Horizon Funds",
+   "cik": "1643174",
+   "file_no_811": "811-23063",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "HORIZON HIGH INCOME ETF",
@@ -24817,12 +24818,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Horizon Funds",
+   "cik": "1643174",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Hotchkis & Wiley Global Value Fund",
@@ -24897,12 +24898,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "HOTCHKIS & WILEY FUNDS /DE/",
+   "cik": "1145022",
+   "file_no_811": "811-10487",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Hotchkis and Wiley Funds LARGE CAP DISCIPLINED VALUE FUND",
@@ -25355,12 +25356,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Spinnaker ETF Series",
+   "cik": "1484018",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Indexperts Quality Earnings Focused ETF",
@@ -25462,12 +25463,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator 20+ Year Treasury Bond 5 Floor ETF - Quarterly",
@@ -25495,12 +25496,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator 20+ Year Treasury Bond 9 Buffer ETF™ – July",
@@ -25521,12 +25522,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Emerging Markets 10 Buffer ETF™ – Quarterly",
@@ -25549,12 +25550,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Emerging Markets 10 Buffer ETF™ – Quarterly",
@@ -25577,12 +25578,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Emerging Markets Power Buffer ETF™ – July",
@@ -25608,12 +25609,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Emerging Markets Power Buffer ETF™ – October",
@@ -25639,12 +25640,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 10 Buffer ETF™ – August",
@@ -25667,12 +25668,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-17 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 10 Buffer ETF™ – August",
@@ -25695,12 +25696,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-03 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
+   "file_no_811": "811-22135",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 15 Buffer ETF™ – August",
@@ -25723,12 +25724,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-17 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 15 Buffer ETF™ – August",
@@ -25751,12 +25752,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-03 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
+   "file_no_811": "811-22135",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 5 Buffer ETF™ – Quarterly",
@@ -25779,12 +25780,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Equity Dual Directional 5 Buffer ETF™ – Quarterly",
@@ -25807,12 +25808,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed 10 Buffer ETF™ – Quarterly",
@@ -25835,12 +25836,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed 10 Buffer ETF™ – Quarterly",
@@ -25863,12 +25864,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – August",
@@ -25889,12 +25890,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – July",
@@ -25920,12 +25921,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – November",
@@ -25946,12 +25947,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – October",
@@ -25977,12 +25978,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator International Developed Power Buffer ETF™ – September",
@@ -26003,12 +26004,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap 10 Buffer ETF™ – Quarterly",
@@ -26031,12 +26032,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap 10 Buffer ETF™ – Quarterly",
@@ -26059,12 +26060,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – August",
@@ -26085,12 +26086,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – July",
@@ -26116,12 +26117,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – November",
@@ -26142,12 +26143,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – October",
@@ -26177,12 +26178,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator U.S. Small Cap Power Buffer ETF™ – September",
@@ -26203,12 +26204,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Innovator ETFs Trust",
+   "cik": "1415726",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Innovator Uncapped Bitcoin 20 Floor ETF - Quarterly",
@@ -26727,12 +26728,12 @@
     "policy_change_pending"
    ],
    "status_note": "Policy change announced 2026-09-17, effective about 2026-12-18.",
-   "trust": "",
-   "cik": "",
+   "trust": "AIM COUNSELOR SERIES TRUST (INVESCO COUNSELOR SERIES TRUST)",
+   "cik": "1112996",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Invesco Nasdaq International Innovators 100 ETF",
@@ -26793,12 +26794,12 @@
     "policy_change_effective"
    ],
    "status_note": "Policy change announced 2026-09-17, effective 2026-11-01.",
-   "trust": "",
-   "cik": "",
+   "trust": "AIM VARIABLE INSURANCE FUNDS (INVESCO VARIABLE INSURANCE FUNDS)",
+   "cik": "896435",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ISHARES A.I. INNOVATION AND TECH ACTIVE ETF",
@@ -26824,12 +26825,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BlackRock ETF Trust",
+   "cik": "1761055",
+   "file_no_811": "811-23402",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ISHARES DEFENSE INDUSTRIALS AND TECH ACTIVE ETF",
@@ -27043,12 +27044,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-16 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "BlackRock ETF Trust",
+   "cik": "1761055",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iShares Future Robotics and Related Technologies Active ETF",
@@ -27069,12 +27070,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "BlackRock ETF Trust",
+   "cik": "1761055",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iSHARES FUTURE ROBOTICS AND RELATED TECHNOLOGIES ACTIVE ETF",
@@ -27272,12 +27273,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BlackRock ETF Trust II",
+   "cik": "1804196",
+   "file_no_811": "811-23511",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iShares Russell 1000 Large-Cap Index Fund",
@@ -27307,12 +27308,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "BlackRock Funds III",
+   "cik": "893818",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iShares Securitized Income Active ETF",
@@ -27335,12 +27336,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-08-26 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "BlackRock ETF Trust II",
+   "cik": "1804196",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iSHARES SECURITIZED INCOME ACTIVE ETF",
@@ -27401,12 +27402,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "BlackRock ETF Trust",
+   "cik": "1761055",
+   "file_no_811": "811-23402",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "iSHARES ® 1-5 YEAR INVESTMENT GRADE CORPORATE BOND ETF",
@@ -29597,12 +29598,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "GLENMEDE FUND INC",
+   "cik": "835663",
+   "file_no_811": "811-05577",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KraneShares Asia AI Technology ETF",
@@ -29765,12 +29766,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-08 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Krane Shares Trust",
+   "cik": "1547576",
+   "file_no_811": "811-22698",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KraneShares Public-Private AI & Technology ETF",
@@ -29838,12 +29839,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-09-22 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Krane Shares Trust",
+   "cik": "1547576",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KraneShares SSE STAR Market 50 Index ETF",
@@ -29864,12 +29865,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Krane Shares Trust",
+   "cik": "1547576",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV EQUITY OPTION INCOME ETF",
@@ -29923,12 +29924,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV MEMORY SELECT ETF",
@@ -29986,12 +29987,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-07 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV SK HYNIX ENHANCED INCOME ETF",
@@ -30014,12 +30015,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-09 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
+   "file_no_811": "811-23473",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV SPACE INFRASTRUCTURE ETF",
@@ -30040,12 +30041,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
+   "file_no_811": "811-23473",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Kurv SpaceX (SPAX) Enhanced Income ETF",
@@ -30068,12 +30069,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-06-11 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Kurv SpaceX (SPAX) Enhanced Income ETF",
@@ -30096,12 +30097,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-06-17 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
+   "file_no_811": "811-23473",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV TECHNOLOGY TITANS SELECT ETF",
@@ -30164,12 +30165,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-09-28 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "KURV YIELD PREMIUM STRATEGY AMAZON (AMZN) ETF",
@@ -30192,12 +30193,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-09-30 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Kurv ETF Trust",
+   "cik": "1782952",
+   "file_no_811": "811-23473",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Lazard Emerging Markets Opportunities ETF",
@@ -30698,12 +30699,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "LORD ABBETT US GOV & GOV SPONSORED ENTERPR MONEY MARKET FUND",
+   "cik": "311635",
+   "file_no_811": "811-02924",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "LVIP MFS International Growth Fund",
@@ -30768,12 +30769,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Ultimus Managers Trust",
+   "cik": "1545440",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "M+ INCOME MOMENTUM AUTOCALL ETF",
@@ -32035,12 +32036,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "MP63 FUND INC",
+   "cik": "1071873",
+   "file_no_811": "811-09053",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "MuniCash",
@@ -32655,12 +32656,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "NINEPOINT ENERGY INCOME ETF",
@@ -32681,12 +32682,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust III",
+   "cik": "1722388",
+   "file_no_811": "811-23312",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Nomura Core Equity Fund",
@@ -33413,12 +33414,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "NORTHERN FUNDS",
+   "cik": "916620",
+   "file_no_811": "811-08236",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Nuance Mid Cap Value Fund",
@@ -33740,12 +33741,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "TIAA-CREF FUNDS",
+   "cik": "1084380",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Nuveen International Bond Fund",
@@ -34344,12 +34345,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "NEW YORK LIFE INVESTMENTS FUNDS TRUST",
+   "cik": "1469192",
+   "file_no_811": "811-22321",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "NYLI Epoch Global Equity Yield Fund",
@@ -34449,12 +34450,12 @@
     "policy_change_effective"
    ],
    "status_note": "Policy change announced 2026-06-12, effective 2026-10-02.",
-   "trust": "",
-   "cik": "",
+   "trust": "NEW YORK LIFE INVESTMENTS FUNDS TRUST",
+   "cik": "1469192",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "NYLI MacKay Strategic Bond Fund",
@@ -34678,12 +34679,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-28 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "New York Life Investments Active ETF Trust",
+   "cik": "1426439",
+   "file_no_811": "811-22739",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "NYLIM WMC Enduring Capital Fund",
@@ -36122,12 +36123,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "PGIM ETF TRUST",
+   "cik": "1727074",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PGIM Jennison Mid-Cap Growth Fund",
@@ -36565,12 +36566,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "PGIM Rock ETF Trust",
+   "cik": "1992104",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PGIM Nasdaq-100 Buffer 12 ETF – JANUARY",
@@ -36593,12 +36594,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-01 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "PGIM Rock ETF Trust",
+   "cik": "1992104",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PGIM National Muni Fund",
@@ -36682,12 +36683,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-10-01 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "PGIM Rock ETF Trust",
+   "cik": "1992104",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PGIM S&P 500 Max Buffer ETF – JANUARY",
@@ -36710,12 +36711,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-11-02 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "PGIM Rock ETF Trust",
+   "cik": "1992104",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PGIM Ultra Short Bond ETF",
@@ -36780,12 +36781,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "PIMCO ETF Trust",
+   "cik": "1450011",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PIMCO Commodity Strategy Active Exchange-Traded Fund",
@@ -37014,12 +37015,12 @@
     "policy_change_effective"
    ],
    "status_note": "Policy change announced 2026-08-21, effective 2026-10-30.",
-   "trust": "",
-   "cik": "",
+   "trust": "PIMCO Equity Series",
+   "cik": "1479360",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PIMCO US Stocks PLUS Active Bond Exchange-Traded Fund",
@@ -37110,12 +37111,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-29 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "WISCONSIN CAPITAL FUNDS INC",
+   "cik": "1395397",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "PLUMB EQUITY FUND",
@@ -37363,12 +37364,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "RBB Fund Trust",
+   "cik": "1618627",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Polen International Equity ETF",
@@ -37422,12 +37423,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Popular U.S. Government Money Market Fund, LLC",
+   "cik": "1947660",
+   "file_no_811": "811-23868",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Principal Equity Premium Income ETF",
@@ -37518,12 +37519,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PROSHARES TRUST",
+   "cik": "1174610",
+   "file_no_811": "811-21114",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ProShares Ultra QQQ Equal Weight",
@@ -37544,12 +37545,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PROSHARES TRUST",
+   "cik": "1174610",
+   "file_no_811": "811-21114",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ProShares Ultra SK hynix",
@@ -37572,12 +37573,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-02 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "PROSHARES TRUST",
+   "cik": "1174610",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ProShares Ultra SK hynix",
@@ -37600,12 +37601,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-07-10 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PROSHARES TRUST",
+   "cik": "1174610",
+   "file_no_811": "811-21114",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "ProShares Ultra SpaceX",
@@ -37626,12 +37627,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "PROSHARES TRUST",
+   "cik": "1174610",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam BDC Income ETF",
@@ -37657,12 +37658,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Putnam ETF Trust",
+   "cik": "1845809",
+   "file_no_811": "811-23643",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Core Equity Fund",
@@ -37688,12 +37689,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM FUNDS TRUST",
+   "cik": "1005942",
+   "file_no_811": "811-07513",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Dynamic Asset Allocation Equity Fund",
@@ -37721,12 +37722,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-02 497 filing.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM FUNDS TRUST",
+   "cik": "1005942",
+   "file_no_811": "811-07513",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Dynamic Asset Allocation Equity Fund",
@@ -37800,12 +37801,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM FUNDS TRUST",
+   "cik": "1005942",
+   "file_no_811": "811-07513",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Focused U.S. Research ETF",
@@ -37859,12 +37860,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM INTERNATIONAL EQUITY FUND",
+   "cik": "868648",
+   "file_no_811": "811-06190",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Small Cap Value Fund",
@@ -37885,12 +37886,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM INVESTMENT FUNDS",
+   "cik": "932101",
+   "file_no_811": "811-07237",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam Sustainable Leaders Fund",
@@ -38058,12 +38059,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "PUTNAM VARIABLE TRUST",
+   "cik": "822671",
+   "file_no_811": "811-05346",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Putnam VT U.S. Research Fund",
@@ -38212,12 +38213,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-27 485BPOS) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Exchange Listed Funds Trust",
+   "cik": "1547950",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Quantified Tactical Fixed Income Fund",
@@ -38442,12 +38443,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Advisor Managed Portfolios",
+   "cik": "1970751",
+   "file_no_811": "811-23859",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Redwheel International Growth ETF",
@@ -38871,12 +38872,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Elevation Series Trust",
+   "cik": "1936157",
+   "file_no_811": "811-23812",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "RiverNorth Patriot ETF",
@@ -38897,12 +38898,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Elevation Series Trust",
+   "cik": "1936157",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill Ball Metaverse ETF",
@@ -38923,12 +38924,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Listed Funds Trust",
+   "cik": "1683471",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill Dow Target 75,000 2030 ETF",
@@ -39263,12 +39264,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
+   "file_no_811": "811-23887",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill Russell 2000 0DTE Covered Call Strategy ETF",
@@ -39292,12 +39293,12 @@
     "earlier_filing"
    ],
    "status_note": "Policy change announced 2026-07-02, effective 2026-08-31. A later filing (2026-08-31 485BPOS) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill S&P 500 0DTE Covered Call Strategy ETF",
@@ -39318,12 +39319,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
+   "file_no_811": "811-23887",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill S&P 500 ® Defensive Income ETF",
@@ -39344,12 +39345,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
+   "file_no_811": "811-23887",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Roundhill Sports Betting & iGaming ETF",
@@ -39440,12 +39441,12 @@
     "policy_change_effective"
    ],
    "status_note": "Policy change announced 2026-09-17, effective 2026-10-01.",
-   "trust": "",
-   "cik": "",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Royce Smaller-Companies Growth Fund",
@@ -39471,12 +39472,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "ROYCE FUND",
+   "cik": "709364",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "SA Columbia Focused Value Portfolio",
@@ -39849,12 +39850,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "SCHWAB STRATEGIC TRUST",
+   "cik": "1454889",
+   "file_no_811": "811-22311",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Schwab ® Fundamental Emerging Markets Equity ETF",
@@ -39994,12 +39995,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "LAUDUS TRUST",
+   "cik": "832545",
+   "file_no_811": "811-05547",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Schwab ® Target 2010 Index Fund",
@@ -40199,12 +40200,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "SEI INSTITUTIONAL INVESTMENTS TRUST",
+   "cik": "939934",
+   "file_no_811": "811-07257",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Simplify US Equity PLUS Upside Convexity ETF",
@@ -40225,12 +40226,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Simplify Exchange Traded Funds",
+   "cik": "1810747",
+   "file_no_811": "811-23570",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Siren DIVCON Leaders Dividend ETF",
@@ -40400,12 +40401,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "SIT MID CAP GROWTH FUND INC",
+   "cik": "356787",
+   "file_no_811": "811-03342",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Sit Quality Income Fund",
@@ -40890,12 +40891,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "SPDR SERIES TRUST",
+   "cik": "1064642",
+   "file_no_811": "811-08839",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "State Street(R) SPDR(R) Portfolio S&P 500(R) ETF",
@@ -40993,12 +40994,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-10-30 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "SPDR SERIES TRUST",
+   "cik": "1064642",
+   "file_no_811": "811-08839",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "State Street® S&P 500® Consumer Discretionary Market Sector SPDR ETF",
@@ -41087,12 +41088,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "STRIVE EMERGING MARKETS EX-CHINA ETF",
@@ -41741,12 +41742,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Corporate Income Fund",
@@ -41767,12 +41768,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Corporate Income Fund, Inc.",
+   "cik": "949820",
+   "file_no_811": "811-07353",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Credit Opportunities Fund",
@@ -41793,12 +41794,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Credit Opportunities Fund, Inc.",
+   "cik": "1600600",
+   "file_no_811": "811-22939",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Floating Rate Fund",
@@ -41819,12 +41820,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Floating Rate Fund, Inc.",
+   "cik": "1520245",
+   "file_no_811": "811-22557",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Georgia Tax-Free Bond Fund",
@@ -41850,12 +41851,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Global Multi-Sector Bond Fund",
@@ -41881,12 +41882,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Global Multi-Sector Bond Fund, Inc.",
+   "cik": "1447346",
+   "file_no_811": "811-22243",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Government Money Fund",
@@ -41912,12 +41913,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Government Money Fund, Inc.",
+   "cik": "316968",
+   "file_no_811": "811-02603",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. ROWE PRICE Hedged Equity Fund",
@@ -41938,12 +41939,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Equity Funds, Inc.",
+   "cik": "1012968",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Inflation Protected Bond Fund",
@@ -41964,12 +41965,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Inflation Protected Bond Fund, Inc.",
+   "cik": "1181628",
+   "file_no_811": "811-21185",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Institutional High Yield Fund",
@@ -41990,12 +41991,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Institutional Income Funds, Inc.",
+   "cik": "1169187",
+   "file_no_811": "811-21055",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Intermediate Tax-Free High Yield Fund",
@@ -42016,12 +42017,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Intermediate Tax-Free High Yield Fund, Inc.",
+   "cik": "1608530",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Limited-Duration Inflation Focused Bond Fund",
@@ -42051,12 +42052,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Limited-Duration Inflation Focused Bond Fund, Inc.",
+   "cik": "1368135",
+   "file_no_811": "811-21919",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Maryland Short-Term Tax-Free Bond Fund",
@@ -42082,12 +42083,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Maryland Tax-Free Bond Fund",
@@ -42113,12 +42114,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Maryland Tax-Free Money Fund",
@@ -42144,12 +42145,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Mortgage-Backed Securities Multi-Sector Account Portfolio",
@@ -42170,12 +42171,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Multi-Sector Account Portfolios, Inc.",
+   "cik": "1533490",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price New Income Fund",
@@ -42196,12 +42197,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price New Income Fund, Inc.",
+   "cik": "80249",
+   "file_no_811": "811-02396",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price New Jersey Tax-Free Bond Fund",
@@ -42227,12 +42228,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price New York Tax-Free Bond Fund",
@@ -42258,12 +42259,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Short-Term Bond Fund",
@@ -42284,12 +42285,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Short-Term Bond Fund, Inc.",
+   "cik": "731890",
+   "file_no_811": "811-03894",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Summit Municipal Income Fund",
@@ -42310,12 +42311,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Summit Municipal Funds, Inc.",
+   "cik": "912029",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Tax-Exempt Money Fund",
@@ -42336,12 +42337,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Tax-Exempt Money Fund, Inc.",
+   "cik": "315748",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free High Yield Fund",
@@ -42362,12 +42363,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Tax-Free High Yield Fund, Inc.",
+   "cik": "758003",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free Income Fund",
@@ -42388,12 +42389,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Tax-Free Income Fund, Inc.",
+   "cik": "202927",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Tax-Free Short-Intermediate Fund",
@@ -42414,12 +42415,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price Tax-Free Short-Intermediate Fund, Inc.",
+   "cik": "730200",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Total Return Fund",
@@ -42440,12 +42441,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Total Return Fund, Inc.",
+   "cik": "1681576",
+   "file_no_811": "811-23180",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. ROWE PRICE U.S. Limited Duration TIPS Index Fund",
@@ -42466,12 +42467,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "T. Rowe Price Index Trust, Inc.",
+   "cik": "858581",
+   "file_no_811": "811-05986",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "T. Rowe Price Virginia Tax-Free Bond Fund",
@@ -42497,12 +42498,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "T. Rowe Price State Tax-Free Funds, Inc.",
+   "cik": "795384",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "TappAlpha Cboe Magnificent 10 Growth & Daily Income ETF",
@@ -43956,12 +43957,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-08-21 497 filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "THORNBURG INVESTMENT TRUST",
+   "cik": "816153",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Thornburg Investment Income Builder Fund",
@@ -43984,12 +43985,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-21 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "THORNBURG INVESTMENT TRUST",
+   "cik": "816153",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "TOEWS MANAGED RISK EQUITY FUND",
@@ -44411,12 +44412,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "EA Series Trust",
+   "cik": "1592900",
+   "file_no_811": "811-22961",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Transamerica International Equity",
@@ -44528,12 +44529,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "TRANSAMERICA FUNDS",
+   "cik": "787623",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Transamerica Small Cap Growth",
@@ -44554,12 +44555,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "TRANSAMERICA FUNDS",
+   "cik": "787623",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Transamerica TSW International Equity VP",
@@ -44889,12 +44890,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Corgi ETF Trust I",
+   "cik": "2078265",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "U.S. Core Equity 2 Portfolio",
@@ -45989,12 +45990,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "VanEck ETF Trust",
+   "cik": "1137360",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "VanEck U.S. Equity Buffer ETF - July",
@@ -46865,12 +46866,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "VICTORY PORTFOLIOS III",
+   "cik": "908695",
+   "file_no_811": "811-07852",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Victory Mid-Cap Core Growth",
@@ -46896,12 +46897,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "VICTORY PORTFOLIOS",
+   "cik": "802716",
+   "file_no_811": "811-04852",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Victory Pioneer Bond",
@@ -47183,12 +47184,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Victory Portfolios II",
+   "cik": "1547580",
+   "file_no_811": "811-22696",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Virtus Ceredex Large-Cap Value Equity Fund",
@@ -47526,12 +47527,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-17 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
+   "trust": "Virtus ETF Trust II",
+   "cik": "1648403",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "VistaShares Shield(TM) International Enhanced Protection ETF",
@@ -47587,12 +47588,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust III",
+   "cik": "1722388",
+   "file_no_811": "811-23312",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "VistaShares Target 15 Berkshire Select Income ETF",
@@ -47657,12 +47658,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Voya INVESTORS TRUST",
+   "cik": "837276",
+   "file_no_811": "811-05629",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Voya Multi-Manager International Equity Fund",
@@ -47825,12 +47826,12 @@
     "same_text_as_earlier"
    ],
    "status_note": "Same policy text as the 2026-07-27 485BPOS filing.",
-   "trust": "",
-   "cik": "",
+   "trust": "Tidal Trust IV",
+   "cik": "2043390",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Voya Ultra Short Income ETF",
@@ -47853,12 +47854,12 @@
     "earlier_filing"
    ],
    "status_note": "A later filing (2026-08-03 497) is shown for this fund.",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust IV",
+   "cik": "2043390",
+   "file_no_811": "811-24061",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Wahed FTSE USA Shariah ETF",
@@ -47914,12 +47915,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "WASATCH FUNDS TRUST",
+   "cik": "806633",
+   "file_no_811": "811-04920",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "WATER ISLAND CREDIT OPPORTUNITIES FUND",
@@ -48477,12 +48478,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "WILLIAM BLAIR FUNDS",
+   "cik": "822632",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "WILMINGTON LARGE-CAP STRATEGY",
@@ -48831,12 +48832,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
+   "trust": "Listed Funds Trust",
+   "cik": "1683471",
    "file_no_811": "",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "XRP ETF",
@@ -48895,12 +48896,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "DBX ETF TRUST",
+   "cik": "1503123",
+   "file_no_811": "811-22487",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "Xtrackers Municipal Infrastructure Revenue Bond Active ETF",
@@ -48930,12 +48931,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "DBX ETF TRUST",
+   "cik": "1503123",
+   "file_no_811": "811-22487",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "YA MarketVector Bitcoin and Ether Strategic Momentum Index ETF",
@@ -49061,12 +49062,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "YIELDMAX ® SPACE AND SATELLITE PORTFOLIO OPTION INCOME ETF",
@@ -49087,12 +49088,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   },
   {
    "fund_name": "YieldMax ® SPCX Option Income Strategy ETF",
@@ -49113,12 +49114,12 @@
    "row_role": "policy",
    "labels": [],
    "status_note": "",
-   "trust": "",
-   "cik": "",
-   "file_no_811": "",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
    "share_classes": [],
    "tickers": [],
-   "id_match": ""
+   "id_match": "header_filer"
   }
  ]
 }
