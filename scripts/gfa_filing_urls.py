@@ -8,6 +8,8 @@ import time
 import urllib.error
 import urllib.request
 
+import sec_rate  # SEC fair access: at most 1 request per second here (rule R59)
+
 
 
 def fund_urls(con, series_id, accession):
@@ -40,10 +42,12 @@ def http_fetch(url, user_agent):
         return e.code, b""
 
 
-def check_urls(expected, fetch, per_second=4, sleep=time.sleep):
+def check_urls(expected, fetch, per_second=sec_rate.MAX_PER_SECOND, sleep=time.sleep):
     """expected: {url: sha256 hex of the cached body, or None for status only}. Fails closed.
 
-    Returns {url: {"ok", "status", "reason"}}; rate limited; each URL fetched once."""
+    Returns {url: {"ok", "status", "reason"}}; rate limited (at most sec_rate.MAX_PER_SECOND); each URL
+    fetched once."""
+    sec_rate.check_rate(per_second)
     out = {}
     for i, (url, want) in enumerate(expected.items()):
         if i:

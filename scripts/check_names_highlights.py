@@ -9,7 +9,7 @@ For each row of names_policy80.json:
   - the match count is recorded (1 = unique).
 Documents come from a local cache of live sec.gov documents (<accession-folder>__<file>.gz).
 With --live N, N random documents are fetched again from sec.gov (SEC_USER_AGENT, at most
-4 requests per second) and must return HTTP 200 with the same content as the cache (R57).
+1 request per second, scripts/sec_rate.py) and must return HTTP 200 with the same content as the cache (R57).
 The identity value is never printed or written.
 
   python scripts/check_names_highlights.py --docs DIR [--live 25] --out publish/names_highlight_check.json
@@ -25,13 +25,13 @@ import os
 import random
 import re
 import sys
-import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anchors  # noqa: E402
+import sec_rate  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 FOLD = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-",
@@ -81,15 +81,22 @@ def main(argv=None) -> int:
         if not ua:
             raise SystemExit("set SEC_USER_AGENT (never printed) for --live")
         sample = random.Random(20261202).sample(sorted(per_doc), min(a.live, len(per_doc)))
+        with sec_rate.SecGate() as gate:  # SEC fair access: 1 request per second, one SEC script per machine
+            fetched = {}
+            for url in sample:
+                gate.wait()
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}),
+                                                timeout=120) as resp:
+                        fetched[url] = (resp.read(), resp.status)
+                except Exception as ex:  # noqa: BLE001
+                    fetched[url] = ex
         for url in sample:
-            time.sleep(0.25)
             live["checked"] += 1
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=120) as resp:
-                    body, code = resp.read(), resp.status
-            except Exception as ex:  # noqa: BLE001
-                live["failed"].append({"url": url, "why": type(ex).__name__})
+            if isinstance(fetched[url], Exception):
+                live["failed"].append({"url": url, "why": type(fetched[url]).__name__})
                 continue
+            body, code = fetched[url]
             live["http_200"] += code == 200
             cached = gzip.decompress(per_doc[url].read_bytes())
             if hashlib.sha256(body).digest() == hashlib.sha256(cached).digest():

@@ -58,5 +58,5 @@ def test_check_docs_fetches_each_url_once_and_fails_closed_on_error():
         return 200, BODY.encode()
     items = {"https://x/a.htm": {"cached": BODY.encode(), "anchors": ANCH, "index": False},
              "https://x/bad.htm": {"cached": None, "anchors": [], "index": False}}
-    res = FT.check_docs(items, fetch, per_second=1000, sleep=lambda s: None)
+    res = FT.check_docs(items, fetch, sleep=lambda s: None)
     assert calls == list(items) and res["https://x/a.htm"]["verdict"] == "pass" and res["https://x/bad.htm"]["verdict"] == "fail_http"

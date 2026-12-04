@@ -14,6 +14,10 @@ Prints nothing about document text; results carry counts only."""
 import difflib, gzip, hashlib, re, time, unicodedata, urllib.parse
 from html.parser import HTMLParser
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sec_rate  # noqa: E402  SEC fair access: at most 1 request per second here (rule R59)
 
 BOUNDARY = 3000
 _BLOCK = {"p", "div", "br", "tr", "td", "th", "li", "ul", "ol", "table", "h1", "h2", "h3", "h4", "h5", "h6",
@@ -131,8 +135,10 @@ def evaluate(status, live, cached, anchors, is_index):
     return r
 
 
-def check_docs(items, fetch, per_second=4, sleep=time.sleep, save_dir=None):
-    """items: {url: {"cached": bytes|None, "anchors": [str], "index": bool}}; one GET per URL, rate limited."""
+def check_docs(items, fetch, per_second=sec_rate.MAX_PER_SECOND, sleep=time.sleep, save_dir=None):
+    """items: {url: {"cached": bytes|None, "anchors": [str], "index": bool}}; one GET per URL, rate limited
+    (at most sec_rate.MAX_PER_SECOND; callers hold a sec_rate.SecGate for the run)."""
+    sec_rate.check_rate(per_second)
     out = {}
     for i, (url, it) in enumerate(items.items()):
         if i:

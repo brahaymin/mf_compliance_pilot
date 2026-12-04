@@ -44,12 +44,14 @@ import os
 import re
 import sqlite3
 import sys
-import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sec_rate  # noqa: E402  SEC fair access: at most 1 request per second here (rule R59)
 
 REPO = Path(__file__).resolve().parent.parent
 DB_DEFAULT = Path("/workspace/mf_compliance/data/mf_compliance.db")
@@ -822,17 +824,34 @@ def cik_from_url(url: str | None, accession: str) -> str | None:
     return m.group(1) if m else None
 
 
+_SEC_GATE = None
+
+
+def sec_gate() -> "sec_rate.SecGate":
+    """The machine's SEC gate, taken at the first SEC request and held until the process ends (rule R59)."""
+    global _SEC_GATE
+    if _SEC_GATE is None:
+        _SEC_GATE = sec_rate.SecGate().__enter__()
+    return _SEC_GATE
+
+
 def fetch_header_names(cik: str, accession: str, timeout: int = 20) -> tuple[dict[str, str] | None, str]:
-    """Fair-access header fetch. Returns (map or None, status). Never uses the SEC identity file."""
+    """Fair-access header fetch: declared identity from the environment (SEC_USER_AGENT or EDGAR_IDENTITY,
+    never printed or written), at most 1 request per second through sec_rate. Never uses the SEC identity
+    file. Returns (map or None, status); without an identity nothing is requested."""
+    ident = (os.environ.get("SEC_USER_AGENT") or os.environ.get("EDGAR_IDENTITY") or "").strip()
+    if not ident:
+        return None, "skipped:no_identity"
     acc_flat = accession.replace("-", "")
     url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc_flat}/{accession}.hdr.sgml"
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "MFCompliancePilot/1.0 (research; filing-header read-only)",
+            "User-Agent": ident,
             "Accept": "text/plain,text/html,application/xml;q=0.9,*/*;q=0.8",
         },
     )
+    sec_gate().wait()
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = resp.read().decode("utf-8", errors="replace")
@@ -1074,7 +1093,6 @@ def apply(data: dict, db_path: Path, cache_dir: Path, fetch_gaps: bool = True, g
         if filing_name is None and fetch_gaps and not fetch_blocked:
             cik = cik_from_url(urls.get(row["accession"]), row["accession"])
             if cik:
-                time.sleep(0.5)  # fair access, well under 2 req/s
                 names, status = fetch_header_names(cik, row["accession"])
                 fetch_status = status
                 report["sec_fetches"].append({
