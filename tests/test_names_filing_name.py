@@ -117,10 +117,12 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
     const dom = new JSDOM(html, { url: "https://pilot.test/index.html", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole });
     const { window } = dom;
     window.fetch = (url) => {
-      const file = path.join(ROOT, path.basename(String(url).split("?")[0]));
+      const rel = String(url).split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
+      const file = rel.startsWith("datasets/") ? path.join(ROOT, rel) : path.join(ROOT, path.basename(rel));
       const text = fs.readFileSync(file, "utf8");
       return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text });
     };
+    window.eval(fs.readFileSync(path.join(ROOT, "query.js"), "utf8"));
     window.eval(fs.readFileSync(path.join(ROOT, "names.js"), "utf8"));
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {

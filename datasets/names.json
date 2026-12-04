@@ -1,0 +1,237 @@
+{
+ "schema": "mf_pilot.dataset/1",
+ "id": "names",
+ "title": "Names Rule: 80% investment policies",
+ "page": "https://mfcompliancepilot.vercel.app/index.html",
+ "data": "names_policy80.json",
+ "rows_path": "rows",
+ "data_sha256": "299e3171f3696d7fad8bf0dd35d16a5bea85e778485d9a19aa457a7ac3d1c3a5",
+ "generated_at": "2026-12-02T06:27:17+00:00",
+ "row_count": 1154,
+ "key": [
+  "accession",
+  "series_id"
+ ],
+ "citation_fields": [
+  "accession",
+  "filing_date",
+  "form",
+  "sec_filing_url"
+ ],
+ "fields": [
+  {
+   "name": "fund_name",
+   "type": "text",
+   "description": "Fund name as the linked filing prints it."
+  },
+  {
+   "name": "series_id",
+   "type": "text",
+   "description": "SEC series ID of the fund (S000...)."
+  },
+  {
+   "name": "sec_list_name",
+   "type": "text",
+   "description": "Fund name on the SEC's yearly series list, when it differs."
+  },
+  {
+   "name": "filing_date",
+   "type": "date",
+   "description": "Date the filing was made (YYYY-MM-DD)."
+  },
+  {
+   "name": "form",
+   "type": "text",
+   "description": "SEC form: 485BPOS (prospectus) or 497 (supplement or re-filed prospectus)."
+  },
+  {
+   "name": "accession",
+   "type": "text",
+   "description": "SEC accession number of the filing."
+  },
+  {
+   "name": "policy_sentence",
+   "type": "text",
+   "description": "The fund's 80% investment policy, or a notice about it, word for word from the filing."
+  },
+  {
+   "name": "sec_filing_url",
+   "type": "url",
+   "description": "Link to the filing document with the sentence highlighted (exact spot)."
+  },
+  {
+   "name": "row_role",
+   "type": "text",
+   "description": "'policy' (the 80% policy) or 'notice' (e.g. a liquidation notice; not the policy itself)."
+  },
+  {
+   "name": "labels",
+   "type": "list",
+   "description": "Status labels (see labels)."
+  },
+  {
+   "name": "status_note",
+   "type": "text",
+   "description": "One plain-English line explaining the labels, with dates."
+  },
+  {
+   "name": "note",
+   "type": "text",
+   "description": "Other note on the row."
+  },
+  {
+   "name": "name_note",
+   "type": "text",
+   "description": "Note on the fund name (e.g. the SEC list shows a different name)."
+  },
+  {
+   "name": "formerly_named",
+   "type": "list",
+   "description": "Earlier SEC series-list names, with years."
+  },
+  {
+   "name": "other_funds_count",
+   "type": "number",
+   "description": "Other funds described in the same filing document."
+  },
+  {
+   "name": "name_class",
+   "type": "text",
+   "description": "How the shown name relates to the SEC list name (same / typography / rename)."
+  }
+ ],
+ "labels": {
+  "liquidating": {
+   "label": "Liquidating",
+   "rule": "The filing is a supplement (short notice) that mentions liquidating the fund, or the sentence itself does."
+  },
+  "may_deviate": {
+   "label": "May deviate from 80% policy",
+   "rule": "The sentence, or a supplement, says the fund may deviate from its investment policy or strategies."
+  },
+  "merger": {
+   "label": "Merger / reorganization",
+   "rule": "The filing is a supplement that announces a reorganization or merger of the fund."
+  },
+  "policy_change_pending": {
+   "label": "Policy change pending",
+   "rule": "A supplement announces a change to the fund's 80% policy with an effective date that is still in the future."
+  },
+  "policy_change_effective": {
+   "label": "Policy change in effect",
+   "rule": "A supplement announced a change to the fund's 80% policy with an effective date that has passed."
+  },
+  "same_text_as_earlier": {
+   "label": "Same text as earlier filing",
+   "rule": "The policy sentence is word for word the same as in an earlier filing shown for this fund (a re-filed prospectus, not a change)."
+  },
+  "earlier_filing": {
+   "label": "Earlier filing",
+   "rule": "A later filing is shown for the same fund; the latest one is the current status."
+  }
+ },
+ "filters": [
+  {
+   "id": "q",
+   "type": "text",
+   "label": "Search",
+   "help": "Fund name, series ID, date, form, policy wording, label or note.",
+   "fields": [
+    "fund_name",
+    "sec_list_name",
+    "series_id",
+    "filing_date",
+    "form",
+    "policy_sentence",
+    "note",
+    "name_note",
+    "formerly_named[].name",
+    "formerly_named[].years",
+    "labels@label",
+    "status_note"
+   ]
+  },
+  {
+   "id": "label",
+   "type": "any_of",
+   "label": "Label",
+   "field": "labels",
+   "options_from": "labels",
+   "help": "Rows that carry any of these labels."
+  },
+  {
+   "id": "form",
+   "type": "equals",
+   "label": "Form",
+   "field": "form",
+   "options": [
+    "485BPOS",
+    "497"
+   ]
+  },
+  {
+   "id": "role",
+   "type": "equals",
+   "label": "Row type",
+   "field": "row_role",
+   "options": [
+    "policy",
+    "notice"
+   ]
+  },
+  {
+   "id": "filed_from",
+   "type": "date_min",
+   "label": "Filed on or after",
+   "field": "filing_date"
+  },
+  {
+   "id": "filed_to",
+   "type": "date_max",
+   "label": "Filed on or before",
+   "field": "filing_date"
+  },
+  {
+   "id": "latest_only",
+   "type": "exclude_label",
+   "label": "Latest filing per fund only",
+   "field": "labels",
+   "value": "earlier_filing"
+  },
+  {
+   "id": "series_id",
+   "type": "equals",
+   "label": "Series ID",
+   "field": "series_id"
+  }
+ ],
+ "default_sort": [
+  {
+   "field": "fund_name",
+   "order": "asc"
+  },
+  {
+   "field": "series_id",
+   "order": "asc"
+  },
+  {
+   "field": "filing_date",
+   "order": "desc"
+  }
+ ],
+ "quality": {
+  "quote_check": "Every policy sentence appears in its filing word for word.",
+  "exact_spot_links": "Every link opens the filing with that sentence highlighted (checked for every row).",
+  "person_review": {
+   "n": 20,
+   "correct": 20,
+   "checked_at": "2026-12-02",
+   "seed": 20261202,
+   "method": "20 random rows; for each, the link was opened and the sentence and fund checked against the filing."
+  },
+  "rows_checked": 1154,
+  "checked_at": "2026-12-02"
+ },
+ "methodology": "Every rule and label: mf_compliance docs/rules-and-labels.md (master list).",
+ "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice."
+}

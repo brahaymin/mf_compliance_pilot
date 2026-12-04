@@ -1,0 +1,12 @@
+{
+ "schema": "mf_pilot.datasets/1",
+ "datasets": [
+  {
+   "id": "names",
+   "title": "Names Rule: 80% investment policies",
+   "definition": "datasets/names.json",
+   "data_sha256": "299e3171f3696d7fad8bf0dd35d16a5bea85e778485d9a19aa457a7ac3d1c3a5",
+   "row_count": 1154
+  }
+ ]
+}

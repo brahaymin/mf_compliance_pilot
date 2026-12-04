@@ -3,6 +3,9 @@
 
   var ASSET_VERSION = (document.documentElement.getAttribute("data-asset-version") || "1").replace(/[^\w.-]/g, "");
   var DATA_URL = "names_policy80.json?v=" + ASSET_VERSION;
+  // The dataset definition lists the filters (shared with the MCP server; see query.js and
+  // mcp_server/datasets.py). The page draws its filter controls from it and filters with query.js.
+  var DEF_URL = "datasets/names.json?v=" + ASSET_VERSION;
   var DISCLAIMER = "Pilot data, not legal advice";
   var SOURCE_LABEL = "SEC EDGAR public filings";
 
@@ -12,9 +15,12 @@
     meta: document.getElementById("names-meta"),
     search: document.getElementById("namesSearch"),
     form: document.getElementById("namesSearchForm"),
+    filters: document.getElementById("namesFilters"),
   };
 
   var allRows = [];
+  var def = null;          // datasets/names.json
+  var controls = {};       // filter id -> input element
 
   function text(node, value) {
     node.textContent = value == null ? "" : String(value);
@@ -134,29 +140,7 @@
     return td;
   }
 
-  function rowMatches(row, query) {
-    if (!query) return true;
-    var former = "";
-    if (Array.isArray(row.formerly_named)) {
-      former = row.formerly_named.map(function (item) {
-        return (item && item.name ? item.name : "") + " " + (item && item.years ? item.years : "");
-      }).join(" ");
-    }
-    var hay = [
-      row.fund_name,
-      row.sec_list_name,
-      row.series_id,
-      row.filing_date,
-      row.form,
-      row.policy_sentence,
-      row.note,
-      row.name_note,
-      former,
-      labelsOf(row).join(" "),
-      row.status_note
-    ].join(" ").toLowerCase();
-    return hay.indexOf(query) !== -1;
-  }
+
 
 
   function splitItems(value) {
@@ -273,18 +257,139 @@
     els.results.appendChild(article);
   }
 
+  function filterById(id) {
+    var found = null;
+    (def && def.filters || []).forEach(function (f) { if (f.id === id) found = f; });
+    return found;
+  }
+
+  function optionsFor(f) {
+    if (f.options_from === "labels") {
+      return Object.keys(def.labels || {}).map(function (id) { return { value: id, text: def.labels[id].label }; });
+    }
+    return (f.options || []).map(function (v) { return { value: v, text: v }; });
+  }
+
+  // Draw one control per filter in the definition (the text search box already exists on the page).
+  function buildControls() {
+    if (els.search) controls.q = els.search;
+    if (!els.filters || !def) return;
+    while (els.filters.firstChild) els.filters.removeChild(els.filters.firstChild);
+    (def.filters || []).forEach(function (f) {
+      if (f.id === "q" || f.id === "series_id") return;   // search box above; series ID via address only
+      var wrap = el("label", { className: "names-filter filter-" + f.type });
+      var input;
+      if (f.type === "any_of" || f.type === "equals") {
+        input = document.createElement("select");
+        var any = el("option", { text: "Any" });
+        any.value = "";
+        input.appendChild(any);
+        optionsFor(f).forEach(function (o) {
+          var opt = el("option", { text: o.text });
+          opt.value = o.value;
+          input.appendChild(opt);
+        });
+      } else if (f.type === "date_min" || f.type === "date_max") {
+        input = document.createElement("input");
+        input.type = "date";
+      } else if (f.type === "exclude_label") {
+        input = document.createElement("input");
+        input.type = "checkbox";
+      } else {
+        return;
+      }
+      input.id = "namesFilter-" + f.id;
+      input.setAttribute("data-filter", f.id);
+      if (f.type === "exclude_label") {
+        wrap.appendChild(input);
+        wrap.appendChild(el("span", { text: " " + f.label }));
+      } else {
+        wrap.appendChild(el("span", { text: f.label + " " }));
+        wrap.appendChild(input);
+      }
+      input.addEventListener("change", applyFilter);
+      controls[f.id] = input;
+      els.filters.appendChild(wrap);
+    });
+  }
+
+  function readState() {
+    var state = {};
+    Object.keys(controls).forEach(function (id) {
+      var c = controls[id];
+      var f = filterById(id);
+      if (!f) return;
+      if (c.type === "checkbox") { if (c.checked) state[id] = true; }
+      else if (f.type === "any_of") { if (c.value) state[id] = [c.value]; }
+      else if (c.value && String(c.value).trim()) state[id] = c.value;
+    });
+    // filters with no control on the page (e.g. series ID) are kept from the address
+    Object.keys(urlState).forEach(function (id) { if (!controls[id]) state[id] = urlState[id]; });
+    return state;
+  }
+
+  var urlState = {};
+
+  function stateFromUrl() {
+    var out = {};
+    var params = new URLSearchParams(window.location.search);
+    params.forEach(function (value, key) {
+      var f = filterById(key);
+      if (!f) return;
+      if (f.type === "any_of") (out[key] = out[key] || []).push(value);
+      else if (f.type === "exclude_label") out[key] = value === "1" || value === "true";
+      else out[key] = value;
+    });
+    return out;
+  }
+
+  function setControls(state) {
+    Object.keys(state).forEach(function (id) {
+      var c = controls[id];
+      if (!c) return;
+      var v = state[id];
+      if (c.type === "checkbox") c.checked = !!v;
+      else c.value = Array.isArray(v) ? (v[0] || "") : v;
+    });
+  }
+
+  function writeUrl(state) {
+    if (!window.history || !window.history.replaceState) return;
+    var params = new URLSearchParams();
+    Object.keys(state).forEach(function (id) {
+      var v = state[id];
+      if (Array.isArray(v)) v.forEach(function (x) { params.append(id, x); });
+      else if (v === true) params.append(id, "1");
+      else if (v) params.append(id, v);
+    });
+    var q = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (q ? "?" + q : ""));
+  }
+
   function applyFilter() {
-    var query = (els.search && els.search.value || "").trim().toLowerCase();
-    var filtered = allRows.filter(function (row) { return rowMatches(row, query); });
+    if (!def) return;
+    var state = readState();
+    var filtered;
+    try {
+      filtered = window.DatasetQuery.apply(allRows, def, state);
+    } catch (e) {
+      setStatus("error", e.message);
+      return;
+    }
+    writeUrl(state);
     renderTable(filtered, allRows.length);
     setStatus("info", DISCLAIMER);
   }
 
-  function render(data) {
+  function render(data, definition) {
     allRows = (data && data.rows) || [];
-    var defs = (data && data.meta && data.meta.labels) || {};
+    def = definition;
+    var defs = (def && def.labels) || (data && data.meta && data.meta.labels) || {};
     Object.keys(defs).forEach(function (id) { labelText[id] = defs[id] && defs[id].label ? defs[id].label : id; });
     renderMeta(data && data.meta);
+    buildControls();
+    urlState = stateFromUrl();
+    setControls(urlState);
     applyFilter();
   }
 
@@ -298,12 +403,15 @@
     els.search.addEventListener("input", applyFilter);
   }
 
-  fetch(DATA_URL, { credentials: "same-origin" })
-    .then(function (res) {
-      if (!res.ok) throw new Error("Could not load names rule data (" + res.status + ")");
+  function getJson(url, what) {
+    return fetch(url, { credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error("Could not load " + what + " (" + res.status + ")");
       return res.json();
-    })
-    .then(render)
+    });
+  }
+
+  Promise.all([getJson(DATA_URL, "names rule data"), getJson(DEF_URL, "the dataset definition")])
+    .then(function (both) { render(both[0], both[1]); })
     .catch(function (err) {
       setStatus("error", err.message || "Could not load names rule data.");
     });

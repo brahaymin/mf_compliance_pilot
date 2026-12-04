@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, "..");
 const TABS = [
   { name: "fees", html: "fees.html", script: "fees.js", selector: "#fees .fund-card" },
   { name: "etf", html: "etf.html", script: "etf.js", selector: "#etf .fund-card" },
-  { name: "names", html: "index.html", script: "names.js", selector: "#names tbody tr, #names .name-row, #names article, #names li, #names .card" },
+  { name: "names", html: "index.html", script: "names.js", pre: ["query.js"], selector: "#names tbody tr, #names .name-row, #names article, #names li, #names .card" },
   { name: "rules", html: "rules.html", script: "pilot.js", selector: "#results article, #results .rule-card, #results .card, #results li, #results section" },
   { name: "priorities", html: "priorities.html", script: "priorities.js", selector: "#priorityList article, #priorityList .card, #priorityList li, #priorityList .idea" },
   { name: "family-contacts", html: "family-contacts.html", script: "family-contacts.js", selector: "#family-contacts article, #family-contacts .card, #family-contacts section, #family-contacts li" },
@@ -21,7 +21,12 @@ function localFetch(url) {
   const file = path.join(ROOT, path.basename(clean) === clean || clean.startsWith("/")
     ? path.basename(clean)
     : clean);
-  const resolved = path.join(ROOT, path.basename(clean));
+  // Serve sub-folder paths (e.g. datasets/names.json) from that folder, never outside ROOT; plain names
+  // resolve at ROOT as before.
+  const rel = path.normalize(clean.replace(/^\/+/, ""));
+  const resolved = (rel.includes(path.sep) && !rel.startsWith("..") && !path.isAbsolute(rel))
+    ? path.join(ROOT, rel)
+    : path.join(ROOT, path.basename(clean));
   if (!fs.existsSync(resolved)) {
     return Promise.resolve({
       ok: false,
@@ -57,6 +62,7 @@ async function runTab(tab) {
   window.fetch = localFetch;
   window.addEventListener("error", (ev) => errors.push(ev.error || ev.message));
   window.addEventListener("unhandledrejection", (ev) => errors.push(ev.reason));
+  for (const pre of tab.pre || []) window.eval(fs.readFileSync(path.join(ROOT, pre), "utf8"));
   const script = fs.readFileSync(path.join(ROOT, tab.script), "utf8");
   window.eval(script);
   if (window.document.readyState === "loading") {

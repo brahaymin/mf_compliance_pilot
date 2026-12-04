@@ -92,3 +92,8 @@
 .names-table .label-earlier_filing, .names-table .label-same_text_as_earlier { background: #f3f5f8; color: #555e6b; }
 .names-table .row-notice { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; color: #8a1f11; }
 .names-table .status-note { margin-top: 0.3rem; font-size: 0.8rem; color: #555e6b; }
+
+/* Filter controls (drawn from datasets/names.json; the MCP server offers the same filters) */
+.names-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; font-size: 0.9rem; }
+.names-filters .names-filter { display: inline-flex; align-items: center; gap: 0.3rem; }
+.names-filters select, .names-filters input[type="date"] { font: inherit; padding: 0.15rem 0.3rem; }

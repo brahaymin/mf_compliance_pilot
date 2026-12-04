@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Build the published dataset definitions the site and the MCP server both read.
+
+One definition per tab, in datasets/<id>.json, plus datasets/index.json listing them. A definition
+holds everything needed to answer a question the same way the page does:
+  - the data file and a sha256 fingerprint of its exact bytes (the MCP refuses data that does not
+    match, so it can only ever serve what the site serves);
+  - the fields (name, type, meaning);
+  - the labels and the rule behind each (generated from scripts/names_labels.py, never retyped);
+  - the filters a person can use on the page (query.js on the site and mcp/datasets.py in the MCP
+    both apply them, and tests/test_dataset_parity.py proves they return the same rows).
+
+  python scripts/build_datasets.py          # write
+  python scripts/build_datasets.py --check  # exit 1 if a definition is out of date (CI)
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import names_labels  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+OUT = REPO / "datasets"
+SITE = "https://mfcompliancepilot.vercel.app/"
+
+NAMES_FIELDS = [
+    ("fund_name", "text", "Fund name as the linked filing prints it."),
+    ("series_id", "text", "SEC series ID of the fund (S000...)."),
+    ("sec_list_name", "text", "Fund name on the SEC's yearly series list, when it differs."),
+    ("filing_date", "date", "Date the filing was made (YYYY-MM-DD)."),
+    ("form", "text", "SEC form: 485BPOS (prospectus) or 497 (supplement or re-filed prospectus)."),
+    ("accession", "text", "SEC accession number of the filing."),
+    ("policy_sentence", "text", "The fund's 80% investment policy, or a notice about it, word for word from the filing."),
+    ("sec_filing_url", "url", "Link to the filing document with the sentence highlighted (exact spot)."),
+    ("row_role", "text", "'policy' (the 80% policy) or 'notice' (e.g. a liquidation notice; not the policy itself)."),
+    ("labels", "list", "Status labels (see labels)."),
+    ("status_note", "text", "One plain-English line explaining the labels, with dates."),
+    ("note", "text", "Other note on the row."),
+    ("name_note", "text", "Note on the fund name (e.g. the SEC list shows a different name)."),
+    ("formerly_named", "list", "Earlier SEC series-list names, with years."),
+    ("other_funds_count", "number", "Other funds described in the same filing document."),
+    ("name_class", "text", "How the shown name relates to the SEC list name (same / typography / rename)."),
+]
+
+NAMES_FILTERS = [
+    {"id": "q", "type": "text", "label": "Search",
+     "help": "Fund name, series ID, date, form, policy wording, label or note.",
+     "fields": ["fund_name", "sec_list_name", "series_id", "filing_date", "form", "policy_sentence", "note",
+                "name_note", "formerly_named[].name", "formerly_named[].years", "labels@label", "status_note"]},
+    {"id": "label", "type": "any_of", "label": "Label", "field": "labels", "options_from": "labels",
+     "help": "Rows that carry any of these labels."},
+    {"id": "form", "type": "equals", "label": "Form", "field": "form", "options": ["485BPOS", "497"]},
+    {"id": "role", "type": "equals", "label": "Row type", "field": "row_role", "options": ["policy", "notice"]},
+    {"id": "filed_from", "type": "date_min", "label": "Filed on or after", "field": "filing_date"},
+    {"id": "filed_to", "type": "date_max", "label": "Filed on or before", "field": "filing_date"},
+    {"id": "latest_only", "type": "exclude_label", "label": "Latest filing per fund only", "field": "labels",
+     "value": "earlier_filing"},
+    {"id": "series_id", "type": "equals", "label": "Series ID", "field": "series_id"},
+]
+
+
+def sha256_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def names_definition() -> dict:
+    data_file = REPO / "names_policy80.json"
+    data = json.loads(data_file.read_text(encoding="utf-8"))
+    meta = data.get("meta") or {}
+    ver = meta.get("verification") or {}
+    return {
+        "schema": "mf_pilot.dataset/1",
+        "id": "names",
+        "title": "Names Rule: 80% investment policies",
+        "page": SITE + "index.html",
+        "data": "names_policy80.json",
+        "rows_path": "rows",
+        "data_sha256": sha256_file(data_file),
+        "generated_at": meta.get("generated_at"),
+        "row_count": len(data.get("rows") or []),
+        "key": ["accession", "series_id"],
+        "citation_fields": ["accession", "filing_date", "form", "sec_filing_url"],
+        "fields": [{"name": n, "type": t, "description": d} for n, t, d in NAMES_FIELDS],
+        "labels": {k: {"label": v[0], "rule": v[1]} for k, v in names_labels.LABELS.items()},
+        "filters": NAMES_FILTERS,
+        "default_sort": [{"field": "fund_name", "order": "asc"}, {"field": "series_id", "order": "asc"},
+                         {"field": "filing_date", "order": "desc"}],
+        "quality": {
+            "quote_check": "Every policy sentence appears in its filing word for word.",
+            "exact_spot_links": "Every link opens the filing with that sentence highlighted (checked for every row).",
+            "person_review": ver.get("person_review"),
+            "rows_checked": ver.get("rows"),
+            "checked_at": ver.get("checked_at"),
+        },
+        "methodology": "Every rule and label: mf_compliance docs/rules-and-labels.md (master list).",
+        "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice.",
+    }
+
+
+def build() -> dict[str, dict]:
+    defs = {"names": names_definition()}
+    index = {"schema": "mf_pilot.datasets/1",
+             "datasets": [{"id": k, "title": v["title"], "definition": f"datasets/{k}.json",
+                           "data_sha256": v["data_sha256"], "row_count": v["row_count"]}
+                          for k, v in defs.items()]}
+    return {"index": index, **defs}
+
+
+def render(obj: dict) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    stale = []
+    for name, obj in build().items():
+        p = OUT / f"{name}.json"
+        text = render(obj)
+        if a.check:
+            if not p.exists() or p.read_text(encoding="utf-8") != text:
+                stale.append(str(p.relative_to(REPO)))
+        else:
+            OUT.mkdir(exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+    if a.check:
+        print(json.dumps({"stale": stale}))
+        return 1 if stale else 0
+    print(json.dumps({"written": sorted(build())}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
