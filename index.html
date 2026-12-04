@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-asset-version="20261204-filters">
+<html lang="en" data-asset-version="20261204-links">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="names.css?v=20261204-filters">
   <script>
     (function () {
+      // Old Rules-page links (from when this address was the Rules page) move to rules.html.
+      // Only Rules-only words count: q, label, form etc. are Names filters and stay here.
       var q = window.location.search;
-      if (/[?&](issue|status|family|category|q|tab)=/.test(q)) {
+      if (/[?&](issue|status|family|category|tab)=/.test(q)) {
         window.location.replace("rules.html" + q + window.location.hash);
       }
     })();
@@ -100,7 +102,7 @@
 <footer class="site-footer"><p>MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p></footer>
 <script src="site.js?v=20261125-links" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="query.js?v=20261204-filters" defer></script>
-  <script src="names.js?v=20261204-filters" defer></script>
+  <script src="query.js?v=20261204-links" defer></script>
+  <script src="names.js?v=20261204-links" defer></script>
 </body>
 </html>

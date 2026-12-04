@@ -32,3 +32,29 @@ def test_names_html_redirects_to_front_page():
 def test_front_page_forwards_old_rule_links():
     text = (ROOT / "index.html").read_text(encoding="utf-8")
     assert '"rules.html" + q' in text
+
+
+def _forwarder_regex():
+    """The pattern index.html uses to send old Rules-page links to rules.html (JS regex, Python-compatible)."""
+    import re
+    text = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"if \(/(.+?)/\.test\(q\)\)", text)
+    assert m, "forwarder pattern not found in index.html"
+    return re.compile(m.group(1))
+
+
+def test_front_page_keeps_every_names_filter_link():
+    """A Names link (any filter in the definition, e.g. the MCP's site_link) must stay on the Names page.
+    Regression: ?q= used to forward to rules.html, so every Names search link opened the Rules page."""
+    import json
+    pattern = _forwarder_regex()
+    definition = json.loads((ROOT / "datasets" / "names.json").read_text(encoding="utf-8"))
+    for f in definition["filters"]:
+        for address in (f"?{f['id']}=x", f"?latest_only=1&{f['id']}=x"):
+            assert not pattern.search(address), f"{address} would leave the Names page"
+
+
+def test_front_page_still_forwards_rules_only_links():
+    pattern = _forwarder_regex()
+    for word in ("issue", "status", "family", "category", "tab"):
+        assert pattern.search(f"?{word}=x") and pattern.search(f"?a=1&{word}=x")
