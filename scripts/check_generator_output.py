@@ -51,6 +51,14 @@ OPTIONAL_GENERATOR_FIELDS = [
     "row_role",
     "labels",
     "status_note",
+    # SEC identifiers from the filing header and the SEC ticker list (scripts/apply_names_identifiers.py;
+    # blank when not matched), since 4 Dec 2026.
+    "trust",
+    "cik",
+    "file_no_811",
+    "share_classes",
+    "tickers",
+    "id_match",
 ]
 REQUIRED_FIELDS = BASE_FIELDS + REQUIRED_GENERATOR_FIELDS
 ALLOWED = REQUIRED_FIELDS + OPTIONAL_GENERATOR_FIELDS

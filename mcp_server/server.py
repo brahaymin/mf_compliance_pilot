@@ -122,6 +122,8 @@ def describe_dataset(dataset: str) -> dict:
                 "text": "a search string (case-insensitive, matches inside the listed fields)",
                 "any_of": "a list of values; rows with any of them match",
                 "equals": "one exact value",
+                "token": "one or more whole values, any case, as a list or separated by commas/spaces "
+                         "(e.g. ticker: \"FIFGX\" or [\"fifgx\", \"FSKAX\"]); rows with any of them match",
                 "date_min / date_max": "a date YYYY-MM-DD (inclusive)",
                 "exclude_label": "true to drop rows carrying that label"}}
 
@@ -133,7 +135,7 @@ def query_dataset(dataset: str, filters: dict[str, Any] | None = None, limit: in
 
     filters: {filter id: value}, using the filter ids from describe_dataset, e.g. for "names":
     {"label": ["liquidating"]}, {"q": "federated", "latest_only": true},
-    {"form": "497", "filed_from": "2026-10-01"}. Unknown filter ids are refused.
+    {"form": "497", "filed_from": "2026-10-01"}, {"ticker": "FIFGX"}. Unknown filter ids are refused.
     Returns total_matching, a page of rows (limit, offset; max 200) each with its citation, and
     site_link, which opens the same filtered view on the site."""
     return _run(dataset, filters, limit, offset)
@@ -166,20 +168,26 @@ def get_methodology(dataset: str = "names") -> dict:
 
 @mcp.tool()
 @_refusal
-def find_names_policy(fund: str | None = None, series_id: str | None = None, latest_only: bool = True,
-                      limit: int = 25) -> dict:
+def find_names_policy(fund: str | None = None, series_id: str | None = None, ticker: str | None = None,
+                      latest_only: bool = True, limit: int = 25) -> dict:
     """A fund's 80% investment policy (Names Rule), word for word, with the filing it comes from.
 
-    Search by fund name (any part of it, or a former name) or by SEC series ID (S000...).
+    Search by fund name (any part of it, or a former name), by SEC series ID (S000...), or by ticker of
+    any of the fund's share classes (e.g. "FIFGX"; any case; several separated by commas). Each row also
+    gives the fund's trust, CIK, 811- number, share classes and tickers from the filing's SEC header
+    (blank when the fund could not be tied to its SEC series; never guessed, so a fund with blank
+    identifiers cannot be found by ticker: try its name).
     latest_only=True (default) gives each fund's latest filing; False includes earlier filings, i.e. the
-    fund's history. Ticker search is not available yet."""
+    fund's history."""
     filters: dict[str, Any] = {"latest_only": latest_only}
     if series_id:
         filters["series_id"] = series_id.strip().upper()
+    if ticker:
+        filters["ticker"] = ticker
     if fund:
         filters["q"] = fund
-    if not fund and not series_id:
-        raise D.DatasetError("give a fund name or a series_id")
+    if not fund and not series_id and not ticker:
+        raise D.DatasetError("give a fund name, a series_id or a ticker")
     return _run("names", filters, limit, 0)
 
 

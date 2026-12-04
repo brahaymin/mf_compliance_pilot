@@ -97,12 +97,29 @@ def error_text(name, **args):
 
 
 def test_refusals_reach_the_model_with_what_is_available():
-    msg = error_text("query_dataset", dataset="names", filters={"ticker": "X"})
-    assert "unknown filter: ticker" in msg and "latest_only" in msg
+    msg = error_text("query_dataset", dataset="names", filters={"isin": "X"})
+    assert "unknown filter: isin" in msg and "latest_only" in msg and "ticker" in msg
     msg = error_text("query_dataset", dataset="nope")
     assert "unknown dataset: nope" in msg and "names" in msg
     msg = error_text("find_names_policy")
-    assert "give a fund name or a series_id" in msg
+    assert "give a fund name, a series_id or a ticker" in msg
+
+
+def test_find_by_ticker_equals_query_dataset_and_carries_identifiers():
+    a = call("find_names_policy", ticker="fhesx", latest_only=False)
+    b = call("query_dataset", dataset="names", filters={"ticker": "fhesx", "latest_only": False})
+    assert keys(a["rows"]) == keys(b["rows"]) and a["total_matching"] >= 2
+    for row in a["rows"]:
+        assert "FHESX" in row["tickers"] and row["trust"] and row["cik"].isdigit() and row["id_match"] == "header"
+        assert any(c["ticker"] == "FHESX" for c in row["share_classes"])
+    assert a["rows"][0]["row_role"] == "notice"          # same history as the name search
+    assert "ticker=fhesx" in a["site_link"]
+    several = call("find_names_policy", ticker="FHESX, BOAT")
+    assert {"FHESX", "BOAT"} <= {t for r in several["rows"] for t in r["tickers"]}
+    assert call("find_names_policy", ticker="ZZZZZ")["total_matching"] == 0
+    d = call("describe_dataset", dataset="names")
+    assert {"id": "ticker", "type": "token"}.items() <= next(f for f in d["filters"] if f["id"] == "ticker").items()
+    assert "token" in d["filter_value_types"]
 
 
 def test_refuses_data_that_does_not_match_its_definition(tmp_path):

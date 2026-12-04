@@ -6,6 +6,8 @@ test suite. Returns human-readable errors; never prints row text.
 """
 from __future__ import annotations
 
+import re
+
 REQUIRED = (
     "fund_name",
     "series_id",
@@ -84,4 +86,50 @@ def shape_errors(data, max_errors: int = 20) -> list:
             note = row.get("name_note") or ""
             if "Filing name not confirmed" not in note:
                 add(f"row {i} unconfirmed is missing the gap note")
+        if "id_match" in row:
+            for msg in identifier_errors(row):
+                add(f"row {i} {msg}")
     return errors
+
+
+TICKER = re.compile(r"^[A-Z0-9]{1,6}$")
+FILE_NO = re.compile(r"^811-\d{3,6}(-\d{2})?$")
+CLASS_CONTRACT = re.compile(r"^C\d{9}$")
+
+
+def identifier_errors(row) -> list:
+    """SEC identifiers (scripts/apply_names_identifiers.py): well formed, and all blank when not matched."""
+    out = []
+    how = row.get("id_match")
+    if how not in ("header", "sec_list", ""):
+        return ["bad id_match"]
+    for k in ("trust", "cik", "file_no_811"):
+        if not isinstance(row.get(k), str):
+            out.append(f"{k} is not a string")
+    classes, tickers = row.get("share_classes"), row.get("tickers")
+    if not isinstance(classes, list) or not isinstance(tickers, list):
+        return out + ["share_classes / tickers not lists"]
+    if out:
+        return out
+    if how == "":
+        if row["trust"] or row["cik"] or row["file_no_811"] or classes or tickers:
+            out.append("identifiers present but id_match is blank")
+        return out
+    if row["cik"] and not row["cik"].isdigit():
+        out.append("bad cik")
+    if row["file_no_811"] and not FILE_NO.match(row["file_no_811"]):
+        out.append("bad file_no_811")
+    want = []
+    for c in classes:
+        if not isinstance(c, dict) or not CLASS_CONTRACT.match(str(c.get("class_contract_id"))):
+            out.append("bad share class")
+            break
+        t = c.get("ticker")
+        if t and not TICKER.match(t):
+            out.append("bad ticker")
+            break
+        if t and t not in want:
+            want.append(t)
+    if not out and tickers != want:
+        out.append("tickers do not match the share classes")
+    return out

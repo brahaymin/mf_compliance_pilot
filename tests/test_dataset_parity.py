@@ -47,7 +47,24 @@ FIXED = [
     {"latest_only": True, "label": ["same_text_as_earlier"]},
     {"latest_only": False},
     {"q": "no fund has this name zzz"},
+    # tickers (SEC identifiers, since 4 Dec 2026)
+    {"ticker": "FHESX"},
+    {"ticker": "fheSX"},                      # any case
+    {"ticker": "FHESX, hfhax"},               # several, comma separated
+    {"ticker": " FHERX  BOAT "},              # several, space separated
+    {"ticker": ["FHEQX", "BOAT"]},            # several, as a list (address / MCP)
+    {"ticker": "FHES"},                       # part of a ticker is not a ticker
+    {"ticker": "ZZZZZ"},
+    {"ticker": " , "},                        # nothing asked: no filter
+    {"ticker": "FHESX", "latest_only": True},
+    {"q": "fhesx"},                           # tickers are searchable
+    {"q": "Federated Hermes Adviser Series"},  # trust is searchable
+    {"q": "811-0"},
 ]
+
+
+TICKERS = sorted({t for r in ROWS for t in r.get(next((f["field"] for f in DEF["filters"] if f["type"] == "token"),
+                                                       "tickers")) or []})
 
 
 def random_questions(n=300, seed=20261204):
@@ -73,6 +90,10 @@ def random_questions(n=300, seed=20261204):
                 q[f["id"]] = rng.choice(dates)
             elif t == "exclude_label":
                 q[f["id"]] = rng.random() < 0.7
+            elif t == "token":
+                pick = rng.sample(TICKERS, rng.randint(1, 3)) + (["NOSUCH"] if rng.random() < 0.2 else [])
+                pick = [x.lower() if rng.random() < 0.3 else x for x in pick]
+                q[f["id"]] = pick if rng.random() < 0.5 else rng.choice([", ", " ", ","]).join(pick)
         out.append(q)
     return out
 
@@ -119,6 +140,10 @@ def test_fixed_questions_same_rows_on_site_and_mcp():
     # sanity: the examples are not all trivially empty
     assert len(py[FIXED.index({"label": ["liquidating"]})]) >= 1
     assert len(py[0]) == len(ROWS)
+    one = py[FIXED.index({"ticker": "FHESX"})]
+    assert one and one == py[FIXED.index({"ticker": "fheSX"})]
+    assert not py[FIXED.index({"ticker": "FHES"})] and not py[FIXED.index({"ticker": "ZZZZZ"})]
+    assert len(py[FIXED.index({"ticker": " , "})]) == len(ROWS)
 
 
 def test_random_questions_same_rows_on_site_and_mcp():
@@ -130,7 +155,7 @@ def test_random_questions_same_rows_on_site_and_mcp():
 
 
 def test_unknown_filter_refused_by_both():
-    js, py = js_keys([{"ticker": "ABC"}]), py_keys([{"ticker": "ABC"}])
+    js, py = js_keys([{"isin": "US0000000000"}]), py_keys([{"isin": "US0000000000"}])
     assert js[0].startswith("ERROR unknown filter") and py[0].startswith("ERROR unknown filter")
 
 
@@ -157,6 +182,8 @@ def _ensure_jsdom():
     # several values of one filter, as the MCP's site_link writes them (list_names_events with a list)
     ("?label=policy_change_pending&label=merger&filed_to=2026-11-30",
      {"label": ["policy_change_pending", "merger"], "filed_to": "2026-11-30"}),
+    ("?ticker=fhesx", {"ticker": "fhesx"}),
+    ("?ticker=FHESX&ticker=BOAT&latest_only=1", {"ticker": ["FHESX", "BOAT"], "latest_only": True}),
 ])
 def test_page_with_filters_in_address_shows_the_same_rows(address, question):
     jsdom = _ensure_jsdom()

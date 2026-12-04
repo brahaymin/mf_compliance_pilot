@@ -1,0 +1,3 @@
+# Files are served and fingerprinted (sha256) byte for byte: never convert line endings on checkout,
+# whatever the OS or core.autocrlf setting.
+* -text
