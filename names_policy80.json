@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1154,
+  "row_count": 1174,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-02",
-   "rows": 1154,
-   "quote_checked": 1154,
-   "highlight_checked": 1154,
+   "checked_at": "2026-12-04",
+   "rows": 1174,
+   "quote_checked": 1174,
+   "highlight_checked": 1174,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,16 +143,123 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-02",
+  "labels_as_of": "2026-12-04",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1149,
+   "rows_matched": 1169,
    "rows_trust_only": 0,
-   "rows_with_tickers": 915,
-   "distinct_tickers": 1859,
+   "rows_with_tickers": 933,
+   "distinct_tickers": 1868,
    "rows_series_classes": 276
-  }
+  },
+  "daily_updates": [
+   {
+    "run": "daily-2026-11-18-2026-12-03",
+    "applied_at": "2026-12-05T00:21:38+00:00",
+    "days": [
+     "2026-11-18",
+     "2026-11-19",
+     "2026-11-20",
+     "2026-11-23",
+     "2026-11-24",
+     "2026-11-25",
+     "2026-11-26",
+     "2026-11-27",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "filings_sent": 39,
+    "rows_added": 20,
+    "left_off": 47,
+    "measured_usd": 1.41,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000019190",
+      "0001137360-26-001059"
+     ],
+     [
+      "S000106695",
+      "0000919574-26-008194"
+     ],
+     [
+      "S000101609",
+      "0001999371-26-025918"
+     ],
+     [
+      "S000101612",
+      "0001999371-26-025918"
+     ],
+     [
+      "S000103514",
+      "0001213900-26-122788"
+     ],
+     [
+      "S000070014",
+      "0001999371-26-025962"
+     ],
+     [
+      "S000088334",
+      "0001445546-26-008927"
+     ],
+     [
+      "S000042978",
+      "0001213900-26-123611"
+     ],
+     [
+      "S000052298",
+      "0001213900-26-123611"
+     ],
+     [
+      "S000100412",
+      "0001213900-26-123611"
+     ],
+     [
+      "S000057604",
+      "0001193125-26-472780"
+     ],
+     [
+      "S000090687",
+      "0001999371-26-026218"
+     ],
+     [
+      "S000105497",
+      "0001771146-26-002359"
+     ],
+     [
+      "S000034646",
+      "0001193125-26-476369"
+     ],
+     [
+      "S000048956",
+      "0001193125-26-476369"
+     ],
+     [
+      "S000008519",
+      "0001193125-26-479110"
+     ],
+     [
+      "S000054960",
+      "0001445546-26-009002"
+     ],
+     [
+      "S000067481",
+      "0001445546-26-009002"
+     ],
+     [
+      "S000054960",
+      "0001445546-26-009076"
+     ],
+     [
+      "S000074624",
+      "0001580642-26-008009"
+     ]
+    ]
+   }
+  ]
  },
  "rows": [
   {
@@ -675,6 +782,43 @@
   },
   {
    "fund_name": "AB Equity Income ETF",
+   "sec_list_name": "AB Equity Income ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000106695",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-11-19",
+   "form": "497",
+   "accession": "0000919574-26-008194",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1496608/000091957426008194/d133624d497.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20income%2Dproducing%20equity%20securities.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in income-producing equity securities.",
+   "status": "pilot",
+   "trust": "AB Active ETFs, Inc.",
+   "cik": "1496608",
+   "file_no_811": "811-23799",
+   "share_classes": [
+    {
+     "class_contract_id": "C000277581",
+     "class_name": "AB Equity Income ETF",
+     "ticker": "DIVA",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DIVA"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-07-27 485BPOS filing."
+  },
+  {
+   "fund_name": "AB Equity Income ETF",
    "series_id": "S000106695",
    "other_funds_count": 0,
    "note": "",
@@ -690,8 +834,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-19 497) is shown for this fund.",
    "trust": "AB Active ETFs, Inc.",
    "cik": "1496608",
    "file_no_811": "",
@@ -726,7 +872,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-07-27 497) is shown for this fund.",
+   "status_note": "A later filing (2026-11-19 497) is shown for this fund.",
    "trust": "AB Active ETFs, Inc.",
    "cik": "1496608",
    "file_no_811": "811-23799",
@@ -4839,6 +4985,43 @@
    "id_match": "header"
   },
   {
+   "fund_name": "ARK Active Autocallable Income ETF",
+   "sec_list_name": "ARK Active Autocallable Income ETF",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000100412",
+   "other_funds_count": 12,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "485BPOS",
+   "accession": "0001213900-26-123611",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1579982/000121390026123611/ea0312309-01_485bpos.htm#:~:text=The%20ARK%20Active%20Autocallable%20Income%20ETF%20%28the%20%E2%80%9CFund%E2%80%9D%29%20is%20an%20actively%2Dmanaged%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%20will%20invest%20primarily%20%28at%20least%2080%25%20of%20its%20assets%29%20in%20securities%20and%20financial%20instruments%20that%20provide%20income%20by%20creating%20exposure%20similar%20to%20autocallable%20equity%2Dlinked%20notes%20referencing%20individual%20equity%20securities.",
+   "policy_sentence": "The ARK Active Autocallable Income ETF (the “Fund”) is an actively-managed exchange-traded fund (“ETF”) that will invest primarily (at least 80% of its assets) in securities and financial instruments that provide income by creating exposure similar to autocallable equity-linked notes referencing individual equity securities.",
+   "status": "pilot",
+   "trust": "ARK ETF Trust",
+   "cik": "1579982",
+   "file_no_811": "811-22883",
+   "share_classes": [
+    {
+     "class_contract_id": "C000270236",
+     "class_name": "ARK Active Autocallable Income ETF",
+     "ticker": "ARKY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ARKY"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-07-27 485BPOS filing."
+  },
+  {
    "fund_name": "ARK ETF",
    "series_id": "S000100412",
    "other_funds_count": 0,
@@ -4855,8 +5038,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-24 485BPOS) is shown for this fund.",
    "trust": "ARK ETF Trust",
    "cik": "1579982",
    "file_no_811": "811-22883",
@@ -4872,6 +5057,41 @@
     "ARKY"
    ],
    "id_match": "header"
+  },
+  {
+   "fund_name": "ARK Next Generation Technology ETF",
+   "sec_list_name": "ARK Next Generation Technology ETF",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000042978",
+   "other_funds_count": 12,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "485BPOS",
+   "accession": "0001213900-26-123611",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1579982/000121390026123611/ea0312309-01_485bpos.htm#:~:text=The%20Fund%20is%20an%20actively%2Dmanaged%20exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29%20that%20will%20invest%20under%20normal%20circumstances%20primarily%20%28at%20least%2080%25%20of%20its%20assets%29%20in%20domestic%20and%20foreign%20equity%20securities%20of%20companies%20that%20are%20relevant%20to%20the%20Fund%E2%80%99s%20investment%20theme%20of%20next%20generation%20technology.",
+   "policy_sentence": "The Fund is an actively-managed exchange-traded fund (“ETF”) that will invest under normal circumstances primarily (at least 80% of its assets) in domestic and foreign equity securities of companies that are relevant to the Fund’s investment theme of next generation technology.",
+   "status": "pilot",
+   "trust": "ARK ETF Trust",
+   "cik": "1579982",
+   "file_no_811": "811-22883",
+   "share_classes": [
+    {
+     "class_contract_id": "C000133122",
+     "class_name": "ARK Next Generation Technology ETF",
+     "ticker": "ARKW",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ARKW"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
   },
   {
    "fund_name": "ARS Core Equity Portfolio ETF",
@@ -13632,6 +13852,41 @@
   },
   {
    "fund_name": "Dan IVES Wedbush AI Autocallable Income ETF",
+   "sec_list_name": "Dan IVES Wedbush AI Autocallable Income ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000103514",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-11-20",
+   "form": "497",
+   "accession": "0001213900-26-122788",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2055464/000121390026122788/ea0308040-03_497.htm#:~:text=exchange%2Dtraded%20fund%20%28%E2%80%9CETF%E2%80%9D%29.-,The%20Fund%2C%20under%20normal%20market%20conditions%2C%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20financial%20instruments%20that%20provide%20exposure%20to%20the%20Autocallable%20Index.%20For%20purposes%20of%20compliance%20with%20this%20investment%20policy%2C%20derivative%20instruments%20will%20be%20valued%20at%20their%20notional%20value.",
+   "policy_sentence": "The Fund, under normal market conditions, will invest at least 80% of its net assets (plus any borrowings for investment purposes) in financial instruments that provide exposure to the Autocallable Index. For purposes of compliance with this investment policy, derivative instruments will be valued at their notional value.",
+   "status": "pilot",
+   "trust": "Wedbush Series Trust",
+   "cik": "2055464",
+   "file_no_811": "811-24052",
+   "share_classes": [
+    {
+     "class_contract_id": "C000274065",
+     "class_name": "Dan IVES Wedbush AI Autocallable Income ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-29 485BPOS filing."
+  },
+  {
+   "fund_name": "Dan IVES Wedbush AI Autocallable Income ETF",
    "series_id": "S000103514",
    "other_funds_count": 0,
    "note": "",
@@ -13647,8 +13902,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-20 497) is shown for this fund.",
    "trust": "Wedbush Series Trust",
    "cik": "2055464",
    "file_no_811": "811-24052",
@@ -20778,6 +21035,41 @@
   },
   {
    "fund_name": "First Trust Equity Market Neutral ETF",
+   "sec_list_name": "First Trust Merger Arbitrage ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "rename",
+   "name_note": "SEC series list shows: First Trust Merger Arbitrage ETF",
+   "formerly_named": [],
+   "series_id": "S000067481",
+   "other_funds_count": 8,
+   "note": "",
+   "filing_date": "2026-11-30",
+   "form": "485BPOS",
+   "accession": "0001445546-26-009002",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009002/ft-20260731.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20seeks%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20derivative%20instruments%20%28exchange%2Dtraded%20or%20over%2Dthe%2Dcounter%29%20that%20provide%20exposure%20to%20U.S%20exchange%2Dlisted%20equity%20securities%2C%20U.S.%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20that%20provide%20exposure%20to%20U.S.%20exchange%2Dlisted%20equity%20securities%20%28directly%20or%20through%20derivatives%29%20and%2For%20U.S.%20exchange%2Dlisted%20equity%20securities.",
+   "policy_sentence": "Under normal market conditions, the Fund seeks to invest at least 80% of its net assets (plus any investment borrowings) in derivative instruments (exchange-traded or over-the-counter) that provide exposure to U.S exchange-listed equity securities, U.S. exchange-traded funds (“ETFs”) that provide exposure to U.S. exchange-listed equity securities (directly or through derivatives) and/or U.S. exchange-listed equity securities.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
+   "cik": "1424212",
+   "file_no_811": "811-22245",
+   "share_classes": [
+    {
+     "class_contract_id": "C000216993",
+     "class_name": "First Trust Equity Market Neutral ETF",
+     "ticker": "NTRL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NTRL"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "First Trust Equity Market Neutral ETF",
    "series_id": "S000067481",
    "other_funds_count": 0,
    "note": "",
@@ -20793,8 +21085,10 @@
    "name_note": "SEC series list shows: First Trust Merger Arbitrage ETF",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-30 485BPOS) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
    "cik": "1424212",
    "file_no_811": "811-22245",
@@ -20974,6 +21268,80 @@
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "sec_list_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000054960",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-01",
+   "form": "497",
+   "accession": "0001445546-26-009076",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009076/etf3_497e.htm#:~:text=In%20connection%20with%20the%20change%20to%20the%20Fund%E2%80%99s%20name%2C%20the%20Fund%20will%20adopt%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20investment%20borrowings%29%20in%20U.S.%2Dlisted%20equity%20securities%20issued%20by%20large%20capitalization%20companies.",
+   "policy_sentence": "In connection with the change to the Fund’s name, the Fund will adopt a non-fundamental investment policy to invest at least 80% of its net assets (including investment borrowings) in U.S.-listed equity securities issued by large capitalization companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
+   "cik": "1424212",
+   "file_no_811": "811-22245",
+   "share_classes": [
+    {
+     "class_contract_id": "C000172841",
+     "class_name": "First Trust Horizon Managed Volatility Domestic ETF",
+     "ticker": "HUSV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HUSV"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-22 497 filing."
+  },
+  {
+   "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "sec_list_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000054960",
+   "other_funds_count": 8,
+   "note": "",
+   "filing_date": "2026-11-30",
+   "form": "485BPOS",
+   "accession": "0001445546-26-009002",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009002/ft-20260731.htm#:~:text=Under%20normal%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20common%20stocks%20of%20domestic%20companies.",
+   "policy_sentence": "Under normal conditions, the Fund will invest at least 80% of its net assets (plus any investment borrowings) in common stocks of domestic companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
+   "cik": "1424212",
+   "file_no_811": "811-22245",
+   "share_classes": [
+    {
+     "class_contract_id": "C000172841",
+     "class_name": "First Trust Horizon Managed Volatility Domestic ETF",
+     "ticker": "HUSV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HUSV"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-01 497) is shown for this fund."
+  },
+  {
+   "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
    "series_id": "S000054960",
    "other_funds_count": 0,
    "note": "",
@@ -20989,8 +21357,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-01 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
    "cik": "1424212",
    "file_no_811": "811-22245",
@@ -21409,6 +21779,48 @@
   },
   {
    "fund_name": "FM Focus Equity ETF",
+   "sec_list_name": "FM Focus Equity ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "FMC Excelsior Focus Equity ETF",
+     "years": "2022–2024"
+    }
+   ],
+   "series_id": "S000074624",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-01",
+   "form": "497",
+   "accession": "0001580642-26-008009",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1644419/000158064226008009/fm-etf_497.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20total%20assets%20in%20equity%20securities.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its total assets in equity securities.",
+   "status": "pilot",
+   "trust": "Northern Lights Fund Trust IV",
+   "cik": "1644419",
+   "file_no_811": "811-23066",
+   "share_classes": [
+    {
+     "class_contract_id": "C000232649",
+     "class_name": "FM Focus Equity ETF",
+     "ticker": "FMCX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FMCX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-07-17 497 filing."
+  },
+  {
+   "fund_name": "FM Focus Equity ETF",
    "series_id": "S000074624",
    "other_funds_count": 0,
    "note": "",
@@ -21429,8 +21841,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-01 497) is shown for this fund.",
    "trust": "Northern Lights Fund Trust IV",
    "cik": "1644419",
    "file_no_811": "811-23066",
@@ -24384,6 +24798,41 @@
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly Dynamic Buffer ETF",
+   "sec_list_name": "FT Vest U.S. Equity Quarterly Dynamic Buffer ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000088334",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-11-23",
+   "form": "497",
+   "accession": "0001445546-26-008927",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1667919/000144554626008927/ft-20260531.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20investments%20that%20provide%20exposure%20to%20equity%20securities%20issued%20by%20U.S.%20companies.",
+   "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any investment borrowings) in investments that provide exposure to equity securities issued by U.S. companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
+   "share_classes": [
+    {
+     "class_contract_id": "C000254587",
+     "class_name": "FT Vest U.S. Equity Quarterly Dynamic Buffer ETF",
+     "ticker": "FHDG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FHDG"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "FT Vest U.S. Equity Quarterly Dynamic Buffer ETF",
    "series_id": "S000088334",
    "other_funds_count": 0,
    "note": "",
@@ -24399,8 +24848,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-23 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "",
@@ -29970,8 +30421,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-24 485BPOS) is shown for this fund.",
    "trust": "JANUS INVESTMENT FUND",
    "cik": "277751",
    "file_no_811": "811-01879",
@@ -30111,6 +30564,88 @@
     "JMUTX"
    ],
    "id_match": "header"
+  },
+  {
+   "fund_name": "Janus Henderson World Bond Fund",
+   "sec_list_name": "Janus Henderson World Bond Fund",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [
+    {
+     "name": "Janus Henderson Strategic Income Fund",
+     "years": "2017–2019"
+    }
+   ],
+   "series_id": "S000057604",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "485BPOS",
+   "accession": "0001193125-26-472780",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/277751/000119312526472780/d147162d485bpos.htm#:~:text=The%20Fund%20pursues%20its%20investment%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20bonds%20and%20other%20debt%20instruments.",
+   "policy_sentence": "The Fund pursues its investment objective by investing, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in bonds and other debt instruments.",
+   "status": "pilot",
+   "trust": "JANUS INVESTMENT FUND",
+   "cik": "277751",
+   "file_no_811": "811-01879",
+   "share_classes": [
+    {
+     "class_contract_id": "C000183913",
+     "class_name": "Class A",
+     "ticker": "HFAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183914",
+     "class_name": "Class C",
+     "ticker": "HFACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183915",
+     "class_name": "Class D",
+     "ticker": "HFADX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183916",
+     "class_name": "Class I",
+     "ticker": "HFAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183917",
+     "class_name": "Class N",
+     "ticker": "HFARX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183919",
+     "class_name": "Class S",
+     "ticker": "HFASX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000183920",
+     "class_name": "Class T",
+     "ticker": "HFATX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HFAAX",
+    "HFACX",
+    "HFADX",
+    "HFAIX",
+    "HFARX",
+    "HFASX",
+    "HFATX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
   },
   {
    "fund_name": "Jensen Quality Growth ETF",
@@ -36200,6 +36735,69 @@
    "id_match": "header"
   },
   {
+   "fund_name": "Nuveen Dividend Growth Fund",
+   "sec_list_name": "Nuveen Dividend Growth Fund",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000008519",
+   "other_funds_count": 2,
+   "note": "",
+   "filing_date": "2026-11-27",
+   "form": "485BPOS",
+   "accession": "0001193125-26-479110",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20the%20sum%20of%20its%20net%20assets%20and%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%20in%20equity%20securities%20of%20dividend%20growth%20companies.,-Dividend%20growth%20companies%20are%20those%20that%20currently%20pay%20a%20dividend%20and%20have%20a%20history%20of%20paying%20increasing%20dividends%20or%20that%20the%20Fund%E2%80%99s%20sub%2Dadviser%20believes%20have%20the%20potential%20to%20increase%20future%20dividend%20payments%20based%20on%20dividend%20growth%20estimates.%20Companies%20in%20certain",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of the sum of its net assets and the amount of any borrowings for investment purposes in equity securities of dividend growth companies.",
+   "status": "pilot",
+   "trust": "NUVEEN INVESTMENT TRUST II",
+   "cik": "1041673",
+   "file_no_811": "811-08333",
+   "share_classes": [
+    {
+     "class_contract_id": "C000023379",
+     "class_name": "Nuveen Dividend Growth Fund - Class A",
+     "ticker": "NSBAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000023381",
+     "class_name": "Nuveen Dividend Growth Fund - Class C",
+     "ticker": "NSBCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000023382",
+     "class_name": "Nuveen Dividend Growth Fund - Class I",
+     "ticker": "NSBRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000125378",
+     "class_name": "Class R6",
+     "ticker": "NSBFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000275829",
+     "class_name": "ETF Class",
+     "ticker": "NUDG",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "NSBAX",
+    "NSBCX",
+    "NSBRX",
+    "NSBFX",
+    "NUDG"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
    "fund_name": "Nuveen Georgia Municipal Bond Fund",
    "series_id": "S000000560",
    "other_funds_count": 0,
@@ -39630,6 +40228,89 @@
   },
   {
    "fund_name": "PIMCO Dividend and Income Fund",
+   "sec_list_name": "PIMCO Dividend and Income Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "PIMCO Dividend and Income Builder Fund",
+     "years": "2012–2015"
+    }
+   ],
+   "series_id": "S000034646",
+   "other_funds_count": 15,
+   "note": "",
+   "filing_date": "2026-11-25",
+   "form": "497",
+   "accession": "0001193125-26-476369",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1479360/000119312526476369/d86078d497.htm#:~:text=The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20under%20normal%20circumstances%20by%20investing%20at%20least%2080%25%20of%20its%20assets%20in%20a%20diversified%20portfolio%20of%20income%2Dproducing%20and%2For%20dividend%2Dproducing%20investments.",
+   "policy_sentence": "The Fund seeks to achieve its investment objective under normal circumstances by investing at least 80% of its assets in a diversified portfolio of income-producing and/or dividend-producing investments.",
+   "status": "pilot",
+   "trust": "PIMCO Equity Series",
+   "cik": "1479360",
+   "file_no_811": "811-22375",
+   "share_classes": [
+    {
+     "class_contract_id": "C000106724",
+     "class_name": "Institutional Class",
+     "ticker": "PQIIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000106725",
+     "class_name": "I-2",
+     "ticker": "PQIPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000106728",
+     "class_name": "Class A",
+     "ticker": "PQIZX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000106729",
+     "class_name": "Class C",
+     "ticker": "PQICX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000203309",
+     "class_name": "I-3",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000106727",
+     "class_name": "",
+     "ticker": "PQIDX",
+     "source": "sec_ticker_file"
+    },
+    {
+     "class_contract_id": "C000106730",
+     "class_name": "",
+     "ticker": "PQIBX",
+     "source": "sec_ticker_file"
+    }
+   ],
+   "tickers": [
+    "PQIIX",
+    "PQIPX",
+    "PQIZX",
+    "PQICX",
+    "PQIDX",
+    "PQIBX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-27 485BPOS filing."
+  },
+  {
+   "fund_name": "PIMCO Dividend and Income Fund",
    "series_id": "S000034646",
    "other_funds_count": 0,
    "note": "",
@@ -39651,9 +40332,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-21 497 filing.",
+   "status_note": "Same policy text as the 2026-08-21 497 filing. A later filing (2026-11-25 497) is shown for this fund.",
    "trust": "PIMCO Equity Series",
    "cik": "1479360",
    "file_no_811": "811-22375",
@@ -39736,7 +40418,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-10-27 485BPOS) is shown for this fund.",
+   "status_note": "A later filing (2026-11-25 497) is shown for this fund.",
    "trust": "PIMCO Equity Series",
    "cik": "1479360",
    "file_no_811": "811-22375",
@@ -39796,6 +40478,73 @@
   },
   {
    "fund_name": "PIMCO RAE US Fund",
+   "sec_list_name": "PIMCO RAE US Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "PIMCO RAE Fundamental US Fund",
+     "years": "2015–2018"
+    }
+   ],
+   "series_id": "S000048956",
+   "other_funds_count": 15,
+   "note": "",
+   "filing_date": "2026-11-25",
+   "form": "497",
+   "accession": "0001193125-26-476369",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1479360/000119312526476369/d86078d497.htm#:~:text=The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20under%20normal%20circumstances%20at%20least%2080%25%20of%20its%20assets%20in%20securities%20of%20companies%20economically%20tied%20to%20the%20United%20States%20%28for%20purposes%20of%20this%20section%20only%2C%20%E2%80%9CU.S.%20companies%E2%80%9D%29.,-Specifically%2C%20under%20normal%20circumstances%2C%20the%20Fund%20will%20obtain%20exposure%20to%20a%20portfolio%20of%20stocks%20of%20U.S.%20companies%20%28%E2%80%9CRAE%20US%20Portfolio%E2%80%9D%29",
+   "policy_sentence": "The Fund seeks to achieve its investment objective by investing under normal circumstances at least 80% of its assets in securities of companies economically tied to the United States (for purposes of this section only, “U.S. companies”).",
+   "status": "pilot",
+   "trust": "PIMCO Equity Series",
+   "cik": "1479360",
+   "file_no_811": "811-22375",
+   "share_classes": [
+    {
+     "class_contract_id": "C000154278",
+     "class_name": "Institutional Class",
+     "ticker": "PKAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154279",
+     "class_name": "I-2",
+     "ticker": "PKAPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154282",
+     "class_name": "Class A",
+     "ticker": "PKAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000203310",
+     "class_name": "I-3",
+     "ticker": "",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000154283",
+     "class_name": "",
+     "ticker": "PKACX",
+     "source": "sec_ticker_file"
+    }
+   ],
+   "tickers": [
+    "PKAIX",
+    "PKAPX",
+    "PKAAX",
+    "PKACX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "PIMCO RAE US Fund",
    "series_id": "S000048956",
    "other_funds_count": 0,
    "note": "",
@@ -39817,9 +40566,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_effective"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-08-21, effective 2026-10-30.",
+   "status_note": "Policy change announced 2026-08-21, effective 2026-10-30. A later filing (2026-11-25 497) is shown for this fund.",
    "trust": "PIMCO Equity Series",
    "cik": "1479360",
    "file_no_811": "",
@@ -44706,6 +45456,41 @@
   },
   {
    "fund_name": "T-REX 2X LONG ANTHROPIC DAILY TARGET ETF",
+   "sec_list_name": "T-REX 2X Long Anthropic Daily Target ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000105497",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "497",
+   "accession": "0001771146-26-002359",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1771146/000177114626002359/ck0001771146-20261124.htm#:~:text=The%20Fund%2C%20under%20normal%20circumstances%2C%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20financial%20instruments%20that%20are%20designed%20to%20provide%2C%20in%20the%20aggregate%2C%20200%25%20exposure%20to%20the%20price%20performance%20of%20Anthropic%20on%20a%20daily%20basis.",
+   "policy_sentence": "The Fund, under normal circumstances, invests at least 80% of its net assets (plus any borrowings for investment purposes) in financial instruments that are designed to provide, in the aggregate, 200% exposure to the price performance of Anthropic on a daily basis.",
+   "status": "pilot",
+   "trust": "ETF Opportunities Trust",
+   "cik": "1771146",
+   "file_no_811": "811-23439",
+   "share_classes": [
+    {
+     "class_contract_id": "C000276273",
+     "class_name": "T-REX 2X Long Anthropic Daily Target ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-11-12 485BPOS filing."
+  },
+  {
+   "fund_name": "T-REX 2X LONG ANTHROPIC DAILY TARGET ETF",
    "series_id": "S000105497",
    "other_funds_count": 0,
    "note": "",
@@ -44721,8 +45506,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-24 497) is shown for this fund.",
    "trust": "ETF Opportunities Trust",
    "cik": "1771146",
    "file_no_811": "811-23439",
@@ -47284,6 +48071,41 @@
    "id_match": "header"
   },
   {
+   "fund_name": "The 3D Printing ETF",
+   "sec_list_name": "The 3D Printing ETF",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000052298",
+   "other_funds_count": 12,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "485BPOS",
+   "accession": "0001213900-26-123611",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1579982/000121390026123611/ea0312309-01_485bpos.htm#:~:text=The%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20total%20assets%20in%20securities%20that%20are%20included%20in%20the%20Fund%E2%80%99s%20benchmark%20Index%2C%20depositary%20receipts%20representing%20securities%20included%20in%20the%20Index%20or%20underlying%20stocks%20in%20respect%20of%20depositary%20receipts%20included%20in%20the%20Index.",
+   "policy_sentence": "The Fund normally invests at least 80% of its total assets in securities that are included in the Fund’s benchmark Index, depositary receipts representing securities included in the Index or underlying stocks in respect of depositary receipts included in the Index.",
+   "status": "pilot",
+   "trust": "ARK ETF Trust",
+   "cik": "1579982",
+   "file_no_811": "811-22883",
+   "share_classes": [
+    {
+     "class_contract_id": "C000164426",
+     "class_name": "The 3D Printing ETF",
+     "ticker": "PRNT",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PRNT"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
    "fund_name": "THE BROWN CAPITAL MANAGEMENT SMALL COMPANY FUND",
    "series_id": "S000010418",
    "other_funds_count": 0,
@@ -49733,6 +50555,54 @@
   },
   {
    "fund_name": "VanEck Intermediate Muni ETF",
+   "sec_list_name": "VanEck Intermediate Muni ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "MARKET VECTORS INTERMEDIATE MUNICIPAL INDEX ETF",
+     "years": "2010–2015"
+    },
+    {
+     "name": "VanEck Vectors AMT-Free Intermediate Municipal Index ETF",
+     "years": "2016–2020"
+    },
+    {
+     "name": "VanEck Vectors Intermediate Muni ETF",
+     "years": "2021"
+    }
+   ],
+   "series_id": "S000019190",
+   "other_funds_count": 83,
+   "note": "",
+   "filing_date": "2026-11-18",
+   "form": "497",
+   "accession": "0001137360-26-001059",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1137360/000113736026001059/nov182026485bfilings.htm#:~:text=In%20addition%2C%20each%20of%20VanEck%20California%200%2D5%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20California%200%2D10%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20High%20Yield%20Muni%20ETF%2C%20VanEck%20Intermediate%20Muni%20ETF%2C%20VanEck%20Long%20Muni%20ETF%2C%20VanEck%20New%20York%200%2D5%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20New%20York%200%2D10%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20Short%20High%20Yield%20Muni%20ETF%20and%20VanEck%20Short%20Muni%20ETF%20%28collectively%2C%20the%20%E2%80%9CMunicipal%20Funds%E2%80%9D%29%20has%20adopted%20a%20fundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20investments%20suggested%20by%20its%20name.%20For%20purposes%20of%20this%20policy%2C%20the%20term%20%E2%80%9Cassets%E2%80%9D%20means%20net%20assets%20plus%20the%20amount%20of%20borrowings%20for%20investment%20purposes.%20Accordingly%2C%20each%20Municipal%20Fund%20%28except%20VanEck%20California%200%2D5%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20California%200%2D10%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20New%20York%200%2D5%20Year%20Muni%20Ladder%20ETF%20and%20VanEck%20New%20York%200%2D10%20Year%20Muni%20Ladder%20ETF%29%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities.",
+   "policy_sentence": "In addition, each of VanEck California 0-5 Year Muni Ladder ETF, VanEck California 0-10 Year Muni Ladder ETF, VanEck High Yield Muni ETF, VanEck Intermediate Muni ETF, VanEck Long Muni ETF, VanEck New York 0-5 Year Muni Ladder ETF, VanEck New York 0-10 Year Muni Ladder ETF, VanEck Short High Yield Muni ETF and VanEck Short Muni ETF (collectively, the “Municipal Funds”) has adopted a fundamental investment policy to invest at least 80% of its assets in investments suggested by its name. For purposes of this policy, the term “assets” means net assets plus the amount of borrowings for investment purposes. Accordingly, each Municipal Fund (except VanEck California 0-5 Year Muni Ladder ETF, VanEck California 0-10 Year Muni Ladder ETF, VanEck New York 0-5 Year Muni Ladder ETF and VanEck New York 0-10 Year Muni Ladder ETF) will invest at least 80% of its assets in municipal securities.",
+   "status": "pilot",
+   "trust": "VanEck ETF Trust",
+   "cik": "1137360",
+   "file_no_811": "811-10325",
+   "share_classes": [
+    {
+     "class_contract_id": "C000053007",
+     "class_name": "VanEck Intermediate Muni ETF",
+     "ticker": "ITM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ITM"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "VanEck Intermediate Muni ETF",
    "series_id": "S000019190",
    "other_funds_count": 0,
    "note": "",
@@ -49762,9 +50632,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-09-15 497 filing.",
+   "status_note": "Same policy text as the 2026-09-15 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -49815,7 +50686,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-28 497 filing. A later filing (2026-09-23 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-08-28 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -49866,7 +50737,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-18 497 filing. A later filing (2026-09-23 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-08-18 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -49917,7 +50788,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-09-23 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -49967,7 +50838,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-09-23 497) is shown for this fund.",
+   "status_note": "A later filing (2026-11-18 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51472,6 +52343,41 @@
    "id_match": "header"
   },
   {
+   "fund_name": "Virtus NYSE(R) Terranova U.S. Quality Momentum ETF",
+   "sec_list_name": "Virtus NYSE(R) Terranova U.S. Quality Momentum ETF",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000070014",
+   "other_funds_count": 22,
+   "note": "",
+   "filing_date": "2026-11-23",
+   "form": "485BPOS",
+   "accession": "0001999371-26-025962",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1648403/000199937126025962/virtus-485bpos_112026.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20not%20less%20than%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20U.S.%20securities.",
+   "policy_sentence": "Under normal market conditions, the Fund will invest not less than 80% of its net assets (plus the amount of any borrowings for investment purposes) in U.S. securities.",
+   "status": "pilot",
+   "trust": "Virtus ETF Trust II",
+   "cik": "1648403",
+   "file_no_811": "811-23078",
+   "share_classes": [
+    {
+     "class_contract_id": "C000222917",
+     "class_name": "Virtus NYSE(R) Terranova U.S. Quality Momentum ETF",
+     "ticker": "JOET",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "JOET"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
    "fund_name": "Virtus Stone Harbor Emerging Markets Bond Fund",
    "series_id": "S000075276",
    "other_funds_count": 0,
@@ -51536,9 +52442,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_effective"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-09-15, effective 2026-11-16.",
+   "status_note": "Policy change announced 2026-09-15, effective 2026-11-16. A later filing (2026-11-23 485BPOS) is shown for this fund.",
    "trust": "Virtus ETF Trust II",
    "cik": "1648403",
    "file_no_811": "811-23078",
@@ -51697,6 +52604,43 @@
   },
   {
    "fund_name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "sec_list_name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000090687",
+   "other_funds_count": 11,
+   "note": "",
+   "filing_date": "2026-11-24",
+   "form": "485BPOS",
+   "accession": "0001999371-26-026218",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1722388/000199937126026218/vistashares-485bpos_112426.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20equity%20securities%20exhibiting%20high%20quality%20characteristics%20as%20selected%20via%20the%20Fund%E2%80%99s%20Equity%20Strategy%20or%20options%20contracts%20that%20provide%20exposure%20to%20those%20securities.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its net assets, plus borrowings for investment purposes, in equity securities exhibiting high quality characteristics as selected via the Fund’s Equity Strategy or options contracts that provide exposure to those securities.",
+   "status": "pilot",
+   "trust": "Tidal Trust III",
+   "cik": "1722388",
+   "file_no_811": "811-23312",
+   "share_classes": [
+    {
+     "class_contract_id": "C000257971",
+     "class_name": "VistaShares Target 15 Berkshire Select Income ETF",
+     "ticker": "OMAH",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "OMAH"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-25 485BPOS filing."
+  },
+  {
+   "fund_name": "VistaShares Target 15 Berkshire Select Income ETF",
    "series_id": "S000090687",
    "other_funds_count": 0,
    "note": "",
@@ -51712,8 +52656,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-24 485BPOS) is shown for this fund.",
    "trust": "Tidal Trust III",
    "cik": "1722388",
    "file_no_811": "811-23312",
@@ -53238,6 +54184,43 @@
   },
   {
    "fund_name": "YieldMax ® Memory and Storage Portfolio Option Income ETF",
+   "sec_list_name": "YieldMax(R) WarTech & Cyber Defense Portfolio Option Income ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "rename",
+   "name_note": "SEC series list shows: YieldMax(R) WarTech & Cyber Defense Portfolio Option Income ETF",
+   "formerly_named": [],
+   "series_id": "S000101612",
+   "other_funds_count": 27,
+   "note": "",
+   "filing_date": "2026-11-20",
+   "form": "485BPOS",
+   "accession": "0001999371-26-025918",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126025918/ym-485bpos_112026.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20the%20equity%20securities%20of%20Memory%20and%20Storage%20Device%20Companies%2C%20in%20Memory%20and%20Storage%20Device%20ETFs%2C%20and%20in%20options%20contracts%20on%20Memory%20and%20Storage%20Device%20Companies%20and%20on%20Memory%20and%20Storage%20Device%20ETFs.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its assets, plus borrowings for investment purposes, in the equity securities of Memory and Storage Device Companies, in Memory and Storage Device ETFs, and in options contracts on Memory and Storage Device Companies and on Memory and Storage Device ETFs.",
+   "status": "pilot",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
+   "share_classes": [
+    {
+     "class_contract_id": "C000271822",
+     "class_name": "YieldMax(R) Memory and Storage Portfolio Option Income ETF",
+     "ticker": "YRAM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "YRAM"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-08-21 485BPOS filing."
+  },
+  {
+   "fund_name": "YieldMax ® Memory and Storage Portfolio Option Income ETF",
    "series_id": "S000101612",
    "other_funds_count": 0,
    "note": "",
@@ -53253,8 +54236,10 @@
    "name_note": "SEC series list shows: YieldMax(R) WarTech & Cyber Defense Portfolio Option Income ETF",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-20 485BPOS) is shown for this fund.",
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",
@@ -53273,6 +54258,43 @@
   },
   {
    "fund_name": "YIELDMAX ® SPACE AND SATELLITE PORTFOLIO OPTION INCOME ETF",
+   "sec_list_name": "YieldMax(R) Digital Finance Ecosystem Portfolio Option Income ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "rename",
+   "name_note": "SEC series list shows: YieldMax(R) Digital Finance Ecosystem Portfolio Option Income ETF",
+   "formerly_named": [],
+   "series_id": "S000101609",
+   "other_funds_count": 27,
+   "note": "",
+   "filing_date": "2026-11-20",
+   "form": "485BPOS",
+   "accession": "0001999371-26-025918",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1924868/000199937126025918/ym-485bpos_112026.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20the%20equity%20securities%20of%20Space%20and%20Satellite%20Companies%2C%20in%20Space%20and%20Satellite%20ETFs%2C%20and%20in%20options%20contracts%20or%20swaps%20on%20Space%20and%20Satellite%20Companies%20and%20on%20Space%20and%20Satellite%20ETFs.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its assets, plus borrowings for investment purposes, in the equity securities of Space and Satellite Companies, in Space and Satellite ETFs, and in options contracts or swaps on Space and Satellite Companies and on Space and Satellite ETFs.",
+   "status": "pilot",
+   "trust": "Tidal Trust II",
+   "cik": "1924868",
+   "file_no_811": "811-23793",
+   "share_classes": [
+    {
+     "class_contract_id": "C000271819",
+     "class_name": "YieldMax(R) Space and Satellite Portfolio Option Income ETF",
+     "ticker": "ORBY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ORBY"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-11 485BPOS filing."
+  },
+  {
+   "fund_name": "YIELDMAX ® SPACE AND SATELLITE PORTFOLIO OPTION INCOME ETF",
    "series_id": "S000101609",
    "other_funds_count": 0,
    "note": "",
@@ -53288,8 +54310,10 @@
    "name_note": "SEC series list shows: YieldMax(R) Digital Finance Ecosystem Portfolio Option Income ETF",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-11-20 485BPOS) is shown for this fund.",
    "trust": "Tidal Trust II",
    "cik": "1924868",
    "file_no_811": "811-23793",

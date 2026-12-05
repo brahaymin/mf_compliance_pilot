@@ -71,12 +71,15 @@ def test_policy_sentences_and_other_row_fields_unchanged():
     """Every row is one of the 1,397 pre-fix rows, with its filing fields unchanged. Since the
     2 Dec 2026 rebuild the policy sentence and link come from the quote-checked extraction, and
     every pre-fix row is either on the page or listed for review."""
-    now = {(r["accession"], r["series_id"]): r for r in DATA["rows"]}
+    # rows added later by the daily update (scripts/apply_names_daily.py) are recorded in meta.daily_updates
+    daily = {(acc, sid) for u in DATA["meta"].get("daily_updates", []) for sid, acc in u.get("rows", [])}
+    now = {(r["accession"], r["series_id"]): r for r in DATA["rows"] if (r["accession"], r["series_id"]) not in daily}
+    assert len(daily) == len(DATA["rows"]) - len(now)
     assert len(INV) == 1397
     old_by_key = {(o["accession"], o["series_id"]): o for o in INV}
     assert set(now) <= set(old_by_key)
     reviewed = {(r["accession"], r["series_id"]) for r in REVIEW["rows"]}
-    assert set(old_by_key) == set(now) | reviewed
+    assert set(old_by_key) == set(now) | (reviewed & set(old_by_key))
     rebuilt = isinstance(DATA["meta"].get("verification"), dict)
     fields = ("filing_date", "form", "other_funds_count", "note") if rebuilt else \
         ("policy_sentence", "filing_date", "form", "sec_filing_url", "other_funds_count", "note")

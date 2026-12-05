@@ -115,8 +115,18 @@ def test_adapters_cover_all_seven_tabs_on_real_json():
 
 
 def test_fixture_contains_every_displayed_accession():
-    fx = json.loads(g.FIXTURE.read_text())
+    fx = g.load_fixture()
     assert {x["accession"] for x in g.all_triples()} <= set(fx["filings"])
+
+
+def test_sec_daily_records_never_override_the_db():
+    """A filing in both: the DB record is kept (the daily-index file only fills newer filings)."""
+    db = json.loads(g.FIXTURE.read_text())["filings"]
+    if g.SEC_DAILY_FIXTURE.exists():
+        daily = json.loads(g.SEC_DAILY_FIXTURE.read_text())["filings"]
+        merged = g.load_fixture()["filings"]
+        for a in set(db) & set(daily):
+            assert merged[a] == db[a]
 
 
 def test_names_unlabeled_missing_name_fails(tmp_path, monkeypatch):

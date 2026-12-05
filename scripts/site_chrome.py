@@ -178,7 +178,7 @@ def apply(root: Path = REPO, check: bool = False) -> list:
         if new != old:
             stale.append(page)
             if not check:
-                path.write_text(new, encoding="utf-8")
+                path.write_text(new, encoding="utf-8", newline="\n")   # Unix line ends on every OS
     return stale
 
 

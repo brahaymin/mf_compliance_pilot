@@ -71,6 +71,9 @@ def site(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "REVIEW", tmp_path / "review.json")
     monkeypatch.setattr(A, "FIXTURE", tmp_path / "fixture.json")
     monkeypatch.setattr(A, "NEW_ROWS", tmp_path / "new_rows.json")
+    (tmp_path / "cik_map.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(A, "CIK_MAP", tmp_path / "cik_map.json")
+    monkeypatch.setattr(A, "SEC_DAILY", tmp_path / "sec_daily.json")
     return tmp_path
 
 
@@ -137,6 +140,19 @@ def test_new_filing_becomes_the_latest_row_and_history_is_redone(site):
     assert data["meta"]["daily_updates"][-1]["rows_added"] == 1
     assert [r["key"]["data_point_id"] for r in fixture["rows"]] == ["S000000001"]
     assert review["rows"] == []
+    assert json.loads((site / "cik_map.json").read_text()) == {ACC_NEW: 1111111}
+    assert json.loads((site / "sec_daily.json").read_text())["filings"][ACC_NEW]["date"] == "2026-12-02"
+    assert data["meta"]["daily_updates"][-1]["rows"] == [["S000000001", ACC_NEW]]
+
+
+def test_a_link_not_in_the_trusts_folder_goes_to_review(site):
+    row = accepted(ACC_NEW)
+    row["document_url"] = row["document_url"].replace("/data/1111111/", "/data/9999999/")
+    res, docs = run_folder(site, [row], [filing(ACC_NEW)])
+    run(res, docs)
+    data, review, _ = load(site)
+    assert [r["accession"] for r in data["rows"]] == [ACC_OLD]
+    assert [r["reason"] for r in review["rows"]] == ["link_cik_not_the_trust"]
 
 
 def test_rerun_changes_nothing(site):

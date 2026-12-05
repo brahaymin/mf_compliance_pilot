@@ -40,6 +40,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FIXTURE = REPO / "tests" / "fixtures" / "source_dates_db.json"
+# Filings added by the Names daily update after the DB snapshot: date and form from the SEC daily form index
+# (scripts/apply_names_daily.py). Used only for accessions the DB fixture does not have.
+SEC_DAILY_FIXTURE = REPO / "tests" / "fixtures" / "source_dates_sec_daily.json"
 FEE_INDEX = REPO / "tests" / "fixtures" / "fee_filings_index.json"
 FEE_REVIEW = REPO / "publish" / "fee_currency_review.json"
 FEE_PARSER_MISREADS = REPO / "publish" / "fixtures" / "fee_parser_misreads.json"
@@ -1565,8 +1568,17 @@ _BANNER_TAG = re.compile(r'<p class="site-banner"[^>]*>(.*?)</p>', re.S | re.I)
 _ACCURACY_TAG = re.compile(r'<p class="accuracy-status"[^>]*>(.*?)</p>', re.S | re.I)
 
 
+def load_fixture():
+    """The DB-derived fixture, plus SEC-daily-index records for filings newer than the DB snapshot."""
+    fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    if SEC_DAILY_FIXTURE.exists():
+        for a, rec in json.loads(SEC_DAILY_FIXTURE.read_text(encoding="utf-8"))["filings"].items():
+            fx["filings"].setdefault(a, {"date": rec["date"], "form": rec["form"]})
+    return fx
+
+
 def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None):
-    fx = fx or json.loads(FIXTURE.read_text(encoding="utf-8"))
+    fx = fx or load_fixture()
     triples = all_triples(root_load)
     root = Path(root) if root else REPO
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
