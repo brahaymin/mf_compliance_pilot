@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -42,6 +43,9 @@ NAMES = REPO / "names_policy80.json"
 REVIEW = REPO / "publish" / "names_review_2026-12.json"
 FIXTURE = REPO / "tests" / "fixtures" / "names_link_anchors.json"
 NEW_ROWS = REPO / "publish" / "names_daily_new_rows.json"     # the rows added by the last run (for checks)
+CIK_MAP = REPO / "filing_cik_map.json"                         # accession -> the CIK its links use
+SEC_DAILY = REPO / "tests" / "fixtures" / "source_dates_sec_daily.json"   # date and form per the SEC daily index
+URL_CIK = re.compile(r"/Archives/edgar/data/(\d+)/")
 NAME_FIELDS = ("fund_name", "sec_list_name", "fund_name_source", "name_class", "name_note", "formerly_named")
 
 
@@ -183,6 +187,11 @@ def main(argv=None) -> int:
             except ids.IdentifierError as e:
                 leave_out("identifier_error", q, detail=str(e))
                 continue
+            # the link must use the trust's own CIK from the filing's SEC header (rule R57: never a filing
+            # agent's folder); filing_cik_map.json records it
+            if not row["cik"] or URL_CIK.search(url).group(1) != row["cik"]:
+                leave_out("link_cik_not_the_trust", q)
+                continue
             role, labels, notes = names_labels.label_row(row, doc.text, today)
             row.update(row_role=role, labels=labels, _notes=notes)
             new_rows.append(row)
@@ -233,12 +242,15 @@ def main(argv=None) -> int:
     v = meta["verification"]
     v.update(rows=len(data["rows"]), quote_checked=v["quote_checked"] + len(new_rows),
              highlight_checked=v["highlight_checked"] + len(new_rows))
+    if new_rows:
+        v["checked_at"] = today.isoformat()      # the date of the latest check (the new rows' check)
     meta["labels_as_of"] = today.isoformat()
     cost = json.loads((res / "cost.json").read_text(encoding="utf-8")) if (res / "cost.json").exists() else {}
     report = {"run": res.name, "applied_at": now, "days": summary.get("days"),
               "filings_sent": len(manifest), "rows_added": len(new_rows), "left_off": len(new_review),
               "measured_usd": cost.get("measured_usd"), "cik_disagreements": sum(
                   1 for s in ident_meta.get("series", []) if s.get("cik_disagreement"))}
+    report["rows"] = [[r["series_id"], r["accession"]] for r in new_rows]
     meta.setdefault("daily_updates", []).append(report)
     print(json.dumps({"rows_before": len(rows), "rows_added": len(new_rows), "rows_after": len(data["rows"]),
                       "counts": dict(sorted(counts.items()))}, indent=1))
@@ -254,6 +266,16 @@ def main(argv=None) -> int:
     review["counts"] = dict(collections.Counter(r["reason"] for r in review["rows"]))
     write_json(REVIEW, review)
     write_json(NEW_ROWS, {"run": res.name, "rows": [[r["series_id"], r["accession"]] for r in new_rows]})
+    cmap = json.loads(CIK_MAP.read_text(encoding="utf-8"))
+    daily = json.loads(SEC_DAILY.read_text(encoding="utf-8")) if SEC_DAILY.exists() else {
+        "source": "SEC daily form index (Archives/edgar/daily-index), via scripts/apply_names_daily.py; for "
+                  "filings newer than the DB snapshot in source_dates_db.json", "filings": {}}
+    for r in new_rows:
+        cmap[r["accession"]] = int(r["cik"])
+        daily["filings"][r["accession"]] = {"date": r["filing_date"], "form": r["form"], "run": res.name}
+    CIK_MAP.write_text(json.dumps(cmap, indent=0, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    daily["filings"] = dict(sorted(daily["filings"].items()))
+    write_json(SEC_DAILY, daily)
     return 0
 
 

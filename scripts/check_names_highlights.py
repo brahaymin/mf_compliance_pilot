@@ -40,6 +40,16 @@ PRIMARY = re.compile(r"^https://www\.sec\.gov/Archives/edgar/data/\d+/(\d{18})/(
                      r"[A-Za-z0-9._-]+\.(?:htm|html|txt)$", re.I)
 
 
+# sec.gov adds its own loader script to every document it serves, with a path that changes on each
+# request: <script type="text/javascript"  src="/h2X02R9q/Pyy/..."></script>. It is not part of the filing.
+SEC_LOADER = re.compile(rb'<script type="text/javascript"\s+src="/[A-Za-z0-9_/-]+"></script>')
+
+
+def filing_bytes(raw: bytes) -> bytes:
+    """A served document without the sec.gov loader script, for comparing two downloads."""
+    return SEC_LOADER.sub(b"", raw)
+
+
 def norm(s: str) -> str:
     return anchors.norm_space(s).translate(FOLD).lower()
 
@@ -107,7 +117,7 @@ def main(argv=None) -> int:
             body, code = fetched[url]
             live["http_200"] += code == 200
             cached = gzip.decompress(per_doc[url].read_bytes())
-            if hashlib.sha256(body).digest() == hashlib.sha256(cached).digest():
+            if hashlib.sha256(filing_bytes(body)).digest() == hashlib.sha256(filing_bytes(cached)).digest():
                 live["same_as_cache"] += 1
             else:
                 live["failed"].append({"url": url, "why": "live document differs from cache"})
