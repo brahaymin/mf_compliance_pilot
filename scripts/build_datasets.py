@@ -50,7 +50,7 @@ NAMES_FIELDS = [
     ("file_no_811", "text", "Investment Company Act file number of the trust (811-...). Blank if not matched or not in the filing header."),
     ("share_classes", "list", "Share classes of the fund: class_contract_id (C000...), class_name, ticker (blank if none), source (header or sec_ticker_file)."),
     ("tickers", "list", "Tickers of the fund's share classes (uppercase). Empty if none or not known (see id_match)."),
-    ("id_match", "text", "Where the identifiers come from: 'header' (fund tied to its series by the filing's SEC header) or 'sec_list' (exact name on the SEC fund list): all identifiers; 'header_filer' (the filing's SEC header lists the series and has a single filer): trust, CIK and 811- only, no share classes or tickers; blank: none (never guessed)."),
+    ("id_match", "text", "Where the identifiers come from: 'header' (fund tied to its series by the filing's SEC header) or 'sec_list' (exact name on the SEC fund list): all identifiers; 'header_filer' (the filing's SEC header lists the series and has a single filer): trust, CIK and 811- only, no share classes or tickers; 'header_series' (the same, plus the share classes and tickers the header lists under that series ID); blank: none (never guessed)."),
 ]
 
 NAMES_FILTERS = [

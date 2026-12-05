@@ -101,7 +101,7 @@ def identifier_errors(row) -> list:
     """SEC identifiers (scripts/apply_names_identifiers.py): well formed, and all blank when not matched."""
     out = []
     how = row.get("id_match")
-    if how not in ("header", "sec_list", "header_filer", ""):
+    if how not in ("header", "sec_list", "header_filer", "header_series", ""):
         return ["bad id_match"]
     for k in ("trust", "cik", "file_no_811"):
         if not isinstance(row.get(k), str):
@@ -121,6 +121,12 @@ def identifier_errors(row) -> list:
             out.append("header_filer row has share classes or tickers")
         if not row["trust"] or not row["cik"]:
             out.append("header_filer row is missing trust or cik")
+    if how == "header_series":
+        # trust and CIK from the single filer, share classes listed under the row's series ID in the header
+        if not row["trust"] or not row["cik"]:
+            out.append("header_series row is missing trust or cik")
+        if not classes or any(c.get("source") != "header" for c in classes if isinstance(c, dict)):
+            out.append("header_series row needs share classes from the header")
     if row["cik"] and not row["cik"].isdigit():
         out.append("bad cik")
     if row["file_no_811"] and not FILE_NO.match(row["file_no_811"]):

@@ -187,3 +187,55 @@ def test_gate_rejects_bad_identifiers(change, msg):
                 tickers=["ALFAX", "ALFIX"])
     assert names_gate.identifier_errors(good) == []
     assert msg in names_gate.identifier_errors(dict(good, **change))
+
+
+# ------------------------------------------------------------------ way 3: classes listed under the series ID
+
+import apply_names_header_classes as H  # noqa: E402
+
+HEADER = {"series": [
+    {"series_id": "S000000005", "classes": [
+        {"class_contract_id": "C000000051", "class_name": "Investor", "ticker": "solox"},
+        {"class_contract_id": "C000000052", "class_name": "Institutional", "ticker": None}]},
+    {"series_id": "S000000006", "classes": [
+        {"class_contract_id": "C000000061", "class_name": "Investor", "ticker": "OTHRX"}]}]}
+
+
+def trust_only(sid="S000000005"):
+    return {**row("0000000002-26-000002", sid), **A.blank(), "trust": "Solo Trust", "cik": "7654321",
+            "id_match": "header_filer"}
+
+
+def test_classes_listed_under_the_series_id_are_added():
+    r = trust_only()
+    assert H.upgrade(r, HEADER)
+    assert r["id_match"] == "header_series" and r["tickers"] == ["SOLOX"]
+    assert [c["class_contract_id"] for c in r["share_classes"]] == ["C000000051", "C000000052"]
+    assert (r["trust"], r["cik"]) == ("Solo Trust", "7654321")          # unchanged
+    assert names_gate.identifier_errors(r) == []
+
+
+@pytest.mark.parametrize("r,which", [
+    (trust_only("S000000009"), "series not listed in the header"),
+    (dict(trust_only(), id_match="header"), "only trust-only rows are upgraded"),
+    (dict(trust_only(), id_match=""), "a row with nothing tied stays blank"),
+])
+def test_header_classes_never_guess(r, which):
+    before = copy.deepcopy(r)
+    assert not H.upgrade(r, HEADER), which
+    assert r == before
+
+
+def test_header_series_gate():
+    r = trust_only()
+    H.upgrade(r, HEADER)
+    assert "header_series row needs share classes from the header" in names_gate.identifier_errors(
+        dict(r, share_classes=[], tickers=[]))
+    assert "header_series row is missing trust or cik" in names_gate.identifier_errors(dict(r, cik=""))
+
+
+def test_header_url_is_in_the_filing_folder():
+    r = {"accession": "0001193125-26-443751",
+         "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1605941/000119312526443751/d170728d497.htm#:~:text=x"}
+    assert H.header_url(r) == ("https://www.sec.gov/Archives/edgar/data/1605941/000119312526443751/"
+                               "0001193125-26-443751.hdr.sgml")
