@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1175,
+  "row_count": 1177,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -101,9 +101,9 @@
   "superseded_rows": 243,
   "verification": {
    "checked_at": "2026-12-09",
-   "rows": 1175,
-   "quote_checked": 1175,
-   "highlight_checked": 1175,
+   "rows": 1177,
+   "quote_checked": 1177,
+   "highlight_checked": 1177,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -147,10 +147,10 @@
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1170,
+   "rows_matched": 1172,
    "rows_trust_only": 0,
-   "rows_with_tickers": 933,
-   "distinct_tickers": 1868,
+   "rows_with_tickers": 935,
+   "distinct_tickers": 1869,
    "rows_series_classes": 276
   },
   "daily_updates": [
@@ -275,6 +275,28 @@
      [
       "S000107183",
       "0001398344-26-021528"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-08-2026-12-08",
+    "applied_at": "2026-12-09T16:03:31+00:00",
+    "days": [
+     "2026-12-08"
+    ],
+    "filings_sent": 2,
+    "rows_added": 2,
+    "left_off": 0,
+    "measured_usd": 0.06,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000057200",
+      "0002071844-26-002007"
+     ],
+     [
+      "S000054960",
+      "0001445546-26-009363"
      ]
     ]
    }
@@ -21295,6 +21317,43 @@
    "series_id": "S000054960",
    "other_funds_count": 0,
    "note": "",
+   "filing_date": "2026-12-08",
+   "form": "497",
+   "accession": "0001445546-26-009363",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009363/etf3_497e.htm#:~:text=In%20connection%20with%20the%20change%20to%20the%20Fund%E2%80%99s%20name%2C%20the%20Fund%20will%20adopt%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20investment%20borrowings%29%20in%20U.S.%2Dlisted%20equity%20securities%20issued%20by%20large%20capitalization%20companies.",
+   "policy_sentence": "In connection with the change to the Fund’s name, the Fund will adopt a non-fundamental investment policy to invest at least 80% of its net assets (including investment borrowings) in U.S.-listed equity securities issued by large capitalization companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
+   "cik": "1424212",
+   "file_no_811": "811-22245",
+   "share_classes": [
+    {
+     "class_contract_id": "C000172841",
+     "class_name": "First Trust Horizon Managed Volatility Domestic ETF",
+     "ticker": "HUSV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HUSV"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-12-01 497 filing."
+  },
+  {
+   "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "sec_list_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000054960",
+   "other_funds_count": 0,
+   "note": "",
    "filing_date": "2026-12-01",
    "form": "497",
    "accession": "0001445546-26-009076",
@@ -21318,9 +21377,10 @@
    "id_match": "header",
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-10-22 497 filing."
+   "status_note": "Same policy text as the 2026-10-22 497 filing. A later filing (2026-12-08 497) is shown for this fund."
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
@@ -21357,7 +21417,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-12-01 497) is shown for this fund."
+   "status_note": "A later filing (2026-12-08 497) is shown for this fund."
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
@@ -21379,7 +21439,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-12-01 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-08 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
    "cik": "1424212",
    "file_no_811": "811-22245",
@@ -22185,6 +22245,41 @@
     "FGKNX"
    ],
    "id_match": "header"
+  },
+  {
+   "fund_name": "Franklin Core U.S. Enhanced Equity ETF",
+   "sec_list_name": "Franklin Core U.S. Enhanced Equity ETF",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000057200",
+   "other_funds_count": 2,
+   "note": "",
+   "filing_date": "2026-12-08",
+   "form": "485BPOS",
+   "accession": "0002071844-26-002007",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1655589/000207184426002007/ftetfffasiu485bpos12082026.htm#:~:text=Under%20normal%20circumstances%2C%20the%20ETF%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20U.S.%20equity%20securities.",
+   "policy_sentence": "Under normal circumstances, the ETF invests at least 80% of its net assets in U.S. equity securities.",
+   "status": "pilot",
+   "trust": "Franklin Templeton ETF Trust",
+   "cik": "1655589",
+   "file_no_811": "811-23124",
+   "share_classes": [
+    {
+     "class_contract_id": "C000181968",
+     "class_name": "Franklin Core U.S. Enhanced Equity ETF",
+     "ticker": "FLQL",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FLQL"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
   },
   {
    "fund_name": "FRANKLIN FEDERAL TAX-FREE INCOME FUND",

@@ -1,0 +1,17 @@
+{
+ "checked_at": "2026-12-09T16:03:40+00:00",
+ "rows": 2,
+ "pass": 2,
+ "fail": 0,
+ "highlight": {
+  "unique": 2,
+  "first_of_several": 0
+ },
+ "fails": [],
+ "live_r57_sample": {
+  "checked": 2,
+  "http_200": 2,
+  "same_as_cache": 2,
+  "failed": []
+ }
+}
