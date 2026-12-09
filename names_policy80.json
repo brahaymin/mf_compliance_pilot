@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1174,
+  "row_count": 1175,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-04",
-   "rows": 1174,
-   "quote_checked": 1174,
-   "highlight_checked": 1174,
+   "checked_at": "2026-12-09",
+   "rows": 1175,
+   "quote_checked": 1175,
+   "highlight_checked": 1175,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,11 +143,11 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-04",
+  "labels_as_of": "2026-12-09",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1169,
+   "rows_matched": 1170,
    "rows_trust_only": 0,
    "rows_with_tickers": 933,
    "distinct_tickers": 1868,
@@ -256,6 +256,25 @@
      [
       "S000074624",
       "0001580642-26-008009"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-04-2026-12-07",
+    "applied_at": "2026-12-09T00:06:59+00:00",
+    "days": [
+     "2026-12-04",
+     "2026-12-07"
+    ],
+    "filings_sent": 3,
+    "rows_added": 1,
+    "left_off": 2,
+    "measured_usd": 0.21,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000107183",
+      "0001398344-26-021528"
      ]
     ]
    }
@@ -43116,6 +43135,41 @@
   },
   {
    "fund_name": "Roundhill Quantum Computing ETF",
+   "sec_list_name": "Roundhill Quantum Computing ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000107183",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-07",
+   "form": "497",
+   "accession": "0001398344-26-021528",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1976517/000139834426021528/fp0102009-1_497.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20%28which%20may%20include%20common%20stocks%20and%20depositary%20receipts%29%20or%20financial%20instruments%20%28i.e.%2C%20swap%20agreements%20or%20forward%20contracts%29%20that%20provide%20exposure%20to%20Quantum%20Computing%20Companies.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in equity securities (which may include common stocks and depositary receipts) or financial instruments (i.e., swap agreements or forward contracts) that provide exposure to Quantum Computing Companies.",
+   "status": "pilot",
+   "trust": "Roundhill ETF Trust",
+   "cik": "1976517",
+   "file_no_811": "811-23887",
+   "share_classes": [
+    {
+     "class_contract_id": "C000278087",
+     "class_name": "Roundhill Quantum Computing ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-08-04 485BPOS filing."
+  },
+  {
+   "fund_name": "Roundhill Quantum Computing ETF",
    "series_id": "S000107183",
    "other_funds_count": 0,
    "note": "",
@@ -43131,8 +43185,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-07 497) is shown for this fund.",
    "trust": "Roundhill ETF Trust",
    "cik": "1976517",
    "file_no_811": "811-23887",

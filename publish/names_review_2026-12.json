@@ -10,7 +10,8 @@
   "verdict:no_output (succeeded/max_tokens)": 4,
   "verdict:differs_unattributed": 7,
   "sentence_not_in_visible_text": 3,
-  "no_policy_for_this_fund": 44
+  "no_policy_for_this_fund": 45,
+  "no_answer:succeeded/max_tokens": 1
  },
  "rows": [
   {
@@ -3263,6 +3264,30 @@
    "verdict": "daily_update",
    "run": "daily-2026-11-18-2026-12-03",
    "occurrences": 2
+  },
+  {
+   "series_id": "S000064856",
+   "fund_name": "Gabelli Media Mogul Fund",
+   "accession": "0001829126-26-013138",
+   "form": "497",
+   "filing_date": "2026-12-04",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "In conjunction with this change, the Fund’s current investment policy to invest under normal market conditions at least 80% of its net assets, plus borrowings for investment purposes, in the media industry will be eliminated.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-04-2026-12-07"
+  },
+  {
+   "series_id": "S000023224",
+   "fund_name": "PIMCO Global Core Asset Allocation Fund",
+   "accession": "0001193125-26-489662",
+   "form": "497",
+   "filing_date": "2026-12-07",
+   "reason": "no_answer:succeeded/max_tokens",
+   "site_sentence": "",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-04-2026-12-07"
   }
  ]
 }
