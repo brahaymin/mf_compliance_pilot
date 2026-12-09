@@ -9,7 +9,7 @@
  "counts": {
   "anchor:unique_range": 636,
   "anchor:context_range": 236,
-  "anchor:first_match": 302
+  "anchor:first_match": 303
  },
  "rows": [
   {
@@ -15272,6 +15272,19 @@
    "match_count": 4,
    "anchor_type": "first_match",
    "doc_sha256": "51787059908eb93fc1747885af00f74d0e7519cc6481e8ffd7200ee9119f352f",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001398344-26-021528",
+    "tab": "Names",
+    "data_point_id": "S000107183",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20%28which%20may%20include%20common%20stocks%20and%20depositary%20receipts%29%20or%20financial%20instruments%20%28i.e.%2C%20swap%20agreements%20or%20forward%20contracts%29%20that%20provide%20exposure%20to%20Quantum%20Computing%20Companies.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "8f824a28b766bde9e3d3691f8922730279f0bb862eb166a6c065b56bd5e19fcb",
    "reason": null
   }
  ]
