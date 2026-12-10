@@ -7,7 +7,7 @@
   "parse_seconds_max": 6.5316
  },
  "counts": {
-  "anchor:unique_range": 636,
+  "anchor:unique_range": 638,
   "anchor:context_range": 236,
   "anchor:first_match": 303
  },
@@ -15285,6 +15285,32 @@
    "match_count": 3,
    "anchor_type": "first_match",
    "doc_sha256": "8f824a28b766bde9e3d3691f8922730279f0bb862eb166a6c065b56bd5e19fcb",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0002071844-26-002007",
+    "tab": "Names",
+    "data_point_id": "S000057200",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20ETF%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20U.S.%20equity%20securities.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "a0981f692cd2461008aa9dda24c76ededbd655ae4584d29fd5267f787df3c816",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001445546-26-009363",
+    "tab": "Names",
+    "data_point_id": "S000054960",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=In%20connection%20with%20the%20change%20to%20the%20Fund%E2%80%99s%20name%2C%20the%20Fund%20will%20adopt%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20investment%20borrowings%29%20in%20U.S.%2Dlisted%20equity%20securities%20issued%20by%20large%20capitalization%20companies.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "d34a1c38de0c309f2837b196a4429d82253d8ec9f7163f642c8783518af84263",
    "reason": null
   }
  ]
