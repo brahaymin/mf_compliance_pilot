@@ -1,6 +1,11 @@
 {
  "source": "SEC daily form index (Archives/edgar/daily-index), via scripts/apply_names_daily.py; for filings newer than the DB snapshot in source_dates_db.json",
  "filings": {
+  "0000912938-26-001189": {
+   "date": "2026-12-09",
+   "form": "497",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
   "0000919574-26-008194": {
    "date": "2026-11-19",
    "form": "497",
@@ -61,10 +66,20 @@
    "form": "497",
    "run": "daily-2026-12-08-2026-12-08"
   },
+  "0001445546-26-009380": {
+   "date": "2026-12-09",
+   "form": "497",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
   "0001580642-26-008009": {
    "date": "2026-12-01",
    "form": "497",
    "run": "daily-2026-11-18-2026-12-03"
+  },
+  "0001580642-26-008267": {
+   "date": "2026-12-09",
+   "form": "497",
+   "run": "daily-2026-12-09-2026-12-09"
   },
   "0001771146-26-002359": {
    "date": "2026-11-24",

@@ -7,8 +7,8 @@
   "parse_seconds_max": 6.5316
  },
  "counts": {
-  "anchor:unique_range": 638,
-  "anchor:context_range": 236,
+  "anchor:unique_range": 641,
+  "anchor:context_range": 237,
   "anchor:first_match": 303
  },
  "rows": [
@@ -15311,6 +15311,58 @@
    "match_count": 1,
    "anchor_type": "unique_range",
    "doc_sha256": "d34a1c38de0c309f2837b196a4429d82253d8ec9f7163f642c8783518af84263",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001445546-26-009380",
+    "tab": "Names",
+    "data_point_id": "S000054960",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=In%20connection%20with%20the%20change%20to%20the%20Fund%E2%80%99s%20name%2C%20the%20Fund%20will%20adopt%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20investment%20borrowings%29%20in%20U.S.%2Dlisted%20equity%20securities%20issued%20by%20large%20capitalization%20companies.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "59eb227d85e5707581c4b4db51e62712edce3e2ad4142ebc8736a1839d09f7f8",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0000912938-26-001189",
+    "tab": "Names",
+    "data_point_id": "S000085668",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=In%20addition%2C%20for%20MFS%20Active%20Intermediate%20Muni%20Bond%20ETF%20and%20MFS%20Active%20Short%20Muni%20Bond%20ETF%2C%20each%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20municipal%20instruments%2C%20the%20interest%20on%20which%20is%20exempt%20from%20U.S.%20Federal%20income%20tax%2C%20is%20fundamental%20and%20cannot%20be%20changed%20without%20the%20approval%20of%20a%20Majority%20Shareholder%20Vote.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "0876db10d8bc7bf2b74c24729f3a93cc770664f6af21cb5f511d6af59a5bc213",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0000912938-26-001189",
+    "tab": "Names",
+    "data_point_id": "S000108368",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=In%20addition%2C%20for%20MFS%20Active%20Intermediate%20Muni%20Bond%20ETF%20and%20MFS%20Active%20Short%20Muni%20Bond%20ETF%2C%20each%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20municipal%20instruments%2C%20the%20interest%20on%20which%20is%20exempt%20from%20U.S.%20Federal%20income%20tax%2C%20is%20fundamental%20and%20cannot%20be%20changed%20without%20the%20approval%20of%20a%20Majority%20Shareholder%20Vote.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "0876db10d8bc7bf2b74c24729f3a93cc770664f6af21cb5f511d6af59a5bc213",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001580642-26-008267",
+    "tab": "Names",
+    "data_point_id": "S000071242",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Principal%20Investment%20Strategies%3A-,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20total%20assets%20in%20the%20constituents%20of%20the%20Index.,-The%20Index%20is",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "d1dbbb0d58add5118b58e7de66c5d54a2cc14cf9b559ce544c00c51f12fb245b",
    "reason": null
   }
  ]

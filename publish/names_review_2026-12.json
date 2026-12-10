@@ -10,7 +10,7 @@
   "verdict:no_output (succeeded/max_tokens)": 4,
   "verdict:differs_unattributed": 7,
   "sentence_not_in_visible_text": 3,
-  "no_policy_for_this_fund": 45,
+  "no_policy_for_this_fund": 50,
   "no_answer:succeeded/max_tokens": 1
  },
  "rows": [
@@ -3288,6 +3288,66 @@
    "new_sentence": "",
    "verdict": "daily_update",
    "run": "daily-2026-12-04-2026-12-07"
+  },
+  {
+   "series_id": "S000000693",
+   "fund_name": "MFS ® Government Securities Fund",
+   "accession": "0000912938-26-001188",
+   "form": "497",
+   "filing_date": "2026-12-09",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "MFS (Massachusetts Financial Services Company, the fund’s investment adviser) normally invests at least 80% of the fund’s net assets in U.S. Government securities.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
+  {
+   "series_id": "S000002492",
+   "fund_name": "MFS ® Corporate Bond Fund",
+   "accession": "0000912938-26-001188",
+   "form": "497",
+   "filing_date": "2026-12-09",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "MFS (Massachusetts Financial Services Company, the fund's investment adviser) normally invests at least 80% of the fund’s net assets in corporate debt instruments.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
+  {
+   "series_id": "S000085666",
+   "fund_name": "MFS ® Active Core Plus Bond ETF",
+   "accession": "0000912938-26-001189",
+   "form": "497",
+   "filing_date": "2026-12-09",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "MFS (Massachusetts Financial Services Company, the fund’s investment adviser) normally invests at least 80% of the fund’s net assets in debt instruments.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
+  {
+   "series_id": "S000068882",
+   "fund_name": "MFS International Large Cap Value Fund",
+   "accession": "0000912938-26-001187",
+   "form": "497",
+   "filing_date": "2026-12-09",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "MFS (Massachusetts Financial Services Company, the fund’s investment adviser) normally invests at least 80% of the fund’s net assets in value companies.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-09-2026-12-09"
+  },
+  {
+   "series_id": "S000076470",
+   "fund_name": "MFS ® Core Bond Fund",
+   "accession": "0000912938-26-001187",
+   "form": "497",
+   "filing_date": "2026-12-09",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "MFS (Massachusetts Financial Services Company, the fund’s investment adviser) normally invests at least 80% of the fund’s net assets in investment grade quality debt instruments.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-09-2026-12-09"
   }
  ]
 }

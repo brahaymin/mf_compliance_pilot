@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1177,
+  "row_count": 1181,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-09",
-   "rows": 1177,
-   "quote_checked": 1177,
-   "highlight_checked": 1177,
+   "checked_at": "2026-12-10",
+   "rows": 1181,
+   "quote_checked": 1181,
+   "highlight_checked": 1181,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,14 +143,14 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-09",
+  "labels_as_of": "2026-12-10",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1172,
+   "rows_matched": 1176,
    "rows_trust_only": 0,
-   "rows_with_tickers": 935,
-   "distinct_tickers": 1869,
+   "rows_with_tickers": 939,
+   "distinct_tickers": 1870,
    "rows_series_classes": 276
   },
   "daily_updates": [
@@ -297,6 +297,36 @@
      [
       "S000054960",
       "0001445546-26-009363"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-09-2026-12-09",
+    "applied_at": "2026-12-10T16:53:08+00:00",
+    "days": [
+     "2026-12-09"
+    ],
+    "filings_sent": 5,
+    "rows_added": 4,
+    "left_off": 5,
+    "measured_usd": 0.09,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000054960",
+      "0001445546-26-009380"
+     ],
+     [
+      "S000085668",
+      "0000912938-26-001189"
+     ],
+     [
+      "S000108368",
+      "0000912938-26-001189"
+     ],
+     [
+      "S000071242",
+      "0001580642-26-008267"
      ]
     ]
    }
@@ -21317,6 +21347,43 @@
    "series_id": "S000054960",
    "other_funds_count": 0,
    "note": "",
+   "filing_date": "2026-12-09",
+   "form": "497",
+   "accession": "0001445546-26-009380",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1424212/000144554626009380/etf3_497e.htm#:~:text=In%20connection%20with%20the%20change%20to%20the%20Fund%E2%80%99s%20name%2C%20the%20Fund%20will%20adopt%20a%20non%2Dfundamental%20investment%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20investment%20borrowings%29%20in%20U.S.%2Dlisted%20equity%20securities%20issued%20by%20large%20capitalization%20companies.",
+   "policy_sentence": "In connection with the change to the Fund’s name, the Fund will adopt a non-fundamental investment policy to invest at least 80% of its net assets (including investment borrowings) in U.S.-listed equity securities issued by large capitalization companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
+   "cik": "1424212",
+   "file_no_811": "811-22245",
+   "share_classes": [
+    {
+     "class_contract_id": "C000172841",
+     "class_name": "First Trust Horizon Managed Volatility Domestic ETF",
+     "ticker": "HUSV",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HUSV"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-12-08 497 filing."
+  },
+  {
+   "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "sec_list_name": "First Trust Horizon Managed Volatility Domestic ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000054960",
+   "other_funds_count": 0,
+   "note": "",
    "filing_date": "2026-12-08",
    "form": "497",
    "accession": "0001445546-26-009363",
@@ -21340,9 +21407,10 @@
    "id_match": "header",
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-12-01 497 filing."
+   "status_note": "Same policy text as the 2026-12-01 497 filing. A later filing (2026-12-09 497) is shown for this fund."
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
@@ -21380,7 +21448,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-10-22 497 filing. A later filing (2026-12-08 497) is shown for this fund."
+   "status_note": "Same policy text as the 2026-10-22 497 filing. A later filing (2026-12-09 497) is shown for this fund."
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
@@ -21417,7 +21485,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-12-08 497) is shown for this fund."
+   "status_note": "A later filing (2026-12-09 497) is shown for this fund."
   },
   {
    "fund_name": "First Trust Horizon Managed Volatility Domestic ETF",
@@ -21439,7 +21507,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-12-08 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-09 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND III",
    "cik": "1424212",
    "file_no_811": "811-22245",
@@ -34695,6 +34763,43 @@
   },
   {
    "fund_name": "MFS ® Active Intermediate Muni Bond ETF",
+   "sec_list_name": "MFS Active Intermediate Muni Bond ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000085668",
+   "other_funds_count": 12,
+   "note": "",
+   "filing_date": "2026-12-09",
+   "form": "497",
+   "accession": "0000912938-26-001189",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2018846/000091293826001189/c497.htm#:~:text=In%20addition%2C%20for%20MFS%20Active%20Intermediate%20Muni%20Bond%20ETF%20and%20MFS%20Active%20Short%20Muni%20Bond%20ETF%2C%20each%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20municipal%20instruments%2C%20the%20interest%20on%20which%20is%20exempt%20from%20U.S.%20Federal%20income%20tax%2C%20is%20fundamental%20and%20cannot%20be%20changed%20without%20the%20approval%20of%20a%20Majority%20Shareholder%20Vote.",
+   "policy_sentence": "In addition, for MFS Active Intermediate Muni Bond ETF and MFS Active Short Muni Bond ETF, each Fund’s policy to invest at least 80% of the Fund’s net assets in municipal instruments, the interest on which is exempt from U.S. Federal income tax, is fundamental and cannot be changed without the approval of a Majority Shareholder Vote.",
+   "status": "pilot",
+   "trust": "MFS Active Exchange Traded Funds Trust",
+   "cik": "2018846",
+   "file_no_811": "811-23953",
+   "share_classes": [
+    {
+     "class_contract_id": "C000251002",
+     "class_name": "MFS Active Intermediate Muni Bond ETF",
+     "ticker": "MFSM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MFSM"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-09 497 filing."
+  },
+  {
+   "fund_name": "MFS ® Active Intermediate Muni Bond ETF",
    "series_id": "S000085668",
    "other_funds_count": 0,
    "note": "",
@@ -34710,8 +34815,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-09 497) is shown for this fund.",
    "trust": "MFS Active Exchange Traded Funds Trust",
    "cik": "2018846",
    "file_no_811": "811-23953",
@@ -34730,6 +34837,41 @@
   },
   {
    "fund_name": "MFS ® Active Short Muni Bond ETF",
+   "sec_list_name": "MFS Active Short Muni Bond ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000108368",
+   "other_funds_count": 12,
+   "note": "",
+   "filing_date": "2026-12-09",
+   "form": "497",
+   "accession": "0000912938-26-001189",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2018846/000091293826001189/c497.htm#:~:text=In%20addition%2C%20for%20MFS%20Active%20Intermediate%20Muni%20Bond%20ETF%20and%20MFS%20Active%20Short%20Muni%20Bond%20ETF%2C%20each%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20in%20municipal%20instruments%2C%20the%20interest%20on%20which%20is%20exempt%20from%20U.S.%20Federal%20income%20tax%2C%20is%20fundamental%20and%20cannot%20be%20changed%20without%20the%20approval%20of%20a%20Majority%20Shareholder%20Vote.",
+   "policy_sentence": "In addition, for MFS Active Intermediate Muni Bond ETF and MFS Active Short Muni Bond ETF, each Fund’s policy to invest at least 80% of the Fund’s net assets in municipal instruments, the interest on which is exempt from U.S. Federal income tax, is fundamental and cannot be changed without the approval of a Majority Shareholder Vote.",
+   "status": "pilot",
+   "trust": "MFS Active Exchange Traded Funds Trust",
+   "cik": "2018846",
+   "file_no_811": "",
+   "share_classes": [
+    {
+     "class_contract_id": "C000279350",
+     "class_name": "MFS Active Short Muni Bond ETF",
+     "ticker": "MFSX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MFSX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "MFS ® Active Short Muni Bond ETF",
    "series_id": "S000108368",
    "other_funds_count": 0,
    "note": "",
@@ -34745,8 +34887,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-09 497) is shown for this fund.",
    "trust": "MFS Active Exchange Traded Funds Trust",
    "cik": "2018846",
    "file_no_811": "811-23953",
@@ -35183,6 +35327,48 @@
   },
   {
    "fund_name": "Monarch Ambassador Income Index ETF",
+   "sec_list_name": "Monarch Ambassador Income Index ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Monarch Ambassador Income ETF",
+     "years": "2021–2024"
+    }
+   ],
+   "series_id": "S000071242",
+   "other_funds_count": 6,
+   "note": "",
+   "filing_date": "2026-12-09",
+   "form": "497",
+   "accession": "0001580642-26-008267",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1644419/000158064226008267/monarch-etfs_497.htm#:~:text=Principal%20Investment%20Strategies%3A-,The%20Fund%20invests%20at%20least%2080%25%20of%20its%20total%20assets%20in%20the%20constituents%20of%20the%20Index.,-The%20Index%20is",
+   "policy_sentence": "The Fund invests at least 80% of its total assets in the constituents of the Index.",
+   "status": "pilot",
+   "trust": "Northern Lights Fund Trust IV",
+   "cik": "1644419",
+   "file_no_811": "811-23066",
+   "share_classes": [
+    {
+     "class_contract_id": "C000226137",
+     "class_name": "Monarch Ambassador Income Index ETF",
+     "ticker": "MAMB",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MAMB"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-24 485BPOS filing."
+  },
+  {
+   "fund_name": "Monarch Ambassador Income Index ETF",
    "series_id": "S000071242",
    "other_funds_count": 0,
    "note": "",
@@ -35203,8 +35389,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-09 497) is shown for this fund.",
    "trust": "Northern Lights Fund Trust IV",
    "cik": "1644419",
    "file_no_811": "811-23066",
