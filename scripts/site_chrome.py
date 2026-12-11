@@ -187,7 +187,8 @@ def blocks_for(page: str, kind: str, names_text: str) -> dict:
         "  </div>\n"
         f"  <p class=\"foot-fine\">{html.escape(FOOTER)}</p>\n"
         "</footer>\n"
-        '<script src="site.js?v=20261211-redesign" defer></script>'
+        '<script src="site.js?v=20261211-redesign" defer></script>\n'
+        '<script src="chat.js?v=20261211-chat" defer></script>'
     )
     return {"header": header, "accuracy": accuracy, "footer": footer}
 

@@ -1,0 +1,2 @@
+# Python packages for the Vercel functions in api/ (the chat assistant). Tests: requirements-dev.txt.
+anthropic==2.18.0
