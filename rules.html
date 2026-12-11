@@ -6,14 +6,17 @@
   <meta name="description" content="Browse structured mutual-fund prospectus rules from public SEC filings. Filter by regulatory issue, family, category, or keyword. Each rule includes a version timeline and EDGAR identifiers. MF Feedback Pilot; not legal advice.">
   <title>Rules (sample) — MF Feedback Pilot</title>
   <link rel="stylesheet" href="pilot.css?v=20261125-launch">
-  <link rel="stylesheet" href="site.css?v=20261125-fees">
+  <link rel="stylesheet" href="site.css?v=20261211-redesign">
 </head>
 <body>
   <a class="sr-only" href="#searchInput">Skip to search</a>
   <!-- site-chrome:header -->
 <header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span><span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>
+    <span class="site-live" title="New filings are added every business day">Updated daily</span>
+  </div>
   <nav class="site-nav" aria-label="Pilot pages">
-    <a class="site-brand" href="index.html">MF Feedback Pilot</a>
     <a href="index.html">Names rule</a>
     <a href="rules.html" aria-current="page">Rules (sample)</a>
     <a href="priorities.html">Free guide</a>
@@ -23,6 +26,10 @@
     <a href="etf.html">MF to ETF</a>
   </nav>
   <p class="site-banner" role="note">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</p>
+<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Your message here &middot; 728&times;90</span>
+</aside>
 </header>
 <!-- /site-chrome:header -->
   <main class="wrap">
@@ -50,7 +57,7 @@
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<p class="accuracy-status" data-accuracy="unreviewed">Accuracy: unreviewed. This tab has not been graded yet; check each item against the linked SEC filing.</p>
+<details class="accuracy-box" data-accuracy="unreviewed"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Not yet graded<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="unreviewed">Accuracy: unreviewed. This tab has not been graded yet; check each item against the linked SEC filing.</p></details>
 <!-- /site-chrome:accuracy -->
 
     <section class="panel" aria-label="Search and filter rules">
@@ -135,8 +142,19 @@
     </footer>
   </main>
 <!-- site-chrome:footer -->
-<footer class="site-footer"><p>MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p></footer>
-<script src="site.js?v=20261125-links" defer></script>
+<aside class="ad-slot ad-banner" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>
+</aside>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="index.html">Names rule</a></li><li><a href="rules.html">Rules (sample)</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
+  </div>
+  <p class="foot-fine">MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
+</footer>
+<script src="site.js?v=20261211-redesign" defer></script>
 <!-- /site-chrome:footer -->
   <script src="pilot.js?v=20261130-legacy" defer></script>
 </body>

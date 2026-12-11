@@ -17,14 +17,17 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="site.css?v=20261125-fees">
+  <link rel="stylesheet" href="site.css?v=20261211-redesign">
 </head>
 <body>
   <a class="sr-only" href="#names">Skip to names rule table</a>
   <!-- site-chrome:header -->
 <header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span><span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>
+    <span class="site-live" title="New filings are added every business day">Updated daily</span>
+  </div>
   <nav class="site-nav" aria-label="Pilot pages">
-    <a class="site-brand" href="index.html">MF Feedback Pilot</a>
     <a href="index.html" aria-current="page">Names rule</a>
     <a href="rules.html">Rules (sample)</a>
     <a href="priorities.html">Free guide</a>
@@ -34,6 +37,10 @@
     <a href="etf.html">MF to ETF</a>
   </nav>
   <p class="site-banner" role="note">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</p>
+<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Your message here &middot; 728&times;90</span>
+</aside>
 </header>
 <!-- /site-chrome:header -->
   <main class="wrap">
@@ -45,16 +52,11 @@
           Pilot extract of 80% investment-policy sentences from public SEC EDGAR
           filings (Rule 35d-1). Only the fields published in the JSON are shown.
         </p>
-        <div class="badge-row" aria-hidden="true">
-          <span class="badge">MF Feedback Pilot</span>
-          <span class="badge">Pilot data, not legal advice</span>
-          <span class="badge">Public filings</span>
-        </div>
         <dl id="names-meta" class="names-meta"></dl>
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<p class="accuracy-status" data-accuracy="graded">Fund names are taken from the linked filing. Where the SEC yearly series list still differs, that list name is noted on the row. Earlier series-list names are shown as “formerly named.” Every policy sentence on this page was checked word for word against its filing, and every link was checked to open the filing with that sentence highlighted (1,181 of 1,181, 2026-12-10). A person checked 20 random rows against the filings on 2026-12-02: 20 of 20 correct.</p>
+<details class="accuracy-box" data-accuracy="graded"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Checked against the filings<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="graded">Fund names are taken from the linked filing. Where the SEC yearly series list still differs, that list name is noted on the row. Earlier series-list names are shown as “formerly named.” Every policy sentence on this page was checked word for word against its filing, and every link was checked to open the filing with that sentence highlighted (1,181 of 1,181, 2026-12-10). A person checked 20 random rows against the filings on 2026-12-02: 20 of 20 correct.</p></details>
 <!-- /site-chrome:accuracy -->
 
     <section class="explainer" aria-labelledby="explainer-title">
@@ -99,10 +101,21 @@
     </footer>
   </main>
 <!-- site-chrome:footer -->
-<footer class="site-footer"><p>MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p></footer>
-<script src="site.js?v=20261125-links" defer></script>
+<aside class="ad-slot ad-banner" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>
+</aside>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="index.html">Names rule</a></li><li><a href="rules.html">Rules (sample)</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
+  </div>
+  <p class="foot-fine">MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
+</footer>
+<script src="site.js?v=20261211-redesign" defer></script>
 <!-- /site-chrome:footer -->
   <script src="query.js?v=20261204-tickers" defer></script>
-  <script src="names.js?v=20261210-daily1" defer></script>
+  <script src="names.js?v=20261211-redesign" defer></script>
 </body>
 </html>

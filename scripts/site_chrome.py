@@ -119,6 +119,25 @@ def names_accuracy(names_json: Path) -> str:
     )
 
 
+STATUS_LABEL = {"graded": "Checked against the filings", "supervised": "Supervised pilot",
+                "unreviewed": "Not yet graded"}
+
+# Advertising placeholders (CEO, 11 Dec 2026). Plain labeled boxes: no ad network, no third-party script,
+# no tracking. A real ad replaces the inside of the box later, after review.
+AD_TOP = (
+    '<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">\n'
+    '  <span class="ad-label">Advertisement</span>\n'
+    '  <span class="ad-body">Your message here &middot; 728&times;90</span>\n'
+    "</aside>"
+)
+AD_BOTTOM = (
+    '<aside class="ad-slot ad-banner" aria-label="Advertisement">\n'
+    '  <span class="ad-label">Advertisement</span>\n'
+    '  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>\n'
+    "</aside>"
+)
+
+
 def blocks_for(page: str, kind: str, names_text: str) -> dict:
     links = []
     for name, label, _ in PAGES:
@@ -126,18 +145,42 @@ def blocks_for(page: str, kind: str, names_text: str) -> dict:
         links.append(f'    <a href="{name}"{cur}>{html.escape(label)}</a>')
     header = (
         '<header class="site-header">\n'
+        '  <div class="site-bar">\n'
+        '    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span>'
+        '<span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>\n'
+        '    <span class="site-live" title="New filings are added every business day">Updated daily</span>\n'
+        "  </div>\n"
         '  <nav class="site-nav" aria-label="Pilot pages">\n'
-        '    <a class="site-brand" href="index.html">MF Feedback Pilot</a>\n'
         + "\n".join(links) + "\n"
         "  </nav>\n"
         f'  <p class="site-banner" role="note">{html.escape(BANNER)}</p>\n'
+        f"{AD_TOP}\n"
         "</header>"
     )
     text = {"names": names_text, "fees": FEES, "etf": ETF}.get(kind, UNREVIEWED)
     status = {"names": "graded", "fees": "supervised", "etf": "supervised"}.get(kind, "unreviewed")
-    accuracy = f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p>'
-    footer = (f'<footer class="site-footer"><p>{html.escape(FOOTER)}</p></footer>\n'
-              '<script src="site.js?v=20261125-links" defer></script>')
+    accuracy = (f'<details class="accuracy-box" data-accuracy="{status}">'
+                f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
+                f'<span class="acc-more">How we check</span></summary>'
+                f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p></details>')
+    pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l, _ in PAGES)
+    footer = (
+        f"{AD_BOTTOM}\n"
+        '<footer class="site-footer">\n'
+        '  <div class="foot-grid">\n'
+        '    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p>'
+        "<p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it "
+        "came from. New filings are added every business day.</p></div>\n"
+        f'    <div><p class="foot-head">Pages</p><ul class="foot-links">{pages}</ul></div>\n'
+        '    <div><p class="foot-head">Source</p><ul class="foot-links">'
+        '<li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li>'
+        '<li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li>'
+        "</ul></div>\n"
+        "  </div>\n"
+        f"  <p class=\"foot-fine\">{html.escape(FOOTER)}</p>\n"
+        "</footer>\n"
+        '<script src="site.js?v=20261211-redesign" defer></script>'
+    )
     return {"header": header, "accuracy": accuracy, "footer": footer}
 
 
@@ -164,7 +207,7 @@ def render(text: str, blocks: dict) -> str:
             idx = text.index("</main>") + len("</main>")
             text = text[:idx] + "\n" + wrap(name, body) + text[idx:]
     if 'href="site.css' not in text:
-        text = text.replace("</head>", '  <link rel="stylesheet" href="site.css?v=20261125-fees">\n</head>', 1)
+        text = text.replace("</head>", '  <link rel="stylesheet" href="site.css?v=20261211-redesign">\n</head>', 1)
     return text
 
 
