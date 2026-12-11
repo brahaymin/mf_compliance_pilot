@@ -60,6 +60,9 @@ def test_accuracy_status_is_honest():
             else:
                 assert "not yet published as a score" in acc
             assert f"{score:.2f}" not in acc  # do not present the stale 0.90 names grade
+        elif page == "library.html":
+            assert 'data-accuracy="mixed"' in acc
+            assert "not yet checked by a person" in acc and "sample checked by a person" in acc
         elif page == "fees.html":
             assert 'data-accuracy="supervised"' in acc
         elif page == "etf.html":

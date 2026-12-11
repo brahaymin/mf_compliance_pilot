@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/search.py": {
+      "includeFiles": "{datasets/**,names_policy80.json,rules_library.json,mcp_server/datasets.py,mcp_server/library_search.py}"
+    }
+  }
+}

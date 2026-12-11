@@ -106,13 +106,86 @@ def names_definition() -> dict:
             "rows_checked": ver.get("rows"),
             "checked_at": ver.get("checked_at"),
         },
+        "search": {"title": "fund_name", "text": "policy_sentence", "kind": "Names Rule: 80% policy",
+                   "status": "Quote and link checked against the filing"},
         "methodology": "Every rule and label: mf_compliance docs/rules-and-labels.md (master list).",
         "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice.",
     }
 
 
+LIBRARY_FIELDS = [
+    ("kind", "text", "'waivers' (sales-charge waiver), 'breakpoints' (sales-charge breakpoint) or 'privileges' (discount privilege such as rights of accumulation or a letter of intent)."),
+    ("kind_label", "text", "Plain name of the kind."),
+    ("fund_name", "text", "Fund the row is about, as the filing names it; 'All funds of <trust>' when the filing says it applies to all its funds."),
+    ("trust", "text", "Registrant (trust) that made the filing."),
+    ("class_scope", "text", "Share classes the row applies to, as the filing says ('all' when not limited)."),
+    ("series_ids", "list", "SEC series IDs of the funds the row applies to."),
+    ("tickers", "list", "Tickers of the share classes the row applies to (uppercase), when known."),
+    ("accession", "text", "SEC accession number of the filing."),
+    ("form", "text", "SEC form of the filing (485BPOS or 497)."),
+    ("filing_date", "date", "Date the filing was made (YYYY-MM-DD)."),
+    ("quote", "text", "The filing's own words, word for word."),
+    ("summary", "text", "One line built from the fields read from the quote (who qualifies, conditions, limits, or the breakpoint range)."),
+    ("section_heading", "text", "Heading of the filing section the quote is under."),
+    ("charge_type", "text", "Sales charge the waiver applies to: front_end, cdsc or other."),
+    ("category", "text", "Kind of waiver or privilege (e.g. retirement_plan, employee, rights_of_accumulation)."),
+    ("sec_filing_url", "url", "Link to the filing; opens at the quoted sentence when exact_spot is true."),
+    ("exact_spot", "boolean", "True when the link highlights the quote (one sentence); false for table rows."),
+    ("labels", "list", "Status labels (see labels)."),
+]
+
+LIBRARY_FILTERS = [
+    {"id": "q", "type": "text", "label": "Search",
+     "help": "Fund name, trust, ticker, series ID, words of the filing, category or date.",
+     "fields": ["fund_name", "trust", "tickers", "series_ids", "quote", "summary", "section_heading", "category",
+                "kind_label", "accession", "filing_date"]},
+    {"id": "kind", "type": "any_of", "label": "Kind", "field": "kind",
+     "options": ["waivers", "breakpoints", "privileges"]},
+    {"id": "ticker", "type": "token", "label": "Ticker", "field": "tickers",
+     "help": "One or more tickers (any case, separated by commas or spaces)."},
+    {"id": "series_id", "type": "any_of", "label": "Series ID", "field": "series_ids"},
+    {"id": "filed_from", "type": "date_min", "label": "Filed on or after", "field": "filing_date"},
+    {"id": "filed_to", "type": "date_max", "label": "Filed on or before", "field": "filing_date"},
+]
+
+
+def library_definition() -> dict:
+    data_file = REPO / "rules_library.json"
+    data = json.loads(data_file.read_text(encoding="utf-8"))
+    meta = data.get("meta") or {}
+    return {
+        "schema": "mf_pilot.dataset/1",
+        "id": "library",
+        "title": "Sales-charge waivers, breakpoints and discount privileges",
+        "page": SITE + "library.html",
+        "data": "rules_library.json",
+        "rows_path": "rows",
+        "data_sha256": sha256_file(data_file),
+        "generated_at": meta.get("generated_at"),
+        "row_count": len(data.get("rows") or []),
+        "key": ["accession", "kind", "quote"],
+        "citation_fields": ["accession", "filing_date", "form", "sec_filing_url"],
+        "fields": [{"name": n, "type": t, "description": d} for n, t, d in LIBRARY_FIELDS],
+        "labels": {"unchecked": {"label": "Not yet checked by a person",
+                                 "rule": "Every row until a person has checked a random sample of this dataset."}},
+        "filters": LIBRARY_FILTERS,
+        "default_sort": [{"field": "fund_name", "order": "asc"}, {"field": "kind", "order": "asc"},
+                         {"field": "filing_date", "order": "asc"}],
+        "quality": {
+            "quote_check": "Every quote appears in its filing word for word.",
+            "fund_tie": "Every row is tied to SEC series IDs by the fund's exact SEC list name or an all-funds statement.",
+            "person_review": None,
+            "filings": meta.get("filings"),
+        },
+        "search": {"title": "fund_name", "text": "quote", "kind_field": "kind_label",
+                   "status": "Quote matched word for word; not yet checked by a person"},
+        "methodology": meta.get("method"),
+        "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice.",
+    }
+
+
 def build() -> dict[str, dict]:
-    defs = {"names": names_definition()}
+    defs = {"names": names_definition(), "library": library_definition()}
     index = {"schema": "mf_pilot.datasets/1",
              "datasets": [{"id": k, "title": v["title"], "definition": f"datasets/{k}.json",
                            "data_sha256": v["data_sha256"], "row_count": v["row_count"]}

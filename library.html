@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search mutual fund rules from public SEC EDGAR filings: 80% name policies, sales-charge waivers, breakpoints and discount privileges, each with its filing. Not legal advice.">
+  <title>Search the library — MF Feedback Pilot</title>
+  <link rel="stylesheet" href="pilot.css?v=20261125-launch">
+  <link rel="stylesheet" href="library.css?v=20261211-search">
+  <link rel="stylesheet" href="site.css?v=20261211-redesign">
+</head>
+<body>
+  <a class="sr-only" href="#results">Skip to results</a>
+  <!-- site-chrome:header -->
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span><span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>
+    <span class="site-live" title="New filings are added every business day">Updated daily</span>
+  </div>
+  <nav class="site-nav" aria-label="Pilot pages">
+    <a href="library.html" aria-current="page">Search</a>
+    <a href="index.html">Names rule</a>
+    <a href="rules.html">Rules (sample)</a>
+    <a href="priorities.html">Free guide</a>
+    <a href="family-contacts.html">Family contacts</a>
+    <a href="coverage.html">Coverage</a>
+    <a href="fees.html">Fee changes</a>
+    <a href="etf.html">MF to ETF</a>
+  </nav>
+  <p class="site-banner" role="note">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</p>
+<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Your message here &middot; 728&times;90</span>
+</aside>
+</header>
+<!-- /site-chrome:header -->
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-card">
+        <p class="pilot-disclaimer">Pilot data, not legal advice</p>
+        <h1>Search the library</h1>
+        <p>
+          One search across every rule this site has pulled from public SEC filings: funds' 80% name
+          policies, sales-charge waivers, breakpoints and discount privileges. Every result quotes the
+          filing word for word and links to it.
+        </p>
+      </div>
+    </header>
+<!-- site-chrome:accuracy -->
+<details class="accuracy-box" data-accuracy="mixed"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Shown on each result<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="mixed">Accuracy: depends on the result. 80% name policies: checked word for word against each filing, every link checked, and a random sample checked by a person. Sales-charge waivers, breakpoints and discount privileges: each quote matched word for word in its filing and tied to the fund&#x27;s SEC series ID, but not yet checked by a person; each result says which applies.</p></details>
+<!-- /site-chrome:accuracy -->
+
+    <form id="searchForm" class="lib-search" role="search" action="library.html">
+      <label for="q">Fund name, ticker, trust, series ID, or words of the rule</label>
+      <div class="lib-row">
+        <input id="q" name="q" type="search" autocomplete="off" maxlength="200"
+               placeholder="e.g. rights of accumulation AGTHX, or &quot;letter of intent&quot;">
+        <button type="submit">Search</button>
+      </div>
+      <div class="lib-chips" role="group" aria-label="What to search">
+        <button type="button" class="chip" data-scope="" aria-pressed="true">Everything</button>
+        <button type="button" class="chip" data-scope="names" aria-pressed="false">80% name policies</button>
+        <button type="button" class="chip" data-scope="library:waivers" aria-pressed="false">Sales-charge waivers</button>
+        <button type="button" class="chip" data-scope="library:breakpoints" aria-pressed="false">Breakpoints</button>
+        <button type="button" class="chip" data-scope="library:privileges" aria-pressed="false">Discount privileges</button>
+      </div>
+      <p class="lib-try">Try:
+        <a href="?q=rights+of+accumulation">rights of accumulation</a> ·
+        <a href="?q=%22letter+of+intent%22">"letter of intent"</a> ·
+        <a href="?q=AGTHX">AGTHX</a> ·
+        <a href="?q=liquidat&amp;scope=names">liquidating funds</a>
+      </p>
+    </form>
+
+    <p id="status" class="lib-status" role="status" aria-live="polite"></p>
+    <section id="results" class="lib-results" aria-label="Search results"></section>
+    <div class="lib-more"><button type="button" id="more" hidden>Show more results</button></div>
+
+    <section class="explainer" aria-labelledby="about-title">
+      <h2 id="about-title">What is in the library</h2>
+      <p><strong>80% name policies</strong> (Names Rule): every sentence was checked word for word against its
+        filing, every link was checked to open the filing at that sentence, and a person checked a random sample.</p>
+      <p><strong>Sales-charge waivers, breakpoints and discount privileges</strong>: a first set from 41 filings.
+        Each quote was matched word for word in its filing and each row is tied to the fund's SEC series ID,
+        but a person has not checked them yet; they say so on every result. More filings, and how each rule
+        changed over the years, are being added.</p>
+    </section>
+  </main>
+<!-- site-chrome:footer -->
+<aside class="ad-slot ad-banner" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>
+</aside>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="rules.html">Rules (sample)</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
+  </div>
+  <p class="foot-fine">MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
+</footer>
+<script src="site.js?v=20261211-redesign" defer></script>
+<!-- /site-chrome:footer -->
+  <script src="library.js?v=20261211-search" defer></script>
+</body>
+</html>

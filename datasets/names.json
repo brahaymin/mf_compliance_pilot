@@ -273,6 +273,12 @@
   "rows_checked": 1182,
   "checked_at": "2026-12-11"
  },
+ "search": {
+  "title": "fund_name",
+  "text": "policy_sentence",
+  "kind": "Names Rule: 80% policy",
+  "status": "Quote and link checked against the filing"
+ },
  "methodology": "Every rule and label: mf_compliance docs/rules-and-labels.md (master list).",
  "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice."
 }

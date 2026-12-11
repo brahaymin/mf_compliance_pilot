@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 # (file, nav label, accuracy kind)
 PAGES = (
+    ("library.html", "Search", "library"),
     ("index.html", "Names rule", "names"),
     ("rules.html", "Rules (sample)", "unreviewed"),
     ("priorities.html", "Free guide", "unreviewed"),
@@ -57,6 +58,13 @@ ETF = (
     "Two active ETF classes that are not yet effective, and four closed-series older classes, have "
     "no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full "
     "filing; check each item against the linked SEC document."
+)
+
+LIBRARY = (
+    "Accuracy: depends on the result. 80% name policies: checked word for word against each filing, every "
+    "link checked, and a random sample checked by a person. Sales-charge waivers, breakpoints and discount "
+    "privileges: each quote matched word for word in its filing and tied to the fund's SEC series ID, but not "
+    "yet checked by a person; each result says which applies."
 )
 
 UNREVIEWED = (
@@ -120,7 +128,7 @@ def names_accuracy(names_json: Path) -> str:
 
 
 STATUS_LABEL = {"graded": "Checked against the filings", "supervised": "Supervised pilot",
-                "unreviewed": "Not yet graded"}
+                "unreviewed": "Not yet graded", "mixed": "Shown on each result"}
 
 # Advertising placeholders (CEO, 11 Dec 2026). Plain labeled boxes: no ad network, no third-party script,
 # no tracking. A real ad replaces the inside of the box later, after review.
@@ -157,8 +165,8 @@ def blocks_for(page: str, kind: str, names_text: str) -> dict:
         f"{AD_TOP}\n"
         "</header>"
     )
-    text = {"names": names_text, "fees": FEES, "etf": ETF}.get(kind, UNREVIEWED)
-    status = {"names": "graded", "fees": "supervised", "etf": "supervised"}.get(kind, "unreviewed")
+    text = {"names": names_text, "fees": FEES, "etf": ETF, "library": LIBRARY}.get(kind, UNREVIEWED)
+    status = {"names": "graded", "fees": "supervised", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
     accuracy = (f'<details class="accuracy-box" data-accuracy="{status}">'
                 f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
                 f'<span class="acc-more">How we check</span></summary>'

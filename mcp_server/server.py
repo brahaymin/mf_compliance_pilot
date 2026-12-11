@@ -20,6 +20,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datasets as D  # noqa: E402
+import library_search as S  # noqa: E402
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
@@ -162,6 +163,22 @@ def get_methodology(dataset: str = "names") -> dict:
     d = ds.definition
     return {"version": _version(ds), "labels": d.get("labels"), "quality": d.get("quality"),
             "methodology": d.get("methodology"), "not_advice": d.get("not_advice")}
+
+
+@mcp.tool()
+@_refusal
+def search_library(query: str, dataset: str | None = None, filters: dict[str, Any] | None = None,
+                   limit: int = 20, offset: int = 0) -> dict:
+    """Search everything the site publishes at once (the site's Search page gives the same results).
+
+    query: words that must all appear (any order, any case), or a "quoted phrase"; a fund name, ticker,
+    series ID, trust, or words of the rule, e.g. "rights of accumulation AGTHX" or "letter of intent 13 months".
+    dataset: limit to one dataset ("names" for 80% policies, "library" for sales-charge waivers, breakpoints
+    and discount privileges); filters: that dataset's own filters (describe_dataset), e.g.
+    {"kind": ["breakpoints"]}. Results are ranked (fund name and ticker matches first, then newest filing);
+    each has the quote snippet, the filing's accession, date, form and sec_filing_url, and a status saying
+    whether a person has checked that dataset. Cite them."""
+    return S.search(SOURCE, query, dataset, filters, limit, offset)
 
 
 # ---------------------------------------------------------------- Names Rule tools (friendly names)

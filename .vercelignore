@@ -1,3 +1,2 @@
 docs/drafts
-# MCP server code: run by clients, not served by the site (the site serves datasets/ and the data)
-mcp_server
+mcp_server/__pycache__

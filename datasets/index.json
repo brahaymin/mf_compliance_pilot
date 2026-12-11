@@ -7,6 +7,13 @@
    "definition": "datasets/names.json",
    "data_sha256": "a5bd1f91eaf91211b2a2c56d5d5c3fbeed926a54335ecc8d1437d7a70d068193",
    "row_count": 1182
+  },
+  {
+   "id": "library",
+   "title": "Sales-charge waivers, breakpoints and discount privileges",
+   "definition": "datasets/library.json",
+   "data_sha256": "46b5c8dc1562a18e458a67f089369bcd87e1aa80e7ff32649be5e27f07b39729",
+   "row_count": 793
   }
  ]
 }
