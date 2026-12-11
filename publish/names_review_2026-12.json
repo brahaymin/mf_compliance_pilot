@@ -10,7 +10,7 @@
   "verdict:no_output (succeeded/max_tokens)": 4,
   "verdict:differs_unattributed": 7,
   "sentence_not_in_visible_text": 3,
-  "no_policy_for_this_fund": 50,
+  "no_policy_for_this_fund": 53,
   "no_answer:succeeded/max_tokens": 1
  },
  "rows": [
@@ -3348,6 +3348,42 @@
    "new_sentence": "",
    "verdict": "daily_update",
    "run": "daily-2026-12-09-2026-12-09"
+  },
+  {
+   "series_id": "S000006212",
+   "fund_name": "Hotchkis & Wiley Large Cap Disciplined Value Fund",
+   "accession": "0000894189-26-032475",
+   "form": "497",
+   "filing_date": "2026-12-10",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities of large capitalization companies that meet Hotchkis & Wiley Capital Management, LLC’s (the “Advisor”) definition of value.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-10-2026-12-10"
+  },
+  {
+   "series_id": "S000039502",
+   "fund_name": "Hotchkis & Wiley Global Value Fund",
+   "accession": "0000894189-26-032475",
+   "form": "497",
+   "filing_date": "2026-12-10",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Effective on or about August 31, 2026, the Fund will seek to achieve its objective by investing at least 80% of its net assets plus borrowings for investment purposes in U.S. and non-U.S. companies (as defined below), which may include companies located or operating in established or emerging markets, that meet Hotchkis & Wiley Capital Management, LLC’s (the “Advisor”) definition of value.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-10-2026-12-10"
+  },
+  {
+   "series_id": "S000090687",
+   "fund_name": "VistaShares Target 15 Berkshire Select Income ETF",
+   "accession": "0001999371-26-027406",
+   "form": "497",
+   "filing_date": "2026-12-10",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Under normal circumstances, the Fund will invest at least 80% of the value of its net assets, plus borrowings for investment purposes, in equity securities exhibiting high quality characteristics as selected via the Fund’s Equity Strategy or options contracts that provide exposure to those securities.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-10-2026-12-10"
   }
  ]
 }

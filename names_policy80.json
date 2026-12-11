@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1181,
+  "row_count": 1182,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-10",
-   "rows": 1181,
-   "quote_checked": 1181,
-   "highlight_checked": 1181,
+   "checked_at": "2026-12-11",
+   "rows": 1182,
+   "quote_checked": 1182,
+   "highlight_checked": 1182,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,13 +143,13 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-10",
+  "labels_as_of": "2026-12-11",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1176,
+   "rows_matched": 1177,
    "rows_trust_only": 0,
-   "rows_with_tickers": 939,
+   "rows_with_tickers": 940,
    "distinct_tickers": 1870,
    "rows_series_classes": 276
   },
@@ -327,6 +327,24 @@
      [
       "S000071242",
       "0001580642-26-008267"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-10-2026-12-10",
+    "applied_at": "2026-12-11T18:19:01+00:00",
+    "days": [
+     "2026-12-10"
+    ],
+    "filings_sent": 3,
+    "rows_added": 1,
+    "left_off": 3,
+    "measured_usd": 0.09,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000039502",
+      "0000894189-26-032477"
      ]
     ]
    }
@@ -27578,6 +27596,55 @@
   },
   {
    "fund_name": "Hotchkis & Wiley Global Value Fund",
+   "sec_list_name": "Hotchkis & Wiley Global Value Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000039502",
+   "other_funds_count": 5,
+   "note": "",
+   "filing_date": "2026-12-10",
+   "form": "497",
+   "accession": "0000894189-26-032477",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1145022/000089418926032477/ck0001145022-20261210.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20seeks,LLC%E2%80%99s%20%28the%20%E2%80%9CAdvisor%E2%80%9D%29%20definition%20of%20value.",
+   "policy_sentence": "Under normal circumstances, the Fund seeks to achieve its objective by investing at least 80% of its net assets plus borrowings for investment purposes in U.S. and non-U.S. companies (as defined below), which may include companies located or operating in established or emerging markets, that meet Hotchkis & Wiley Capital Management, LLC’s (the “Advisor”) definition of value.",
+   "status": "pilot",
+   "trust": "HOTCHKIS & WILEY FUNDS /DE/",
+   "cik": "1145022",
+   "file_no_811": "811-10487",
+   "share_classes": [
+    {
+     "class_contract_id": "C000279546",
+     "class_name": "ETF Class",
+     "ticker": "HWGV",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000121672",
+     "class_name": "Class I",
+     "ticker": "HWGIX",
+     "source": "sec_ticker_file"
+    },
+    {
+     "class_contract_id": "C000121673",
+     "class_name": "Class A",
+     "ticker": "HWGAX",
+     "source": "sec_ticker_file"
+    }
+   ],
+   "tickers": [
+    "HWGV",
+    "HWGIX",
+    "HWGAX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "Hotchkis & Wiley Global Value Fund",
    "series_id": "S000039502",
    "other_funds_count": 2,
    "note": "Policy sentence appears in a filing covering 2 other funds; it may not apply to every fund.",
@@ -27593,8 +27660,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-10 497) is shown for this fund.",
    "trust": "HOTCHKIS & WILEY FUNDS /DE/",
    "cik": "1145022",
    "file_no_811": "811-10487",
@@ -38368,9 +38437,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-09-25, effective about 2026-12-11.",
+   "status_note": "Policy change announced 2026-09-25, effective 2026-12-11.",
    "trust": "NYLIM FUNDS",
    "cik": "787441",
    "file_no_811": "811-04550",
@@ -38453,9 +38522,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-09-25, effective about 2026-12-11.",
+   "status_note": "Policy change announced 2026-09-25, effective 2026-12-11.",
    "trust": "NYLIM FUNDS",
    "cik": "787441",
    "file_no_811": "811-04550",

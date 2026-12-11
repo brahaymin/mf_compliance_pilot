@@ -7,7 +7,7 @@
   "parse_seconds_max": 6.5316
  },
  "counts": {
-  "anchor:unique_range": 641,
+  "anchor:unique_range": 642,
   "anchor:context_range": 237,
   "anchor:first_match": 303
  },
@@ -15363,6 +15363,19 @@
    "match_count": 1,
    "anchor_type": "context_range",
    "doc_sha256": "d1dbbb0d58add5118b58e7de66c5d54a2cc14cf9b559ce544c00c51f12fb245b",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0000894189-26-032477",
+    "tab": "Names",
+    "data_point_id": "S000039502",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20seeks,LLC%E2%80%99s%20%28the%20%E2%80%9CAdvisor%E2%80%9D%29%20definition%20of%20value.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "476bbe9626beb551fad1d3ab41c4aa58b9b73e00ba5cf4cf455e492c8e6686ad",
    "reason": null
   }
  ]

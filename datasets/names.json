@@ -5,9 +5,9 @@
  "page": "https://mfcompliancepilot.vercel.app/index.html",
  "data": "names_policy80.json",
  "rows_path": "rows",
- "data_sha256": "c9b86bdcd3fc04bd8d66958d36cc0c9acaa8bdda9aee2ade8cf6b47b1c2b2e0f",
+ "data_sha256": "a5bd1f91eaf91211b2a2c56d5d5c3fbeed926a54335ecc8d1437d7a70d068193",
  "generated_at": "2026-12-02T06:27:17+00:00",
- "row_count": 1181,
+ "row_count": 1182,
  "key": [
   "accession",
   "series_id"
@@ -270,8 +270,8 @@
    "seed": 20261202,
    "method": "20 random rows; for each, the link was opened and the sentence and fund checked against the filing."
   },
-  "rows_checked": 1181,
-  "checked_at": "2026-12-10"
+  "rows_checked": 1182,
+  "checked_at": "2026-12-11"
  },
  "methodology": "Every rule and label: mf_compliance docs/rules-and-labels.md (master list).",
  "not_advice": "Pilot data from public SEC EDGAR filings; not legal or compliance advice."
