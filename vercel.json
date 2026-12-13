@@ -6,10 +6,6 @@
     "api/chat.py": {
       "includeFiles": "{datasets/**,names_policy80.json,rules_library.json,mcp_server/datasets.py,mcp_server/library_search.py}",
       "maxDuration": 60
-    },
-    "api/fund.py": {
-      "includeFiles": "mcp_server/db_queries.py",
-      "maxDuration": 15
     }
   }
 }
