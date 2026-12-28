@@ -2,13 +2,13 @@
 "asof_year": 2026,
 "db": {
 "by_form": {
-"485BPOS": 54884,
-"497": 106441,
-"497K": 253564,
+"485BPOS": 55012,
+"497": 106955,
+"497K": 254615,
 "N-1A/A": 1
 },
-"filing_date_max": "2026-11-18",
-"filings_total": 414890,
+"filing_date_max": "2026-12-22",
+"filings_total": 416583,
 "funds": 34379,
 "share_classes": 89099
 },
