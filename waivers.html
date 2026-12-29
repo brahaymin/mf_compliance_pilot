@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales charge waivers, in the filing's own words</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="waivers.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">Loadmap</div>
+    <nav aria-label="Main">
+      <a href="#find">Find a passage</a>
+      <a href="#changes">What changed</a>
+      <a href="#firms">Firms</a>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
+      <h1>Every waiver, in the fund's own words, one click from the filing.</h1>
+      <p class="lede">Describe the client. Loadmap finds waivers, breakpoints and firm rules that fit and quote prospectus filings word for word, and links you to it on Edgar.</p>
+    </div>
+    <div class="hero-facts" id="facts"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="find" class="panel lift">
+    <h2>Find a passage</h2>
+    <p class="sub">Pick a situation, a fund family or a firm. Results are the filings' own text; nothing is summarized or reworded.</p>
+    <div class="chips" id="cats" role="group" aria-label="Situation"></div>
+    <div class="filters">
+      <label>Fund family <select id="fam"><option value="">All</option></select></label>
+      <label>Firm <select id="firm"><option value="">All, including the fund's own waivers</option></select></label>
+      <label class="grow">Words in the passage <input id="q" type="search" placeholder="for example: rollover, 403(b), death"></label>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="results" class="results"></div>
+    <button type="button" id="more" class="more" hidden>Show more</button>
+  </section>
+
+  <section id="changes">
+    <h2>What changed</h2>
+    <p class="sub">Each change links to the most recent filing with the old wording and the filing with the new wording. Both sides are quoted word for word.</p>
+    <div id="changelist" class="changelist"></div>
+  </section>
+
+  <section id="firms" class="panel">
+    <h2>Firms</h2>
+    <p class="sub">Firms with their own waiver lists in these filings. Pick one to see its passages.</p>
+    <div class="chips" id="firmchips"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Source: SEC EDGAR filings of the DWS and Alger fund trusts. Passages are copied exactly as filed. Highlighted landing works in Chrome and Edge; other browsers open the same filing at the top.</p>
+    <p id="gen"></p>
+  </footer>
+</main>
+<script src="waivers.js"></script>
+</body>
+</html>

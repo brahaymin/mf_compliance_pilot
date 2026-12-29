@@ -1,0 +1,191 @@
+// Waiver sample page. Shows filing passages exactly as stored; every link is a primary document with a
+// #:~:text= fragment built and checked by scripts/build_waiver_sample.py. Nothing here rewrites a passage.
+(function () {
+  "use strict";
+  var CATS = [
+    ["large_purchase", "Large purchases"], ["ira", "IRAs and rollovers"], ["retirement_plan", "Retirement plans"],
+    ["required_distribution", "Required minimum distributions"], ["death_disability", "Death or disability"],
+    ["systematic_withdrawal", "Systematic withdrawals"], ["wrap_fee", "Advisory and fee-based programs"],
+    ["reinvestment", "Reinstatement and reinvestment"], ["exchange", "Exchanges"], ["employee", "Employees and affiliates"],
+    ["intermediary_platform", "Platforms and intermediaries"], ["other", "Other"]
+  ];
+  var FIRMS = [
+    [/^merrill/i, "Merrill"], [/baird/i, "Baird"], [/^stifel/i, "Stifel"], [/^janney/i, "Janney"],
+    [/^(oppenheimer|opco)/i, "Oppenheimer"], [/^morgan stanley/i, "Morgan Stanley"], [/^j\.?p\.? morgan/i, "J.P. Morgan"],
+    [/^ameriprise/i, "Ameriprise"], [/^raymond james/i, "Raymond James"], [/^edward jones/i, "Edward Jones"],
+    [/^wells fargo/i, "Wells Fargo"], [/^lpl/i, "LPL"]
+  ];
+  var PAGE = 25;
+  var state = { cat: "", fam: "", firm: "", q: "", shown: PAGE };
+  var data = null;
+
+  function firmName(f) {
+    if (!f) return "";
+    for (var i = 0; i < FIRMS.length; i++) if (FIRMS[i][0].test(f)) return FIRMS[i][1];
+    return f;
+  }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    var p = d.split("-");
+    var m = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1];
+    return m + " " + (+p[2]) + ", " + p[0];
+  }
+  function link(c) {
+    return el("a", { href: c.url + c.fragment, target: "_blank", rel: "noopener" }, ["Open on EDGAR"]);
+  }
+  function citeLine(c, cls) {
+    return el("div", { class: cls || "cite" }, [c.form + " filed " + fmtDate(c.date) + " · accession " + c.accession + " · ", link(c)]);
+  }
+
+  function matches(p) {
+    if (state.cat && p.cat !== state.cat) return false;
+    if (state.fam && p.family !== state.fam) return false;
+    if (state.firm === "_fund" && p.firmName) return false;
+    if (state.firm && state.firm !== "_fund" && p.firmName !== state.firm) return false;
+    if (state.q && p.quote.toLowerCase().indexOf(state.q) < 0) return false;
+    return true;
+  }
+
+  function card(p) {
+    var top = p.cites[0];
+    var meta = el("div", { class: "meta" }, [
+      el("strong", { text: p.heading || (p.firmName ? p.firmName : "Fund waiver") }),
+      el("span", { text: p.trust })
+    ]);
+    var kids = [meta, el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), citeLine(top)];
+    if (p.cites.length > 1) {
+      var list = el("ul", {}, p.cites.slice(1).map(function (c) { return el("li", {}, [citeLine(c, "")]); }));
+      kids.push(el("details", { class: "others" }, [el("summary", { text: "Same words in " + (p.cites.length - 1) + " other filing" + (p.cites.length > 2 ? "s" : "") }), list]));
+    }
+    return el("article", { class: "card" }, kids);
+  }
+
+  function renderResults() {
+    var hits = data.passages.filter(matches);
+    var box = document.getElementById("results");
+    box.textContent = "";
+    hits.slice(0, state.shown).forEach(function (p) { box.appendChild(card(p)); });
+    document.getElementById("count").textContent = hits.length + " passage" + (hits.length === 1 ? "" : "s");
+    document.getElementById("more").hidden = hits.length <= state.shown;
+  }
+
+  function chip(label, pressed, onClick) {
+    var b = el("button", { type: "button", class: "chip", "aria-pressed": String(pressed) }, [label]);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function renderCats() {
+    var box = document.getElementById("cats");
+    box.textContent = "";
+    box.appendChild(chip("Everything", !state.cat, function () { state.cat = ""; state.shown = PAGE; renderCats(); renderResults(); }));
+    CATS.forEach(function (c) {
+      if (!data.passages.some(function (p) { return p.cat === c[0]; })) return;
+      box.appendChild(chip(c[1], state.cat === c[0], function () { state.cat = c[0]; state.shown = PAGE; renderCats(); renderResults(); }));
+    });
+  }
+
+  // Word-level marks of what differs between the two sides; the words themselves are never changed.
+  function diffMarks(a, b) {
+    var x = a.split(/\s+/), y = b.split(/\s+/), n = x.length, m = y.length, i, j;
+    var L = [];
+    for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var keepA = new Array(n).fill(false), keepB = new Array(m).fill(false);
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (x[i] === y[j]) { keepA[i] = keepB[j] = true; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+    }
+    return [toNodes(x, keepA), toNodes(y, keepB)];
+  }
+  function toNodes(ws, keep) {
+    var out = [], run = [], marked = null;
+    function flush() {
+      if (!run.length) return;
+      var t = run.join(" ");
+      out.push(marked ? el("mark", { text: t }) : document.createTextNode(t));
+      out.push(document.createTextNode(" "));
+      run = [];
+    }
+    ws.forEach(function (w, k) {
+      var m = !keep[k];
+      if (marked !== null && m !== marked) flush();
+      marked = m; run.push(w);
+    });
+    flush();
+    return out;
+  }
+
+  function renderChanges() {
+    var box = document.getElementById("changelist");
+    var rows = data.changes.slice().sort(function (a, b) {
+      return ((b.new && b.new.date) || "").localeCompare((a.new && a.new.date) || "");
+    });
+    rows.forEach(function (c) {
+      var nodes = c.old && c.new ? diffMarks(c.old.quote, c.new.quote) : [null, null];
+      function side(s, cls, label, ns) {
+        if (!s) return el("div", { class: "side " + cls }, [el("div", { class: "label", text: label }), el("p", { text: cls === "old" ? "Not in the earlier filing." : "No longer in the later filing." })]);
+        return el("div", { class: "side " + cls }, [el("div", { class: "label", text: label }), el("p", {}, ns || [s.quote]), citeLine(s)]);
+      }
+      var when = (c.new && c.new.date) || (c.old && c.old.date);
+      box.appendChild(el("article", { class: "change" }, [
+        el("div", { class: "when" }, [el("div", { text: fmtDate(when) }), el("div", { text: [firmName(c.firm), c.family].filter(Boolean).join(" · ") }), el("div", { class: "cite", text: c.trust })]),
+        el("div", { class: "body" }, [side(c.old, "old", "Before", nodes[0]), side(c.new, "new", "After", nodes[1])])
+      ]));
+    });
+    if (!rows.length) box.appendChild(el("p", { class: "sub", text: "No changes in this sample." }));
+  }
+
+  function renderFirms() {
+    var counts = {};
+    data.passages.forEach(function (p) { if (p.firmName) counts[p.firmName] = (counts[p.firmName] || 0) + 1; });
+    var names = Object.keys(counts).sort();
+    var sel = document.getElementById("firm");
+    var o = el("option", { value: "_fund" }, ["The fund's own waivers only"]);
+    sel.appendChild(o);
+    var box = document.getElementById("firmchips");
+    names.forEach(function (n) {
+      sel.appendChild(el("option", { value: n }, [n]));
+      box.appendChild(chip(n + " (" + counts[n] + ")", false, function () {
+        state.firm = n; sel.value = n; state.shown = PAGE; renderResults();
+        document.getElementById("find").scrollIntoView({ behavior: "smooth" });
+      }));
+    });
+  }
+
+  function init(d) {
+    data = d;
+    data.passages.forEach(function (p) { p.firmName = firmName(p.firm); });
+    var fams = Array.from(new Set(data.passages.map(function (p) { return p.family; }))).sort();
+    var famSel = document.getElementById("fam");
+    fams.forEach(function (f) { famSel.appendChild(el("option", { value: f }, [f])); });
+    var filings = new Set();
+    data.passages.forEach(function (p) { p.cites.forEach(function (c) { filings.add(c.accession); }); });
+    var facts = document.getElementById("facts");
+    [[data.passages.length, "passages, word for word"], [filings.size, "SEC filings linked"], [fams.length, "fund families: " + fams.join(" and ")], [data.changes.length, "changes with before and after"]]
+      .forEach(function (f) { facts.appendChild(el("div", { class: "fact" }, [el("b", { text: String(f[0]) }), el("span", { text: f[1] })])); });
+    document.getElementById("gen").textContent = "Data built " + data.generated.slice(0, 10) + ".";
+    famSel.addEventListener("change", function () { state.fam = famSel.value; state.shown = PAGE; renderResults(); });
+    var firmSel = document.getElementById("firm");
+    firmSel.addEventListener("change", function () { state.firm = firmSel.value; state.shown = PAGE; renderResults(); });
+    var q = document.getElementById("q");
+    q.addEventListener("input", function () { state.q = q.value.trim().toLowerCase(); state.shown = PAGE; renderResults(); });
+    document.getElementById("more").addEventListener("click", function () { state.shown += PAGE; renderResults(); });
+    renderCats(); renderFirms(); renderResults(); renderChanges();
+  }
+
+  fetch("waivers_sample.json").then(function (r) { return r.json(); }).then(init).catch(function () {
+    document.getElementById("count").textContent = "The waiver data did not load.";
+  });
+})();
