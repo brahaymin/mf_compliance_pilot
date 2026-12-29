@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1182,
+  "row_count": 1200,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-11",
-   "rows": 1182,
-   "quote_checked": 1182,
-   "highlight_checked": 1182,
+   "checked_at": "2026-12-28",
+   "rows": 1200,
+   "quote_checked": 1200,
+   "highlight_checked": 1200,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,14 +143,14 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-11",
+  "labels_as_of": "2026-12-28",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1177,
+   "rows_matched": 1195,
    "rows_trust_only": 0,
-   "rows_with_tickers": 940,
-   "distinct_tickers": 1870,
+   "rows_with_tickers": 955,
+   "distinct_tickers": 1878,
    "rows_series_classes": 276
   },
   "daily_updates": [
@@ -345,6 +345,102 @@
      [
       "S000039502",
       "0000894189-26-032477"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-11-2026-12-25",
+    "applied_at": "2026-12-28T18:05:26+00:00",
+    "days": [
+     "2026-12-11",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24",
+     "2026-12-25"
+    ],
+    "filings_sent": 37,
+    "rows_added": 18,
+    "left_off": 37,
+    "measured_usd": 1.54,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000061208",
+      "0000894189-26-032506"
+     ],
+     [
+      "S000069950",
+      "0001999371-26-027577"
+     ],
+     [
+      "S000049244",
+      "0001193125-26-497746"
+     ],
+     [
+      "S000104537",
+      "0000894189-26-032768"
+     ],
+     [
+      "S000002233",
+      "0001193125-26-502204"
+     ],
+     [
+      "S000002575",
+      "0001193125-26-502208"
+     ],
+     [
+      "S000004463",
+      "0001193125-26-502207"
+     ],
+     [
+      "S000026865",
+      "0001193125-26-502205"
+     ],
+     [
+      "S000028087",
+      "0001193125-26-502205"
+     ],
+     [
+      "S000004444",
+      "0001193125-26-502200"
+     ],
+     [
+      "S000090467",
+      "0001193125-26-503287"
+     ],
+     [
+      "S000060186",
+      "0001398344-26-022084"
+     ],
+     [
+      "S000105434",
+      "0001592900-26-005394"
+     ],
+     [
+      "S000089322",
+      "0001445546-26-009700"
+     ],
+     [
+      "S000019190",
+      "0001137360-26-001167"
+     ],
+     [
+      "S000052009",
+      "0001133228-26-015619"
+     ],
+     [
+      "S000104304",
+      "0001213900-26-132325"
+     ],
+     [
+      "S000106037",
+      "0001193125-26-507831"
      ]
     ]
    }
@@ -1753,6 +1849,43 @@
   },
   {
    "fund_name": "ADASINA SOCIAL JUSTICE ALL CAP GLOBAL ETF",
+   "sec_list_name": "Adasina Social Justice All Cap Global ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000069950",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-14",
+   "form": "485BPOS",
+   "accession": "0001999371-26-027577",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126027577/jstc-485bpos_121426.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20that%20fulfill%20Adasina%E2%80%99s%20Social%20Justice%20Investment%20Criteria.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus borrowings for investment purposes, in securities that fulfill Adasina’s Social Justice Investment Criteria.",
+   "status": "pilot",
+   "trust": "Tidal Trust I",
+   "cik": "1742912",
+   "file_no_811": "811-23377",
+   "share_classes": [
+    {
+     "class_contract_id": "C000222783",
+     "class_name": "Adasina Social Justice All Cap Global ETF",
+     "ticker": "JSTC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "JSTC"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-16 497 filing."
+  },
+  {
+   "fund_name": "ADASINA SOCIAL JUSTICE ALL CAP GLOBAL ETF",
    "series_id": "S000069950",
    "other_funds_count": 0,
    "note": "",
@@ -1769,9 +1902,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-10-16, effective about 2026-12-14.",
+   "status_note": "Policy change announced 2026-10-16, effective 2026-12-14. A later filing (2026-12-14 485BPOS) is shown for this fund.",
    "trust": "Tidal Trust I",
    "cik": "1742912",
    "file_no_811": "811-23377",
@@ -2892,6 +3026,43 @@
   },
   {
    "fund_name": "ALPHA ARCHITECT US EQUITY 5 ETF",
+   "sec_list_name": "Alpha Architect US Equity 5 ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000105434",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-21",
+   "form": "497",
+   "accession": "0001592900-26-005394",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1592900/000159290026005394/ck0001592900-20261221.htm#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20%28plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20will%20be%20invested%20in%20the%20equity%20securities%20of%20U.S.%20companies.",
+   "policy_sentence": "Under normal circumstances, at least 80% of the Fund’s net assets (plus the amount of any borrowings for investment purposes) will be invested in the equity securities of U.S. companies.",
+   "status": "pilot",
+   "trust": "EA Series Trust",
+   "cik": "1592900",
+   "file_no_811": "811-22961",
+   "share_classes": [
+    {
+     "class_contract_id": "C000276199",
+     "class_name": "Alpha Architect US Equity 5 ETF",
+     "ticker": "AAUD",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "AAUD"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-11-12 497 filing."
+  },
+  {
+   "fund_name": "ALPHA ARCHITECT US EQUITY 5 ETF",
    "series_id": "S000105434",
    "other_funds_count": 0,
    "note": "",
@@ -2907,8 +3078,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "EA Series Trust",
    "cik": "1592900",
    "file_no_811": "811-22961",
@@ -2927,6 +3100,43 @@
   },
   {
    "fund_name": "ALPS Disruptive Technologies ETF",
+   "sec_list_name": "ALPS DISRUPTIVE TECHNOLOGIES ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000060186",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-21",
+   "form": "485BPOS",
+   "accession": "0001398344-26-022084",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1414040/000139834426022084/fp0102050-1_485bpos.htm#:~:text=the%20Underlying%20Index.-,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20the%20securities%20that%20comprise%20the%20Underlying%20Index.,-The%20Fund%2C%20using",
+   "policy_sentence": "Under normal market conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in the securities that comprise the Underlying Index.",
+   "status": "pilot",
+   "trust": "ALPS ETF Trust",
+   "cik": "1414040",
+   "file_no_811": "811-22175",
+   "share_classes": [
+    {
+     "class_contract_id": "C000196973",
+     "class_name": "ALPS DISRUPTIVE TECHNOLOGIES ETF",
+     "ticker": "DTEC",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DTEC"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-16 497 filing."
+  },
+  {
+   "fund_name": "ALPS Disruptive Technologies ETF",
    "series_id": "S000060186",
    "other_funds_count": 0,
    "note": "",
@@ -2942,8 +3152,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-21 485BPOS) is shown for this fund.",
    "trust": "ALPS ETF Trust",
    "cik": "1414040",
    "file_no_811": "811-22175",
@@ -3218,6 +3430,69 @@
     "ADNRX"
    ],
    "id_match": "header"
+  },
+  {
+   "fund_name": "American Beacon DoubleLine Floating Rate Fund",
+   "sec_list_name": "American Beacon DoubleLine Floating Rate Fund",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000052009",
+   "other_funds_count": 5,
+   "note": "",
+   "filing_date": "2026-12-22",
+   "form": "485BPOS",
+   "accession": "0001133228-26-015619",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/809593/000113322826015619/abf-efp29634_485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20income%2Dproducing%20floating%2Drate%20loans%2C%20other%20income%2Dproducing%20floating%2Drate%20debt%20securities%20and%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20that%20invest%20in%20such%20instruments.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in income-producing floating-rate loans, other income-producing floating-rate debt securities and exchange-traded funds (“ETFs”) that invest in such instruments.",
+   "status": "pilot",
+   "trust": "AMERICAN BEACON FUNDS",
+   "cik": "809593",
+   "file_no_811": "811-04984",
+   "share_classes": [
+    {
+     "class_contract_id": "C000163584",
+     "class_name": "A Class",
+     "ticker": "ADLAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000163585",
+     "class_name": "C Class",
+     "ticker": "ADLCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000163586",
+     "class_name": "R5 Class",
+     "ticker": "ADLIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000163587",
+     "class_name": "Investor Class",
+     "ticker": "ADLPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000163588",
+     "class_name": "Y Class",
+     "ticker": "ADLYX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ADLAX",
+    "ADLCX",
+    "ADLIX",
+    "ADLPX",
+    "ADLYX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
   },
   {
    "fund_name": "American Century ® Mid Cap Growth Impact ETF",
@@ -25070,6 +25345,41 @@
   },
   {
    "fund_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
+   "sec_list_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000089322",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-21",
+   "form": "497",
+   "accession": "0001445546-26-009700",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1667919/000144554626009700/ft-20260531.htm#:~:text=The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20investment%20policy%20pursuant%20to%20Rule%2035d%2D1%20under%20the%201940%20Act%20%28a%20%E2%80%9CName%20Policy%E2%80%9D%29%20whereby%20the%20Fund%2C%20under%20normal%20market%20conditions%2C%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20investments%20that%20provide%20exposure%20to%20equity%20securities%20issued%20by%20U.S.%20companies.",
+   "policy_sentence": "The Fund has adopted a non-fundamental investment policy pursuant to Rule 35d-1 under the 1940 Act (a “Name Policy”) whereby the Fund, under normal market conditions, will invest at least 80% of its net assets (plus any investment borrowings) in investments that provide exposure to equity securities issued by U.S. companies.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
+   "share_classes": [
+    {
+     "class_contract_id": "C000255841",
+     "class_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
+     "ticker": "SQMX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SQMX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "FT Vest U.S. Equity Quarterly Max Buffer ETF",
    "series_id": "S000089322",
    "other_funds_count": 0,
    "note": "",
@@ -25086,9 +25396,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-06-22 497 filing.",
+   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
@@ -25125,7 +25436,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-09-21 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
@@ -25310,9 +25621,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-10-28, effective about 2026-12-21.",
+   "status_note": "Policy change announced 2026-10-28, effective 2026-12-21.",
    "trust": "Gabelli ETFs Trust",
    "cik": "1748425",
    "file_no_811": "811-23568",
@@ -29356,6 +29667,43 @@
   },
   {
    "fund_name": "Integrity Dividend Harvest ETF",
+   "sec_list_name": "Integrity Dividend Harvest ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000104304",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-23",
+   "form": "485BPOS",
+   "accession": "0001213900-26-132325",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1547950/000121390026132325/ea0315324-01_485bpos.htm#:~:text=To%20pursue%20its%20objective%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20dividend%2Dpaying%20equity%20securities.",
+   "policy_sentence": "To pursue its objective, the Fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in dividend-paying equity securities.",
+   "status": "pilot",
+   "trust": "Exchange Listed Funds Trust",
+   "cik": "1547950",
+   "file_no_811": "811-22700",
+   "share_classes": [
+    {
+     "class_contract_id": "C000274908",
+     "class_name": "Integrity Dividend Harvest ETF",
+     "ticker": "DIVH",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "DIVH"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-26 485BPOS filing."
+  },
+  {
+   "fund_name": "Integrity Dividend Harvest ETF",
    "series_id": "S000104304",
    "other_funds_count": 0,
    "note": "",
@@ -29371,8 +29719,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-23 485BPOS) is shown for this fund.",
    "trust": "Exchange Listed Funds Trust",
    "cik": "1547950",
    "file_no_811": "811-22700",
@@ -29765,9 +30115,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-09-17, effective about 2026-12-18.",
+   "status_note": "Policy change announced 2026-09-17, effective 2026-12-18.",
    "trust": "AIM COUNSELOR SERIES TRUST (INVESCO COUNSELOR SERIES TRUST)",
    "cik": "1112996",
    "file_no_811": "",
@@ -29971,6 +30321,41 @@
   },
   {
    "fund_name": "iSHARES DISCIPLINED VOLATILITY EQUITY ACTIVE ETF",
+   "sec_list_name": "iShares Disciplined Volatility Equity Active ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000090467",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "497",
+   "accession": "0001193125-26-503287",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1761055/000119312526503287/d169807d497.htm#:~:text=The%20Fund%20will%2C%20under%20normal%20circumstances%2C%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20and%20derivatives%20that%20provide%20investment%20exposure%20to%20such%20securities%20or%20to%20one%20or%20more%20market%20risk%20factors%20associated%20with%20such%20securities.,-The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20in%20both%20equity%20and%20fixed%2Dincome%20securities%2C%20including%20money%20market%20securities%20and%20other%20short%2Dterm%20securities%20or%20instruments%20that%20the%20Fund%20management%20team%20believes%20may%20offer%20attractive%20risk%2Dadjusted%20returns.%20Equity%20securities%20include",
+   "policy_sentence": "The Fund will, under normal circumstances, invest at least 80% of its net assets (plus borrowings for investment purposes) in equity securities and derivatives that provide investment exposure to such securities or to one or more market risk factors associated with such securities.",
+   "status": "pilot",
+   "trust": "BlackRock ETF Trust",
+   "cik": "1761055",
+   "file_no_811": "811-23402",
+   "share_classes": [
+    {
+     "class_contract_id": "C000257712",
+     "class_name": "iShares Disciplined Volatility Equity Active ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-08-27 485BPOS filing."
+  },
+  {
+   "fund_name": "iSHARES DISCIPLINED VOLATILITY EQUITY ACTIVE ETF",
    "series_id": "S000090467",
    "other_funds_count": 0,
    "note": "",
@@ -29986,8 +30371,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-18 497) is shown for this fund.",
    "trust": "BlackRock ETF Trust",
    "cik": "1761055",
    "file_no_811": "811-23402",
@@ -38934,6 +39321,43 @@
   },
   {
    "fund_name": "OVERLAY SHARES ENHANCED EQUITY FUND",
+   "sec_list_name": "Overlay Shares Enhanced Equity Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000104537",
+   "other_funds_count": 8,
+   "note": "",
+   "filing_date": "2026-12-17",
+   "form": "485BPOS",
+   "accession": "0000894189-26-032768",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418926032768/ck0001683471-20261217.htm#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20will%20be%20invested%2C%20directly%20or%20indirectly%2C%20in%20equity%20securities.",
+   "policy_sentence": "Under normal circumstances, at least 80% of the Fund’s net assets, plus borrowings for investment purposes, will be invested, directly or indirectly, in equity securities.",
+   "status": "pilot",
+   "trust": "Listed Funds Trust",
+   "cik": "1683471",
+   "file_no_811": "811-23226",
+   "share_classes": [
+    {
+     "class_contract_id": "C000275154",
+     "class_name": "Overlay Shares Enhanced Equity Fund",
+     "ticker": "OVEEX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "OVEEX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-07-08 485BPOS filing."
+  },
+  {
+   "fund_name": "OVERLAY SHARES ENHANCED EQUITY FUND",
    "series_id": "S000104537",
    "other_funds_count": 0,
    "note": "",
@@ -38949,8 +39373,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-17 485BPOS) is shown for this fund.",
    "trust": "Listed Funds Trust",
    "cik": "1683471",
    "file_no_811": "811-23226",
@@ -41948,6 +42374,41 @@
   },
   {
    "fund_name": "Putnam Focused U.S. Research ETF",
+   "sec_list_name": "Putnam Focused U.S. Research ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000106037",
+   "other_funds_count": 2,
+   "note": "",
+   "filing_date": "2026-12-23",
+   "form": "485BPOS",
+   "accession": "0001193125-26-507831",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1845809/000119312526507831/d498632d485bpos.htm#:~:text=cash%20flows%20and%20dividends%20when%20deciding%20whether%20to%20buy%20or%20sell%20investments.-,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%20for%20investment%20purposes%2C%20if%20any%29%20in%20equity%20securities%20of%20companies%20located%20in%20the%20United%20States.,-The%20fund%20considers%20a%20company%20to%20be%20located%20in%20the%20United%20States",
+   "policy_sentence": "Under normal circumstances, the fund invests at least 80% of its net assets (plus the amount of borrowings for investment purposes, if any) in equity securities of companies located in the United States.",
+   "status": "pilot",
+   "trust": "Putnam ETF Trust",
+   "cik": "1845809",
+   "file_no_811": "811-23643",
+   "share_classes": [
+    {
+     "class_contract_id": "C000276862",
+     "class_name": "Putnam Focused U.S. Research ETF",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-11 485BPOS filing."
+  },
+  {
+   "fund_name": "Putnam Focused U.S. Research ETF",
    "series_id": "S000106037",
    "other_funds_count": 0,
    "note": "",
@@ -41963,8 +42424,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-23 485BPOS) is shown for this fund.",
    "trust": "Putnam ETF Trust",
    "cik": "1845809",
    "file_no_811": "811-23643",
@@ -47828,6 +48291,69 @@
   },
   {
    "fund_name": "Tax-Exempt High Yield Bond Fund",
+   "sec_list_name": "Tax-Exempt High Yield Bond Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Russell Tax Exempt High Yield Bond Fund",
+     "years": "2015–2016"
+    }
+   ],
+   "series_id": "S000049244",
+   "other_funds_count": 28,
+   "note": "",
+   "filing_date": "2026-12-16",
+   "form": "497",
+   "accession": "0001193125-26-497746",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/351601/000119312526497746/d201777d497.htm#:~:text=An%20additional%20fundamental%20policy%20is%20that%20the%20Tax%2DExempt%20Bond%20and%20Tax%2DExempt%20High%20Yield%20Bond%20Funds%20will%20each%20invest%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in%20investments%20the%20income%20from%20which%20is%20exempt%20from%20federal%20income%20tax.",
+   "policy_sentence": "An additional fundamental policy is that the Tax-Exempt Bond and Tax-Exempt High Yield Bond Funds will each invest, under normal circumstances, at least 80% of the value of its net assets plus borrowings for investment purposes in investments the income from which is exempt from federal income tax.",
+   "status": "pilot",
+   "trust": "RUSSELL INVESTMENT CO",
+   "cik": "351601",
+   "file_no_811": "811-03153",
+   "share_classes": [
+    {
+     "class_contract_id": "C000155368",
+     "class_name": "Class A",
+     "ticker": "RTHAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000155369",
+     "class_name": "Class C",
+     "ticker": "RTHCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000155371",
+     "class_name": "Class S",
+     "ticker": "RTHSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000178433",
+     "class_name": "Class M",
+     "ticker": "RHYTX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "RTHAX",
+    "RTHCX",
+    "RTHSX",
+    "RHYTX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-03 497 filing."
+  },
+  {
+   "fund_name": "Tax-Exempt High Yield Bond Fund",
    "series_id": "S000049244",
    "other_funds_count": 0,
    "note": "",
@@ -47849,9 +48375,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-07-16 497 filing.",
+   "status_note": "Same policy text as the 2026-07-16 497 filing. A later filing (2026-12-16 497) is shown for this fund.",
    "trust": "RUSSELL INVESTMENT CO",
    "cik": "351601",
    "file_no_811": "811-03153",
@@ -47914,7 +48441,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-09-03 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-16 497) is shown for this fund.",
    "trust": "RUSSELL INVESTMENT CO",
    "cik": "351601",
    "file_no_811": "811-03153",
@@ -50183,6 +50710,48 @@
   },
   {
    "fund_name": "U.S. Diversified Real Estate ETF",
+   "sec_list_name": "U.S. Diversified Real Estate ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "PPTY - U.S. Diversified Real Estate ETF",
+     "years": "2018–2021"
+    }
+   ],
+   "series_id": "S000061208",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-11",
+   "form": "497",
+   "accession": "0000894189-26-032506",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1540305/000089418926032506/usdiversifiedrealestateetfa.htm#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Target%20Fund%E2%80%99s%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20will%20be%20invested%20in%20real%20estate%20companies%20principally%20traded%20on%20a%20U.S.%20exchange%2C%20generally%20using%20a%20replication%20strategy%20and%2C%20when%20appropriate%2C%20representative%20sampling.",
+   "policy_sentence": "Under normal circumstances, at least 80% of the Target Fund’s net assets, plus borrowings for investment purposes, will be invested in real estate companies principally traded on a U.S. exchange, generally using a replication strategy and, when appropriate, representative sampling.",
+   "status": "pilot",
+   "trust": "ETF Series Solutions",
+   "cik": "1540305",
+   "file_no_811": "811-22668",
+   "share_classes": [
+    {
+     "class_contract_id": "C000198249",
+     "class_name": "U.S. Diversified Real Estate ETF",
+     "ticker": "PPTY",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PPTY"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "merger"
+   ],
+   "status_note": "Reorganization or merger notice filed 2026-12-11 (this fund may be the one acquired or the one acquiring; see the filing)."
+  },
+  {
+   "fund_name": "U.S. Diversified Real Estate ETF",
    "series_id": "S000061208",
    "other_funds_count": 0,
    "note": "",
@@ -50203,8 +50772,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-11 497) is shown for this fund.",
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "811-22668",
@@ -50246,7 +50817,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-06-30 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-11 497) is shown for this fund.",
    "trust": "ETF Series Solutions",
    "cik": "1540305",
    "file_no_811": "811-22668",
@@ -50982,6 +51553,54 @@
     }
    ],
    "series_id": "S000019190",
+   "other_funds_count": 89,
+   "note": "",
+   "filing_date": "2026-12-21",
+   "form": "497",
+   "accession": "0001137360-26-001167",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1137360/000113736026001167/ve12212026filings.htm#:~:text=Accordingly%2C%20each%20Municipal%20Fund%20%28except%20VanEck%20California%200%2D5%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20California%200%2D10%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20New%20York%200%2D5%20Year%20Muni%20Ladder%20ETF%20and%20VanEck%20New%20York%200%2D10%20Year%20Muni%20Ladder%20ETF%29%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities.",
+   "policy_sentence": "Accordingly, each Municipal Fund (except VanEck California 0-5 Year Muni Ladder ETF, VanEck California 0-10 Year Muni Ladder ETF, VanEck New York 0-5 Year Muni Ladder ETF and VanEck New York 0-10 Year Muni Ladder ETF) will invest at least 80% of its assets in municipal securities.",
+   "status": "pilot",
+   "trust": "VanEck ETF Trust",
+   "cik": "1137360",
+   "file_no_811": "811-10325",
+   "share_classes": [
+    {
+     "class_contract_id": "C000053007",
+     "class_name": "VanEck Intermediate Muni ETF",
+     "ticker": "ITM",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ITM"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "VanEck Intermediate Muni ETF",
+   "sec_list_name": "VanEck Intermediate Muni ETF",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "MARKET VECTORS INTERMEDIATE MUNICIPAL INDEX ETF",
+     "years": "2010–2015"
+    },
+    {
+     "name": "VanEck Vectors AMT-Free Intermediate Municipal Index ETF",
+     "years": "2016–2020"
+    },
+    {
+     "name": "VanEck Vectors Intermediate Muni ETF",
+     "years": "2021"
+    }
+   ],
+   "series_id": "S000019190",
    "other_funds_count": 83,
    "note": "",
    "filing_date": "2026-11-18",
@@ -51006,8 +51625,10 @@
    ],
    "id_match": "header",
    "row_role": "policy",
-   "labels": [],
-   "status_note": ""
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-21 497) is shown for this fund."
   },
   {
    "fund_name": "VanEck Intermediate Muni ETF",
@@ -51043,7 +51664,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-09-15 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-09-15 497 filing. A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51094,7 +51715,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-28 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-08-28 497 filing. A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51145,7 +51766,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-18 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-08-18 497 filing. A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51196,7 +51817,7 @@
     "same_text_as_earlier",
     "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-11-18 497) is shown for this fund.",
+   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51246,7 +51867,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-11-18 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-21 497) is shown for this fund.",
    "trust": "VanEck ETF Trust",
    "cik": "1137360",
    "file_no_811": "811-10325",
@@ -51416,6 +52037,48 @@
   },
   {
    "fund_name": "Vanguard Cash Reserves Federal Money Market Fund",
+   "sec_list_name": "Vanguard Cash Reserves Federal Money Market Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Vanguard Prime Money Market Fund",
+     "years": "2010–2020"
+    }
+   ],
+   "series_id": "S000004463",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502207",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/106830/000119312526502207/d193022d485bpos.htm#:~:text=an%20active%20management%20approach%2C%20investing%20primarily%20in%20high%2Dquality%2C%20short%2Dterm%20money%20market%20instruments.-,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20issued%20by%20the%20U.S.%20government%20and%20its%20agencies%20and%20instrumentalities%2C%20which%20includes%20repurchase%20agreements%20that%20are%20collateralized%20solely%20by%20U.S.%20government%20securities%20or%20by%20cash.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in securities issued by the U.S. government and its agencies and instrumentalities, which includes repurchase agreements that are collateralized solely by U.S. government securities or by cash.",
+   "status": "pilot",
+   "trust": "VANGUARD MONEY MARKET RESERVES",
+   "cik": "106830",
+   "file_no_811": "811-02554",
+   "share_classes": [
+    {
+     "class_contract_id": "C000012240",
+     "class_name": "Admiral Shares",
+     "ticker": "VMRXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VMRXX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-30 497 filing."
+  },
+  {
+   "fund_name": "Vanguard Cash Reserves Federal Money Market Fund",
    "series_id": "S000004463",
    "other_funds_count": 0,
    "note": "",
@@ -51436,8 +52099,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD MONEY MARKET RESERVES",
    "cik": "106830",
    "file_no_811": "811-02554",
@@ -51561,6 +52226,43 @@
   },
   {
    "fund_name": "Vanguard Explorer Value™ Fund",
+   "sec_list_name": "Vanguard Explorer Value Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000028087",
+   "other_funds_count": 16,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502205",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000119312526502205/d195588d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20value%20stocks.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in value stocks.",
+   "status": "pilot",
+   "trust": "VANGUARD SCOTTSDALE FUNDS",
+   "cik": "1021882",
+   "file_no_811": "811-07803",
+   "share_classes": [
+    {
+     "class_contract_id": "C000085513",
+     "class_name": "Investor Shares",
+     "ticker": "VEVFX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VEVFX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-30 497 filing."
+  },
+  {
+   "fund_name": "Vanguard Explorer Value™ Fund",
    "series_id": "S000028087",
    "other_funds_count": 0,
    "note": "",
@@ -51577,9 +52279,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-06-22 497 filing.",
+   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD SCOTTSDALE FUNDS",
    "cik": "1021882",
    "file_no_811": "811-07803",
@@ -51616,7 +52319,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-06-30 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD SCOTTSDALE FUNDS",
    "cik": "1021882",
    "file_no_811": "811-07803",
@@ -51726,6 +52429,41 @@
   },
   {
    "fund_name": "Vanguard Market Liquidity Fund",
+   "sec_list_name": "Vanguard Market Liquidity Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000002575",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502208",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1273878/000119312526502208/d195410d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20issued%20by%20the%20U.S.%20government%20or%20its%20agencies%20and%20instrumentalities%2C%20which%20includes%20repurchase%20agreements%20that%20are%20collateralized%20solely%20by%20U.S.%20government%20securities%20or%20by%20cash.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in securities issued by the U.S. government or its agencies and instrumentalities, which includes repurchase agreements that are collateralized solely by U.S. government securities or by cash.",
+   "status": "pilot",
+   "trust": "VANGUARD CMT FUNDS",
+   "cik": "1273878",
+   "file_no_811": "811-21478",
+   "share_classes": [
+    {
+     "class_contract_id": "C000007078",
+     "class_name": "Vanguard Market Liquidity Fund",
+     "ticker": "",
+     "source": "header"
+    }
+   ],
+   "tickers": [],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-30 497 filing."
+  },
+  {
+   "fund_name": "Vanguard Market Liquidity Fund",
    "series_id": "S000002575",
    "other_funds_count": 0,
    "note": "",
@@ -51741,8 +52479,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD CMT FUNDS",
    "cik": "1273878",
    "file_no_811": "811-21478",
@@ -51756,6 +52496,97 @@
    ],
    "tickers": [],
    "id_match": "header"
+  },
+  {
+   "fund_name": "Vanguard Mortgage-Backed Securities Index Fund",
+   "sec_list_name": "Vanguard Mortgage-Backed Securities Index Fund",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000026865",
+   "other_funds_count": 16,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502205",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1021882/000119312526502205/d195588d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20the%20bonds%20that%20make%20up%20the%20Target%20Index%20and%20in%20securities%20that%20the%20advisor%20determines%20have%20substantially%20identical%20economic%20characteristics%20to%20the%20securities%20that%20make%20up%20the%20Target%20Index.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the bonds that make up the Target Index and in securities that the advisor determines have substantially identical economic characteristics to the securities that make up the Target Index.",
+   "status": "pilot",
+   "trust": "VANGUARD SCOTTSDALE FUNDS",
+   "cik": "1021882",
+   "file_no_811": "811-07803",
+   "share_classes": [
+    {
+     "class_contract_id": "C000080859",
+     "class_name": "Admiral Shares",
+     "ticker": "VMBSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000080860",
+     "class_name": "Institutional Shares",
+     "ticker": "VMBIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000080861",
+     "class_name": "ETF Shares",
+     "ticker": "VMBS",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VMBSX",
+    "VMBIX",
+    "VMBS"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "Vanguard Treasury Money Market Fund",
+   "sec_list_name": "Vanguard Treasury Money Market Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Vanguard Admiral Treasury Money Market Fund",
+     "years": "2010–2015"
+    }
+   ],
+   "series_id": "S000002233",
+   "other_funds_count": 8,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502204",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/891190/000119312526502204/d191641d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20100%25%2C%20but%20will%20invest%20at%20least%2080%25%2C%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20U.S.%20Treasury%20securities%20and%20in%20repurchase%20agreements%20fully%20collateralized%20by%20U.S.%20Treasury%20securities.",
+   "policy_sentence": "Under normal circumstances, the Fund seeks to invest 100%, but will invest at least 80%, of its net assets, plus the amount of any borrowings for investment purposes, in U.S. Treasury securities and in repurchase agreements fully collateralized by U.S. Treasury securities.",
+   "status": "pilot",
+   "trust": "VANGUARD ADMIRAL FUNDS",
+   "cik": "891190",
+   "file_no_811": "811-07043",
+   "share_classes": [
+    {
+     "class_contract_id": "C000005732",
+     "class_name": "Investor Shares",
+     "ticker": "VUSXX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VUSXX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-30 497 filing."
   },
   {
    "fund_name": "Vanguard Treasury Money Market Fund",
@@ -51779,8 +52610,10 @@
     }
    ],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD ADMIRAL FUNDS",
    "cik": "891190",
    "file_no_811": "811-07043",
@@ -51796,6 +52629,50 @@
     "VUSXX"
    ],
    "id_match": "header"
+  },
+  {
+   "fund_name": "Vanguard U.S. Growth Fund",
+   "sec_list_name": "Vanguard U.S. Growth Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000004444",
+   "other_funds_count": 22,
+   "note": "",
+   "filing_date": "2026-12-18",
+   "form": "485BPOS",
+   "accession": "0001193125-26-502200",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/52848/000119312526502200/d168984d485bpos.htm#:~:text=with%20expected%20earnings.-,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20U.S.%20growth%20securities.,-For%20purposes%20of",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in U.S. growth securities.",
+   "status": "pilot",
+   "trust": "VANGUARD WORLD FUND",
+   "cik": "52848",
+   "file_no_811": "811-01027",
+   "share_classes": [
+    {
+     "class_contract_id": "C000012210",
+     "class_name": "Investor Shares",
+     "ticker": "VWUSX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000012211",
+     "class_name": "Admiral Shares",
+     "ticker": "VWUAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "VWUSX",
+    "VWUAX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-30 497 filing."
   },
   {
    "fund_name": "Vanguard U.S. Growth Fund",
@@ -51815,9 +52692,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-06-22 497 filing.",
+   "status_note": "Same policy text as the 2026-06-22 497 filing. A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD WORLD FUND",
    "cik": "52848",
    "file_no_811": "811-01027",
@@ -51861,7 +52739,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-06-30 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD WORLD FUND",
    "cik": "52848",
    "file_no_811": "811-01027",
@@ -51905,7 +52783,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-06-30 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-18 485BPOS) is shown for this fund.",
    "trust": "VANGUARD WORLD FUND",
    "cik": "52848",
    "file_no_811": "811-01027",

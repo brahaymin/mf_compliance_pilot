@@ -7,9 +7,9 @@
   "parse_seconds_max": 6.5316
  },
  "counts": {
-  "anchor:unique_range": 642,
-  "anchor:context_range": 237,
-  "anchor:first_match": 303
+  "anchor:unique_range": 653,
+  "anchor:context_range": 242,
+  "anchor:first_match": 305
  },
  "rows": [
   {
@@ -15376,6 +15376,240 @@
    "match_count": 1,
    "anchor_type": "unique_range",
    "doc_sha256": "476bbe9626beb551fad1d3ab41c4aa58b9b73e00ba5cf4cf455e492c8e6686ad",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0000894189-26-032506",
+    "tab": "Names",
+    "data_point_id": "S000061208",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Target%20Fund%E2%80%99s%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20will%20be%20invested%20in%20real%20estate%20companies%20principally%20traded%20on%20a%20U.S.%20exchange%2C%20generally%20using%20a%20replication%20strategy%20and%2C%20when%20appropriate%2C%20representative%20sampling.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "1e9153b205a2bd6ef19e624ae7540556c79f1c558966051e3241a54ce75e9798",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001999371-26-027577",
+    "tab": "Names",
+    "data_point_id": "S000069950",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20that%20fulfill%20Adasina%E2%80%99s%20Social%20Justice%20Investment%20Criteria.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "595c1e42e46a1cdfc25df968c3b0c23db0a550bf81da576ae92a04edf72b6633",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-497746",
+    "tab": "Names",
+    "data_point_id": "S000049244",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=An%20additional%20fundamental%20policy%20is%20that%20the%20Tax%2DExempt%20Bond%20and%20Tax%2DExempt%20High%20Yield%20Bond%20Funds%20will%20each%20invest%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%20plus%20borrowings%20for%20investment%20purposes%20in%20investments%20the%20income%20from%20which%20is%20exempt%20from%20federal%20income%20tax.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "d2b32b359aad820dbb7c1c987ec8ed674e5f89166fb03261046a2b386427e36d",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0000894189-26-032768",
+    "tab": "Names",
+    "data_point_id": "S000104537",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20will%20be%20invested%2C%20directly%20or%20indirectly%2C%20in%20equity%20securities.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "c7e829c2d4062ebb0400ee465c96d3a0a7e8d777a47d7d79949573fccc58d84e",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502204",
+    "tab": "Names",
+    "data_point_id": "S000002233",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20seeks%20to%20invest%20100%25%2C%20but%20will%20invest%20at%20least%2080%25%2C%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20U.S.%20Treasury%20securities%20and%20in%20repurchase%20agreements%20fully%20collateralized%20by%20U.S.%20Treasury%20securities.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "b419ffdde651199605c423fc0f31a8f7ef19c9ec30daef5bca893ffb0ad5c8fa",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502208",
+    "tab": "Names",
+    "data_point_id": "S000002575",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20issued%20by%20the%20U.S.%20government%20or%20its%20agencies%20and%20instrumentalities%2C%20which%20includes%20repurchase%20agreements%20that%20are%20collateralized%20solely%20by%20U.S.%20government%20securities%20or%20by%20cash.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "d692e799677e4bfd4615324858045d7d749e059eb4d331cc13a1c33f35c357bb",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502207",
+    "tab": "Names",
+    "data_point_id": "S000004463",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=an%20active%20management%20approach%2C%20investing%20primarily%20in%20high%2Dquality%2C%20short%2Dterm%20money%20market%20instruments.-,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20issued%20by%20the%20U.S.%20government%20and%20its%20agencies%20and%20instrumentalities%2C%20which%20includes%20repurchase%20agreements%20that%20are%20collateralized%20solely%20by%20U.S.%20government%20securities%20or%20by%20cash.",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "41e51cbc566d87725cf03fc0fcedcd830a1a83d2dabdc998690a4eb3dff11e71",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502205",
+    "tab": "Names",
+    "data_point_id": "S000026865",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20the%20bonds%20that%20make%20up%20the%20Target%20Index%20and%20in%20securities%20that%20the%20advisor%20determines%20have%20substantially%20identical%20economic%20characteristics%20to%20the%20securities%20that%20make%20up%20the%20Target%20Index.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "bae659bccb4b1882255aa74b506e0234c3b398db0127eae6e741d2b701ee16d5",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502205",
+    "tab": "Names",
+    "data_point_id": "S000028087",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20value%20stocks.",
+   "match_count": 2,
+   "anchor_type": "first_match",
+   "doc_sha256": "bae659bccb4b1882255aa74b506e0234c3b398db0127eae6e741d2b701ee16d5",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-502200",
+    "tab": "Names",
+    "data_point_id": "S000004444",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=with%20expected%20earnings.-,Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20U.S.%20growth%20securities.,-For%20purposes%20of",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "21a7494d417daf1254615304277750c6310419566f68409dc22bc704a7aa5c3d",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-503287",
+    "tab": "Names",
+    "data_point_id": "S000090467",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=The%20Fund%20will%2C%20under%20normal%20circumstances%2C%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20and%20derivatives%20that%20provide%20investment%20exposure%20to%20such%20securities%20or%20to%20one%20or%20more%20market%20risk%20factors%20associated%20with%20such%20securities.,-The%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20in%20both%20equity%20and%20fixed%2Dincome%20securities%2C%20including%20money%20market%20securities%20and%20other%20short%2Dterm%20securities%20or%20instruments%20that%20the%20Fund%20management%20team%20believes%20may%20offer%20attractive%20risk%2Dadjusted%20returns.%20Equity%20securities%20include",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "716485bd8436f3df534d34fe05828f80ee82b10c18aa6766f94dd1cbd2725103",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001398344-26-022084",
+    "tab": "Names",
+    "data_point_id": "S000060186",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=the%20Underlying%20Index.-,Under%20normal%20market%20conditions%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20the%20securities%20that%20comprise%20the%20Underlying%20Index.,-The%20Fund%2C%20using",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "710b2d01e082af90bd921b9a5dff9a8fdb7cf7611edf414d9ec5cfe32a13470c",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001592900-26-005394",
+    "tab": "Names",
+    "data_point_id": "S000105434",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20%28plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20will%20be%20invested%20in%20the%20equity%20securities%20of%20U.S.%20companies.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "a257e714222caf78e8958fe924bfb86754b40b7777e66ad932c5b88a73051d98",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001445546-26-009700",
+    "tab": "Names",
+    "data_point_id": "S000089322",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=The%20Fund%20has%20adopted%20a%20non%2Dfundamental%20investment%20policy%20pursuant%20to%20Rule%2035d%2D1%20under%20the%201940%20Act%20%28a%20%E2%80%9CName%20Policy%E2%80%9D%29%20whereby%20the%20Fund%2C%20under%20normal%20market%20conditions%2C%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20investments%20that%20provide%20exposure%20to%20equity%20securities%20issued%20by%20U.S.%20companies.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "d6bb522851d15f7a401c8e2ce21d6946ec709d63e484a77013b6dbe05b60de41",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001137360-26-001167",
+    "tab": "Names",
+    "data_point_id": "S000019190",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Accordingly%2C%20each%20Municipal%20Fund%20%28except%20VanEck%20California%200%2D5%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20California%200%2D10%20Year%20Muni%20Ladder%20ETF%2C%20VanEck%20New%20York%200%2D5%20Year%20Muni%20Ladder%20ETF%20and%20VanEck%20New%20York%200%2D10%20Year%20Muni%20Ladder%20ETF%29%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20municipal%20securities.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "44a128878b2f6b7448e1c458114698a911c82e19a82884385d6d91721d298ed2",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001133228-26-015619",
+    "tab": "Names",
+    "data_point_id": "S000052009",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20income%2Dproducing%20floating%2Drate%20loans%2C%20other%20income%2Dproducing%20floating%2Drate%20debt%20securities%20and%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20that%20invest%20in%20such%20instruments.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "5f707d2aa7a72a37b98e481f47cc33ec9152518fc768a6a21a5ede6d7b17051d",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001213900-26-132325",
+    "tab": "Names",
+    "data_point_id": "S000104304",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=To%20pursue%20its%20objective%2C%20the%20Fund%20normally%20invests%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20dividend%2Dpaying%20equity%20securities.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "599b485dfe2c2b2ba04917d0be143aea0bff87d987df8ab483b65a03d598121c",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-507831",
+    "tab": "Names",
+    "data_point_id": "S000106037",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=cash%20flows%20and%20dividends%20when%20deciding%20whether%20to%20buy%20or%20sell%20investments.-,Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%20for%20investment%20purposes%2C%20if%20any%29%20in%20equity%20securities%20of%20companies%20located%20in%20the%20United%20States.,-The%20fund%20considers%20a%20company%20to%20be%20located%20in%20the%20United%20States",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "c79f998c494a6d792ef134c002d7747ee30b3283656d244e04e12bc597c91337",
    "reason": null
   }
  ]
