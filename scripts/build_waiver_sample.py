@@ -249,6 +249,22 @@ def fragment_for(hay: str, blocks, span: tuple[int, int], others: list | None = 
     return others[0] if others else None
 
 
+def to_word_breaks(hay: str, span: tuple[int, int], reach: int = 8) -> tuple[int, int]:
+    """The span widened to the nearest word breaks, at most `reach` characters each way."""
+    s, e = span
+    a = s
+    while a > 0 and s - a < reach and hay[a - 1].isalnum() and hay[a].isalnum():
+        a -= 1
+    if a > 0 and hay[a - 1].isalnum() and hay[a].isalnum():
+        a = s
+    b = e
+    while b < len(hay) and b - e < reach and hay[b - 1].isalnum() and hay[b].isalnum():
+        b += 1
+    if b < len(hay) and hay[b - 1].isalnum() and hay[b].isalnum():
+        b = e
+    return (a, b)
+
+
 def edgar_url(cik, acc: str, doc: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}"
 
@@ -270,6 +286,14 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
             # is the same passage in the same place in the filing's structure.
             span = sp[0]
             frag = fragment_for(hay, blocks, span)
+        if not frag:
+            # A footnote number printed tight against the first word ("1Investments of ...") leaves no word break
+            # for the browser to start at: start at the number, which is the passage's own mark.
+            wide = to_word_breaks(hay, span)
+            if wide != span:
+                frag = fragment_for(hay, blocks, wide)
+                if frag:
+                    span = wide
         if not frag:
             return {"status": "no_unique_fragment", "doc": name, "occurrences": len(sp)}
         lead_in_doc = bool(lead) and bool(spans_of(folded, lead))

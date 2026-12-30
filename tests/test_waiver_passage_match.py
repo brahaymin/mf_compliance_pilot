@@ -75,3 +75,20 @@ def test_second_chance_fragments_all_match_the_same_spot():
         assert anchors.fragment_matches(hay, f, blocks=None)[0] == span
     # the plainest (no words borrowed from before or after the passage) come first
     assert "-," not in others[0] and ",-" not in others[0]
+
+
+def test_footnote_number_tight_against_the_first_word(tmp_path):
+    import gzip, json
+    html = ("<html><body><p>Some text about classes first.</p><p>1Investments of $1,000,000 or more may be eligible to buy "
+            "Class A shares without a sales charge (load), but may be subject to a contingent deferred sales charge.</p>"
+            "<p>2The table shows other things.</p></body></html>")
+    d = tmp_path / "0000000000-26-000001"
+    d.mkdir()
+    (d / "documents.json").write_text(json.dumps(["a.htm"]))
+    (d / "a.htm.gz").write_bytes(gzip.compress(html.encode()))
+    quote = ("Investments of $1,000,000 or more may be eligible to buy Class A shares without a sales charge (load), but "
+             "may be subject to a contingent deferred sales charge.")
+    loc = B.locate(B.Docs(tmp_path), quote, "", {"accession": "0000000000-26-000001", "cik": 1})
+    assert loc["status"] == "ok" and loc["passage"].startswith("1Investments of $1,000,000")
+    assert B.to_word_breaks("abc 1Investments x", (5, 16)) == (4, 16)
+    assert B.to_word_breaks("abc Investments x", (4, 15)) == (4, 15)
