@@ -82,3 +82,10 @@ details.others ul{margin:2px 0 0;padding-left:18px}
 .clear:hover{border-color:var(--ink)}
 .meta .charge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid #b8c3cf;color:var(--ink);white-space:nowrap}
 .filters [hidden]{display:none}
+.span{margin-top:8px;font-size:14px;color:var(--muted)}
+.span b{color:var(--ink);font-weight:600}
+details.others ul.timeline{list-style:none;margin:4px 0 0;padding-left:4px}
+details.others ul.timeline li{position:relative;padding-left:18px;margin:6px 0;overflow-wrap:anywhere}
+details.others ul.timeline li::before{content:"";position:absolute;left:2px;top:.45em;width:8px;height:8px;border-radius:50%;background:#9a3b3b}
+details.others ul.timeline li.now::before{background:#2f7a3c}
+details.others ul.timeline li.now{color:var(--ink);font-weight:500}

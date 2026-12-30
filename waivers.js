@@ -77,16 +77,21 @@
     if (!p.current) kids.splice(1, 0, el("div", { class: "aged", text: "Last filed " + fmtDate(p.lastFiled) + (p.ended ? "; not in later filings" : "") }));
     if (p.newer) kids.push(el("div", { class: "cite pending", text: "Also in the " + p.newer.form + " filed " + fmtDate(p.newer.date) +
       " (accession " + p.newer.accession + "); the link to that spot has not passed its check yet." }));
-    if (p.cites.length > 1) {
-      var rest = p.cites.slice(1), years = [], byYear = {};
-      rest.forEach(function (c) { var y = c.date.slice(0, 4); if (!byYear[y]) { byYear[y] = []; years.push(y); } byYear[y].push(c); });
-      var groups = years.map(function (y) {
-        return el("div", { class: "year" }, [el("div", { class: "yr", text: y }),
-          el("ul", {}, byYear[y].map(function (c) { return el("li", {}, [citeLine(c, "")]); }))]);
+    // Version timeline, as on the rules page: every filing that prints these words, oldest first. The newest is
+    // "Current" while the wording is still filed; a filing whose link has not passed its check is named, not linked.
+    kids.push(el("div", { class: "span" }, [el("b", { text: "Filed: " }), fmtDate(p.firstFiled) + " \u2192 " +
+      (p.current ? "current" : fmtDate(p.lastFiled))]));
+    if (p.timeline.length > 1) {
+      var lastAcc = p.timeline[p.timeline.length - 1].accession;
+      var items = p.timeline.map(function (f) {
+        var label = f.date + " \u00b7 " + f.form + " \u00b7 " + f.accession;
+        var now = p.current && f.accession === lastAcc;
+        return el("li", { class: now ? "now" : "" }, [
+          f.link ? el("a", { href: f.link, target: "_blank", rel: "noopener" }, [label]) : el("span", { text: label }),
+          " \u2014 " + (now ? "Current" : "Historical") + (f.link ? "" : " (link not checked yet)")]);
       });
-      var oldest = rest[rest.length - 1].date.slice(0, 4);
-      kids.push(el("details", { class: "others" }, [el("summary", { text: "Earlier filings with the same wording: " + rest.length +
-        (oldest !== top.date.slice(0, 4) ? " (back to " + oldest + ")" : "") }), el("div", {}, groups)]));
+      kids.push(el("details", { class: "others" }, [el("summary", { text: "Version timeline (" + p.timeline.length + " filings)" }),
+        el("ul", { class: "timeline" }, items)]));
     }
     return el("article", { class: "card" }, kids);
   }
@@ -279,7 +284,9 @@
         .sort(function (a, b) { return a.filing_date < b.filing_date ? 1 : -1; })[0];
       passages.push({ family: FAMILY(r.trust), trust: r.trust, firm: r.intermediary || "", heading: r.section_heading || "",
                       classes: r.class_scope || "", cat: r.waiver_category || "other", benefit: r.benefit || "", quote: r.quote, cites: cites,
-                      lastFiled: r._last, ended: ended, current: !ended && r._last > cut,
+                      lastFiled: r._last, firstFiled: r._first, ended: ended, current: !ended && r._last > cut,
+                      timeline: r.filings.map(function (f) { return { date: f.filing_date, form: f.form_type, accession: f.accession, link: f.exact_link || "" }; })
+                        .sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; }),
                       newer: newer ? { form: newer.form_type, date: newer.filing_date, accession: newer.accession } : null });
     });
     mine.forEach(function (r) {
