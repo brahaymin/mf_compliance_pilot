@@ -17,7 +17,8 @@
   ];
   var PAGE = 10;
   // Nothing is listed until the reader makes a choice (CEO, 30 Dec): all = "Everything" was pressed.
-  var state = { cat: "", fam: "", firm: "", q: "", all: false, shown: PAGE };
+  // when: "current" lists only wording filed within 12 months of its trust's newest filing; "all" adds older wording.
+  var state = { cat: "", fam: "", firm: "", q: "", when: "current", all: false, shown: PAGE };
   var data = null;
 
   function firmName(f) {
@@ -49,6 +50,7 @@
   }
 
   function matches(p) {
+    if (state.when === "current" && !p.current) return false;
     if (state.cat && p.cat !== state.cat) return false;
     if (state.fam && p.family !== state.fam) return false;
     if (state.firm === "_fund" && p.firmName) return false;
@@ -67,6 +69,10 @@
       p.classes ? el("span", { text: p.classes }) : null
     ]);
     var kids = [meta, el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), citeLine(top)];
+    // Facts only: when the wording was last filed, and any newer filing whose link has not passed its check.
+    if (!p.current) kids.splice(1, 0, el("div", { class: "aged", text: "Last filed " + fmtDate(p.lastFiled) + (p.ended ? "; not in later filings" : "") }));
+    if (p.newer) kids.push(el("div", { class: "cite pending", text: "Also in the " + p.newer.form + " filed " + fmtDate(p.newer.date) +
+      " (accession " + p.newer.accession + "); the link to that spot has not passed its check yet." }));
     if (p.cites.length > 1) {
       var rest = p.cites.slice(1), years = [], byYear = {};
       rest.forEach(function (c) { var y = c.date.slice(0, 4); if (!byYear[y]) { byYear[y] = []; years.push(y); } byYear[y].push(c); });
@@ -82,12 +88,15 @@
   }
 
   function renderResults() {
-    var hits = data.passages.filter(matches);
+    // Most recently filed wording first.
+    var hits = data.passages.filter(matches).sort(function (a, b) { return a.lastFiled < b.lastFiled ? 1 : a.lastFiled > b.lastFiled ? -1 : 0; });
     var box = document.getElementById("results");
     box.textContent = "";
     if (!(state.all || state.cat || state.fam || state.firm || state.q)) {
-      document.getElementById("count").textContent = data.passages.length.toLocaleString("en-US") +
-        " passages on file. Pick a situation, a fund family or a firm, or type a few words, to see them.";
+      var pool = data.passages.filter(function (p) { return state.when !== "current" || p.current; }).length;
+      document.getElementById("count").textContent = pool.toLocaleString("en-US") + (state.when === "current"
+        ? " passages in filings of the past 12 months." : " passages filed since 2020, including wording no longer filed.") +
+        " Pick a situation, a fund family or a firm, or type a few words, to see them.";
       document.getElementById("more").hidden = true;
       return;
     }
@@ -177,7 +186,7 @@
 
   function renderFirms() {
     var counts = {};
-    data.passages.forEach(function (p) { if (p.firmName) counts[p.firmName] = (counts[p.firmName] || 0) + 1; });
+    data.passages.forEach(function (p) { if (p.firmName && p.current) counts[p.firmName] = (counts[p.firmName] || 0) + 1; });
     var names = Object.keys(counts).sort();
     var sel = document.getElementById("firm");
     var o = el("option", { value: "_fund" }, ["The fund's own waivers only"]);
@@ -201,12 +210,14 @@
     var filings = new Set();
     data.passages.forEach(function (p) { p.cites.forEach(function (c) { filings.add(c.accession); }); });
     var facts = document.getElementById("facts");
-    [[data.passages.length, "passages, word for word"], [filings.size, "SEC filings linked"], [fams.length, "fund families: " + fams.join(" and ")], [data.changes.length, "changes with before and after"]]
+    [[data.passages.filter(function (p) { return p.current; }).length.toLocaleString("en-US"), "passages in filings of the past 12 months, word for word"], [filings.size, "SEC filings linked"], [fams.length, "fund families: " + fams.join(" and ")], [data.changes.length, "changes with before and after"]]
       .forEach(function (f) { facts.appendChild(el("div", { class: "fact" }, [el("b", { text: String(f[0]) }), el("span", { text: f[1] })])); });
     document.getElementById("gen").textContent = "Read from the database " + data.generated.slice(0, 10) + ".";
     famSel.addEventListener("change", function () { state.fam = famSel.value; state.shown = PAGE; renderResults(); });
     var firmSel = document.getElementById("firm");
     firmSel.addEventListener("change", function () { state.firm = firmSel.value; state.shown = PAGE; renderResults(); });
+    var whenSel = document.getElementById("when");
+    whenSel.addEventListener("change", function () { state.when = whenSel.value; state.shown = PAGE; renderCats(); renderResults(); });
     var q = document.getElementById("q");
     q.addEventListener("input", function () { state.q = q.value.trim().toLowerCase(); state.shown = PAGE; renderResults(); });
     document.getElementById("more").addEventListener("click", function () { state.shown += PAGE; renderResults(); });
@@ -224,8 +235,13 @@
   }
   function cite(f) { return { form: f.form_type, date: f.filing_date, accession: f.accession, url: f.exact_link, fragment: "" }; }
   function fromApi(rules) {
-    var mine = rules.filter(function (r) { return FAMILY(r.trust); }), byId = {};
-    mine.forEach(function (r) { byId[r.rule_id] = r; });
+    var mine = rules.filter(function (r) { return FAMILY(r.trust); }), byId = {}, trustNewest = {};
+    function dates(r) { return r.filings.map(function (f) { return f.filing_date; }).concat(r.filing_date || []).sort(); }
+    mine.forEach(function (r) {
+      byId[r.rule_id] = r;
+      var d = dates(r); r._first = d[0]; r._last = d[d.length - 1];
+      if (!trustNewest[r.trust] || r._last > trustNewest[r.trust]) trustNewest[r.trust] = r._last;
+    });
     var passages = [], changes = [];
     mine.forEach(function (r) {
       var cites = r.filings.filter(function (f) { return f.exact_link; }).map(cite);
@@ -236,13 +252,23 @@
       cites.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
       if (!cites.length) return;
       r._cites = cites;
-      if (r.replaced || r.effective_to) return;            // shown under "What changed", not as current text
+      if (r.replaced && r.replaced_by_rule_id) return;       // shown under "What changed", with its new wording
+      // Current = still filed: no end date, and in a filing within 12 months of its trust's newest filing.
+      var cut = (+trustNewest[r.trust].slice(0, 4) - 1) + trustNewest[r.trust].slice(4);
+      var ended = !!(r.replaced || r.effective_to);
+      var newer = r.filings.filter(function (f) { return !f.exact_link && f.filing_date > cites[0].date; })
+        .sort(function (a, b) { return a.filing_date < b.filing_date ? 1 : -1; })[0];
       passages.push({ family: FAMILY(r.trust), trust: r.trust, firm: r.intermediary || "", heading: r.section_heading || "",
-                      classes: r.class_scope || "", cat: r.waiver_category || "other", quote: r.quote, cites: cites });
+                      classes: r.class_scope || "", cat: r.waiver_category || "other", quote: r.quote, cites: cites,
+                      lastFiled: r._last, ended: ended, current: !ended && r._last > cut,
+                      newer: newer ? { form: newer.form_type, date: newer.filing_date, accession: newer.accession } : null });
     });
     mine.forEach(function (r) {
       var to = r.replaced_by_rule_id && byId[r.replaced_by_rule_id];
       if (!r._cites || !to || !to._cites) return;
+      // A change is old wording that stopped and new wording that started. Where the old wording is still in the
+      // filing that first carries the new wording, both are in force together: not shown as a change.
+      if (r._last >= to._first) return;
       var oldC = r._cites[0], newC = to._cites[to._cites.length - 1];   // last filing with the old words; first with the new
       changes.push({ family: FAMILY(r.trust), trust: r.trust, firm: to.intermediary || r.intermediary || "",
                      old: Object.assign({ quote: r.quote }, oldC), new: Object.assign({ quote: to.quote }, newC) });

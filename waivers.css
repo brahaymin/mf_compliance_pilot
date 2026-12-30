@@ -75,3 +75,6 @@ del{color:#7a4a00;text-decoration-thickness:2px}
 details.others .year{margin:8px 0 0}
 details.others .yr{font-weight:500;color:var(--ink)}
 details.others ul{margin:2px 0 0;padding-left:18px}
+
+.aged{display:inline-block;margin:8px 0 0;padding:2px 10px;border-radius:999px;background:#eef1f5;color:var(--muted);font-size:13px;font-weight:600}
+.cite.pending{color:var(--muted);font-style:italic}
