@@ -15,8 +15,9 @@
     [/^ameriprise/i, "Ameriprise"], [/^raymond james/i, "Raymond James"], [/^edward jones/i, "Edward Jones"],
     [/^wells fargo/i, "Wells Fargo"], [/^lpl/i, "LPL"]
   ];
-  var PAGE = 25;
-  var state = { cat: "", fam: "", firm: "", q: "", shown: PAGE };
+  var PAGE = 10;
+  // Nothing is listed until the reader makes a choice (CEO, 30 Dec): all = "Everything" was pressed.
+  var state = { cat: "", fam: "", firm: "", q: "", all: false, shown: PAGE };
   var data = null;
 
   function firmName(f) {
@@ -84,8 +85,14 @@
     var hits = data.passages.filter(matches);
     var box = document.getElementById("results");
     box.textContent = "";
+    if (!(state.all || state.cat || state.fam || state.firm || state.q)) {
+      document.getElementById("count").textContent = data.passages.length.toLocaleString("en-US") +
+        " passages on file. Pick a situation, a fund family or a firm, or type a few words, to see them.";
+      document.getElementById("more").hidden = true;
+      return;
+    }
     hits.slice(0, state.shown).forEach(function (p) { box.appendChild(card(p)); });
-    document.getElementById("count").textContent = hits.length + " passage" + (hits.length === 1 ? "" : "s");
+    document.getElementById("count").textContent = hits.length.toLocaleString("en-US") + " passage" + (hits.length === 1 ? "" : "s");
     document.getElementById("more").hidden = hits.length <= state.shown;
   }
 
@@ -97,7 +104,7 @@
   function renderCats() {
     var box = document.getElementById("cats");
     box.textContent = "";
-    box.appendChild(chip("Everything", !state.cat, function () { state.cat = ""; state.shown = PAGE; renderCats(); renderResults(); }));
+    box.appendChild(chip("Everything", state.all && !state.cat, function () { state.cat = ""; state.all = true; state.shown = PAGE; renderCats(); renderResults(); }));
     CATS.forEach(function (c) {
       if (!data.passages.some(function (p) { return p.cat === c[0]; })) return;
       box.appendChild(chip(c[1], state.cat === c[0], function () { state.cat = c[0]; state.shown = PAGE; renderCats(); renderResults(); }));
