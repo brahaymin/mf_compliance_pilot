@@ -33,6 +33,13 @@ PAGES = (
     ("etf.html", "MF to ETF", "etf"),
 )
 
+# Pages that are in every menu but carry their own header and footer (not stamped by this script).
+OWN_CHROME = (
+    ("waivers.html", "Loadmap"),
+)
+# Every link of the menu, in order.
+LINKS = OWN_CHROME + tuple((name, label) for name, label, _ in PAGES)
+
 BANNER = (
     "Not legal advice. Public SEC EDGAR data only. "
     "v1 covers filings from 2020 onward only. "
@@ -148,7 +155,7 @@ AD_BOTTOM = (
 
 def blocks_for(page: str, kind: str, names_text: str) -> dict:
     links = []
-    for name, label, _ in PAGES:
+    for name, label in LINKS:
         cur = ' aria-current="page"' if name == page else ""
         links.append(f'    <a href="{name}"{cur}>{html.escape(label)}</a>')
     header = (
@@ -171,7 +178,7 @@ def blocks_for(page: str, kind: str, names_text: str) -> dict:
                 f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
                 f'<span class="acc-more">How we check</span></summary>'
                 f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p></details>')
-    pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l, _ in PAGES)
+    pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l in LINKS)
     footer = (
         f"{AD_BOTTOM}\n"
         '<footer class="site-footer">\n'

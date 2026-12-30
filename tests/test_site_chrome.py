@@ -129,3 +129,19 @@ def test_external_links_open_in_new_tab():
             assert 'target="_blank"' in tag and 'rel="noopener"' in tag, (page, tag)
     js = (ROOT / "site.js").read_text(encoding="utf-8")
     assert 'a[href^="http"]' in js and '"_blank"' in js and "MutationObserver" in js
+
+
+def test_loadmap_is_in_every_menu_and_is_the_home_page():
+    """One website: the Loadmap page is the first link of every page's menu and footer, it links back to the
+    other pages, and the home address opens it."""
+    for page in PAGES:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        nav = re.search(r'<nav class="site-nav".*?</nav>', _block(text, "header"), re.S).group(0)
+        assert nav.index('href="waivers.html"') < nav.index('href="library.html"')
+        assert 'href="waivers.html"' in _block(text, "footer")
+    loadmap = (ROOT / "waivers.html").read_text(encoding="utf-8")
+    assert "site-chrome:" not in loadmap                      # it keeps its own header and footer
+    for page in ("index.html", "library.html", "fees.html", "etf.html", "family-contacts.html", "coverage.html"):
+        assert f'href="{page}"' in loadmap
+    redirects = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["redirects"]
+    assert {"source": "/", "destination": "/waivers.html", "permanent": False} in redirects
