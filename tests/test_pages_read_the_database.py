@@ -31,3 +31,12 @@ def test_the_api_address_can_only_be_swapped_on_a_local_test_page():
     js = (ROOT / "data.js").read_text(encoding="utf-8")
     assert 'var base = "https://mf-api-ochre.vercel.app"' in js
     assert "localhost|127" in js and js.index("localhost|127") < js.index('get("api")')
+
+
+def test_the_search_service_ships_with_no_data_file():
+    """The Search page asks the site's search service; the service reads the database through the API
+    (tests/test_search.py), so no data file is deployed with it."""
+    import json
+    bundled = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"]["api/search.py"]["includeFiles"]
+    assert ".json" not in bundled and "datasets/**" not in bundled
+    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / "api" / "search.py").read_text(encoding="utf-8")

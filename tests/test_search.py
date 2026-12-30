@@ -1,5 +1,6 @@
 """The search service: one engine (mcp_server/search.py) behind the site's Search page (api/search.py) and
-the MCP tool search_library, reading the published files."""
+the MCP tool search_library. On the site it reads the database through the API; these tests read the same
+data sets from the files they are built as."""
 import asyncio
 import json
 import os
@@ -49,12 +50,55 @@ def test_dataset_filters_are_that_datasets_own():
         S.search(SRC, "   ")
 
 
-def test_api_answers_like_the_engine():
-    sys.path.insert(0, str(ROOT))
+def load_api():
     import importlib.util
     spec = importlib.util.spec_from_file_location("api_search", ROOT / "api" / "search.py")
     api = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(api)
+    return api
+
+
+def test_the_site_search_reads_the_database_and_no_file(monkeypatch):
+    monkeypatch.delenv("MF_PILOT_SOURCE", raising=False)
+    api = load_api()
+    assert api.SOURCE.base == D.DATABASE == "https://mf-api-ochre.vercel.app/api/site-data/"
+    files = json.loads((ROOT / "tests" / "site_data_files.json").read_text(encoding="utf-8"))
+    asked = []
+
+    class Reply:
+        def __init__(self, raw): self.raw = raw
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return self.raw
+
+    def the_api(req, timeout=None):                       # stands in for the API: a data set by name
+        assert req.full_url.startswith(D.DATABASE)
+        name = req.full_url[len(D.DATABASE):]
+        asked.append(name)
+        return Reply((ROOT / files[name]).read_bytes())
+    monkeypatch.setattr(D.urllib.request, "urlopen", the_api)
+    status, body = api.answer({"q": ["rights of accumulation"], "limit": ["50"]})
+    assert status == 200 and body == S.search(SRC, "rights of accumulation", limit=50)     # same answer as the files
+    assert sorted(set(asked)) == ["datasets_index", "datasets_library", "datasets_names", "names_policy80",
+                                  "rules_library"]
+
+
+def test_search_says_so_plainly_when_the_database_cannot_be_reached(monkeypatch):
+    monkeypatch.delenv("MF_PILOT_SOURCE", raising=False)
+    api = load_api()
+
+    def down(req, timeout=None):
+        raise D.urllib.error.URLError("no route")
+    import urllib.error  # noqa: F401
+    monkeypatch.setattr(D.urllib.request, "urlopen", down)
+    status, body = api.answer({"q": ["breakpoint"]})
+    assert status == 503 and "database" in body["error"]
+
+
+def test_api_answers_like_the_engine(monkeypatch):
+    sys.path.insert(0, str(ROOT))
+    monkeypatch.setenv("MF_PILOT_SOURCE", str(ROOT))
+    api = load_api()
     status, body = api.answer({"q": ["letter of intent"], "dataset": ["library"], "kind": ["privileges"], "limit": ["5"]})
     assert status == 200
     assert body["results"] == S.search(SRC, "letter of intent", "library", {"kind": "privileges"}, 5)["results"]

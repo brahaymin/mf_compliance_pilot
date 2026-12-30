@@ -4,9 +4,10 @@ The filters a person can use on a site page are listed in that page's dataset de
 (datasets/<id>.json). This module applies exactly those filters, with the same rules as query.js;
 tests/test_dataset_parity.py runs the same questions through both and fails on any difference.
 
-Data comes from the published site (default https://mfcompliancepilot.vercel.app/) or a local copy of
-it. Every data file is checked against the sha256 fingerprint in its definition before use, so the MCP
-can only serve the exact release the site serves.
+Data comes from the database, through the API (default: DATABASE below, the same address the site's
+pages read), or from a local copy of the site's data files (tests). Every data set is checked against the
+sha256 fingerprint in its definition before use, so the MCP can only serve the exact release the site
+serves.
 """
 from __future__ import annotations
 
@@ -22,7 +23,14 @@ from pathlib import Path
 from typing import Any
 
 SITE = "https://mfcompliancepilot.vercel.app/"
+# The database, through the API: one address per data set, by name (datasets/names.json -> datasets_names).
+DATABASE = "https://mf-api-ochre.vercel.app/api/site-data/"
 CACHE_SECONDS = 600
+
+
+def data_set_name(rel: str) -> str:
+    """The database's name for a data file: 'datasets/names.json' -> 'datasets_names'."""
+    return re.sub(r"[^a-z0-9]+", "_", rel.lower().removesuffix(".json")).strip("_")
 
 
 class DatasetError(ValueError):
@@ -139,9 +147,9 @@ class Dataset:
 
 
 class Source:
-    """The published site, or a local copy of it (a folder laid out like the site)."""
+    """The database (through the API), or a local copy of the site's data files (a folder laid out like the site)."""
 
-    def __init__(self, base: str | Path = SITE, user_agent: str = "mf-pilot-mcp/1 (read-only)"):
+    def __init__(self, base: str | Path = DATABASE, user_agent: str = "mf-pilot-mcp/1 (read-only)"):
         self.base = base
         self.ua = user_agent
         self._cache: dict[str, Dataset] = {}
@@ -150,7 +158,10 @@ class Source:
     def _read(self, rel: str) -> bytes:
         if isinstance(self.base, Path) or not str(self.base).startswith("http"):
             return (Path(self.base) / rel).read_bytes()
-        url = urllib.parse.urljoin(str(self.base), rel)
+        if str(self.base).rstrip("/").endswith("/api/site-data"):
+            url = str(self.base).rstrip("/") + "/" + data_set_name(rel)
+        else:
+            url = urllib.parse.urljoin(str(self.base), rel)
         req = urllib.request.Request(url, headers={"User-Agent": self.ua, "Cache-Control": "no-cache"})
         with urllib.request.urlopen(req, timeout=60) as r:
             return r.read()

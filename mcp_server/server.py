@@ -8,8 +8,8 @@ at that sentence. Each answer also gives the data version and a link to the same
 
 Read-only. No model calls; nothing is written anywhere.
 
-  python mcp_server/server.py                       # stdio, reads https://mfcompliancepilot.vercel.app/
-  MF_PILOT_SOURCE=/path/to/site python mcp_server/server.py   # a local copy of the site
+  python mcp_server/server.py                       # stdio, reads the database through the API
+  MF_PILOT_SOURCE=/path/to/site python mcp_server/server.py   # a local copy of the site's data files
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import library_search as S  # noqa: E402
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
 
-SOURCE = D.Source(os.environ.get("MF_PILOT_SOURCE") or D.SITE)
+SOURCE = D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)
 MAX_LIMIT = 200
 
 mcp = MCPServer(
