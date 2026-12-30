@@ -301,6 +301,25 @@
     });
     return { generated: new Date().toISOString(), passages: passages, changes: changes };
   }
+  // The menu stays at the top of the window; the section on screen is marked in it.
+  (function () {
+    var bar = document.getElementById("navbar"), links = [].slice.call(bar.querySelectorAll("nav a"));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var queued = false;
+    function mark() {
+      queued = false;
+      var h = bar.offsetHeight, on = -1;
+      document.documentElement.style.setProperty("--navh", h + "px");
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= h + 40) on = i; });
+      if (on >= 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = secs.length - 1;
+      links.forEach(function (a, i) { if (i === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }
+    function later() { if (!queued) { queued = true; window.requestAnimationFrame(mark); } }
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", later);
+    mark();
+  })();
+
   getAll(0, []).then(fromApi).then(init).catch(function () {
     document.getElementById("count").textContent = "The waiver data did not load from the database. Try again in a minute.";
   });
