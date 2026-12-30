@@ -128,8 +128,8 @@
     apply();
     els.status.textContent = rows.length + " confirmed changes. Check each against the SEC filing.";
   }
-  fetch("fee_changes.json?v=20261125-dbtick")
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  // The data comes from the database through the API (data.js); the page keeps no data file.
+  window.MF_DATA.get("fee_changes", "fee changes")
     .then(render)
     .catch(function () { els.status.textContent = "Could not load fee changes."; els.status.className = "notice warn"; });
 })();

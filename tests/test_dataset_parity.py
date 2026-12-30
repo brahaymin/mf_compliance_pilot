@@ -198,13 +198,17 @@ def test_page_with_filters_in_address_shows_the_same_rows(address, question):
     const dom = new JSDOM(html, { url: "https://pilot.test/index.html" + process.env.ADDRESS, runScripts: "outside-only",
                                   pretendToBeVisual: true, virtualConsole: vc });
     const w = dom.window;
+    // The page asks the API for its data by name (data.js); the test stands in for the API and serves each
+    // data set from the file it is built as (tests/site_data_files.json).
+    const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "site_data_files.json"), "utf8"));
     w.fetch = (url) => {
-      const rel = String(url).split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
+      const asked = String(url).split("?")[0].match(/\/api\/site-data\/([a-z0-9_]+)$/);
+      const rel = asked ? (SITE_DATA[asked[1]] || "no-such-data-set") : String(url).split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
       const p = path.join(ROOT, rel);
       return Promise.resolve({ ok: fs.existsSync(p), status: fs.existsSync(p) ? 200 : 404,
                                json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, "utf8"))) });
     };
-    for (const s of ["query.js", "names.js"]) w.eval(fs.readFileSync(path.join(ROOT, s), "utf8"));
+    for (const s of ["data.js", "query.js", "names.js"]) w.eval(fs.readFileSync(path.join(ROOT, s), "utf8"));
     setTimeout(() => {
       const n = w.document.querySelectorAll("#names tbody tr").length;
       const shown = w.document.querySelector("#names .card-title");

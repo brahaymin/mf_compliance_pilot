@@ -2,10 +2,9 @@
   "use strict";
 
   var ASSET_VERSION = (document.documentElement.getAttribute("data-asset-version") || "1").replace(/[^\w.-]/g, "");
-  var DATA_URL = "names_policy80.json?v=" + ASSET_VERSION;
+  // The data comes from the database through the API (data.js); the page keeps no data file.
   // The dataset definition lists the filters (shared with the MCP server; see query.js and
   // mcp_server/datasets.py). The page draws its filter controls from it and filters with query.js.
-  var DEF_URL = "datasets/names.json?v=" + ASSET_VERSION;
   var DISCLAIMER = "Pilot data, not legal advice";
   var SOURCE_LABEL = "SEC EDGAR public filings";
 
@@ -439,14 +438,8 @@
     els.search.addEventListener("input", applyFilter);
   }
 
-  function getJson(url, what) {
-    return fetch(url, { credentials: "same-origin" }).then(function (res) {
-      if (!res.ok) throw new Error("Could not load " + what + " (" + res.status + ")");
-      return res.json();
-    });
-  }
-
-  Promise.all([getJson(DATA_URL, "names rule data"), getJson(DEF_URL, "the dataset definition")])
+  Promise.all([window.MF_DATA.get("names_policy80", "names rule data"),
+               window.MF_DATA.get("datasets_names", "the dataset definition")])
     .then(function (both) { render(both[0], both[1]); })
     .catch(function (err) {
       setStatus("error", err.message || "Could not load names rule data.");

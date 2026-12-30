@@ -155,6 +155,7 @@
   }
   q.addEventListener("input", apply);
   sf.addEventListener("change", apply);
-  fetch("etf_lineage.json?v=20261130-etf11").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // The data comes from the database through the API (data.js); the page keeps no data file.
+  window.MF_DATA.get("etf_lineage", "the fund list")
     .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
 })();

@@ -2,7 +2,6 @@
   "use strict";
 
   var ASSET_VERSION = (document.documentElement.getAttribute("data-asset-version") || "1").replace(/[^\w.-]/g, "");
-  var DATA_URL = "family_contacts.json?v=" + ASSET_VERSION;
   var SEC_URL_RE = /^https:\/\/(?:www\.)?sec\.gov\//i;
   var SITE_RE = /^https:\/\/(?:www\.)?(?:fidelity\.com|401k\.com|institutional\.fidelity\.com|guggenheiminvestments\.com|naafunds\.com)(?:\/)?$/i;
   var PHONE_RE = /^1-\d{3}-\d{3}-\d{4}$/;
@@ -183,11 +182,8 @@
     }
   }
 
-  fetch(DATA_URL, { credentials: "same-origin" })
-    .then(function (res) {
-      if (!res.ok) throw new Error("Could not load family contacts (" + res.status + ")");
-      return res.json();
-    })
+  // The data comes from the database through the API (data.js); the page keeps no data file.
+  window.MF_DATA.get("family_contacts", "family contacts")
     .then(render)
     .catch(function (err) {
       setStatus("error", err.message || "Could not load family contacts.");

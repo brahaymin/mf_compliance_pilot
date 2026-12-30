@@ -15,9 +15,14 @@ const TABS = [
   { name: "coverage", html: "coverage.html", script: "coverage.js", selector: "#coverage table, #coverage article, #coverage .card, #coverage section, #coverage tbody tr" },
 ];
 
+// The pages ask the API for their data by name (data.js). Here the test stands in for the API: a data set is
+// served from the file it is built as (tests/site_data_files.json; the database is loaded from the same files).
+const SITE_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "site_data_files.json"), "utf8"));
+
 function localFetch(url) {
   const raw = String(url);
-  const clean = raw.split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
+  const asked = raw.split("?")[0].match(/\/api\/site-data\/([a-z0-9_]+)$/);
+  const clean = asked ? (SITE_DATA[asked[1]] || "no-such-data-set") : raw.split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
   const file = path.join(ROOT, path.basename(clean) === clean || clean.startsWith("/")
     ? path.basename(clean)
     : clean);
@@ -62,7 +67,7 @@ async function runTab(tab) {
   window.fetch = localFetch;
   window.addEventListener("error", (ev) => errors.push(ev.error || ev.message));
   window.addEventListener("unhandledrejection", (ev) => errors.push(ev.reason));
-  for (const pre of tab.pre || []) window.eval(fs.readFileSync(path.join(ROOT, pre), "utf8"));
+  for (const pre of ["data.js"].concat(tab.pre || [])) window.eval(fs.readFileSync(path.join(ROOT, pre), "utf8"));
   const script = fs.readFileSync(path.join(ROOT, tab.script), "utf8");
   window.eval(script);
   if (window.document.readyState === "loading") {
