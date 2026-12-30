@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Free uptime check for the live pilot site.
 
-Fetches each public tab and data file; fails (exit 1) on a non-200 status,
-a network error, or missing key content. Run hourly by
+Fetches each public tab and the data the pages read (from the database, through
+the API); fails (exit 1) on a non-200 status, a network error, or missing key content. Run hourly by
 .github/workflows/uptime.yml (GitHub Actions, free for public repos).
 """
 from __future__ import annotations
@@ -12,14 +12,16 @@ import sys
 import urllib.request
 
 BASE = "https://mfcompliancepilot.vercel.app/"
+API = "https://mf-api-ochre.vercel.app/api/site-data/"
+# A path is a page of the live site; a full address is checked as it is.
 CHECKS = (
-    ("", ("Names Rule (80% policy)", "Not legal advice", "December 11, 2026")),
-    ("rules.html", ("Mutual Fund Structured Rules", "Sample only")),
+    ("", ("Loadmap", "in the fund's own words")),                      # the home page opens on Loadmap
+    ("index.html", ("Names Rule (80% policy)", "Not legal advice", "December 11, 2026")),
     ("priorities.html", ("Free guide", "Not legal advice")),
     ("family-contacts.html", ("Family contacts", "Not legal advice")),
     ("coverage.html", ("Library coverage", "Not legal advice")),
     ("fees.html", ("Fee changes", "Supervised pilot")),
-    ("names_policy80.json", ('"review_score"', '"rows"')),
+    (API + "names_policy80", ('"review_score"', '"rows"')),          # the Names page's data, from the database
 )
 
 
@@ -32,7 +34,7 @@ def fetch(url, timeout=30):
 def run(base=BASE, fetcher=fetch):
     failures = []
     for path, needles in CHECKS:
-        url = base + path
+        url = path if path.startswith("https://") else base + path
         try:
             status, body = fetcher(url)
         except Exception as exc:  # network error, HTTP error, timeout

@@ -25,7 +25,6 @@ REPO = Path(__file__).resolve().parent.parent
 PAGES = (
     ("library.html", "Search", "library"),
     ("index.html", "Names rule", "names"),
-    ("rules.html", "Rules (sample)", "unreviewed"),
     ("priorities.html", "Free guide", "unreviewed"),
     ("family-contacts.html", "Family contacts", "unreviewed"),
     ("coverage.html", "Coverage", "unreviewed"),

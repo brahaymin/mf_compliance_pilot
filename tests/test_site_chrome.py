@@ -81,8 +81,14 @@ def test_no_bare_098_on_site():
         assert "0.98" not in path.read_text(encoding="utf-8"), path.name
 
 
-def test_rules_labeled_sample_and_priorities_free_guide():
-    assert "Sample only" in (ROOT / "rules.html").read_text(encoding="utf-8")
+def test_the_old_rules_sample_page_is_retired_and_the_free_guide_stays():
+    """One website, step 4: "Rules (sample)" is in no menu and its address sends people to Loadmap."""
+    for page in ROOT.glob("*.html"):
+        if page.name != "rules.html":
+            text = page.read_text(encoding="utf-8")
+            assert "Rules (sample)" not in text and 'href="rules.html"' not in text, page.name
+    redirects = {r["source"]: r["destination"] for r in json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["redirects"]}
+    assert redirects["/rules.html"] == redirects["/rules"] == "/waivers.html"
     assert "Free guide" in (ROOT / "priorities.html").read_text(encoding="utf-8")
 
 

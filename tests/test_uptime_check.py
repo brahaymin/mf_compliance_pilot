@@ -6,11 +6,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import uptime_check  # noqa: E402
 
-LOCAL = {"": "index.html"}
+# The home page opens on Loadmap (a redirect on the live site); the Names data comes from the database through
+# the API, and here from the file it is built as.
+LOCAL = {"": "waivers.html", uptime_check.API + "names_policy80": "names_policy80.json"}
 
 
 def _local_fetch(url):
-    name = url.replace(uptime_check.BASE, "")
+    name = url if url in LOCAL else url.replace(uptime_check.BASE, "")
     return 200, (ROOT / LOCAL.get(name, name)).read_text(encoding="utf-8")
 
 
@@ -22,7 +24,7 @@ def test_non_200_and_missing_content_fail():
     def bad(url):
         if url.endswith("coverage.html"):
             return 503, ""
-        if url.endswith("rules.html"):
+        if url.endswith("priorities.html"):
             raise OSError("down")
         return 200, "nothing here"
     failures = uptime_check.run(fetcher=bad)

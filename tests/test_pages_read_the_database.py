@@ -14,6 +14,7 @@ MOVED = [
     ("etf.html", "etf.js", ["etf_lineage"]),
     ("family-contacts.html", "family-contacts.js", ["family_contacts"]),
     ("coverage.html", "coverage.js", ["coverage"]),
+    ("priorities.html", "priorities.js", ["priorities_ideas"]),
 ]
 
 

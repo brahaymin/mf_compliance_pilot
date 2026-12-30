@@ -13,6 +13,16 @@
       "source": "/",
       "destination": "/waivers.html",
       "permanent": false
+    },
+    {
+      "source": "/rules.html",
+      "destination": "/waivers.html",
+      "permanent": false
+    },
+    {
+      "source": "/rules",
+      "destination": "/waivers.html",
+      "permanent": false
     }
   ]
 }

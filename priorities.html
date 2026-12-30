@@ -21,7 +21,6 @@
     <a href="waivers.html">Loadmap</a>
     <a href="library.html">Search</a>
     <a href="index.html">Names rule</a>
-    <a href="rules.html">Rules (sample)</a>
     <a href="priorities.html" aria-current="page">Free guide</a>
     <a href="family-contacts.html">Family contacts</a>
     <a href="coverage.html">Coverage</a>
@@ -42,8 +41,7 @@
         <h1>Free guide: compliance priorities</h1>
         <p>
           This MF Feedback Pilot lists the 39 compliance ideas approved for this page,
-          grouped by the real exam or disclosure issue they address, and explains how each
-          existing or planned feature would be used.
+          grouped by the real exam or disclosure issue they address, with the FINRA or SEC source for each.
         </p>
         <p>
           Eighteen ideas are first priority, eighteen are second, and three are later
@@ -63,26 +61,11 @@
 <details class="accuracy-box" data-accuracy="unreviewed"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Not yet graded<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="unreviewed">Accuracy: unreviewed. This tab has not been graded yet; check each item against the linked SEC filing.</p></details>
 <!-- /site-chrome:accuracy -->
 
-    <nav class="page-jump" aria-label="On this page">
-      <a href="#priorities">All 39 priorities</a>
-      <a href="#feature-guide">Feature guide</a>
-      <a href="#demos">Sample demos</a>
-    </nav>
-
     <section class="panel" aria-label="How to read this page">
       <p style="margin:0 0 0.6rem">
         Each card states the compliance issue, why it matters, the exact FINRA or SEC
         source (or that the approved write-up had no direct link), and how the database
         helps. Research, teaching, and internal tooling ideas are excluded.
-      </p>
-      <p class="tiny" style="margin:0">
-        Demos below use only the already-screened public sample already on this site
-        (Guggenheim, New Age Alpha, and a Fidelity slice). They are illustrations, not
-        findings, and they are not legal advice. Structured rules in the full library
-        currently cover only those three families. Official family names on the fund
-        table are empty, so family views use the family name stored on the structured rule.
-        The filing library starts in 2010. Only 616 of 3,376 current breakpoint schedules
-        in the full library have parseable tier tables.
       </p>
     </section>
 
@@ -93,62 +76,9 @@
     </section>
     <div id="priorityList"></div>
 
-    <h2 id="feature-guide" class="section-title">Feature guide</h2>
-    <section class="panel guide-block" aria-labelledby="existing-title">
-      <h3 id="existing-title">What the live sample already does</h3>
-      <p>
-        The public pilot at this site is a static, privacy-screened browser of structured
-        sales-charge waiver, rights of accumulation, letter of intent, breakpoint, and
-        waiver-limitation language from official SEC filings. It is a personal feedback pilot, not
-        the complete live library.
-      </p>
-      <ul class="feature-list">
-        <li><strong>Rules browser (landing page).</strong> The <a href="index.html">main Rules page</a> is one browser for the structured sample. Reviewers can search a ticker, CIK, Series ID, fund family, intermediary, or keyword, and narrow by regulatory issue, category, current vs historical status, waiver type, and named intermediary. Issues in the picker are listed in P1 / P2 / P3 order. When an issue is selected, only the prospectus rules that map to it are shown; each card includes the public EDGAR CIK, Series ID, Class ID, a link to the Accession Number, and a source link for that issue. A family with no current rules for a first-priority issue is flagged as a red “Coverage gap.” This is the start of a prospectus-first look-back: begin with the offering document and the issue, not informal knowledge.</li>
-        <li><strong>Current vs historical badges.</strong> Every rule is marked current (green) or historical (red), with filing date, the gap since the prior version, and any later 497 amendment. That prevents someone from applying superseded waiver text to a later trade date.</li>
-        <li><strong>Version timeline.</strong> Opening the chain shows how the same rule changed across filings, which supports “what language governed this date?” reviews.</li>
-        <li><strong>Official filing link.</strong> Each card cites the Accession Number and a link to the public SEC filing, so a reviewer can walk from a ticker to the governing prospectus excerpt.</li>
-        <li><strong>Legacy snippets tab.</strong> An older regex-extract sample remains available for comparison; the structured sample is the default.</li>
-      </ul>
-    </section>
-
-    <section class="panel guide-block" id="demos" aria-labelledby="demo-title">
-      <h3 id="demo-title">Five first-priority checks, illustrated from the public sample</h3>
-      <p>
-        These illustrations use only current rules in the already-screened public sample.
-        They show how the database would support a review. They are not exam findings
-        and they do not cover the whole mutual-fund universe.
-      </p>
-      <div id="demoRoot">
-        <p class="notice info">Loading illustrations from the public sample…</p>
-      </div>
-    </section>
-
-    <section class="panel guide-block" aria-labelledby="other-title">
-      <h3 id="other-title">Other ready-now features, and what still has to wait</h3>
-      <p>
-        The remaining ready-now ideas on the priorities list — including breakpoint
-        completeness by Series ID, the $25,000–$1 million ladder chart, householding
-        and related-party phrase banks, retirement and charity evidence for the
-        2011–2015 waiver-sweep window, R-share vs Class A sibling checks, 529 language
-        mismatches, Rule 2341 schedule quality checks, and identifier completeness —
-        can be built from tables already in the library. Series ID, Class ID, and CIK are on each rule card.
-        Some remaining checks still need raw breakpoint tier JSON or files that are not
-        in this public sample, so those are described on the cards rather than illustrated here.
-      </p>
-      <p>
-        The thirteen “Awaiting data” ideas need something the live tables do not yet
-        have: a local fee-table or prospectus HTML parse (no new SEC download), weekly
-        official ticker-file snapshots, official Series/Class Active–Inactive–Merged
-        status, Form N-CEN, or the EDGAR submissions index. Those should wait until
-        the historical download finishes.
-      </p>
-    </section>
-
     <footer class="footer">
       <p>
-        MF Feedback Pilot. Illustrations are derived from the privacy-screened public
-        sample on this site (<code>structured_rules_sample.json</code>).
-        Automated extracts are unreviewed and are not legal advice.
+        MF Feedback Pilot. The list of ideas comes from the database. Not legal advice.
       </p>
     </footer>
   </main>
@@ -160,7 +90,7 @@
 <footer class="site-footer">
   <div class="foot-grid">
     <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
-    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Loadmap</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="rules.html">Rules (sample)</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Loadmap</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
     <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
   </div>
   <p class="foot-fine">MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
@@ -168,6 +98,7 @@
 <script src="site.js?v=20261211-redesign" defer></script>
 <script src="chat.js?v=20261211-chat" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="priorities.js?v=20261130-snapshot" defer></script>
+  <script src="data.js?v=20261230-db" defer></script>
+  <script src="priorities.js?v=20261230-db" defer></script>
 </body>
 </html>
