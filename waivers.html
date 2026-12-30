@@ -15,6 +15,7 @@
     <div class="brand">Loadmap</div>
     <nav aria-label="Main">
       <a href="#find">Find a passage</a>
+      <a href="#calc">Breakpoints</a>
       <a href="#changes">What changed</a>
       <a href="#firms">Firms</a>
     </nav>
@@ -44,6 +45,16 @@
     <button type="button" id="more" class="more" hidden>Show more</button>
   </section>
 
+  <section id="calc" class="panel">
+    <h2>Breakpoint calculator</h2>
+    <p class="sub">Pick the fund's table and type an amount (purchase plus holdings that count toward the breakpoint). The row of the filing's sales charge table that the amount falls in is highlighted. The table, its heading and its footnotes are copied as filed.</p>
+    <div class="filters">
+      <label class="grow">Sales charge table <select id="bp-table"></select></label>
+      <label>Amount ($) <input id="bp-amt" type="text" inputmode="decimal" value="100,000" autocomplete="off"></label>
+    </div>
+    <div id="bp-out" aria-live="polite"></div>
+  </section>
+
   <section id="changes">
     <h2>What changed</h2>
     <p class="sub">Each change links to the most recent filing with the old wording and the filing with the new wording. Both sides are quoted word for word.</p>
@@ -62,5 +73,6 @@
   </footer>
 </main>
 <script src="waivers.js"></script>
+<script src="breakpoints.js"></script>
 </body>
 </html>

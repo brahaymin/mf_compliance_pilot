@@ -57,3 +57,15 @@ details.others li{margin:4px 0}
 del{color:#7a4a00;text-decoration-thickness:2px}
 .foot{margin:48px 0 64px;font-size:14px;color:var(--muted)}
 @media (max-width:640px){.panel{padding:22px}.change .when{flex-basis:100%}}
+.bp-head{margin:22px 0 4px;font-size:15px}
+.bp-intro{margin:20px 0 10px;font-size:14px;color:var(--muted)}
+.bp-wrap{overflow-x:auto;margin-top:10px}
+.bp{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.bp th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.bp td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.bp td.n,.bp th.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+.bp tr.on td{background:var(--hl);font-weight:600}
+.bp td.go{white-space:nowrap;font:13px "IBM Plex Mono",monospace}
+.bp-notes{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.bp-notes li{margin:3px 0}
+.bp-cite{margin-top:12px}
