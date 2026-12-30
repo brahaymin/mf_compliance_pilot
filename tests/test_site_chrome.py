@@ -23,7 +23,8 @@ def test_pages_are_up_to_date():
 
 
 def test_all_tabs_share_banner_nav_footer():
-    navs = set()
+    """One top bar, one row of tabs and one footer, the same on every page (CEO, 30 Dec 2026)."""
+    navs, footers, heads = set(), set(), set()
     for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
         header = _block(text, "header")
@@ -32,16 +33,59 @@ def test_all_tabs_share_banner_nav_footer():
         assert "2020 onward only" in header
         assert "automatically" in header
         assert f'href="{page}" aria-current="page"' in header
-        navs.add(header.replace(' aria-current="page"', ""))
-        assert "site.css" in text and "pilot.css?v=20261125-launch" in text
-        assert _block(text, "footer").strip()
-    assert len(navs) == 1
+        assert header.count('aria-current="page"') == 1
+        same = header.replace(' aria-current="page"', "")
+        same = re.sub(r'  <div class="onpage-line">.*?</nav>\n  </div>\n  </div>\n', "", same, flags=re.S)   # a page's own jumps
+        navs.add(same)
+        footers.add(_block(text, "footer"))
+        heads.add(_block(text, "head"))
+    assert len(navs) == 1 and len(footers) == 1 and len(heads) == 1
+    tabs = re.findall(r'<a href="([a-z-]+\.html)">', re.search(r'<nav aria-label="Pages">.*?</nav>', navs.pop(), re.S).group(0))
+    assert tabs == PAGES                                          # every page is its own tab, in one order
+
+
+def test_one_look_on_every_page():
+    """CEO, 30 Dec 2026: every page looks the same. One shared style file sets every colour and font; a page's own
+    style file holds layout only; dropdowns, search boxes and buttons use the page's font everywhere."""
+    theme = (ROOT / "theme.css").read_text(encoding="utf-8")
+    assert "select, input, button, textarea { font: inherit;" in theme          # the fix for the odd dropdown font
+    for token in ("--ink:", "--link:", "--hl:", "--sans:", "--display:", "--mono:"):
+        assert token in theme
+    assert not (ROOT / "pilot.css").exists() and not (ROOT / "site.css").exists()   # the two old shared files
+    for page in PAGES:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        sheets = re.findall(r'<link rel="stylesheet" href="([a-z-]+\.css)', text)
+        assert sheets[0] == "theme.css" and len(sheets) == 2, (page, sheets)      # the shared file, then the page's own
+        assert "fonts.googleapis.com" in _block(text, "head")                     # the fonts are loaded on every page
+        assert "<style" not in text and ' style="' not in text, page              # no look set inside a page
+    own = sorted(p.name for p in ROOT.glob("*.css") if p.name not in ("theme.css", "chat.css"))
+    assert own == ["coverage.css", "etf.css", "family-contacts.css", "fees.css", "library.css", "names.css",
+                   "priorities.css", "waivers.css"]
+    for name in own:
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / name).read_text(encoding="utf-8"), flags=re.S)
+        assert not re.search(r"#[0-9a-fA-F]{3,8}\b(?![^{]*\{)", css), name       # no colour of its own
+        assert not re.search(r"rgba?\(", css.replace("rgba(14,27,44,.08)", "")), name
+        for font in ("Inter", "Space Grotesk", "IBM Plex", "Arial", "Segoe", "monospace", "sans-serif"):
+            assert font not in css, (name, font)                                  # no font of its own
+
+
+def test_the_site_has_one_name_and_no_empty_advertisement_boxes():
+    """CEO, 30 Dec 2026: the name is Loadmap on every page; the placeholder advertisement boxes are gone."""
+    for path in list(ROOT.glob("*.html")) + [ROOT / "chat.js", ROOT / "scripts" / "site_chrome.py"]:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".html":
+            assert "MF Feedback Pilot" not in text, path.name
+            assert "ad-slot" not in text and "Advertisement" not in text, path.name
+    for page in PAGES:
+        text = (ROOT / page).read_text(encoding="utf-8")
+        assert '<a class="brand" href="waivers.html">Loadmap</a>' in _block(text, "header")
+        assert '<p class="foot-brand">Loadmap</p>' in _block(text, "footer")
 
 
 def test_accuracy_status_is_honest():
     meta = json.loads((ROOT / "names_policy80.json").read_text(encoding="utf-8"))["meta"]
     score = meta["review_score"]["score_both_correct"]
-    for page in PAGES:
+    for page in [p for p, _, kind in site_chrome.PAGES if kind is not None]:
         acc = _block((ROOT / page).read_text(encoding="utf-8"), "accuracy")
         if page == "index.html":
             assert 'data-accuracy="graded"' in acc
@@ -138,16 +182,18 @@ def test_external_links_open_in_new_tab():
 
 
 def test_loadmap_is_in_every_menu_and_is_the_home_page():
-    """One website: the Loadmap page is the first link of every page's menu and footer, it links back to the
-    other pages, and the home address opens it."""
+    """One website: the waivers page is the first tab of every page's menu and footer, the name in the top bar
+    opens it, and the home address opens it. It carries the same top bar and footer as every other page."""
     for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
-        nav = re.search(r'<nav class="site-nav".*?</nav>', _block(text, "header"), re.S).group(0)
+        nav = re.search(r'<nav aria-label="Pages">.*?</nav>', _block(text, "header"), re.S).group(0)
         assert nav.index('href="waivers.html"') < nav.index('href="library.html"')
         assert 'href="waivers.html"' in _block(text, "footer")
     loadmap = (ROOT / "waivers.html").read_text(encoding="utf-8")
-    assert "site-chrome:" not in loadmap                      # it keeps its own header and footer
+    assert "site-chrome:accuracy" not in loadmap
     for page in ("index.html", "library.html", "fees.html", "etf.html", "family-contacts.html", "coverage.html"):
-        assert f'href="{page}"' in loadmap
+        assert f'href="{page}"' in _block(loadmap, "header")
+    for jump in ("#find", "#calc", "#changes", "#firms"):                     # its own sections, as a second row
+        assert f'href="{jump}"' in _block(loadmap, "header") and f'id="{jump[1:]}"' in loadmap
     redirects = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["redirects"]
     assert {"source": "/", "destination": "/waivers.html", "permanent": False} in redirects

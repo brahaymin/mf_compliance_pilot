@@ -31,6 +31,7 @@ goes to Loadmap. Some sections below still describe them and are kept only as hi
 
 | File | Role |
 | --- | --- |
+| `theme.css` | The one look of every page: colours, fonts, top bar, dropdowns, buttons, boxes, tables |
 | `index.html` / `names.js` / `query.js` | Names rule page (reads the database through the API) |
 | `data.js` | Where every page gets its data: the API address of a data set, by name |
 | `priorities.html` / `priorities.css` / `priorities.js` | Compliance priorities and feature guide |
@@ -82,7 +83,8 @@ The candidate is published only if the Names shape gate (`scripts/names_gate.py`
 
 ## Shared chrome, accuracy and uptime
 
-- `scripts/site_chrome.py` writes the shared header, banner, accuracy status and footer into every tab (`--check` fails when stale). Styles: `site.css`.
+- `scripts/site_chrome.py` writes the shared head (fonts, `theme.css`), top bar with one tab per page, banner, accuracy status and footer into every page (`--check` fails when stale).
+- **One look:** `theme.css` is the only place a colour, a font, a dropdown, a button, a box or a table style is set. A page's own style file holds layout only (`tests/test_site_chrome.py` fails if one sets a colour or a font, or if a page styles itself inline).
 - `scripts/uptime_check.py` + `.github/workflows/uptime.yml`: hourly free check of every live tab (non-200 or missing content fails the run).
 - Draft terms and privacy text are kept privately off-repo until lawyer review (not published).
 

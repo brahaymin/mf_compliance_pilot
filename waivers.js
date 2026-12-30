@@ -303,7 +303,7 @@
   }
   // The menu stays at the top of the window; the section on screen is marked in it.
   (function () {
-    var bar = document.getElementById("navbar"), links = [].slice.call(bar.querySelectorAll("nav a"));
+    var bar = document.getElementById("navbar"), links = [].slice.call(bar.querySelectorAll('nav a[href^="#"]'));
     var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
     var queued = false;
     function mark() {

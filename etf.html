@@ -4,35 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Supervised pilot: mutual funds that share one portfolio with an ETF share class, from public SEC EDGAR data. Not legal advice.">
-  <title>MF to ETF share classes (supervised pilot) — MF Feedback Pilot</title>
-  <link rel="stylesheet" href="pilot.css?v=20261125-launch">
-  <link rel="stylesheet" href="etf.css?v=20261130-etf11">
-  <link rel="stylesheet" href="site.css?v=20261211-redesign">
+  <title>MF to ETF share classes (supervised pilot) — Loadmap</title>
+<!-- site-chrome:head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=20261230-look">
+<!-- /site-chrome:head -->
+  <link rel="stylesheet" href="etf.css?v=20261230-look">
 </head>
 <body>
   <a class="sr-only" href="#etf">Skip to fund list</a>
   <!-- site-chrome:header -->
-<header class="site-header">
-  <div class="site-bar">
-    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span><span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>
-    <span class="site-live" title="New filings are added every business day">Updated daily</span>
+<div class="navbar" id="navbar">
+  <div class="wrap bar">
+    <a class="brand" href="waivers.html">Loadmap</a>
+    <nav aria-label="Pages">
+      <a href="waivers.html">Waivers</a>
+      <a href="library.html">Search</a>
+      <a href="index.html">Names rule</a>
+      <a href="priorities.html">Free guide</a>
+      <a href="family-contacts.html">Family contacts</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="fees.html">Fee changes</a>
+      <a href="etf.html" aria-current="page">MF to ETF</a>
+    </nav>
   </div>
-  <nav class="site-nav" aria-label="Pilot pages">
-    <a href="waivers.html">Loadmap</a>
-    <a href="library.html">Search</a>
-    <a href="index.html">Names rule</a>
-    <a href="priorities.html">Free guide</a>
-    <a href="family-contacts.html">Family contacts</a>
-    <a href="coverage.html">Coverage</a>
-    <a href="fees.html">Fee changes</a>
-    <a href="etf.html" aria-current="page">MF to ETF</a>
-  </nav>
-  <p class="site-banner" role="note">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</p>
-<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <span class="ad-body">Your message here &middot; 728&times;90</span>
-</aside>
-</header>
+</div>
+<div class="site-banner" role="note"><div class="wrap">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</div></div>
 <!-- /site-chrome:header -->
   <main class="wrap">
     <header class="hero">
@@ -66,8 +65,8 @@
 <!-- /site-chrome:accuracy -->
 
     <p id="status" class="notice info" role="status">Loading funds…</p>
-    <p><label for="etf-q">Filter by fund, ticker or Series ID</label> <input id="etf-q" type="search" autocomplete="off">
-      <label for="etf-status">Show</label> <select id="etf-status"><option value="active" selected>Active</option><option value="closed">Closed</option><option value="all">All</option></select></p>
+    <div class="etf-controls"><label>Filter by fund, ticker or Series ID <input id="etf-q" type="search" autocomplete="off"></label>
+      <label>Show <select id="etf-status"><option value="active" selected>Active</option><option value="closed">Closed</option><option value="all">All</option></select></label></div>
     <section id="etf" class="results" aria-live="polite" aria-label="Funds with an ETF share class"></section>
 
     <footer class="footer">
@@ -75,20 +74,16 @@
     </footer>
   </main>
 <!-- site-chrome:footer -->
-<aside class="ad-slot ad-banner" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>
-</aside>
 <footer class="site-footer">
   <div class="foot-grid">
-    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
-    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Loadmap</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-brand">Loadmap</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Waivers</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
     <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
   </div>
-  <p class="foot-fine">MF Feedback Pilot. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
+  <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
 </footer>
-<script src="site.js?v=20261211-redesign" defer></script>
-<script src="chat.js?v=20261230-works" defer></script>
+<script src="site.js?v=20261230-look" defer></script>
+<script src="chat.js?v=20261230-look" defer></script>
 <!-- /site-chrome:footer -->
   <script src="data.js?v=20261230-db" defer></script>
   <script src="etf.js?v=20261230-db" defer></script>

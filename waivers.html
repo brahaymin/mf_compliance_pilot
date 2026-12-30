@@ -5,23 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sales charge waivers, in the filing's own words</title>
 <meta name="robots" content="noindex">
+<!-- site-chrome:head -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="waivers.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=20261230-look">
+<!-- /site-chrome:head -->
+<link rel="stylesheet" href="waivers.css?v=20261230-look">
 </head>
 <body>
+<!-- site-chrome:header -->
 <div class="navbar" id="navbar">
   <div class="wrap bar">
-    <a class="brand" href="#top">Loadmap</a>
-    <nav aria-label="Main">
+    <a class="brand" href="waivers.html">Loadmap</a>
+    <nav aria-label="Pages">
+      <a href="waivers.html" aria-current="page">Waivers</a>
+      <a href="library.html">Search</a>
+      <a href="index.html">Names rule</a>
+      <a href="priorities.html">Free guide</a>
+      <a href="family-contacts.html">Family contacts</a>
+      <a href="coverage.html">Coverage</a>
+      <a href="fees.html">Fee changes</a>
+      <a href="etf.html">MF to ETF</a>
+    </nav>
+  </div>
+  <div class="onpage-line">
+  <div class="wrap bar onpage">
+    <nav aria-label="On this page">
       <a href="#find">Find a passage</a>
       <a href="#calc">Breakpoints</a>
       <a href="#changes">What changed</a>
       <a href="#firms">Firms</a>
-      <a href="#more">More pages</a>
     </nav>
   </div>
+  </div>
 </div>
+<div class="site-banner" role="note"><div class="wrap">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</div></div>
+<!-- /site-chrome:header -->
 <header class="top" id="top">
   <div class="wrap hero">
     <div class="hero-text">
@@ -73,13 +93,24 @@
     <div class="chips" id="firmchips"></div>
   </section>
 
-  <footer class="foot" id="more">
+  <footer class="foot">
     <p>Source: SEC EDGAR filings of the DWS and Alger fund trusts, read from the database through the API (published rules only). Passages are copied exactly as filed. Loadmap may not list every waiver a filing contains; the filing itself is the source. Highlighted landing works in Chrome and Edge; other browsers open the same filing at the top.</p>
     <p id="gen"></p>
-    <p class="more">More pages: <a href="index.html">Names rule</a> · <a href="library.html">Search</a> · <a href="fees.html">Fee changes</a> · <a href="etf.html">MF to ETF</a> · <a href="family-contacts.html">Family contacts</a> · <a href="coverage.html">Coverage</a></p>
   </footer>
 </main>
-<script src="waivers.js"></script>
-<script src="breakpoints.js"></script>
+<!-- site-chrome:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div><p class="foot-brand">Loadmap</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Waivers</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
+  </div>
+  <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
+</footer>
+<script src="site.js?v=20261230-look" defer></script>
+<script src="chat.js?v=20261230-look" defer></script>
+<!-- /site-chrome:footer -->
+<script src="waivers.js?v=20261230-look"></script>
+<script src="breakpoints.js?v=20261230-look"></script>
 </body>
 </html>

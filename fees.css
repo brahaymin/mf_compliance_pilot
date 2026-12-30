@@ -1,24 +1,22 @@
-.fund-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 0 0 1rem; box-shadow: var(--shadow); min-width: 0; }
-.fund-card h2 { margin: 0 0 0.2rem; font-size: 1.1rem; }
-.fund-card .sub { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+/* Fees: this page's own layout only. Colours, fonts, dropdowns, buttons, boxes and tables come from theme.css. */
+.fund-card h2 { margin: 0 0 4px; font-size: 20px; }
+.fund-card .sub { margin: 0 0 10px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.fund-card .sub.filing { margin: 0 0 4px; color: var(--ink); }
 .fee-table-wrap { overflow-x: auto; max-width: 100%; }
-.fee-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-.fee-table th, .fee-table td { text-align: left; padding: 0.4rem 0.5rem; border-top: 1px solid var(--line); vertical-align: top; }
-.fee-table td.num, .fee-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.delta.up { color: #a12a2a; }
-.delta.down { color: #0b7a4b; }
+.fee-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.fee-table th, .fee-table td { text-align: left; padding: 8px 10px; vertical-align: top; }
+.fee-table td.num, .fee-table th.num { text-align: right; white-space: nowrap; }
+.delta.up { color: var(--bad); }
+.delta.down { color: var(--good); }
 .names-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.8rem 0 0; }
-.names-meta dt { font-weight: 700; }
+.names-meta dt { font-weight: 600; }
 .names-meta dd { margin: 0; }
 @media (max-width: 600px) { .names-meta { grid-template-columns: 1fr; } .names-meta dd { margin-bottom: 0.3rem; } }
-.fund-card .sub.filing { margin: 0 0 0.25rem; color: var(--ink); }
-.type-badge { display:inline-block; padding:0.05rem 0.5rem; border-radius:999px; background:var(--chip); font-size:0.75rem; font-weight:700; vertical-align:middle; }
-.type-badge.small { font-size:0.68rem; }
-.fees-controls { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin:0 0 1rem; }
-.fees-controls .notice { margin:0; }
-.ticker { font-family: var(--mono); font-size:0.8rem; color: var(--muted); }
-.ticker.small { font-size:0.7rem; }
-.ticker-source { display:inline-block; margin-left:0.15rem; padding:0.05rem 0.35rem; border-radius:999px; background:var(--chip); font-size:0.65rem; font-weight:700; letter-spacing:0.02em; vertical-align:middle; font-family:inherit; }
-#feesSearch { padding:0.35rem 0.6rem; border:1px solid var(--line); border-radius:8px; min-width:14rem; }
-.index-link { font-size:0.75rem; }
-.fund-card .currency-note { margin: 0.45rem 0 0.75rem; font-size: 0.88rem; }
+.type-badge.small, .ticker.small { font-size: 11px; }
+.ticker-source { margin-left: 3px; font-size: 11px; font-family: var(--sans); }
+.fees-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 0 0 16px; }
+.fees-controls label { display: inline-flex; flex-direction: column; gap: 4px; }
+.fees-controls .notice { margin: 0; }
+#feesSearch { min-width: 16rem; }
+.index-link { font-size: 13px; }
+.fund-card .currency-note { margin: 8px 0 12px; font-size: 14px; }

@@ -9,7 +9,7 @@
   "use strict";
   if (window.__mfChat) return;
   window.__mfChat = true;
-  var VERSION = "20261230-works";
+  var VERSION = "20261230-look";
   var IN_THE_WORKS = true;
   var css = document.createElement("link");
   css.rel = "stylesheet";
@@ -86,7 +86,7 @@
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "Ask about fund filings");
   var head = el("div", "chat-head");
-  var mark = el("span", "site-mark", "MF");
+  var mark = el("span", "site-mark", "L");
   mark.setAttribute("aria-hidden", "true");
   var title = el("div");
   title.appendChild(el("strong", null, "Ask the filings"));

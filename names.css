@@ -1,8 +1,4 @@
-.pilot-disclaimer {
-  margin: 0 0 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
+/* Names: this page's own layout only. Colours, fonts, dropdowns, buttons, boxes and tables come from theme.css. */
 .names-meta {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -12,16 +8,8 @@
 }
 .names-meta dt { font-weight: 600; margin: 0; }
 .names-meta dd { margin: 0; }
-.names-search { margin: 1rem 0 0.25rem; }
-.names-search label { display: block; margin-bottom: 0.35rem; font-size: 0.92rem; }
-.names-search input[type="search"] {
-  width: 100%;
-  max-width: 40rem;
-  padding: 0.45rem 0.65rem;
-  font: inherit;
-  border: 1px solid rgba(0,0,0,0.2);
-  border-radius: 8px;
-}
+.names-search label { display: block; margin-bottom: 6px; }
+.names-search input[type="search"] { width: 100%; }
 .names-table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -37,17 +25,16 @@
 .names-table col.fund { width: 14rem; }
 .names-table col.series { width: 8.5rem; }
 .names-table col.date { width: 7.5rem; }
-.names-table col.form { width: 4.5rem; }
+.names-table col.form { width: 5.6rem; }
 .names-table col.policy { width: auto; }
 .names-table col.edgar { width: 4.2rem; }
 .names-table th, .names-table td {
   text-align: left;
   padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid rgba(0,0,0,0.12);
   vertical-align: top;
   overflow-wrap: break-word;
 }
-.names-table th { font-weight: 600; }
+.names-table th { vertical-align: bottom; padding-bottom: 0.6rem; }
 .names-table .date,
 .names-table .form,
 .names-table .edgar {
@@ -100,15 +87,13 @@
 
 /* Status labels (rules: meta.labels in names_policy80.json and the master list of rules and labels) */
 .names-table .row-labels { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.names-table .row-label { font-size: 0.75rem; line-height: 1.3; padding: 0.1rem 0.45rem; border-radius: 999px;
-  border: 1px solid #c9ced6; background: #f3f5f8; color: #2b3340; white-space: nowrap; }
-.names-table .label-liquidating, .names-table .label-may_deviate { background: #fdecea; border-color: #f1b0a8; color: #8a1f11; }
-.names-table .label-merger, .names-table .label-policy_change_pending { background: #fff4e0; border-color: #f0c987; color: #7a4b00; }
-.names-table .label-earlier_filing, .names-table .label-same_text_as_earlier { background: #f3f5f8; color: #555e6b; }
-.names-table .row-notice { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; color: #8a1f11; }
-.names-table .status-note { margin-top: 0.3rem; font-size: 0.8rem; color: #555e6b; }
+.names-table .label-liquidating, .names-table .label-may_deviate { background: var(--bad-bg); border-color: var(--bad-bg); color: var(--bad); }
+.names-table .label-merger, .names-table .label-policy_change_pending { background: var(--warn-bg); border-color: var(--warn-bg); color: var(--warn); }
+.names-table .label-earlier_filing, .names-table .label-same_text_as_earlier { color: var(--muted); }
+.names-table .row-notice { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; color: var(--bad); }
+.names-table .status-note { margin-top: 0.3rem; font-size: 0.8rem; color: var(--muted); }
 
 /* Filter controls (drawn from datasets/names.json; the MCP server offers the same filters) */
-.names-filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; font-size: 0.9rem; }
-.names-filters .names-filter { display: inline-flex; align-items: center; gap: 0.3rem; }
-.names-filters select, .names-filters input[type="date"] { font: inherit; padding: 0.15rem 0.3rem; }
+.names-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; align-items: flex-end; }
+.names-filters .names-filter { display: inline-flex; flex-direction: column; gap: 4px; }
+.names-filters .filter-exclude_label { flex-direction: row; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; color: var(--ink); }

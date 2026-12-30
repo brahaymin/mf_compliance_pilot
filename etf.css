@@ -1,31 +1,36 @@
-@import url("fees.css?v=20261125-links");
-.etf-classes { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-.etf-classes th, .etf-classes td { text-align: left; padding: 0.35rem 0.5rem; border-top: 1px solid var(--line); }
+/* Etf: this page's own layout only. Colours, fonts, dropdowns, buttons, boxes and tables come from theme.css. */
+@import url("fees.css?v=20261230-look");
+.etf-classes { border-collapse: collapse; width: 100%; font-size: 15px; }
+.etf-classes th, .etf-classes td { text-align: left; padding: 8px 10px; vertical-align: top; }
 .etf-classes td.num, .etf-classes th.num { text-align: right; }
 .etf-classes .fee-total, .etf-classes .fee-net { white-space: nowrap; }
 .etf-classes .fee-line, .etf-classes .fee-note {
   display: block; font-size: 0.78em; font-weight: 400; white-space: normal;
-  color: var(--muted, #444); margin-top: 0.2rem; text-align: left; max-width: 22rem;
+  color: var(--muted); margin-top: 0.2rem; text-align: left; max-width: 22rem;
 }
-.etf-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0 0.4rem; border-radius: 0.6rem; background: #e6f0ff; color: #1d4b8f; margin-left: 0.3rem; }
+.etf-tag { margin-left: 5px; }
 .pending { color: var(--muted); font-style: italic; }
-#etf-q { width: min(100%, 22rem); padding: 0.35rem 0.5rem; }
-.status-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0 0.45rem; border-radius: 0.6rem; vertical-align: middle; }
-.status-badge.active { background: #e3f5ec; color: #0b6b40; }
-.status-badge.closed { background: #eee; color: #555; }
+#etf-q { width: min(100%, 22rem); }
+.etf-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; margin: 0 0 16px; }
+.etf-controls label { display: inline-flex; flex-direction: column; gap: 4px; }
+.status-badge.active { background: var(--good-bg); border-color: var(--good-bg); color: var(--good); }
+.status-badge.closed { color: var(--muted); }
 .etf-classes .fee-total, .etf-classes .fee-net { font-variant-numeric: tabular-nums; }
-.etf-classes .fee-waiver { display: block; font-size: 0.85em; color: #5a3d00; }
+.etf-classes .fee-waiver { display: block; font-size: 0.85em; color: var(--warn); }
 .etf-classes .fee-src { font-size: 0.85rem; }
-.etf-classes .fee-source { color: var(--muted, #555); }
-.etf-classes td.blank { font-style: italic; color: var(--muted, #555); }
+.etf-classes .fee-source { color: var(--muted); }
+.etf-classes td.blank { font-style: italic; color: var(--muted); }
 
-.filing-stale { color: #8a4b00; font-weight: 600; }
+.filing-stale { color: var(--warn); font-weight: 600; }
 
-.fee-label { display: block; color: #8a4b00; font-weight: 600; font-size: 0.85rem; margin-top: 0.15rem; }
+.fee-label { display: block; color: var(--warn); font-weight: 600; font-size: 0.85rem; margin-top: 0.15rem; }
 
-.fee-pending { display: block; color: #8a4b00; font-weight: 600; font-size: 0.85rem; margin-top: 0.2rem; }
+.fee-pending { display: block; color: var(--warn); font-weight: 600; font-size: 0.85rem; margin-top: 0.2rem; }
 
 .etf-classes .currency-note { margin: 0.35rem 0 0; font-size: 0.82rem; max-width: 28rem; }
 .etf-classes .index-link { font-size: 0.8rem; }
-.etf-classes .link-label { display: block; color: #8a4b00; font-size: 0.78rem; margin-top: 0.15rem; }
-.etf-classes .fee-not-current { display: block; color: #8a4b00; font-weight: 600; font-size: 0.8rem; margin-top: 0.15rem; }
+.etf-classes .link-label { display: block; color: var(--warn); font-size: 0.78rem; margin-top: 0.15rem; }
+.etf-classes .fee-not-current { display: block; color: var(--warn); font-weight: 600; font-size: 0.8rem; margin-top: 0.15rem; }
+/* the notes under a figure are words, not figures */
+.etf-classes .fee-line, .etf-classes .fee-note, .etf-classes .fee-waiver, .etf-classes .fee-label,
+.etf-classes .fee-pending, .etf-classes .fee-not-current { font-family: var(--sans); }

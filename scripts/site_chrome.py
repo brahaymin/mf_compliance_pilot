@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared header, banner, accuracy status, and footer for every pilot tab.
+"""Shared head, top bar, banner, accuracy status, and footer for every page: one look (theme.css), one menu.
 
 Each page carries generated blocks between ``<!-- site-chrome:NAME -->`` and
 ``<!-- /site-chrome:NAME -->`` markers. Run this script after editing the
@@ -21,8 +21,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 
-# (file, nav label, accuracy kind)
+SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
+HOME = "waivers.html"
+LOOK = "20261230-look"      # version stamp of theme.css: change it when the look changes
+
+# (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
+# A page with no accuracy kind carries no accuracy box.
 PAGES = (
+    ("waivers.html", "Waivers", None),
     ("library.html", "Search", "library"),
     ("index.html", "Names rule", "names"),
     ("priorities.html", "Free guide", "unreviewed"),
@@ -31,13 +37,13 @@ PAGES = (
     ("fees.html", "Fee changes", "fees"),
     ("etf.html", "MF to ETF", "etf"),
 )
-
-# Pages that are in every menu but carry their own header and footer (not stamped by this script).
-OWN_CHROME = (
-    ("waivers.html", "Loadmap"),
-)
 # Every link of the menu, in order.
-LINKS = OWN_CHROME + tuple((name, label) for name, label, _ in PAGES)
+LINKS = tuple((name, label) for name, label, _ in PAGES)
+# A page with sections of its own gets a second row in the top bar that jumps to them.
+ON_PAGE = {
+    "waivers.html": (("#find", "Find a passage"), ("#calc", "Breakpoints"), ("#changes", "What changed"),
+                     ("#firms", "Firms")),
+}
 
 BANNER = (
     "Not legal advice. Public SEC EDGAR data only. "
@@ -46,7 +52,7 @@ BANNER = (
 )
 
 FOOTER = (
-    "MF Feedback Pilot. Free and automated. Not legal advice. "
+    f"{SITE}. Free and automated. Not legal advice. "
     "Public SEC EDGAR data only; v1 covers 2020 onward."
 )
 
@@ -136,53 +142,59 @@ def names_accuracy(names_json: Path) -> str:
 STATUS_LABEL = {"graded": "Checked against the filings", "supervised": "Supervised pilot",
                 "unreviewed": "Not yet graded", "mixed": "Shown on each result"}
 
-# Advertising placeholders (CEO, 11 Dec 2026). Plain labeled boxes: no ad network, no third-party script,
-# no tracking. A real ad replaces the inside of the box later, after review.
-AD_TOP = (
-    '<aside class="ad-slot ad-leaderboard" aria-label="Advertisement">\n'
-    '  <span class="ad-label">Advertisement</span>\n'
-    '  <span class="ad-body">Your message here &middot; 728&times;90</span>\n'
-    "</aside>"
-)
-AD_BOTTOM = (
-    '<aside class="ad-slot ad-banner" aria-label="Advertisement">\n'
-    '  <span class="ad-label">Advertisement</span>\n'
-    '  <span class="ad-body">Sponsor this free resource &middot; 970&times;250</span>\n'
-    "</aside>"
+# The fonts and the one shared style file, the same on every page. A page's own style file comes after it.
+HEAD = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700'
+    '&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">\n'
+    f'<link rel="stylesheet" href="theme.css?v={LOOK}">'
 )
 
 
-def blocks_for(page: str, kind: str, names_text: str) -> dict:
+def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
+    """The parts every page shares: the head (fonts, the shared style file), the top bar with one tab per page,
+    the accuracy box where the page has one, and the footer. The empty "Advertisement" boxes of 11 Dec 2026 were
+    taken off on 30 Dec 2026 (CEO)."""
     links = []
     for name, label in LINKS:
         cur = ' aria-current="page"' if name == page else ""
-        links.append(f'    <a href="{name}"{cur}>{html.escape(label)}</a>')
+        links.append(f'      <a href="{name}"{cur}>{html.escape(label)}</a>')
+    sub = ""
+    if page in ON_PAGE:
+        jumps = "\n".join(f'      <a href="{href}">{html.escape(label)}</a>' for href, label in ON_PAGE[page])
+        sub = ('  <div class="onpage-line">\n'
+               '  <div class="wrap bar onpage">\n'
+               '    <nav aria-label="On this page">\n' + jumps + "\n"
+               "    </nav>\n"
+               "  </div>\n"
+               "  </div>\n")
     header = (
-        '<header class="site-header">\n'
-        '  <div class="site-bar">\n'
-        '    <a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">MF</span>'
-        '<span class="site-name">MF Feedback Pilot<small>Fund filings, made searchable</small></span></a>\n'
-        '    <span class="site-live" title="New filings are added every business day">Updated daily</span>\n'
-        "  </div>\n"
-        '  <nav class="site-nav" aria-label="Pilot pages">\n'
+        '<div class="navbar" id="navbar">\n'
+        '  <div class="wrap bar">\n'
+        f'    <a class="brand" href="{HOME}">{SITE}</a>\n'
+        '    <nav aria-label="Pages">\n'
         + "\n".join(links) + "\n"
-        "  </nav>\n"
-        f'  <p class="site-banner" role="note">{html.escape(BANNER)}</p>\n'
-        f"{AD_TOP}\n"
-        "</header>"
+        "    </nav>\n"
+        "  </div>\n"
+        + sub +
+        "</div>\n"
+        f'<div class="site-banner" role="note"><div class="wrap">{html.escape(BANNER)}</div></div>'
     )
-    text = {"names": names_text, "fees": FEES, "etf": ETF, "library": LIBRARY}.get(kind, UNREVIEWED)
-    status = {"names": "graded", "fees": "supervised", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
-    accuracy = (f'<details class="accuracy-box" data-accuracy="{status}">'
-                f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
-                f'<span class="acc-more">How we check</span></summary>'
-                f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p></details>')
+    blocks = {"head": HEAD, "header": header}
+    if kind is not None:
+        text = {"names": names_text, "fees": FEES, "etf": ETF, "library": LIBRARY}.get(kind, UNREVIEWED)
+        status = {"names": "graded", "fees": "supervised", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
+        blocks["accuracy"] = (
+            f'<details class="accuracy-box" data-accuracy="{status}">'
+            f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
+            f'<span class="acc-more">How we check</span></summary>'
+            f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p></details>')
     pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l in LINKS)
-    footer = (
-        f"{AD_BOTTOM}\n"
+    blocks["footer"] = (
         '<footer class="site-footer">\n'
         '  <div class="foot-grid">\n'
-        '    <div><p class="foot-brand"><span class="site-mark" aria-hidden="true">MF</span> MF Feedback Pilot</p>'
+        f'    <div><p class="foot-brand">{SITE}</p>'
         "<p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it "
         "came from. New filings are added every business day.</p></div>\n"
         f'    <div><p class="foot-head">Pages</p><ul class="foot-links">{pages}</ul></div>\n'
@@ -193,10 +205,10 @@ def blocks_for(page: str, kind: str, names_text: str) -> dict:
         "  </div>\n"
         f"  <p class=\"foot-fine\">{html.escape(FOOTER)}</p>\n"
         "</footer>\n"
-        '<script src="site.js?v=20261211-redesign" defer></script>\n'
-        '<script src="chat.js?v=20261230-works" defer></script>'
+        f'<script src="site.js?v={LOOK}" defer></script>\n'
+        f'<script src="chat.js?v={LOOK}" defer></script>'
     )
-    return {"header": header, "accuracy": accuracy, "footer": footer}
+    return blocks
 
 
 def wrap(name: str, body: str) -> str:
@@ -204,25 +216,12 @@ def wrap(name: str, body: str) -> str:
 
 
 def render(text: str, blocks: dict) -> str:
+    """Rewrite each shared part between its markers. A page must carry the markers for every part it gets."""
     for name, body in blocks.items():
         pat = re.compile(rf"<!-- site-chrome:{name} -->.*?<!-- /site-chrome:{name} -->", re.S)
-        if pat.search(text):
-            text = pat.sub(lambda _m: wrap(name, body), text, count=1)
-            continue
-        # First run: place the block.
-        if name == "header":
-            nav = re.compile(r'<nav class="site-nav".*?</nav>', re.S)
-            if not nav.search(text):
-                raise ChromeError("no site-nav to replace")
-            text = nav.sub(lambda _m: wrap(name, body), text, count=1)
-        elif name == "accuracy":
-            idx = text.index("</header>", text.index('<main class="wrap">')) + len("</header>")
-            text = text[:idx] + "\n" + wrap(name, body) + text[idx:]
-        elif name == "footer":
-            idx = text.index("</main>") + len("</main>")
-            text = text[:idx] + "\n" + wrap(name, body) + text[idx:]
-    if 'href="site.css' not in text:
-        text = text.replace("</head>", '  <link rel="stylesheet" href="site.css?v=20261211-redesign">\n</head>', 1)
+        if not pat.search(text):
+            raise ChromeError(f"no <!-- site-chrome:{name} --> markers on the page")
+        text = pat.sub(lambda _m: wrap(name, body), text, count=1)
     return text
 
 
