@@ -10,6 +10,8 @@ h2{margin:0;font-size:30px}
 section{margin-top:40px}
 .panel{margin:40px 0 0}
 .lift{margin-top:-32px;box-shadow:0 10px 30px rgba(14,27,44,.08)}
+.lift-gap{margin-top:32px}
+[data-view][hidden]{display:none}
 .sub{margin:6px 0 20px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .filters{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:20px;align-items:flex-end}

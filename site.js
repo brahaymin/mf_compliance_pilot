@@ -17,3 +17,20 @@
     });
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* The top bar: tell the page how tall it is (a jump lands below it), and on a narrow window, where the tabs
+   scroll sideways, bring the current tab into view. */
+(function () {
+  "use strict";
+  var bar = document.getElementById("navbar");
+  if (!bar) return;
+  function fit() {
+    document.documentElement.style.setProperty("--navh", bar.offsetHeight + "px");
+    var nav = bar.querySelector("nav"), cur = nav && nav.querySelector("a[aria-current]");
+    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 24;
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("hashchange", function () { window.setTimeout(fit, 0); });
+})();
+

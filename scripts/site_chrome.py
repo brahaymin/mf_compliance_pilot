@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Shared head, top bar, banner, accuracy status, and footer for every page: one look (theme.css), one menu.
+The menu is one row of tabs: the four views of the waivers page, then every other page.
 
 Each page carries generated blocks between ``<!-- site-chrome:NAME -->`` and
 ``<!-- /site-chrome:NAME -->`` markers. Run this script after editing the
@@ -22,8 +23,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
-HOME = "waivers.html"
-LOOK = "20261230-look"      # version stamp of theme.css: change it when the look changes
+HOME = "waivers.html#find"
+LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
 # A page with no accuracy kind carries no accuracy box.
@@ -37,13 +38,19 @@ PAGES = (
     ("fees.html", "Fee changes", "fees"),
     ("etf.html", "MF to ETF", "etf"),
 )
-# Every link of the menu, in order.
-LINKS = tuple((name, label) for name, label, _ in PAGES)
-# A page with sections of its own gets a second row in the top bar that jumps to them.
-ON_PAGE = {
-    "waivers.html": (("#find", "Find a passage"), ("#calc", "Breakpoints"), ("#changes", "What changed"),
-                     ("#firms", "Firms")),
+# The waivers page holds four views, and each is a tab of its own in the top bar of every page (CEO, 30 Dec 2026:
+# "make those four their own tabs too"). The page shows one view at a time (waivers.js); the address says which.
+VIEWS = {
+    "waivers.html": (("find", "Find a passage"), ("calc", "Breakpoints"), ("changes", "What changed"),
+                     ("firms", "Firms")),
 }
+# Every tab of the menu, in order: (address, label, the page file it opens).
+LINKS = tuple(
+    link
+    for name, label, _ in PAGES
+    for link in ([(f"{name}#{view}", vlabel, name) for view, vlabel in VIEWS[name]] if name in VIEWS
+                 else [(name, label, name)])
+)
 
 BANNER = (
     "Not legal advice. Public SEC EDGAR data only. "
@@ -156,19 +163,12 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
     """The parts every page shares: the head (fonts, the shared style file), the top bar with one tab per page,
     the accuracy box where the page has one, and the footer. The empty "Advertisement" boxes of 11 Dec 2026 were
     taken off on 30 Dec 2026 (CEO)."""
-    links = []
-    for name, label in LINKS:
-        cur = ' aria-current="page"' if name == page else ""
-        links.append(f'      <a href="{name}"{cur}>{html.escape(label)}</a>')
-    sub = ""
-    if page in ON_PAGE:
-        jumps = "\n".join(f'      <a href="{href}">{html.escape(label)}</a>' for href, label in ON_PAGE[page])
-        sub = ('  <div class="onpage-line">\n'
-               '  <div class="wrap bar onpage">\n'
-               '    <nav aria-label="On this page">\n' + jumps + "\n"
-               "    </nav>\n"
-               "  </div>\n"
-               "  </div>\n")
+    links, marked = [], False
+    for href, label, file in LINKS:
+        # A page with several views marks its first; the page's script moves the mark to the view on screen.
+        cur = ' aria-current="page"' if file == page and not marked else ""
+        marked = marked or bool(cur)
+        links.append(f'      <a href="{href}"{cur}>{html.escape(label)}</a>')
     header = (
         '<div class="navbar" id="navbar">\n'
         '  <div class="wrap bar">\n'
@@ -177,7 +177,6 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
         + "\n".join(links) + "\n"
         "    </nav>\n"
         "  </div>\n"
-        + sub +
         "</div>\n"
         f'<div class="site-banner" role="note"><div class="wrap">{html.escape(BANNER)}</div></div>'
     )
@@ -190,7 +189,7 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
             f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'
             f'<span class="acc-more">How we check</span></summary>'
             f'<p class="accuracy-status" data-accuracy="{status}">{html.escape(text)}</p></details>')
-    pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l in LINKS)
+    pages = "".join(f'<li><a href="{n}">{html.escape(l)}</a></li>' for n, l, _ in LINKS)
     blocks["footer"] = (
         '<footer class="site-footer">\n'
         '  <div class="foot-grid">\n'

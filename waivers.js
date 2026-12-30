@@ -207,7 +207,7 @@
       sel.appendChild(el("option", { value: n }, [n]));
       box.appendChild(chip(n + " (" + counts[n] + ")", false, function () {
         state.firm = n; sel.value = n; state.shown = PAGE; renderResults();
-        document.getElementById("find").scrollIntoView({ behavior: "smooth" });
+        go("find", true);
       }));
     });
   }
@@ -248,9 +248,16 @@
   // whose link was checked to land on the rule's words. ?api= points at another copy of the same API (for testing).
   var API = (new URLSearchParams(location.search).get("api") || "https://mf-api-ochre.vercel.app").replace(/\/$/, "");
   var FAMILY = function (trust) { return /alger/i.test(trust) ? "Alger" : /dws/i.test(trust) ? "DWS" : null; };
+  // One page of rules; a request that fails is tried twice more before the page gives up.
+  function getPage(url, triesLeft) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function (e) {
+        if (!triesLeft) throw e;
+        return new Promise(function (ok) { window.setTimeout(ok, 900); }).then(function () { return getPage(url, triesLeft - 1); });
+      });
+  }
   function getAll(after, acc) {
-    return fetch(API + "/api/rules?topic=waivers,intermediary_variations&limit=500" + (after ? "&after=" + after : ""))
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    return getPage(API + "/api/rules?topic=waivers,intermediary_variations&limit=500" + (after ? "&after=" + after : ""), 2)
       .then(function (page) { acc = acc.concat(page.rules); return page.next_after ? getAll(page.next_after, acc) : acc; });
   }
   function cite(f) { return { form: f.form_type, date: f.filing_date, accession: f.accession, url: f.exact_link, fragment: "" }; }
@@ -301,24 +308,30 @@
     });
     return { generated: new Date().toISOString(), passages: passages, changes: changes };
   }
-  // The menu stays at the top of the window; the section on screen is marked in it.
-  (function () {
-    var bar = document.getElementById("navbar"), links = [].slice.call(bar.querySelectorAll('nav a[href^="#"]'));
-    var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
-    var queued = false;
-    function mark() {
-      queued = false;
-      var h = bar.offsetHeight, on = -1;
-      document.documentElement.style.setProperty("--navh", h + "px");
-      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= h + 40) on = i; });
-      if (on >= 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = secs.length - 1;
-      links.forEach(function (a, i) { if (i === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    }
-    function later() { if (!queued) { queued = true; window.requestAnimationFrame(mark); } }
-    window.addEventListener("scroll", later, { passive: true });
-    window.addEventListener("resize", later);
-    mark();
-  })();
+  // Four views, one at a time (CEO, 30 Dec: each is a tab of its own, no scrolling up and down one long page).
+  // The address says which (waivers.html#calc); the tab of the view on screen is marked in the top bar.
+  var VIEWS = ["find", "calc", "changes", "firms"], HOME_TITLE = document.title;
+  function viewNow() { var v = location.hash.slice(1); return VIEWS.indexOf(v) < 0 ? "find" : v; }
+  function show(toPanel) {
+    var v = viewNow();
+    [].forEach.call(document.querySelectorAll("[data-view]"), function (n) { n.hidden = n.getAttribute("data-view") !== v; });
+    [].forEach.call(document.querySelectorAll('#navbar nav a[href^="waivers.html#"]'), function (a) {
+      if (a.getAttribute("href") === "waivers.html#" + v) {
+        a.setAttribute("aria-current", "page");
+      } else a.removeAttribute("aria-current");
+    });
+    var h1 = document.querySelector('.top [data-view="' + v + '"] h1');
+    document.title = v === "find" ? HOME_TITLE : h1.textContent + " \u2014 Loadmap";
+    if (toPanel) document.getElementById("view-" + v).scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  var nextToPanel = false;
+  function go(v, toPanel) {
+    if (viewNow() === v) { show(toPanel); return; }
+    nextToPanel = !!toPanel; location.hash = "#" + v;
+  }
+  window.addEventListener("hashchange", function () { var p = nextToPanel; nextToPanel = false; show(p); });
+  show(false);
 
   getAll(0, []).then(fromApi).then(init).catch(function () {
     document.getElementById("count").textContent = "The waiver data did not load from the database. Try again in a minute.";

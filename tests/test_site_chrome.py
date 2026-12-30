@@ -32,16 +32,22 @@ def test_all_tabs_share_banner_nav_footer():
         assert "Public SEC EDGAR data only" in header
         assert "2020 onward only" in header
         assert "automatically" in header
-        assert f'href="{page}" aria-current="page"' in header
+        assert re.search(rf'href="{re.escape(page)}(#[a-z]+)?" aria-current="page"', header)
         assert header.count('aria-current="page"') == 1
-        same = header.replace(' aria-current="page"', "")
-        same = re.sub(r'  <div class="onpage-line">.*?</nav>\n  </div>\n  </div>\n', "", same, flags=re.S)   # a page's own jumps
-        navs.add(same)
+        assert header.count("<nav") == 1                               # one row of tabs, no second row
+        navs.add(header.replace(' aria-current="page"', ""))
         footers.add(_block(text, "footer"))
         heads.add(_block(text, "head"))
     assert len(navs) == 1 and len(footers) == 1 and len(heads) == 1
-    tabs = re.findall(r'<a href="([a-z-]+\.html)">', re.search(r'<nav aria-label="Pages">.*?</nav>', navs.pop(), re.S).group(0))
-    assert tabs == PAGES                                          # every page is its own tab, in one order
+    tabs = re.findall(r'<a href="([a-z-]+\.html(?:#[a-z]+)?)">([^<]+)</a>',
+                      re.search(r'<nav aria-label="Pages">.*?</nav>', navs.pop(), re.S).group(0))
+    # CEO, 30 Dec 2026: the four parts of the waivers page are tabs of their own, then every other page, in one order.
+    assert tabs == [("waivers.html#find", "Find a passage"), ("waivers.html#calc", "Breakpoints"),
+                    ("waivers.html#changes", "What changed"), ("waivers.html#firms", "Firms"),
+                    ("library.html", "Search"), ("index.html", "Names rule"), ("priorities.html", "Free guide"),
+                    ("family-contacts.html", "Family contacts"), ("coverage.html", "Coverage"),
+                    ("fees.html", "Fee changes"), ("etf.html", "MF to ETF")]
+    assert [t[0].split("#")[0] for t in tabs if "#" not in t[0]] == PAGES[1:]
 
 
 def test_one_look_on_every_page():
@@ -78,7 +84,7 @@ def test_the_site_has_one_name_and_no_empty_advertisement_boxes():
             assert "ad-slot" not in text and "Advertisement" not in text, path.name
     for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
-        assert '<a class="brand" href="waivers.html">Loadmap</a>' in _block(text, "header")
+        assert '<a class="brand" href="waivers.html#find">Loadmap</a>' in _block(text, "header")
         assert '<p class="foot-brand">Loadmap</p>' in _block(text, "footer")
 
 
@@ -182,18 +188,42 @@ def test_external_links_open_in_new_tab():
 
 
 def test_loadmap_is_in_every_menu_and_is_the_home_page():
-    """One website: the waivers page is the first tab of every page's menu and footer, the name in the top bar
+    """One website: the waivers page's tabs come first in every page's menu and footer, the name in the top bar
     opens it, and the home address opens it. It carries the same top bar and footer as every other page."""
     for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
         nav = re.search(r'<nav aria-label="Pages">.*?</nav>', _block(text, "header"), re.S).group(0)
-        assert nav.index('href="waivers.html"') < nav.index('href="library.html"')
-        assert 'href="waivers.html"' in _block(text, "footer")
+        assert nav.index('href="waivers.html#find"') < nav.index('href="library.html"')
+        assert 'href="waivers.html#find"' in _block(text, "footer")
     loadmap = (ROOT / "waivers.html").read_text(encoding="utf-8")
     assert "site-chrome:accuracy" not in loadmap
     for page in ("index.html", "library.html", "fees.html", "etf.html", "family-contacts.html", "coverage.html"):
         assert f'href="{page}"' in _block(loadmap, "header")
-    for jump in ("#find", "#calc", "#changes", "#firms"):                     # its own sections, as a second row
-        assert f'href="{jump}"' in _block(loadmap, "header") and f'id="{jump[1:]}"' in loadmap
     redirects = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["redirects"]
     assert {"source": "/", "destination": "/waivers.html", "permanent": False} in redirects
+
+
+def test_the_four_parts_of_the_waivers_page_are_tabs_of_their_own():
+    """CEO, 30 Dec 2026 ("make those four their own tabs too"): Find a passage, Breakpoints, What changed and Firms
+    are tabs in the top bar of every page. The waivers page shows one of them at a time, each under its own title,
+    so nobody scrolls up and down one long page. The address says which one is on screen."""
+    views = [v for v, _ in site_chrome.VIEWS["waivers.html"]]
+    assert views == ["find", "calc", "changes", "firms"]
+    page = (ROOT / "waivers.html").read_text(encoding="utf-8")
+    top = page[page.index('<header class="top"'):page.index("</header>")]
+    main = page[page.index("<main"):page.index("</main>")]
+    for view in views:
+        assert f'href="waivers.html#{view}"' in _block(page, "header")
+        assert len(re.findall(rf'<div class="wrap hero" data-view="{view}"', top)) == 1          # its own title band
+        assert len(re.findall(rf'<section id="view-{view}" data-view="{view}"', main)) == 1      # its own part
+        assert f'id="{view}"' not in page        # nothing for the browser to scroll to: the page shows the view itself
+    assert top.count("<h1>") == 4 and main.count("<h2>") == 1                # one title per view, none doubled
+    # only the first view is on screen before the script runs; the others carry "hidden"
+    assert re.findall(r'data-view="([a-z]+)"( hidden)?>', top) == [("find", ""), ("calc", " hidden"), ("changes", " hidden"), ("firms", " hidden")]
+    assert re.findall(r'<section id="view-([a-z]+)"[^>]*?( hidden)?>', main) == [("find", ""), ("calc", " hidden"), ("changes", " hidden"), ("firms", " hidden")]
+    js = (ROOT / "waivers.js").read_text(encoding="utf-8")
+    assert 'var VIEWS = ["find", "calc", "changes", "firms"]' in js and '"hashchange"' in js
+    assert "scrollY" not in js and '"scroll"' not in js                       # no marking by scroll position any more
+    assert 'go("find", true)' in js                                           # a firm opens Find a passage with it chosen
+    css = (ROOT / "theme.css").read_text(encoding="utf-8")
+    assert "onpage" not in css and "onpage" not in page                       # the second row of jump links is gone

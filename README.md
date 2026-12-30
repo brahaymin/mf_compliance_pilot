@@ -83,7 +83,7 @@ The candidate is published only if the Names shape gate (`scripts/names_gate.py`
 
 ## Shared chrome, accuracy and uptime
 
-- `scripts/site_chrome.py` writes the shared head (fonts, `theme.css`), top bar with one tab per page, banner, accuracy status and footer into every page (`--check` fails when stale).
+- `scripts/site_chrome.py` writes the shared head (fonts, `theme.css`), top bar, banner, accuracy status and footer into every page (`--check` fails when stale). The top bar is one row of tabs: the four views of the waivers page (Find a passage, Breakpoints, What changed, Firms; `waivers.html#find` and so on, one on screen at a time), then one tab per other page.
 - **One look:** `theme.css` is the only place a colour, a font, a dropdown, a button, a box or a table style is set. A page's own style file holds layout only (`tests/test_site_chrome.py` fails if one sets a colour or a font, or if a page styles itself inline).
 - `scripts/uptime_check.py` + `.github/workflows/uptime.yml`: hourly free check of every live tab (non-200 or missing content fails the run).
 - Draft terms and privacy text are kept privately off-repo until lawyer review (not published).

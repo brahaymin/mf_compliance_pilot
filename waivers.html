@@ -9,17 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=20261230-look">
+<link rel="stylesheet" href="theme.css?v=20261230-tabs">
 <!-- /site-chrome:head -->
-<link rel="stylesheet" href="waivers.css?v=20261230-look">
+<link rel="stylesheet" href="waivers.css?v=20261230-tabs">
 </head>
 <body>
 <!-- site-chrome:header -->
 <div class="navbar" id="navbar">
   <div class="wrap bar">
-    <a class="brand" href="waivers.html">Loadmap</a>
+    <a class="brand" href="waivers.html#find">Loadmap</a>
     <nav aria-label="Pages">
-      <a href="waivers.html" aria-current="page">Waivers</a>
+      <a href="waivers.html#find" aria-current="page">Find a passage</a>
+      <a href="waivers.html#calc">Breakpoints</a>
+      <a href="waivers.html#changes">What changed</a>
+      <a href="waivers.html#firms">Firms</a>
       <a href="library.html">Search</a>
       <a href="index.html">Names rule</a>
       <a href="priorities.html">Free guide</a>
@@ -29,21 +32,11 @@
       <a href="etf.html">MF to ETF</a>
     </nav>
   </div>
-  <div class="onpage-line">
-  <div class="wrap bar onpage">
-    <nav aria-label="On this page">
-      <a href="#find">Find a passage</a>
-      <a href="#calc">Breakpoints</a>
-      <a href="#changes">What changed</a>
-      <a href="#firms">Firms</a>
-    </nav>
-  </div>
-  </div>
 </div>
 <div class="site-banner" role="note"><div class="wrap">Not legal advice. Public SEC EDGAR data only. v1 covers filings from 2020 onward only. Built automatically from filings; check the linked SEC document.</div></div>
 <!-- /site-chrome:header -->
 <header class="top" id="top">
-  <div class="wrap hero">
+<div class="wrap hero" data-view="find">
     <div class="hero-text">
       <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
       <h1>Waivers in the fund's own words, one click from the filing.</h1>
@@ -51,10 +44,31 @@
     </div>
     <div class="hero-facts" id="facts"></div>
   </div>
+  <div class="wrap hero" data-view="calc" hidden>
+    <div class="hero-text">
+      <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
+      <h1>Breakpoint calculator</h1>
+      <p class="lede">Pick the fund's table and type an amount (purchase plus holdings that count toward the breakpoint). The row of the filing's sales charge table that the amount falls in is highlighted. The table, its heading and its footnotes are copied as filed.</p>
+    </div>
+  </div>
+  <div class="wrap hero" data-view="changes" hidden>
+    <div class="hero-text">
+      <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
+      <h1>What changed</h1>
+      <p class="lede">Each change links to the most recent filing with the old wording and the filing with the new wording. Both sides are quoted word for word.</p>
+    </div>
+  </div>
+  <div class="wrap hero" data-view="firms" hidden>
+    <div class="hero-text">
+      <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
+      <h1>Firms</h1>
+      <p class="lede">Firms with their own waiver lists in these filings. Pick one to see its passages.</p>
+    </div>
+  </div>
 </header>
 
 <main class="wrap">
-  <section id="find" class="panel lift">
+  <section id="view-find" data-view="find" class="panel lift">
     <h2>Find a passage</h2>
     <p class="sub">Pick a situation, a fund family or a firm. Results are the filings' own text; nothing is summarized or reworded.</p>
     <div class="chips" id="cats" role="group" aria-label="Situation"></div>
@@ -71,9 +85,7 @@
     <button type="button" id="more" class="more" hidden>Show more</button>
   </section>
 
-  <section id="calc" class="panel">
-    <h2>Breakpoint calculator</h2>
-    <p class="sub">Pick the fund's table and type an amount (purchase plus holdings that count toward the breakpoint). The row of the filing's sales charge table that the amount falls in is highlighted. The table, its heading and its footnotes are copied as filed.</p>
+  <section id="view-calc" data-view="calc" class="panel lift" hidden>
     <div class="filters">
       <label class="grow">Sales charge table <select id="bp-table"></select></label>
       <label>Amount ($) <input id="bp-amt" type="text" inputmode="decimal" value="100,000" autocomplete="off"></label>
@@ -81,15 +93,11 @@
     <div id="bp-out" aria-live="polite"></div>
   </section>
 
-  <section id="changes">
-    <h2>What changed</h2>
-    <p class="sub">Each change links to the most recent filing with the old wording and the filing with the new wording. Both sides are quoted word for word.</p>
+  <section id="view-changes" data-view="changes" class="lift-gap" hidden>
     <div id="changelist" class="changelist"></div>
   </section>
 
-  <section id="firms" class="panel">
-    <h2>Firms</h2>
-    <p class="sub">Firms with their own waiver lists in these filings. Pick one to see its passages.</p>
+  <section id="view-firms" data-view="firms" class="panel lift" hidden>
     <div class="chips" id="firmchips"></div>
   </section>
 
@@ -102,15 +110,15 @@
 <footer class="site-footer">
   <div class="foot-grid">
     <div><p class="foot-brand">Loadmap</p><p>Free, automated tables built from public SEC EDGAR filings. Every row links to the filing it came from. New filings are added every business day.</p></div>
-    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html">Waivers</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
+    <div><p class="foot-head">Pages</p><ul class="foot-links"><li><a href="waivers.html#find">Find a passage</a></li><li><a href="waivers.html#calc">Breakpoints</a></li><li><a href="waivers.html#changes">What changed</a></li><li><a href="waivers.html#firms">Firms</a></li><li><a href="library.html">Search</a></li><li><a href="index.html">Names rule</a></li><li><a href="priorities.html">Free guide</a></li><li><a href="family-contacts.html">Family contacts</a></li><li><a href="coverage.html">Coverage</a></li><li><a href="fees.html">Fee changes</a></li><li><a href="etf.html">MF to ETF</a></li></ul></div>
     <div><p class="foot-head">Source</p><ul class="foot-links"><li><a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR full-text search</a></li><li><a href="https://www.sec.gov/newsroom/press-releases/2025-54" target="_blank" rel="noopener">SEC Names Rule dates</a></li></ul></div>
   </div>
   <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
 </footer>
-<script src="site.js?v=20261230-look" defer></script>
-<script src="chat.js?v=20261230-look" defer></script>
+<script src="site.js?v=20261230-tabs" defer></script>
+<script src="chat.js?v=20261230-tabs" defer></script>
 <!-- /site-chrome:footer -->
-<script src="waivers.js?v=20261230-look"></script>
-<script src="breakpoints.js?v=20261230-look"></script>
+<script src="waivers.js?v=20261230-tabs"></script>
+<script src="breakpoints.js?v=20261230-tabs"></script>
 </body>
 </html>
