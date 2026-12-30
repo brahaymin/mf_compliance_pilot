@@ -35,6 +35,7 @@ goes to Loadmap. Some sections below still describe them and are kept only as hi
 | `data.js` | Where every page gets its data: the API address of a data set, by name |
 | `priorities.html` / `priorities.css` / `priorities.js` | Compliance priorities and feature guide |
 | `priorities_ideas.json` | The Free guide's list of ideas (loaded into the database) |
+| `issue_map.json` | The list of regulatory issues with their FINRA/SEC sources. Not shown by any page and not deployed; the database loader reads it (mf_compliance: `pg_load.py extras`) |
 | `family-contacts.html` / `family-contacts.css` / `family-contacts.js` | Prospectus contact types by family, linking to the public SEC source filing (no individual names, e-mails, phones, or mailing addresses) |
 | `family_contacts.json` | Sanitized contact-type cards per sample family (counts and source filings; allowlisted institutional websites only) |
 | `coverage.html` / `coverage.css` / `coverage.js` | Library coverage tables (counts by year, form type, and fund family) |
