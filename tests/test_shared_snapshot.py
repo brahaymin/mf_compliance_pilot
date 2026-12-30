@@ -25,7 +25,9 @@ def test_shared_snapshot_date():
     assert legacy["meta"]["sample_count"] == 360
 
 
-def test_coverage_js_renders_snapshot_date():
+def test_coverage_js_says_when_the_database_was_counted():
+    """The Coverage page no longer shows a file snapshot: its counts are counted from the database, and it says when."""
     src = (ROOT / "coverage.js").read_text(encoding="utf-8")
-    assert "snapshot_date_america_chicago" in src
-    assert "Library snapshot" in src
+    assert "counted_at_utc" in src
+    assert "Counted from the database on" in src
+    assert "structured_rules" not in src and "snapshot_date_america_chicago" not in src

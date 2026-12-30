@@ -13,6 +13,7 @@ MOVED = [
     ("fees.html", "fees.js", ["fee_changes"]),
     ("etf.html", "etf.js", ["etf_lineage"]),
     ("family-contacts.html", "family-contacts.js", ["family_contacts"]),
+    ("coverage.html", "coverage.js", ["coverage"]),
 ]
 
 
@@ -33,10 +34,11 @@ def test_the_api_address_can_only_be_swapped_on_a_local_test_page():
     assert "localhost|127" in js and js.index("localhost|127") < js.index('get("api")')
 
 
-def test_the_search_service_ships_with_no_data_file():
-    """The Search page asks the site's search service; the service reads the database through the API
+@pytest.mark.parametrize("service", ["api/search.py", "api/chat.py"])
+def test_the_search_and_chat_services_ship_with_no_data_file(service):
+    """The Search page and the chat ask the site's own services; each service reads the database through the API
     (tests/test_search.py), so no data file is deployed with it."""
     import json
-    bundled = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"]["api/search.py"]["includeFiles"]
+    bundled = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"][service]["includeFiles"]
     assert ".json" not in bundled and "datasets/**" not in bundled
-    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / "api" / "search.py").read_text(encoding="utf-8")
+    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / service).read_text(encoding="utf-8")

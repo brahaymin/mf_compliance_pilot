@@ -1,7 +1,8 @@
 """POST /api/chat : the site's chat assistant (Vercel function).
 
-Claude answers a visitor's question by searching the same published data as the Search page and the MCP
-(mcp_server/library_search.py), and cites every filing it uses. It answers only from what the search
+Claude answers a visitor's question by searching the same data as the Search page and the MCP
+(mcp_server/library_search.py): the data sets in the database, read through the API. No data file is deployed
+with this function (MF_PILOT_SOURCE=<folder> points it at a local copy, for tests). It cites every filing it uses. It answers only from what the search
 returns; when the data does not cover a question it says so. Not legal advice.
 
 Request:  {"messages": [{"role": "user"|"assistant", "content": "text"}, ...]}  (the visitor's chat so far)
@@ -28,7 +29,7 @@ sys.path.insert(0, str(ROOT / "mcp_server"))
 import datasets as D  # noqa: E402
 import library_search as S  # noqa: E402
 
-SOURCE = D.Source(ROOT)
+SOURCE = D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)
 MODEL = os.environ.get("MF_CHAT_MODEL") or "claude-opus-5-5"
 EFFORT = os.environ.get("MF_CHAT_EFFORT") or "low"
 MAX_TOKENS = 2000

@@ -1,0 +1,14 @@
+{
+ "meta": {"schema": "coverage_db_v1", "counted_at_utc": "2026-01-02 03:04", "source": "TEST FIXTURE, not real counts",
+          "coverage_note": "Test fixture.", "privacy_note": "Test fixture: aggregates only."},
+ "filings": {"count": 3, "filing_date_min": "2020-03-02", "filing_date_max": "2021-06-30",
+             "by_year": [{"year": 2020, "count": 1}, {"year": 2021, "count": 2}],
+             "by_form_type": [{"form_type": "497K", "count": 2}, {"form_type": "485BPOS", "count": 1}]},
+ "trusts": {"count": 3, "with_a_filing": 2},
+ "funds": {"count": 2},
+ "share_classes": {"count": 3},
+ "rules": {"count": 5, "trusts": 2, "filings": 2,
+           "by_topic": [{"topic": "waivers", "topic_label": "Sales-charge waiver", "count": 4, "trusts": 2},
+                        {"topic": "breakpoints", "topic_label": "Breakpoint", "count": 1, "trusts": 1}]},
+ "sales_charge_tables": {"count": 1}
+}

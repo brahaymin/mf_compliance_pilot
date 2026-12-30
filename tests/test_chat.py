@@ -11,6 +11,16 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("api_chat", ROOT / "api" / "chat.py")
 chat = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(chat)
+# On the site the chat reads the database through the API; these tests read the same data sets from the files
+# they are built as, so no test needs the network.
+chat.SOURCE = chat.D.Source(ROOT)
+
+
+def test_the_chat_reads_the_database_by_default(monkeypatch):
+    monkeypatch.delenv("MF_PILOT_SOURCE", raising=False)
+    fresh_copy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fresh_copy)
+    assert fresh_copy.SOURCE.base == fresh_copy.D.DATABASE == "https://mf-api-ochre.vercel.app/api/site-data/"
 
 
 class Fake:

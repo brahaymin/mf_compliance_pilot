@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aggregated public-filing counts for the local MF Compliance library, by year, form type, and fund family. MF Feedback Pilot; not legal advice.">
+  <meta name="description" content="What the database holds, counted from the database: public SEC filings by year and form type, trusts, funds, share classes, and the rules on this site. MF Feedback Pilot; not legal advice.">
   <title>Library coverage — MF Feedback Pilot</title>
   <link rel="stylesheet" href="pilot.css?v=20261125-launch">
   <link rel="stylesheet" href="coverage.css?v=20261117-slices">
@@ -40,10 +40,10 @@
       <div class="hero-card">
         <h1>Library coverage</h1>
         <p>
-          Aggregated counts from the MF Compliance library of public SEC
-          filings: filings by year and form type, and structured-rule coverage
-          by fund family. These are counts only. The library itself is not
-          published on this site.
+          What the database holds, counted from the database itself: public
+          SEC filings by year and form type, trusts, funds and share classes,
+          and the rules on this site. These are counts only. The library
+          itself is not published on this site.
         </p>
         <p>Automated counts are unreviewed and are not legal advice.</p>
         <div class="badge-row" aria-hidden="true">
@@ -58,14 +58,13 @@
 <details class="accuracy-box" data-accuracy="unreviewed"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Not yet graded<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="unreviewed">Accuracy: unreviewed. This tab has not been graded yet; check each item against the linked SEC filing.</p></details>
 <!-- /site-chrome:accuracy -->
 
-    <p id="status" class="notice info" role="status">Loading coverage slices…</p>
+    <p id="status" class="notice info" role="status">Loading coverage…</p>
     <section id="coverage" class="results" aria-live="polite" aria-label="Library coverage tables"></section>
 
     <footer class="footer">
       <p>
-        Source: <code>coverage_slices.json</code>, a read-only aggregate export
-        of the filing library. No filing body text or personal contact details
-        are included. Not legal advice.
+        Source: counted from the database. No filing body text or personal
+        contact details are included. Not legal advice.
       </p>
     </footer>
   </main>
@@ -85,6 +84,7 @@
 <script src="site.js?v=20261211-redesign" defer></script>
 <script src="chat.js?v=20261211-chat" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="coverage.js?v=20261224-snapshot" defer></script>
+  <script src="data.js?v=20261230-db" defer></script>
+  <script src="coverage.js?v=20261230-db" defer></script>
 </body>
 </html>

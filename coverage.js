@@ -2,7 +2,6 @@
   "use strict";
 
   var ASSET_VERSION = (document.documentElement.getAttribute("data-asset-version") || "1").replace(/[^\w.-]/g, "");
-  var DATA_URL = "coverage_slices.json?v=" + ASSET_VERSION;
 
   var els = {
     status: document.getElementById("status"),
@@ -74,30 +73,29 @@
     return article;
   }
 
+  // What the database holds, counted from the database itself (the data set "coverage", through the API).
   function render(data) {
     els.results.innerHTML = "";
     var meta = (data && data.meta) || {};
     var filings = (data && data.filings) || {};
-    var rules = (data && data.structured_rules) || {};
+    var trusts = (data && data.trusts) || {};
+    var rules = (data && data.rules) || {};
 
-    var intro = card("Snapshot", function (article) {
+    els.results.appendChild(card("What the database holds", function (article) {
       var p = el("p", { className: "coverage-meta" });
-      var snap = meta.snapshot_date_america_chicago
-        ? (meta.filings_snapshot_date ? "Filing counts as of " + meta.filings_snapshot_date + "; rule tables from the library snapshot of "
-            : "Library snapshot ") + meta.snapshot_date_america_chicago + ". "
-        : "";
-      text(p, snap + (filings.count != null ? fmt(filings.count) + " filings" : "Filings unavailable") +
+      text(p, (meta.counted_at_utc ? "Counted from the database on " + meta.counted_at_utc + " UTC. " : "") +
+        (filings.count != null ? fmt(filings.count) + " filings" : "Filings unavailable") +
         (filings.filing_date_min && filings.filing_date_max
           ? " dated " + filings.filing_date_min + " to " + filings.filing_date_max
           : "") +
-        (rules.count != null ? " · " + fmt(rules.count) + " structured-rule rows" : "") +
+        (trusts.count != null ? " · " + fmt(trusts.count) + " trusts" : "") +
         (data.funds && data.funds.count != null ? " · " + fmt(data.funds.count) + " funds" : "") +
         (data.share_classes && data.share_classes.count != null ? " · " + fmt(data.share_classes.count) + " share classes" : "") +
+        (rules.count != null ? " · " + fmt(rules.count) + " rules on this site" : "") +
         ".");
       article.appendChild(p);
       if (meta.coverage_note) article.appendChild(el("p", { className: "coverage-meta", text: meta.coverage_note }));
-    });
-    els.results.appendChild(intro);
+    }));
 
     els.results.appendChild(card("Filings by year", function (article) {
       article.appendChild(table(
@@ -113,31 +111,20 @@
       ));
     }));
 
-    els.results.appendChild(card("Structured rules by family and status", function (article) {
+    els.results.appendChild(card("Rules on this site", function (article) {
+      var p = el("p", { className: "coverage-meta" });
+      text(p, fmt(rules.count) + " rules, each quoted word for word from a filing, from " + fmt(rules.trusts) +
+        " trusts and " + fmt(rules.filings) + " filings." +
+        (data.sales_charge_tables && data.sales_charge_tables.count != null
+          ? " " + fmt(data.sales_charge_tables.count) + " sales charge tables." : ""));
+      article.appendChild(p);
       article.appendChild(table(
         [
-          { label: "Fund family", key: "fund_family" },
-          { label: "Status", key: "status" },
-          { label: "Rows", key: "count", numeric: true }
+          { label: "Kind of rule", key: "topic_label" },
+          { label: "Rules", key: "count", numeric: true },
+          { label: "Trusts", key: "trusts", numeric: true }
         ],
-        rules.by_family_status || []
-      ));
-    }));
-
-    els.results.appendChild(card("Current structured-rule coverage by family", function (article) {
-      article.appendChild(table(
-        [
-          { label: "Fund family", key: "fund_family" },
-          { label: "Current rows", key: "current_rows", numeric: true },
-          { label: "Waivers", key: "waiver_rows", numeric: true },
-          { label: "ROA", key: "roa_rows", numeric: true },
-          { label: "LOI", key: "loi_rows", numeric: true },
-          { label: "Breakpoints", key: "breakpoint_rows", numeric: true },
-          { label: "Limitations", key: "limitation_rows", numeric: true },
-          { label: "Household language", key: "household_rows", numeric: true },
-          { label: "Named intermediaries", key: "named_intermediaries", numeric: true }
-        ],
-        rules.family_coverage_current || []
+        rules.by_topic || []
       ));
     }));
 
@@ -145,13 +132,10 @@
     setStatus("info", note);
   }
 
-  fetch(DATA_URL, { credentials: "same-origin" })
-    .then(function (res) {
-      if (!res.ok) throw new Error("Could not load coverage slices (" + res.status + ")");
-      return res.json();
-    })
+  // The data comes from the database through the API (data.js); the page keeps no data file.
+  window.MF_DATA.get("coverage", "coverage")
     .then(render)
     .catch(function (err) {
-      setStatus("error", err.message || "Could not load coverage slices.");
+      setStatus("error", err.message || "Could not load coverage.");
     });
 })();
