@@ -265,6 +265,21 @@ def to_word_breaks(hay: str, span: tuple[int, int], reach: int = 8) -> tuple[int
     return (a, b)
 
 
+def from_line_above(hay: str, blocks, span: tuple[int, int], reach: int = 260) -> tuple[int, int] | None:
+    """The span with the line printed just above it: back over list marks to the nearest block with words, when that
+    block is no more than `reach` characters."""
+    s, e = span
+    bs = anchors.block_containing(blocks, s)
+    if not blocks or bs is None or s != bs[0] and hay[bs[0]:s].strip():
+        return None
+    i = blocks.index(bs) - 1
+    while i >= 0 and not hay[blocks[i][0]:blocks[i][1]].strip(MARKS + " \t\n\r\xa0"):
+        i -= 1
+    if i < 0 or s - blocks[i][0] > reach:
+        return None
+    return (blocks[i][0], e)
+
+
 def edgar_url(cik, acc: str, doc: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}"
 
@@ -280,6 +295,7 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
         if not sp:
             continue
         span = pick(folded, sp, lead)
+        above = False
         frag = fragment_for(hay, blocks, span)
         if not frag and span != sp[0] and same_heading(folded, lead, sp[0], span):
             # The same words repeat under the same heading (a multi-fund filing repeats its lists): the first copy
@@ -295,13 +311,22 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
                 if frag:
                     span = wide
         if not frag:
+            # The passage opens with words that repeat nearby (each firm's list starts "Breakpoints as described in
+            # the fund's prospectus.") and nothing after them tells the copies apart for the browser: start the link
+            # at the line printed just above the passage (its heading or the line before it), which does.
+            wide = from_line_above(hay, blocks, span)
+            if wide:
+                frag = fragment_for(hay, blocks, wide)
+                if frag:
+                    span, above = wide, True
+        if not frag:
             return {"status": "no_unique_fragment", "doc": name, "occurrences": len(sp)}
         lead_in_doc = bool(lead) and bool(spans_of(folded, lead))
         start_term = anchors.parse_text_fragment(frag)["start"]
         ordinal = sum(1 for a, _ in anchors.fragment_matches(hay, start_term, blocks=blocks) if a <= span[0])
         return {"status": "ok", "doc": name, "url": edgar_url(src["cik"], acc, name), "fragment": frag,
                 "occurrences": len(sp), "lead_in_filing": lead_in_doc, "start_term": start_term,
-                "start_ordinal": ordinal, "passage": hay[span[0]:span[1]]}
+                "start_ordinal": ordinal, "passage": hay[span[0]:span[1]], "starts_line_above": above}
     return {"status": "not_in_filing"}
 
 

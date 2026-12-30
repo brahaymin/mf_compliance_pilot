@@ -92,3 +92,39 @@ def test_footnote_number_tight_against_the_first_word(tmp_path):
     assert loc["status"] == "ok" and loc["passage"].startswith("1Investments of $1,000,000")
     assert B.to_word_breaks("abc 1Investments x", (5, 16)) == (4, 16)
     assert B.to_word_breaks("abc Investments x", (4, 15)) == (4, 15)
+
+
+def _filing(tmp_path, html: str) -> "B.Docs":
+    import gzip, json
+    d = tmp_path / "0000000000-26-000002"
+    d.mkdir()
+    (d / "documents.json").write_text(json.dumps(["a.htm"]))
+    (d / "a.htm.gz").write_bytes(gzip.compress(html.encode()))
+    return B.Docs(tmp_path)
+
+
+def test_passage_whose_opening_repeats_starts_at_the_line_above(tmp_path):
+    """Each firm's list opens with the same sentence, in a block of its own behind a list mark: only the firm's
+    heading above tells the browser which copy is meant."""
+    def firm(name: str) -> str:
+        return (f"<p>Front-end Sales Charge Discounts Available at {name}: Breakpoints and Rights of Accumulation</p>"
+                "<p>■</p><p>Breakpoints as described in this prospectus.</p>"
+                f"<p>■</p><p>Rights of accumulation which entitle shareholders to breakpoint discounts at {name}.</p>")
+    html = "<html><body><p>Intro.</p>" + firm("Alpha Securities") + firm("Baird") + "<p>End.</p></body></html>"
+    quote = ("Breakpoints as described in this prospectus. Rights of accumulation which entitle shareholders to breakpoint "
+             "discounts at Baird.")
+    loc = B.locate(_filing(tmp_path, html), quote, "", {"accession": "0000000000-26-000002", "cik": 1})
+    assert loc["status"] == "ok" and loc["starts_line_above"]
+    assert loc["passage"].startswith("Front-end Sales Charge Discounts Available at Baird")
+    assert loc["passage"].endswith("breakpoint discounts at Baird.")
+    hay, blocks = anchors.visible_document(html)
+    (s, e) = anchors.fragment_matches(hay, loc["fragment"], blocks=None)[0]
+    assert hay[s:e] == loc["passage"]
+
+
+def test_line_above_is_not_added_when_the_passage_can_be_singled_out(tmp_path):
+    html = ("<html><body><p>Waivers at Baird</p><p>Shares bought through a Baird wrap account are sold without a sales "
+            "charge.</p><p>Other things.</p></body></html>")
+    quote = "Shares bought through a Baird wrap account are sold without a sales charge."
+    loc = B.locate(_filing(tmp_path, html), quote, "", {"accession": "0000000000-26-000002", "cik": 1})
+    assert loc["status"] == "ok" and not loc["starts_line_above"] and loc["passage"] == quote
