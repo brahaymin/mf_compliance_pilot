@@ -306,6 +306,27 @@ def edgar_url(cik, acc: str, doc: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}"
 
 
+CLOSING_MARKS = ".);:,"
+
+
+def spans_closing_marks_aside(hay: str, blocks, folded: str, quote: str) -> list[tuple[int, int]]:
+    """Where a filing prints the quote's words and ends the passage there, but closes it differently: a list item
+    printed without its full stop, or a bracket closed in one year's filing and not in another's. The quote is
+    matched without its own final closing marks, and only where nothing but closing marks follows up to the end
+    of its paragraph or list item, so a sentence the filing carries on with more words never matches. The span
+    takes the filing's own closing marks."""
+    core = quote.rstrip(CLOSING_MARKS + " \u00a0")
+    if core == quote.rstrip() or len(core.split()) < 3:
+        return []
+    out = []
+    for s, e in spans_of(folded, core):
+        b = anchors.block_containing(blocks, e - 1)
+        if b is None or hay[e:b[1]].strip(CLOSING_MARKS + " \t\n\r\u00a0"):
+            continue
+        out.append((s, e + len(hay[e:b[1]].rstrip())))
+    return out
+
+
 def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
     acc = src["accession"]
     names = docs.names(acc)
@@ -314,6 +335,10 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
     for name in names:
         hay, blocks, folded = docs.text(acc, name)
         sp = spans_of(folded, quote)
+        closing = False
+        if not sp:
+            sp = spans_closing_marks_aside(hay, blocks, folded, quote)
+            closing = bool(sp)
         if not sp:
             continue
         span = pick(folded, sp, lead)
@@ -348,7 +373,8 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
         ordinal = sum(1 for a, _ in anchors.fragment_matches(hay, start_term, blocks=blocks) if a <= span[0])
         return {"status": "ok", "doc": name, "url": edgar_url(src["cik"], acc, name), "fragment": frag,
                 "occurrences": len(sp), "lead_in_filing": lead_in_doc, "start_term": start_term,
-                "start_ordinal": ordinal, "passage": hay[span[0]:span[1]], "starts_line_above": above}
+                "start_ordinal": ordinal, "passage": hay[span[0]:span[1]], "starts_line_above": above,
+                "closing_marks_differ": closing}
     return {"status": "not_in_filing"}
 
 

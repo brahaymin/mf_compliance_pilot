@@ -172,3 +172,23 @@ def test_link_never_starts_at_another_item_of_the_list(tmp_path):
     two = B.spans_of(fold(hay2), "(2) redemptions under a withdrawal plan.")[0]
     assert B.from_line_above(hay2, blocks2, two) is None and B.from_line_above(hay2, blocks2, one) is None
     assert B.from_line_above(hay2, blocks2, one, "This CDSC is waived under certain circumstances described below.")
+
+
+def test_closing_marks_may_differ_only_where_the_passage_ends():
+    """A list item the filing prints without its full stop, or with a bracket the quote lacks, is the same passage;
+    a sentence the filing carries on with more words is not."""
+    html = ("<html><body><p>Waivers at Edward Jones</p><ul><li>Shares acquired through NAV reinstatement</li>"
+            "<li>Shares exchanged for a lower cost share class of the same mutual fund).</li>"
+            "<li>Shares purchased by reinvesting dividends of the same fund (but not any other fund within the fund family).</li>"
+            "</ul></body></html>")
+    hay, blocks = anchors.visible_document(html)
+    f = fold(hay)
+    got = B.spans_closing_marks_aside(hay, blocks, f, "Shares acquired through NAV reinstatement.")
+    assert [hay[a:b] for a, b in got] == ["Shares acquired through NAV reinstatement"]
+    got = B.spans_closing_marks_aside(hay, blocks, f, "Shares exchanged for a lower cost share class of the same mutual fund.")
+    assert [hay[a:b] for a, b in got] == ["Shares exchanged for a lower cost share class of the same mutual fund)."]
+    # the filing goes on to limit the waiver: not the same passage
+    assert B.spans_closing_marks_aside(hay, blocks, f, "Shares purchased by reinvesting dividends of the same fund.") == []
+    # nothing to set aside when the quote has no closing mark, and too few words to be safe
+    assert B.spans_closing_marks_aside(hay, blocks, f, "Shares acquired through NAV reinstatement") == []
+    assert B.spans_closing_marks_aside(hay, blocks, f, "NAV reinstatement.") == []
