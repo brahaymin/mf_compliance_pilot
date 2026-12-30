@@ -91,9 +91,13 @@ while (next < jobs.length) {
       const want = norm(start).trim();
       const plen = norm(passage).trim().length;
       // Every occurrence of the start term, each with the rectangle of a passage-length range from it.
+      // A footnote number printed tight against the first word sits in its own node (<sup>1</sup>Investments), and
+      // this text has a space between nodes: look for the start term that way when it is not found as written.
+      const tight = want.replace(/^(\d{1,3})(?=[a-z])/, "$1 ");
+      const term = text.indexOf(want) < 0 && tight !== want ? tight : want;
       const occ = [];
       for (let from = 0; occ.length < 200; ) {
-        const i = text.indexOf(want, from);
+        const i = text.indexOf(term, from);
         if (i < 0) break;
         const range = document.createRange();
         range.setStart(...at2(i));
