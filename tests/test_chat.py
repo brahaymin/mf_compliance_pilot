@@ -46,7 +46,32 @@ def text(t):
 def fresh(monkeypatch):
     chat._hits.clear()
     monkeypatch.setattr(chat, "_client", None)
+    # The chat is switched off on the site (below). The tests of how it answers run with the switch on, so the
+    # logic is still checked for the day it is switched back on.
+    monkeypatch.setattr(chat, "ENABLED", True)
     yield
+
+
+def test_the_chat_is_switched_off_and_calls_no_model(monkeypatch):
+    """CEO, 30 Dec 2026: the chat is disabled; the page shows it as "In the works!"."""
+    monkeypatch.delenv("MF_CHAT_ENABLED", raising=False)
+    off = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(off)
+    assert off.ENABLED is False                                   # off unless the server is told otherwise
+    monkeypatch.setattr(off, "_client", Fake([]))                 # any call to the model would fail the test
+    monkeypatch.setattr(off.S, "search", lambda *a, **k: pytest.fail("the switched-off chat searched"))
+    status, body = off.handle(json.dumps({"messages": [{"role": "user", "content": "AGTHX policy?"}]}).encode(), "1.2.3.4")
+    assert status == 503 and body["in_the_works"] is True and body["error"].startswith("In the works!")
+    assert off._client.calls == []
+
+
+def test_the_page_shows_the_chat_as_in_the_works_and_never_calls_the_service():
+    js = (ROOT / "chat.js").read_text(encoding="utf-8")
+    assert "var IN_THE_WORKS = true;" in js and '"In the works!"' in js
+    off = js.index("if (IN_THE_WORKS) {\n    document.body.appendChild(fab);")
+    assert js.index("return;", off) < js.index('fetch("api/chat", { headers', off)       # shown, then stop: no request
+    assert "if (!q || busy || IN_THE_WORKS) return;" in js                                 # nothing can be asked
+    assert "input.disabled = true; send.disabled = true;" in js
 
 
 def test_searches_then_answers_with_only_the_sources_it_cites(monkeypatch):

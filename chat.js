@@ -1,11 +1,16 @@
 /* Chat assistant on every page: an "Ask" button that opens a panel. Answers come from /api/chat, which
-   searches the same published data as the Search page and cites the filings. Nothing is stored on the
-   server; the conversation lives in this tab only. */
+   searches the same data as the Search page and cites the filings. Nothing is stored on the
+   server; the conversation lives in this tab only.
+
+   The chat is switched off for now (CEO, 30 Dec 2026): IN_THE_WORKS below. The button and the panel still show,
+   the panel says "In the works!", nothing can be typed or sent, and the page never calls /api/chat (which is
+   switched off on the server too). To switch it back on: IN_THE_WORKS = false here and MF_CHAT_ENABLED=1 on the server. */
 (function () {
   "use strict";
   if (window.__mfChat) return;
   window.__mfChat = true;
-  var VERSION = "20261211-chat";
+  var VERSION = "20261230-works";
+  var IN_THE_WORKS = true;
   var css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = "chat.css?v=" + VERSION;
@@ -113,7 +118,22 @@
     return m;
   }
 
+  function inTheWorks() {
+    var box = el("div", "chat-works");
+    box.appendChild(el("strong", null, "In the works!"));
+    var p = el("p", null, "The chat is switched off for now. In the meantime, ");
+    var a = el("a", null, "Loadmap"); a.href = "waivers.html";
+    var b = el("a", null, "Search"); b.href = "library.html";
+    p.appendChild(a); p.appendChild(document.createTextNode(" and ")); p.appendChild(b);
+    p.appendChild(document.createTextNode(" find the same filings, word for word."));
+    box.appendChild(p);
+    log.appendChild(box);
+    input.disabled = true; send.disabled = true;
+    input.placeholder = "In the works!";
+  }
+
   function welcome() {
+    if (IN_THE_WORKS) { inTheWorks(); return; }
     add("bot", render("Hi. I answer questions about mutual fund rules using the filings on this site, and I link every filing I use. Try one of these:"));
     var s = el("div", "chat-suggest");
     ["What is the Names Rule 80% policy of AGTHX?", "Which funds waive sales charges for retirement plans?",
@@ -128,7 +148,7 @@
 
   function ask(q) {
     q = (q || "").trim();
-    if (!q || busy) return;
+    if (!q || busy || IN_THE_WORKS) return;
     busy = true; send.disabled = true;
     add("user", q);
     history.push({ role: "user", content: q });
@@ -165,7 +185,7 @@
   fab.addEventListener("click", function () {
     panel.hidden = false; fab.hidden = true;
     if (!log.childNodes.length) welcome();
-    input.focus();
+    if (IN_THE_WORKS) close.focus(); else input.focus();
   });
   close.addEventListener("click", function () { panel.hidden = true; fab.hidden = false; fab.focus(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); var q = input.value; input.value = ""; ask(q); });
@@ -174,6 +194,12 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close.click(); });
 
+  // Switched off: the button shows, the panel says "In the works!", and the service is never called.
+  if (IN_THE_WORKS) {
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    return;
+  }
   // Show the button only when the service answers that it is set up (API key present on the server).
   fetch("api/chat", { headers: { Accept: "application/json" } })
     .then(function (r) { return r.ok ? r.json() : { ready: false }; })

@@ -30,6 +30,11 @@ import datasets as D  # noqa: E402
 import library_search as S  # noqa: E402
 
 SOURCE = D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)
+# The chat is switched off (CEO, 30 Dec 2026). The pages still show it, saying "In the works!" (chat.js), and this
+# service answers no question and calls no model, whatever is sent to it, so it cannot spend anything.
+# To switch it back on: set MF_CHAT_ENABLED=1 in the Vercel project's settings and IN_THE_WORKS = false in chat.js.
+ENABLED = os.environ.get("MF_CHAT_ENABLED") == "1"
+OFF_MESSAGE = "In the works! The chat is switched off for now. Please use Loadmap or the Search page."
 MODEL = os.environ.get("MF_CHAT_MODEL") or "claude-opus-5-5"
 EFFORT = os.environ.get("MF_CHAT_EFFORT") or "low"
 MAX_TOKENS = 2000
@@ -195,6 +200,8 @@ def answer(messages: list[dict]) -> dict:
 
 
 def handle(body: bytes, who: str) -> tuple[int, dict]:
+    if not ENABLED:                                         # before anything is read, searched or sent to a model
+        return 503, {"error": OFF_MESSAGE, "in_the_works": True}
     try:
         if len(body) > MAX_BODY:
             raise ChatError(413, "message too long")
@@ -233,7 +240,8 @@ class handler(BaseHTTPRequestHandler):
         self._send(*handle(body, who))
 
     def do_GET(self):  # noqa: N802
-        self._send(200, {"ready": bool(os.environ.get("ANTHROPIC_API_KEY")), "model": MODEL})
+        self._send(200, {"ready": ENABLED and bool(os.environ.get("ANTHROPIC_API_KEY")), "in_the_works": not ENABLED,
+                         "model": MODEL})
 
     def log_message(self, *args):  # nothing the visitor sends is logged
         pass

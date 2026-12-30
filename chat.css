@@ -59,3 +59,7 @@
   .chat-fab { right: 14px; bottom: 14px; }
 }
 .chat-msg blockquote { margin: 0.3rem 0 0.5rem; padding: 0.35rem 0.6rem; border-left: 3px solid var(--line, #e3e8ef); background: #fafbfd; color: #24344a; }
+.chat-works { margin: auto; padding: 1.2rem 1rem; text-align: center; color: var(--ink, #1a2433); }
+.chat-works strong { display: block; font-size: 1.25rem; margin-bottom: 0.4rem; }
+.chat-works p { margin: 0; font-size: 0.9rem; color: var(--muted, #5a6878); }
+.chat-form textarea:disabled { background: #f3f5f8; cursor: not-allowed; }
