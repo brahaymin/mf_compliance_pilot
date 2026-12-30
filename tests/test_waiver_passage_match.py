@@ -128,3 +128,22 @@ def test_line_above_is_not_added_when_the_passage_can_be_singled_out(tmp_path):
     quote = "Shares bought through a Baird wrap account are sold without a sales charge."
     loc = B.locate(_filing(tmp_path, html), quote, "", {"accession": "0000000000-26-000002", "cik": 1})
     assert loc["status"] == "ok" and not loc["starts_line_above"] and loc["passage"] == quote
+
+
+def test_table_cell_marks_in_a_stored_quote_are_not_words():
+    doc = fold("Class A sales charge Amount of purchase As a percentage of offering price As a percentage of net asset "
+               "value Less than $50,000 5.75% 6.10% $50,000 but less than $100,000 4.50% 4.71%")
+    quote = ("Amount of purchase | As a percentage of offering price | As a percentage of net asset value | "
+             "| --- | --- | --- | Less than $50,000 | 5.75% | 6.10% | $50,000 but less than $100,000 | 4.50% | 4.71%")
+    (s, e), = B.spans_of(doc, quote)
+    assert doc[s:e].startswith("amount of purchase") and doc[s:e].endswith("4.71%")
+    # a different figure is still refused
+    assert not B.spans_of(doc, quote.replace("5.75%", "5.50%"))
+
+
+def test_spacing_inside_quotation_marks_and_after_a_hyphen():
+    doc = fold('This is the " reinstatement feature. " With it, a step- daughter may buy shares.')
+    assert B.spans_of(doc, 'This is the "reinstatement feature." With it, a step-daughter may buy shares.')
+    # punctuation is still the filing's own
+    assert not B.spans_of(doc, 'This is the "reinstatement feature". With it, a step-daughter may buy shares.')
+    assert not B.spans_of(fold("shares acquired through reinstatement shares redeemed"), "shares acquired through reinstatement.")

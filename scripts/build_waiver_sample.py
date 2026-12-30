@@ -73,6 +73,7 @@ def spans_of(folded: str, needle: str) -> list[tuple[int, int]]:
 
 
 MARKS = "■□▪▫◾◽◼◻●○•◦·∙‣⁃►▶▸▹➢➤✓✔*"
+NOT_WORDS = re.compile(r"#+|\|+|\|?:?-{3,}:?\|?")
 FRACTIONS = {"1⁄2": "½", "1/2": "½", "1⁄4": "¼", "1/4": "¼", "3⁄4": "¾", "3/4": "¾"}
 
 
@@ -95,6 +96,11 @@ def joined_pattern(n: str) -> str:
         elif n[i].isspace():
             out.append(gap)
             i += 1
+        elif n[i] == '"' or (n[i] == "-" and n[i - 1:i].isalnum() and n[i + 1:i + 2].isalnum()):
+            # Spacing only: the filing may print a space inside its quotation marks (" reinstatement feature. ") or
+            # after a hyphen where a line once broke (step- daughter).
+            out.append((r"\s*" if n[i] == '"' else "") + re.escape(n[i]) + r"\s*")
+            i += 1
         else:
             out.append(re.escape(n[i]))
             i += 1
@@ -113,8 +119,9 @@ PAGE_GAP = 320
 
 def across_page_breaks(folded: str, n: str) -> tuple[int, int] | None:
     """One quote printed across a page break: every word of the quote in order, with only the page's running foot
-    and head between its pieces (FURNITURE). Heading marks the stored quote carries (##) are not words."""
-    w = [t for t in n.split() if t.strip("#")]
+    and head between its pieces (FURNITURE). Marks the stored quote carries from its reading (## before a heading,
+    | between the cells of a table, the --- rule under a table's head) are not words."""
+    w = [t for t in n.split() if not NOT_WORDS.fullmatch(t)]
 
     def longest(i: int, lo_pos: int, hi_pos: int | None):
         lo, hi, best = 0, len(w) - i, None
