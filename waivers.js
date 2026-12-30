@@ -252,10 +252,14 @@
       cites.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
       if (!cites.length) return;
       r._cites = cites;
-      if (r.replaced && r.replaced_by_rule_id) return;       // shown under "What changed", with its new wording
+      // Old wording with its new wording on file is shown under "What changed". Where the "old" wording is still in
+      // the filing that first carries the "new" wording, nothing was replaced: it stays in the list on its own dates.
+      var to = r.replaced_by_rule_id && byId[r.replaced_by_rule_id];
+      var stillFiled = !!(to && r._last >= to._first);
+      if (r.replaced && to && !stillFiled) return;
       // Current = still filed: no end date, and in a filing within 12 months of its trust's newest filing.
       var cut = (+trustNewest[r.trust].slice(0, 4) - 1) + trustNewest[r.trust].slice(4);
-      var ended = !!(r.replaced || r.effective_to);
+      var ended = !stillFiled && !!(r.replaced || r.effective_to);
       var newer = r.filings.filter(function (f) { return !f.exact_link && f.filing_date > cites[0].date; })
         .sort(function (a, b) { return a.filing_date < b.filing_date ? 1 : -1; })[0];
       passages.push({ family: FAMILY(r.trust), trust: r.trust, firm: r.intermediary || "", heading: r.section_heading || "",
