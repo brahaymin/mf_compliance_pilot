@@ -31,6 +31,9 @@ section{margin-top:40px}
 .filters{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:20px;align-items:flex-end}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 .filters .grow{flex:1 1 260px}
+.filters label{min-width:0;max-width:100%}
+.filters select,.filters input{max-width:100%}
+.filters .grow select{width:100%}
 select,input{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1.5px solid #b8c3cf;border-radius:8px;background:#fff;color:var(--ink)}
 .count{margin:18px 0 10px;font-size:14px;color:var(--muted)}
 .results{display:flex;flex-direction:column;gap:14px}

@@ -144,12 +144,14 @@
     return out;
   }
 
+  var changesShown = 0;
   function renderChanges() {
     var box = document.getElementById("changelist");
+    box.textContent = "";
     var rows = data.changes.slice().sort(function (a, b) {
       return ((b.new && b.new.date) || "").localeCompare((a.new && a.new.date) || "");
     });
-    rows.forEach(function (c) {
+    rows.slice(0, changesShown).forEach(function (c) {
       var nodes = c.old && c.new ? diffMarks(c.old.quote, c.new.quote) : [null, null];
       function side(s, cls, label, ns) {
         if (!s) return el("div", { class: "side " + cls }, [el("div", { class: "label", text: label }), el("p", { text: cls === "old" ? "Not in the earlier filing." : "No longer in the later filing." })]);
@@ -161,7 +163,16 @@
         el("div", { class: "body" }, [side(c.old, "old", "Before", nodes[0]), side(c.new, "new", "After", nodes[1])])
       ]));
     });
-    if (!rows.length) box.appendChild(el("p", { class: "sub", text: "No changes in this sample." }));
+    if (!rows.length) { box.appendChild(el("p", { class: "sub", text: "No wording changes on file." })); return; }
+    // Closed until asked for (CEO, 30 Dec): a count and a button, then 5 more at a time, newest first.
+    box.appendChild(el("p", { class: "count", text: changesShown
+      ? "Showing the " + Math.min(changesShown, rows.length) + " most recent of " + rows.length.toLocaleString("en-US") + " wording changes."
+      : rows.length.toLocaleString("en-US") + " wording changes on file." }));
+    if (changesShown < rows.length) {
+      var more = el("button", { type: "button", class: "more", text: changesShown ? "Show 5 more" : "Show the latest changes" });
+      more.addEventListener("click", function () { changesShown += 5; renderChanges(); });
+      box.appendChild(more);
+    }
   }
 
   function renderFirms() {
