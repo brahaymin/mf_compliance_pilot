@@ -210,8 +210,12 @@
     mine.forEach(function (r) { byId[r.rule_id] = r; });
     var passages = [], changes = [];
     mine.forEach(function (r) {
-      var cites = r.filings.filter(function (f) { return f.exact_link; }).map(cite)
-        .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      var cites = r.filings.filter(function (f) { return f.exact_link; }).map(cite);
+      // The rule's own link (its first filing) was checked before the rule was published; use it if the filing
+      // list does not carry it yet.
+      if (/#:~:text=/.test(r.sec_filing_url || "") && !cites.some(function (c) { return c.accession === r.accession; }))
+        cites.push({ form: r.form_type, date: r.filing_date, accession: r.accession, url: r.sec_filing_url, fragment: "" });
+      cites.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
       if (!cites.length) return;
       r._cites = cites;
       if (r.replaced || r.effective_to) return;            // shown under "What changed", not as current text
