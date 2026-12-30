@@ -60,7 +60,8 @@
     var top = p.cites[0];
     var meta = el("div", { class: "meta" }, [
       el("strong", { text: p.heading || (p.firmName ? p.firmName : "Fund waiver") }),
-      el("span", { text: p.trust })
+      el("span", { text: p.trust }),
+      p.classes ? el("span", { text: p.classes }) : null
     ]);
     var kids = [meta, el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), citeLine(top)];
     if (p.cites.length > 1) {
