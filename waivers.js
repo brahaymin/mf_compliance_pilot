@@ -57,6 +57,8 @@
   }
 
   function card(p) {
+    // Newest filing first; the rest are the filing lineage, newest to oldest, grouped by year.
+    p.cites.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     var top = p.cites[0];
     var meta = el("div", { class: "meta" }, [
       el("strong", { text: p.heading || (p.firmName ? p.firmName : "Fund waiver") }),
@@ -65,8 +67,15 @@
     ]);
     var kids = [meta, el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), citeLine(top)];
     if (p.cites.length > 1) {
-      var list = el("ul", {}, p.cites.slice(1).map(function (c) { return el("li", {}, [citeLine(c, "")]); }));
-      kids.push(el("details", { class: "others" }, [el("summary", { text: "Same words in " + (p.cites.length - 1) + " other filing" + (p.cites.length > 2 ? "s" : "") }), list]));
+      var rest = p.cites.slice(1), years = [], byYear = {};
+      rest.forEach(function (c) { var y = c.date.slice(0, 4); if (!byYear[y]) { byYear[y] = []; years.push(y); } byYear[y].push(c); });
+      var groups = years.map(function (y) {
+        return el("div", { class: "year" }, [el("div", { class: "yr", text: y }),
+          el("ul", {}, byYear[y].map(function (c) { return el("li", {}, [citeLine(c, "")]); }))]);
+      });
+      var oldest = rest[rest.length - 1].date.slice(0, 4);
+      kids.push(el("details", { class: "others" }, [el("summary", { text: "Earlier filings with the same wording: " + rest.length +
+        (oldest !== top.date.slice(0, 4) ? " (back to " + oldest + ")" : "") }), el("div", {}, groups)]));
     }
     return el("article", { class: "card" }, kids);
   }

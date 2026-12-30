@@ -69,3 +69,6 @@ del{color:#7a4a00;text-decoration-thickness:2px}
 .bp-notes{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .bp-notes li{margin:3px 0}
 .bp-cite{margin-top:12px}
+details.others .year{margin:8px 0 0}
+details.others .yr{font-weight:500;color:var(--ink)}
+details.others ul{margin:2px 0 0;padding-left:18px}
