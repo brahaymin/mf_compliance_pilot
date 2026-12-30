@@ -185,7 +185,7 @@
     var facts = document.getElementById("facts");
     [[data.passages.length, "passages, word for word"], [filings.size, "SEC filings linked"], [fams.length, "fund families: " + fams.join(" and ")], [data.changes.length, "changes with before and after"]]
       .forEach(function (f) { facts.appendChild(el("div", { class: "fact" }, [el("b", { text: String(f[0]) }), el("span", { text: f[1] })])); });
-    document.getElementById("gen").textContent = "Data built " + data.generated.slice(0, 10) + ".";
+    document.getElementById("gen").textContent = "Read from the database " + data.generated.slice(0, 10) + ".";
     famSel.addEventListener("change", function () { state.fam = famSel.value; state.shown = PAGE; renderResults(); });
     var firmSel = document.getElementById("firm");
     firmSel.addEventListener("change", function () { state.firm = firmSel.value; state.shown = PAGE; renderResults(); });
@@ -195,7 +195,39 @@
     renderCats(); renderFirms(); renderResults(); renderChanges();
   }
 
-  fetch("waivers_sample.json").then(function (r) { return r.json(); }).then(init).catch(function () {
-    document.getElementById("count").textContent = "The waiver data did not load.";
+  // Everything comes from the database through the API (CEO, 30 Dec): published rules only, each with every filing
+  // whose link was checked to land on the rule's words. ?api= points at another copy of the same API (for testing).
+  var API = (new URLSearchParams(location.search).get("api") || "https://mf-api-ochre.vercel.app").replace(/\/$/, "");
+  var FAMILY = function (trust) { return /alger/i.test(trust) ? "Alger" : /dws/i.test(trust) ? "DWS" : null; };
+  function getAll(after, acc) {
+    return fetch(API + "/api/rules?topic=waivers,intermediary_variations&limit=500" + (after ? "&after=" + after : ""))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (page) { acc = acc.concat(page.rules); return page.next_after ? getAll(page.next_after, acc) : acc; });
+  }
+  function cite(f) { return { form: f.form_type, date: f.filing_date, accession: f.accession, url: f.exact_link, fragment: "" }; }
+  function fromApi(rules) {
+    var mine = rules.filter(function (r) { return FAMILY(r.trust); }), byId = {};
+    mine.forEach(function (r) { byId[r.rule_id] = r; });
+    var passages = [], changes = [];
+    mine.forEach(function (r) {
+      var cites = r.filings.filter(function (f) { return f.exact_link; }).map(cite)
+        .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      if (!cites.length) return;
+      r._cites = cites;
+      if (r.replaced || r.effective_to) return;            // shown under "What changed", not as current text
+      passages.push({ family: FAMILY(r.trust), trust: r.trust, firm: r.intermediary || "", heading: r.section_heading || "",
+                      classes: r.class_scope || "", cat: r.waiver_category || "other", quote: r.quote, cites: cites });
+    });
+    mine.forEach(function (r) {
+      var to = r.replaced_by_rule_id && byId[r.replaced_by_rule_id];
+      if (!r._cites || !to || !to._cites) return;
+      var oldC = r._cites[0], newC = to._cites[to._cites.length - 1];   // last filing with the old words; first with the new
+      changes.push({ family: FAMILY(r.trust), trust: r.trust, firm: to.intermediary || r.intermediary || "",
+                     old: Object.assign({ quote: r.quote }, oldC), new: Object.assign({ quote: to.quote }, newC) });
+    });
+    return { generated: new Date().toISOString(), passages: passages, changes: changes };
+  }
+  getAll(0, []).then(fromApi).then(init).catch(function () {
+    document.getElementById("count").textContent = "The waiver data did not load from the database. Try again in a minute.";
   });
 })();

@@ -1,5 +1,6 @@
 // Breakpoint calculator. Shows each filing's Class A sales charge table exactly as printed (heading, rows,
-// footnotes) from breakpoints.json, built by scripts/build_breakpoints.py. Typing an amount only highlights the
+// footnotes), read from the database through the API (/api/sales-charges); loaded by the pipeline from
+// scripts/build_breakpoints.py. Typing an amount only highlights the
 // printed row whose range holds it; every link was checked in a browser to land on that row (or, where the same
 // row repeats in another table, on its own table).
 (function () {
@@ -31,7 +32,7 @@
     out.textContent = "";
     if (t.src.intro) out.appendChild(el("p", { class: "bp-intro", text: t.src.intro }));
     out.appendChild(el("p", { class: "bp-head", text: t.table.heading }));
-    var cols = COLS[t.src.family];
+    var cols = t.table.columns && t.table.columns.length ? t.table.columns : COLS[t.src.family];
     var head = el("tr", null, cols.map(function (c, i) { return el("th", { scope: "col", class: i ? "n" : "", text: c }); }).concat([el("th", { scope: "col", text: "" })]));
     var body = el("tbody");
     t.table.rows.forEach(function (r) {
@@ -51,20 +52,35 @@
     ]));
   }
 
-  fetch("breakpoints.json").then(function (r) { return r.json(); }).then(function (d) {
-    var sel = document.getElementById("bp-table");
-    d.sources.forEach(function (s) {
+  var API = (new URLSearchParams(location.search).get("api") || "https://mf-api-ochre.vercel.app").replace(/\/$/, "");
+  fetch(API + "/api/sales-charges").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    var sel = document.getElementById("bp-table"), docs = {}, order = [];
+    d.tables.forEach(function (t) {
+      var fam = /alger/i.test(t.trust) ? "Alger" : /dws/i.test(t.trust) ? "DWS" : null;
+      if (!fam) return;
+      var k = t.accession + " " + t.document_url;
+      if (!docs[k]) { docs[k] = { src: { family: fam, trust: t.trust, form: t.form_type, date: t.filing_date, accession: t.accession,
+                                         intro: t.intro }, tables: [] }; order.push(k); }
+      docs[k].tables.push({ heading: t.heading, columns: t.column_headings, footnotes: t.footnotes, link: t.exact_link,
+                            order: t.table_order,
+                            rows: t.rows.map(function (r) { return { label: r.label, offering: r.offering, nav: r.nav, dealer: r.dealer,
+                                                                    low: r.low, high: r.high, link: r.exact_link }; }) });
+    });
+    order.forEach(function (k) {
+      var s = docs[k];
+      s.tables.sort(function (a, b) { return a.order - b.order; });
       // DWS prints its footnotes once, under the last table; they apply to every table above them.
       var shared = [];
       s.tables.forEach(function (t) { if (t.footnotes.length) shared = t.footnotes; });
       s.tables.forEach(function (t) {
-        var name = s.family === "DWS" ? "DWS · " + t.heading : "Alger · " + s.trust;
+        var name = s.src.family === "DWS" ? "DWS · " + t.heading : "Alger · " + s.src.trust;
         sel.appendChild(el("option", { value: String(tables.length), text: name.length > 120 ? name.slice(0, 117) + "…" : name }));
-        tables.push({ src: s, table: t, notes: shared });
+        tables.push({ src: s.src, table: t, notes: shared });
       });
     });
+    if (!tables.length) throw new Error("no tables");
     sel.addEventListener("change", render);
     document.getElementById("bp-amt").addEventListener("input", render);
     render();
-  }).catch(function () { document.getElementById("bp-out").textContent = "The breakpoint tables did not load."; });
+  }).catch(function () { document.getElementById("bp-out").textContent = "The sales charge tables did not load from the database. Try again in a minute."; });
 })();
