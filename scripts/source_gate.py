@@ -11,8 +11,7 @@ refresh step (and tests when the DB exists) check the fixture against the live D
   python scripts/source_gate.py --refresh-fixture  # rebuild the fixture from the DB (read-only)
   python scripts/source_gate.py --refresh-fee-index  # latest 485BPOS/497/497K per class, document-matched (read-only)
 Failures (severity "fail"): link/accession mismatch, date != DB date, form != DB form, accession not in DB,
-mixed filings on one card without a note, a "latest" item from an older year, derived-snapshot mismatch,
-coverage counts/date != DB, a banner or accuracy line that hardcodes a score/date or presents the stale
+mixed filings on one card without a note, a "latest" item from an older year, a banner or accuracy line that hardcodes a score/date or presents the stale
 Names Review score / Gate result (score_both_correct) as current, a fee/waiver/cap source link with no
 filing date, exact_spot_anchor_missing on an enforced tab. fee_source_not_current is warn-only (FEE_CURRENCY_SEVERITY = "warn") and does not fail
 --check until flipped to "fail". A row labeled in publish/fee_currency_review.json or
@@ -166,38 +165,6 @@ def adapt_family(root_load=_load):
     return out
 
 
-def adapt_rules(root_load=_load):
-    out = []
-    for r in root_load("sample_rules.json")["rules"]:
-        out.append(trip("Rules", f'legacy rule {r["rule_id"]} {r.get("ticker")}', r.get("edgar_url"),
-                        r.get("filing_date"), r.get("accession"), r.get("form_type")))
-    s = root_load("structured_rules_sample.json")
-    for r in s["rules"]:
-        out.append(trip("Rules", f'structured {r["id"]} ({r.get("status")})', r.get("edgar_url"), r.get("filing_date"),
-                        r.get("accession"), r.get("form_type"), current=r.get("status") == "current"))
-    for acc, f in s["filings"].items():
-        out.append(trip("Rules", f"structured filing {acc}", f.get("edgar_url"), f.get("filing_date"), acc, f.get("form_type")))
-    return out
-
-
-def adapt_priorities(root_load=_load):
-    out = []
-    p = root_load("priorities_demo_stats.json")
-
-    def walk(o, path):
-        if isinstance(o, dict):
-            if o.get("accession") and o.get("filing_date"):
-                out.append(trip("Priorities", f"{path} {o.get('fund_family', '')}", o.get("edgar_url"), o["filing_date"],
-                                o["accession"], o.get("form_type"), no_link=not o.get("edgar_url")))
-            for k, v in o.items():
-                walk(v, f"{path}.{k}")
-        elif isinstance(o, list):
-            for i, v in enumerate(o):
-                walk(v, f"{path}[{i}]")
-    walk(p, "stats")
-    return out
-
-
 def adapt_etf(root_load=_load):
     out = []
     for r in root_load("etf_lineage.json")["rows"]:
@@ -214,7 +181,9 @@ def adapt_etf(root_load=_load):
     return out
 
 
-ADAPTERS = [adapt_names, adapt_fees, adapt_family, adapt_rules, adapt_priorities, adapt_etf]
+# The Rules (sample) page and its sample are retired (30 Dec 2026); Coverage is counted from the database and the
+# Free guide shows no filing figures, so none of the three has an adapter here.
+ADAPTERS = [adapt_names, adapt_fees, adapt_family, adapt_etf]
 
 
 def all_triples(root_load=_load):
@@ -298,42 +267,6 @@ def etf_card_findings(root_load, triples):
         f = r.get("filing")
         if accs and (not f or f["accession"] not in accs):
             out.append(F("ETF", "prospectus_not_fee_source", r["fund_name"], f and f["accession"], ",".join(sorted(accs))))
-    return out
-
-
-def snapshot_findings(root_load, fx):
-    out = []
-    s, p = root_load("structured_rules_sample.json")["meta"], root_load("priorities_demo_stats.json")
-    pm = p["sample_meta"]
-    for k in ("snapshot_date_america_chicago", "sample_entry_count"):
-        if pm.get(k) != s.get(k):
-            out.append(F("Priorities", "derived_snapshot_mismatch", f"sample_meta.{k}", pm.get(k), f"{s.get(k)} (Rules structured sample)"))
-    if pm.get("status_counts", {}).get("current") != s.get("status_counts", {}).get("current"):
-        out.append(F("Priorities", "derived_snapshot_mismatch", "current rule count", pm["status_counts"]["current"],
-                     f'{s["status_counts"]["current"]} (Rules structured sample)'))
-    if p.get("current_rule_count") != s["status_counts"]["current"]:
-        out.append(F("Priorities", "derived_snapshot_mismatch", "current_rule_count", p.get("current_rule_count"), s["status_counts"]["current"]))
-    legacy = root_load("sample_rules.json")["meta"]
-    if legacy.get("snapshot_date_america_chicago") != s.get("snapshot_date_america_chicago"):
-        out.append(F("Rules", "mixed_snapshots", "legacy sample vs structured sample", legacy.get("snapshot_date_america_chicago"),
-                     f'{s.get("snapshot_date_america_chicago")} (structured)', "info"))
-    return out
-
-
-def coverage_findings(root_load, fx):
-    c, db = root_load("coverage_slices.json"), fx["db"]
-    out = []
-    fl = c["filings"]
-    pairs = [("filings.filing_date_max", fl.get("filing_date_max") or c["meta"].get("filing_date_max"), db["filing_date_max"]),
-             ("funds.count", c["funds"]["count"], db["funds"]),
-             ("share_classes.count", c["share_classes"]["count"], db["share_classes"])]
-    if "total" in fl or "count" in fl:
-        pairs.append(("filings.total", fl.get("total", fl.get("count")), db["filings_total"]))
-    for row in fl.get("by_form_type", []):
-        pairs.append((f'filings.by_form_type[{row["form_type"]}]', row["count"], db["by_form"].get(row["form_type"])))
-    for name, shown, exp in pairs:
-        if shown != exp:
-            out.append(F("Coverage", "count_or_date_vs_db", name, shown, exp))
     return out
 
 
@@ -1582,7 +1515,6 @@ def run_checks(root_load=_load, fx=None, root=None, fee_index=None, review=None)
     triples = all_triples(root_load)
     root = Path(root) if root else REPO
     return (triple_findings(triples, fx) + etf_card_findings(root_load, triples)
-            + snapshot_findings(root_load, fx) + coverage_findings(root_load, fx)
             + names_name_findings(root_load) + banner_findings(root, root_load)
             + fee_currency_findings(root_load, fee_index, review=review)
             + fee_source_date_findings(root_load)

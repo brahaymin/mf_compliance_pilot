@@ -60,3 +60,11 @@ def test_the_live_site_deploys_no_data_file():
     for script in ROOT.glob("*.js"):
         if script.name != "pilot.js":
             assert not re.search(r"""fetch\(\s*["'][^"']*\.json""", script.read_text(encoding="utf-8")), script.name
+
+
+def test_coverage_says_when_the_database_was_counted():
+    """The Coverage page shows no file snapshot: its counts are counted from the database, and it says when."""
+    src = (ROOT / "coverage.js").read_text(encoding="utf-8")
+    assert "counted_at_utc" in src
+    assert "Counted from the database on" in src
+    assert "structured_rules" not in src and "snapshot_date_america_chicago" not in src

@@ -191,7 +191,7 @@ def test_pii_hit_fails_the_run(tmp_path):
     out = tmp_path / "site"
     out.mkdir()
     # A data file the size budget includes, with a phone that is not in a skip key.
-    (out / "issue_map.json").write_text(json.dumps({"items": [{"blurb": "Call 212-555-0100"}]}), encoding="utf-8")
+    (out / "priorities_ideas.json").write_text(json.dumps({"items": [{"blurb": "Call 212-555-0100"}]}), encoding="utf-8")
     with pytest.raises(SystemExit) as exc:
         refresh.main(["--db", str(db), "--out-dir", str(out), "--skip-contacts"])
     assert "PII screen failed" in str(exc.value)
@@ -201,7 +201,7 @@ def test_size_cap_fails_the_run(tmp_path):
     db = make_db(tmp_path / "t.db", filings=FILINGS)
     out = tmp_path / "site"
     out.mkdir()
-    (out / "sample_rules.json").write_text(json.dumps({"pad": "a" * 200}), encoding="utf-8")
+    (out / "priorities_ideas.json").write_text(json.dumps({"pad": "a" * 200}), encoding="utf-8")
     with pytest.raises(SystemExit) as exc:
         refresh.main(["--db", str(db), "--out-dir", str(out), "--skip-contacts",
                       "--raw-limit", "50", "--gzip-limit", "100000"])

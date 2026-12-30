@@ -19,9 +19,7 @@ def test_root_site_is_not_the_stub():
     assert "Names Rule (80% policy)" in text
     assert "December 11, 2026" in text
     assert 'http-equiv="refresh"' not in text
-    rules = (ROOT / "rules.html").read_text(encoding="utf-8")
-    assert "Mutual Fund Structured Rules" in rules
-    assert 'http-equiv="refresh"' not in rules
+    assert not (ROOT / "rules.html").exists()          # the old Rules (sample) page is retired (30 Dec 2026)
 
 
 def test_names_html_redirects_to_front_page():

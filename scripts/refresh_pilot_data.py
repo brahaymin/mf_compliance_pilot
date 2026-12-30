@@ -6,6 +6,11 @@ PRAGMA query_only=ON). This script never writes the database, never
 reads .env or identity files, and never touches HOLD, STOP, processes,
 or data/backups.
 
+Since 30 Dec 2026 the live site reads the database through the API and deploys no data file. The site's
+Coverage page is counted from the database itself (mf_compliance: pg_load.py coverage) and does not use
+coverage_slices.json, which is no longer kept in this repository; the export below remains for a read-only
+library audit only. The old Rules (sample) page and its sample files are retired.
+
 Default outputs (written under --out-dir):
   * coverage_slices.json — aggregated public-filing counts by year,
     form type, and fund family, plus compact structured-rule coverage
@@ -15,13 +20,7 @@ Default outputs (written under --out-dir):
     and address values dropped (aggregate/count + source filing only).
     Allowlisted institutional websites may be kept.
 
-Existing sample views (structured_rules_sample.json, sample_rules.json,
-priorities_demo_stats.json, priorities_ideas.json, issue_map.json) are
-PII-screened and included in the size budget. They are not rebuilt from
-the full library by default: a full structured-rules export of every
-family would exceed the static-site size cap. Pass --structured-exporter
-to optionally rebuild structured_rules_sample.json with the private
-pipeline exporter.
+The other data files in DATA_FILES are PII-screened and included in the size budget.
 
 The run is deterministic for a given database snapshot: JSON is written
 with sorted keys and no wall-clock timestamp. Freshness is the latest
@@ -58,11 +57,7 @@ GZIP_LIMIT = 3 * 1000 * 1000  # 3 MB gzipped
 DATA_FILES = (
     "coverage_slices.json",
     "family_contacts.json",
-    "structured_rules_sample.json",
-    "sample_rules.json",
-    "priorities_demo_stats.json",
     "priorities_ideas.json",
-    "issue_map.json",
     "names_policy80.json",
     "fee_changes.json",
     "fee_filing_forms.json",

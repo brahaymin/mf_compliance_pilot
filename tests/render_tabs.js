@@ -9,7 +9,6 @@ const TABS = [
   { name: "fees", html: "fees.html", script: "fees.js", selector: "#fees .fund-card" },
   { name: "etf", html: "etf.html", script: "etf.js", selector: "#etf .fund-card" },
   { name: "names", html: "index.html", script: "names.js", pre: ["query.js"], selector: "#names tbody tr, #names .name-row, #names article, #names li, #names .card" },
-  { name: "rules", html: "rules.html", script: "pilot.js", selector: "#results article, #results .rule-card, #results .card, #results li, #results section" },
   { name: "priorities", html: "priorities.html", script: "priorities.js", selector: "#priorityList article, #priorityList .card, #priorityList li, #priorityList .idea" },
   { name: "family-contacts", html: "family-contacts.html", script: "family-contacts.js", selector: "#family-contacts article, #family-contacts .card, #family-contacts section, #family-contacts li" },
   { name: "coverage", html: "coverage.html", script: "coverage.js", selector: "#coverage table, #coverage article, #coverage .card, #coverage section, #coverage tbody tr" },

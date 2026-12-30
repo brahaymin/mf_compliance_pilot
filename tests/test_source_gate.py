@@ -74,27 +74,9 @@ def stub(files):
     return lambda name: files[name]
 
 
-def test_derived_snapshot_mismatch_fails():
-    s = {"meta": {"snapshot_date_america_chicago": "A", "sample_entry_count": 5, "status_counts": {"current": 2}}}
-    p = {"sample_meta": {"snapshot_date_america_chicago": "B", "sample_entry_count": 4, "status_counts": {"current": 1}},
-         "current_rule_count": 1}
-    leg = {"meta": {"snapshot_date_america_chicago": "C"}}
-    f = g.snapshot_findings(stub({"structured_rules_sample.json": s, "priorities_demo_stats.json": p, "sample_rules.json": leg}), FX)
-    assert sum(x["severity"] == "fail" and x["check"] == "derived_snapshot_mismatch" for x in f) == 4
-    assert any(x["check"] == "mixed_snapshots" and x["severity"] == "info" for x in f)
-    s["meta"].update(snapshot_date_america_chicago="B", sample_entry_count=4, status_counts={"current": 1})
-    assert not [x for x in g.snapshot_findings(stub({"structured_rules_sample.json": s, "priorities_demo_stats.json": p,
-                                                      "sample_rules.json": leg}), FX) if x["severity"] == "fail"]
-
-
-def test_coverage_count_or_date_mismatch_fails():
-    c = {"meta": {}, "filings": {"filing_date_max": "2026-11-16", "total": 9, "by_form_type": [{"form_type": "497K", "count": 3}]},
-         "funds": {"count": 3}, "share_classes": {"count": 4}}
-    f = g.coverage_findings(stub({"coverage_slices.json": c}), FX)
-    assert {x["item"] for x in f} == {"filings.filing_date_max", "filings.total", "filings.by_form_type[497K]", "share_classes.count"}
-    c = {"meta": {}, "filings": {"filing_date_max": "2026-11-18", "total": 10, "by_form_type": [{"form_type": "497K", "count": 4}]},
-         "funds": {"count": 3}, "share_classes": {"count": 5}}
-    assert g.coverage_findings(stub({"coverage_slices.json": c}), FX) == []
+# The checks of the old Rules sample against its derived Free-guide figures, and of the old Coverage file against
+# the library snapshot, went with those files on 30 Dec 2026: the sample and its page are retired, and Coverage is
+# counted from the database itself (mf_compliance: pg_load.py coverage, with its own test).
 
 
 def test_etf_prospectus_must_be_a_fee_source():
@@ -104,11 +86,12 @@ def test_etf_prospectus_must_be_a_fee_source():
     assert g.etf_card_findings(stub({"etf_lineage.json": {"rows": [row]}}), []) == []
 
 
-def test_adapters_cover_all_seven_tabs_on_real_json():
+def test_adapters_cover_every_tab_that_shows_filings_on_real_json():
     tabs = {}
     for x in g.all_triples():
         tabs[x["tab"]] = tabs.get(x["tab"], 0) + 1
-    assert set(tabs) == {"Names", "Fee Changes", "Family contacts", "Rules", "Priorities", "ETF"}  # Coverage: aggregate checks
+    # Rules (sample) is retired; the Free guide shows no filing figures; Coverage is counted from the database.
+    assert set(tabs) == {"Names", "Fee Changes", "Family contacts", "ETF"}
     assert all(n > 0 for n in tabs.values())
 
 

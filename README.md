@@ -1,46 +1,45 @@
 # MF Feedback Pilot
 
-Static MF Feedback Pilot for browsing **structured** mutual-fund sales-charge waiver, ROA, LOI, breakpoint, and waiver-limitation excerpts from public SEC EDGAR filings.
+The public website for mutual-fund rules quoted word for word from public SEC EDGAR filings.
 
-## Live site
+## One website, fed by the database
 
-The live MF Feedback Pilot is the Vercel site:
+The live site is https://mfcompliancepilot.vercel.app/ and it opens on **Loadmap** (`waivers.html`).
 
-https://mfcompliancepilot.vercel.app/
+Every page reads the database (Supabase) through the API at `https://mf-api-ochre.vercel.app`. No page keeps a
+data file, and the live site deploys none (`.vercelignore`; `tests/test_pages_read_the_database.py` guards it):
 
-Names Rule (front page): https://mfcompliancepilot.vercel.app/
+| Page | Reads |
+| --- | --- |
+| Loadmap (`waivers.html`, the home page) | `/api/rules`, `/api/sales-charges` |
+| Search (`library.html`), the chat | the site's `api/search` and `api/chat`, which read `/api/site-data/…` |
+| Names rule (`index.html`), Fee changes, MF to ETF, Family contacts, Free guide | `/api/site-data/<name>` via `data.js` |
+| Coverage (`coverage.html`) | `/api/site-data/coverage`, counted from the database itself |
 
-Rules sample: https://mfcompliancepilot.vercel.app/rules.html
+The data files in this repository (`names_policy80.json`, `rules_library.json`, `fee_changes.json`,
+`etf_lineage.json`, `family_contacts.json`, `priorities_ideas.json`, `datasets/`) are what the database is loaded
+from (mf_compliance: `pg_load.py site-data`, run by the "PC site data" job every 6 hours and by hand). After a
+change to one of them reaches `main`, that job puts it in the database and the page shows it.
 
-Free guide (priorities): https://mfcompliancepilot.vercel.app/priorities.html
+The old "Rules (sample)" page, its sample files and the old Coverage file were retired on 30 Dec 2026; `/rules.html`
+goes to Loadmap. Some sections below still describe them and are kept only as history.
 
-Family contacts: https://mfcompliancepilot.vercel.app/family-contacts.html
-
-Library coverage: https://mfcompliancepilot.vercel.app/coverage.html
-
-`names.html` and old `index.html?issue=…` links redirect to the right page.
-
-Merging to `main` auto-deploys that Vercel project (GitHub commit statuses report it as `mf_compliance_pilot`; the public URL is unchanged). Pull requests typically get a Vercel preview deployment.
-
-The older GitHub Pages copy at https://brahaymin.github.io/mf_compliance_pilot/ is retired. A redirect stub lives in `docs/` (meta refresh plus a link to the Vercel site). After merge, set Pages to **Deploy from a branch**, branch `main`, folder `/docs`. Do not delete the repository or disable Pages. Until that setting is changed, Pages still publishes the repository root.
+`names.html` redirects to the Names rule page. Merging to `main` deploys the live site; the branch
+`claude/focused-hypatia-gqvf5r` is the test copy.
 
 ## What’s included
 
 | File | Role |
 | --- | --- |
-| `index.html` / `pilot.css` / `pilot.js` | Unified rule browser (landing page): search and filter structured rules by issue, family, category, status, and keyword, with version timelines, EDGAR identifiers, and coverage gaps |
-| `issue_map.json` | Documented issue → category / waiver_type / keyword mapping |
-| `rules.html` | Redirects to `index.html`, preserving the query string (for example `?issue=…`) |
+| `index.html` / `names.js` / `query.js` | Names rule page (reads the database through the API) |
+| `data.js` | Where every page gets its data: the API address of a data set, by name |
 | `priorities.html` / `priorities.css` / `priorities.js` | Compliance priorities and feature guide |
-| `priorities_ideas.json` / `priorities_demo_stats.json` | Priorities list and public-sample illustrations |
+| `priorities_ideas.json` | The Free guide's list of ideas (loaded into the database) |
 | `family-contacts.html` / `family-contacts.css` / `family-contacts.js` | Prospectus contact types by family, linking to the public SEC source filing (no individual names, e-mails, phones, or mailing addresses) |
 | `family_contacts.json` | Sanitized contact-type cards per sample family (counts and source filings; allowlisted institutional websites only) |
 | `coverage.html` / `coverage.css` / `coverage.js` | Library coverage tables (counts by year, form type, and fund family) |
-| `coverage_slices.json` | Read-only aggregate export from the local SQLite library |
 | `names.html` / `names.css` / `names.js` | Names Rule 80% policy pilot table (fund name, series ID, filing date, form, policy sentence, EDGAR link) |
 | `names_policy80.json` | Pilot extract of 80% investment-policy rows from public SEC EDGAR filings |
-| `structured_rules_sample.json` | Privacy-screened Guggenheim structured sample (deduped by logical rule; tickers merged), with Current/Historical status, filing dates, days since prior filing, supersession/amendment links and version timelines |
-| `sample_rules.json` | Legacy regex-snippet sample (secondary tab) |
 | `scripts/refresh_pilot_data.py` | Read-only refresh: writes coverage slices, sanitizes contacts, runs the PII screen, and enforces the static size cap |
 | `scripts/pii_screen.py` | Existing pilot privacy screen (same patterns as the private pipeline exporter) |
 | `docs/` | GitHub Pages redirect stub to the Vercel site |
