@@ -43,3 +43,20 @@ def test_the_search_and_chat_services_ship_with_no_data_file(service):
     bundled = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"][service]["includeFiles"]
     assert ".json" not in bundled and "datasets/**" not in bundled
     assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / service).read_text(encoding="utf-8")
+
+
+def test_the_live_site_deploys_no_data_file():
+    """Step 5: every data file in the site's folder is kept out of the deployment (.vercelignore), and no page
+    script asks for one. Only vercel.json (the site's settings) is a JSON file the deployment needs."""
+    import subprocess
+    ignored = {line.strip().lstrip("/") for line in (ROOT / ".vercelignore").read_text(encoding="utf-8").splitlines()
+               if line.strip() and not line.startswith("#")}
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    data_files = [f for f in tracked if f.endswith(".json") and ("/" not in f or f.startswith("datasets/")) and f != "vercel.json"]
+    assert data_files
+    for f in data_files:
+        assert f in ignored or f.split("/")[0] in ignored, f + " would be served by the live site"
+    assert {"rules.html", "pilot.js"} <= ignored                               # the retired page
+    for script in ROOT.glob("*.js"):
+        if script.name != "pilot.js":
+            assert not re.search(r"""fetch\(\s*["'][^"']*\.json""", script.read_text(encoding="utf-8")), script.name

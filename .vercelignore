@@ -1,2 +1,28 @@
 docs/drafts
 mcp_server/__pycache__
+
+# One website, fed by the database (step 5): the live site serves no data file. Every page reads the database
+# through the API (data.js); the search and chat services do too. The files below stay in the repository only as
+# what the database is loaded from, or as build inputs; they are not deployed.
+/names_policy80.json
+/rules_library.json
+/fee_changes.json
+/etf_lineage.json
+/family_contacts.json
+/priorities_ideas.json
+/datasets
+/coverage_slices.json
+/priorities_demo_stats.json
+/cik_fix_live_gate.json
+/cik_fix_report.json
+/cik_resolution_log.json
+/fee_class_tickers.json
+/fee_filing_docs.json
+/fee_filing_forms.json
+/filing_cik_map.json
+# The retired "Rules (sample)" page and its sample data (its address goes to Loadmap: vercel.json).
+/rules.html
+/pilot.js
+/structured_rules_sample.json
+/sample_rules.json
+/issue_map.json
