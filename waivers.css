@@ -78,3 +78,7 @@ details.others ul{margin:2px 0 0;padding-left:18px}
 
 .aged{display:inline-block;margin:8px 0 0;padding:2px 10px;border-radius:999px;background:#eef1f5;color:var(--muted);font-size:13px;font-weight:600}
 .cite.pending{color:var(--muted);font-style:italic}
+.clear{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #b8c3cf;background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.clear:hover{border-color:var(--ink)}
+.meta .charge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid #b8c3cf;color:var(--ink);white-space:nowrap}
+.filters [hidden]{display:none}

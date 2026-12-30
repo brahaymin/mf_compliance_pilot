@@ -18,7 +18,9 @@
   var PAGE = 10;
   // Nothing is listed until the reader makes a choice (CEO, 30 Dec): all = "Everything" was pressed.
   // when: "current" lists only wording filed within 12 months of its trust's newest filing; "all" adds older wording.
-  var state = { cat: "", fam: "", firm: "", q: "", when: "current", all: false, shown: PAGE };
+  var state = { cat: "", fam: "", firm: "", charge: "", q: "", when: "current", all: false, shown: PAGE };
+  // What the waiver is of, as the database records it for each rule.
+  var CHARGE = { waive_front_end: "Front-end sales charge", waive_cdsc: "CDSC" };
   var data = null;
 
   function firmName(f) {
@@ -55,6 +57,7 @@
     if (state.fam && p.family !== state.fam) return false;
     if (state.firm === "_fund" && p.firmName) return false;
     if (state.firm && state.firm !== "_fund" && p.firmName !== state.firm) return false;
+    if (state.charge && p.benefit !== state.charge) return false;
     if (state.q && p.quote.toLowerCase().indexOf(state.q) < 0) return false;
     return true;
   }
@@ -66,7 +69,8 @@
     var meta = el("div", { class: "meta" }, [
       el("strong", { text: p.heading || (p.firmName ? p.firmName : "Fund waiver") }),
       el("span", { text: p.trust }),
-      p.classes ? el("span", { text: p.classes }) : null
+      p.classes ? el("span", { text: p.classes }) : null,
+      CHARGE[p.benefit] ? el("span", { class: "charge", text: CHARGE[p.benefit] }) : null
     ]);
     var kids = [meta, el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), citeLine(top)];
     // Facts only: when the wording was last filed, and any newer filing whose link has not passed its check.
@@ -92,7 +96,9 @@
     var hits = data.passages.filter(matches).sort(function (a, b) { return a.lastFiled < b.lastFiled ? 1 : a.lastFiled > b.lastFiled ? -1 : 0; });
     var box = document.getElementById("results");
     box.textContent = "";
-    if (!(state.all || state.cat || state.fam || state.firm || state.q)) {
+    var chosen = !!(state.all || state.cat || state.fam || state.firm || state.charge || state.q);
+    document.getElementById("clear").hidden = !chosen && state.when === "current";
+    if (!chosen) {
       var pool = data.passages.filter(function (p) { return state.when !== "current" || p.current; }).length;
       document.getElementById("count").textContent = pool.toLocaleString("en-US") + (state.when === "current"
         ? " passages in filings of the past 12 months." : " passages filed since 2020, including wording no longer filed.") +
@@ -221,6 +227,15 @@
     var q = document.getElementById("q");
     q.addEventListener("input", function () { state.q = q.value.trim().toLowerCase(); state.shown = PAGE; renderResults(); });
     document.getElementById("more").addEventListener("click", function () { state.shown += PAGE; renderResults(); });
+    // Front-end or CDSC: offered once the API says which each rule is.
+    var chargeSel = document.getElementById("charge");
+    document.getElementById("chargeLabel").hidden = !data.passages.some(function (p) { return CHARGE[p.benefit]; });
+    chargeSel.addEventListener("change", function () { state.charge = chargeSel.value; state.shown = PAGE; renderResults(); });
+    document.getElementById("clear").addEventListener("click", function () {
+      state.cat = state.fam = state.firm = state.charge = state.q = ""; state.when = "current"; state.all = false; state.shown = PAGE;
+      famSel.value = firmSel.value = chargeSel.value = q.value = ""; whenSel.value = "current";
+      renderCats(); renderResults(); q.focus();
+    });
     renderCats(); renderFirms(); renderResults(); renderChanges();
   }
 
@@ -263,7 +278,7 @@
       var newer = r.filings.filter(function (f) { return !f.exact_link && f.filing_date > cites[0].date; })
         .sort(function (a, b) { return a.filing_date < b.filing_date ? 1 : -1; })[0];
       passages.push({ family: FAMILY(r.trust), trust: r.trust, firm: r.intermediary || "", heading: r.section_heading || "",
-                      classes: r.class_scope || "", cat: r.waiver_category || "other", quote: r.quote, cites: cites,
+                      classes: r.class_scope || "", cat: r.waiver_category || "other", benefit: r.benefit || "", quote: r.quote, cites: cites,
                       lastFiled: r._last, ended: ended, current: !ended && r._last > cut,
                       newer: newer ? { form: newer.form_type, date: newer.filing_date, accession: newer.accession } : null });
     });

@@ -23,7 +23,7 @@
   <div class="wrap hero">
     <div class="hero-text">
       <p class="eyebrow">Sales charge waivers and breakpoints, from the prospectus</p>
-      <h1>Every waiver, in the fund's own words, one click from the filing.</h1>
+      <h1>Waivers in the fund's own words, one click from the filing.</h1>
       <p class="lede">Describe the client. Loadmap finds waivers, breakpoints and firm rules that fit and quote prospectus filings word for word, and links you to it on Edgar.</p>
     </div>
     <div class="hero-facts" id="facts"></div>
@@ -38,8 +38,10 @@
     <div class="filters">
       <label>Fund family <select id="fam"><option value="">All</option></select></label>
       <label>Firm <select id="firm"><option value="">All, including the fund's own waivers</option></select></label>
+      <label id="chargeLabel" hidden>Sales charge <select id="charge"><option value="">Front-end or CDSC</option><option value="waive_front_end">Front-end sales charge</option><option value="waive_cdsc">CDSC (contingent deferred sales charge)</option></select></label>
       <label>Last filed <select id="when"><option value="current">In the past 12 months</option><option value="all">Any time since 2020</option></select></label>
       <label class="grow">Words in the passage <input id="q" type="search" placeholder="for example: rollover, 403(b), death"></label>
+      <button type="button" id="clear" class="clear" hidden>Clear</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div id="results" class="results"></div>
@@ -69,7 +71,7 @@
   </section>
 
   <footer class="foot">
-    <p>Source: SEC EDGAR filings of the DWS and Alger fund trusts, read from the database through the API (published rules only). Passages are copied exactly as filed. Highlighted landing works in Chrome and Edge; other browsers open the same filing at the top.</p>
+    <p>Source: SEC EDGAR filings of the DWS and Alger fund trusts, read from the database through the API (published rules only). Passages are copied exactly as filed. Loadmap may not list every waiver a filing contains; the filing itself is the source. Highlighted landing works in Chrome and Edge; other browsers open the same filing at the top.</p>
     <p id="gen"></p>
   </footer>
 </main>
