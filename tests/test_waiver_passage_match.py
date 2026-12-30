@@ -147,3 +147,28 @@ def test_spacing_inside_quotation_marks_and_after_a_hyphen():
     # punctuation is still the filing's own
     assert not B.spans_of(doc, 'This is the "reinstatement feature". With it, a step-daughter may buy shares.')
     assert not B.spans_of(fold("shares acquired through reinstatement shares redeemed"), "shares acquired through reinstatement.")
+
+
+def test_link_never_starts_at_another_item_of_the_list(tmp_path):
+    """Two firms' lists hold the same item behind the same opening; the line above it is another waiver of the list,
+    not a heading, so no link is built rather than one that highlights the neighbour too."""
+    def firm(name: str) -> str:
+        return (f"<p>Waivers at {name}</p><p>■</p><p>Shares sold upon the death or disability of the shareholder.</p>"
+                "<p>■</p><p>Shares purchased through rights of reinstatement.</p>")
+    html = "<html><body>" + firm("Alpha Securities") + firm("Baird") + "</body></html>"
+    hay, blocks = anchors.visible_document(html)
+    spans = B.spans_of(fold(hay), "Shares purchased through rights of reinstatement.")
+    assert len(spans) == 2
+    assert B.from_line_above(hay, blocks, spans[1]) is None
+    # the first item of a list does sit under its heading
+    first = B.spans_of(fold(hay), "Shares sold upon the death or disability of the shareholder.")[1]
+    wide = B.from_line_above(hay, blocks, first)
+    assert hay[wide[0]:wide[1]].startswith("Waivers at Baird")
+    # a numbered item and a line ending a sentence are not headings; the rule's own stored lead-in is
+    html2 = ("<html><body><p>This CDSC is waived under certain circumstances described below.</p>"
+             "<p>(1) redemptions after death;</p><p>(2) redemptions under a withdrawal plan.</p></body></html>")
+    hay2, blocks2 = anchors.visible_document(html2)
+    one = B.spans_of(fold(hay2), "(1) redemptions after death;")[0]
+    two = B.spans_of(fold(hay2), "(2) redemptions under a withdrawal plan.")[0]
+    assert B.from_line_above(hay2, blocks2, two) is None and B.from_line_above(hay2, blocks2, one) is None
+    assert B.from_line_above(hay2, blocks2, one, "This CDSC is waived under certain circumstances described below.")

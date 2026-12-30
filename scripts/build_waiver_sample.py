@@ -272,18 +272,33 @@ def to_word_breaks(hay: str, span: tuple[int, int], reach: int = 8) -> tuple[int
     return (a, b)
 
 
-def from_line_above(hay: str, blocks, span: tuple[int, int], reach: int = 260) -> tuple[int, int] | None:
-    """The span with the line printed just above it: back over list marks to the nearest block with words, when that
-    block is no more than `reach` characters."""
+LIST_ITEM_START = re.compile(r"\(?(?:\d{1,3}|[ivxlc]{1,5}|[a-z])[.)]", re.I)
+
+
+def from_line_above(hay: str, blocks, span: tuple[int, int], lead: str = "", reach: int = 260) -> tuple[int, int] | None:
+    """The span with the heading printed just above it: back over list marks to the nearest block with words, when
+    that block is no more than `reach` characters and is a heading or lead-in, not another item of the list (whose
+    words belong to a different rule and must not be highlighted with this one). A line counts as a heading when it
+    is the rule's own stored heading, or ends with a colon, or carries no closing mark, no list mark before it and
+    no list number."""
     s, e = span
     bs = anchors.block_containing(blocks, s)
     if not blocks or bs is None or s != bs[0] and hay[bs[0]:s].strip():
         return None
+    blank = MARKS + " \t\n\r\xa0"
     i = blocks.index(bs) - 1
-    while i >= 0 and not hay[blocks[i][0]:blocks[i][1]].strip(MARKS + " \t\n\r\xa0"):
+    while i >= 0 and not hay[blocks[i][0]:blocks[i][1]].strip(blank):
         i -= 1
     if i < 0 or s - blocks[i][0] > reach:
         return None
+    line = hay[blocks[i][0]:blocks[i][1]].strip(blank)
+    words = lambda t: re.sub(r"[^a-z0-9]+", " ", t.translate(FOLD).lower()).strip()
+    own = bool(words(lead)) and words(lead.lstrip("# ")) == words(line)
+    if not own and not line.endswith(":"):
+        marked = i > 0 and not hay[blocks[i - 1][0]:blocks[i - 1][1]].strip(blank) and hay[blocks[i - 1][0]:blocks[i - 1][1]].strip()
+        if marked or hay[blocks[i][0]:blocks[i][1]].lstrip()[:1] in MARKS or LIST_ITEM_START.match(line) \
+                or re.search(r"[.;,)]$|\b(?:and|or)$", line):
+            return None
     return (blocks[i][0], e)
 
 
@@ -321,7 +336,7 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
             # The passage opens with words that repeat nearby (each firm's list starts "Breakpoints as described in
             # the fund's prospectus.") and nothing after them tells the copies apart for the browser: start the link
             # at the line printed just above the passage (its heading or the line before it), which does.
-            wide = from_line_above(hay, blocks, span)
+            wide = from_line_above(hay, blocks, span, lead)
             if wide:
                 frag = fragment_for(hay, blocks, wide)
                 if frag:
