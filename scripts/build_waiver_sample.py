@@ -64,7 +64,84 @@ def spans_of(folded: str, needle: str) -> list[tuple[int, int]]:
     if not out:
         pat = anchors._flexible_pattern(n)
         out = [(m.start(), m.end()) for m in re.finditer(pat, folded)]
+    if not out:
+        out = [(m.start(), m.end()) for m in re.finditer(joined_pattern(n), folded)]
+    if not out:
+        g = across_page_breaks(folded, n)
+        out = [g] if g else []
     return out
+
+
+MARKS = "■□▪▫◾◽◼◻●○•◦·∙‣⁃►▶▸▹➢➤✓✔*"
+FRACTIONS = {"1⁄2": "½", "1/2": "½", "1⁄4": "¼", "1/4": "¼", "3⁄4": "¾", "3/4": "¾"}
+
+
+def joined_pattern(n: str) -> str:
+    """A rule is the whole paragraph, so its quote can join list items that the filing prints with a list mark
+    between them, and a fraction the filing prints as one sign (70½) can be spelled out (701⁄2). The words, their
+    order and their punctuation still have to be the filing's own: only a list mark may sit where the quote has a
+    space, and only those fractions may be written either way."""
+    gap = r"\s*(?:[" + re.escape(MARKS) + r"]\s*)?"
+    out, i = [], 0
+    while i < len(n):
+        frac = next((f for f in FRACTIONS if n.startswith(f, i)), None)
+        if frac:
+            out.append("(?:" + re.escape(frac[0]) + "[⁄/]" + re.escape(frac[2]) + "|" + FRACTIONS[frac] + ")")
+            i += len(frac)
+        elif n[i] in FRACTIONS.values():
+            f = next(k for k, v in FRACTIONS.items() if v == n[i])
+            out.append("(?:" + re.escape(f[0]) + "[⁄/]" + re.escape(f[2]) + "|" + n[i] + ")")
+            i += 1
+        elif n[i].isspace():
+            out.append(gap)
+            i += 1
+        else:
+            out.append(re.escape(n[i]))
+            i += 1
+    return "".join(out)
+
+
+MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
+# What a filing prints at a page break, with every run of digits written as N: the running foot and head
+# ("Prospectus February 1, 2024 38 Investing in the Funds", "Table of Contents", "II-12", "PROSTKR24-01") and a list
+# number standing alone. Nothing else may sit between two pieces of one quote.
+FURNITURE = re.compile(r"(?:prospectus|statement of additional information|(?:%s) n, n|investing in the funds?|"
+                       r"table of contents|appendix [a-z]|pro[a-z]{2,8}n-n|a-n/a-n|[ivx]+-n|\(n\)|n|[%s\s])+" %
+                       (MONTHS, re.escape(MARKS)))
+PAGE_GAP = 320
+
+
+def across_page_breaks(folded: str, n: str) -> tuple[int, int] | None:
+    """One quote printed across a page break: every word of the quote in order, with only the page's running foot
+    and head between its pieces (FURNITURE). Heading marks the stored quote carries (##) are not words."""
+    w = [t for t in n.split() if t.strip("#")]
+
+    def longest(i: int, lo_pos: int, hi_pos: int | None):
+        lo, hi, best = 0, len(w) - i, None
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            m = re.compile(joined_pattern(" ".join(w[i:i + mid]))).search(folded, lo_pos)
+            if m and (hi_pos is None or m.start() <= hi_pos):
+                lo, best = mid, m
+            else:
+                hi = mid - 1
+        return lo, best
+
+    k, m = longest(0, 0, None)
+    if not k or (k < 4 and k < len(w)):
+        return None
+    start, cur, i, breaks = m.start(), m.end(), k, 0
+    while i < len(w):
+        k, m = longest(i, cur, cur + PAGE_GAP)
+        if not k or (k < 3 and i + k < len(w)):
+            return None
+        between = re.sub(r"\d+", "n", folded[cur:m.start()])
+        if between.strip():
+            breaks += 1
+            if breaks > 4 or not FURNITURE.fullmatch(between):
+                return None
+        cur, i = m.end(), i + k
+    return (start, cur)
 
 
 def pick(folded: str, spans: list[tuple[int, int]], lead: str) -> tuple[int, int]:
@@ -97,8 +174,9 @@ def words(text: str) -> list[str]:
     return text.split(" ")
 
 
-def fragment_for(hay: str, blocks, span: tuple[int, int]) -> str | None:
-    """Shortest fragment whose first browser match is exactly `span` (start and end)."""
+def fragment_for(hay: str, blocks, span: tuple[int, int], others: list | None = None) -> str | None:
+    """Shortest fragment whose first browser match is exactly `span` (start and end). With `others` (a list), fills
+    it with every fragment that does, for a second try after the browser did not land on the first."""
     s, e = span
     bs = anchors.block_containing(blocks, s) or (s, e)
     be = anchors.block_containing(blocks, e - 1) or (s, e)
@@ -134,26 +212,41 @@ def fragment_for(hay: str, blocks, span: tuple[int, int]) -> str | None:
     tries: list[tuple[str, str | None]] = []
     if bs == be and len(whole) <= 10:
         tries.append((" ".join(whole), None))
-    for k in (4, 5, 6, 8, 10, 14):
+    for k in (4, 5, 6, 8, 10, 14, 20, 30, 45):
         if bs == be and len(whole) <= 2 * k:
             if (" ".join(whole), None) not in tries:
                 tries.append((" ".join(whole), None))
             continue
         tries.append((" ".join(head[:k]), " ".join(tail[-k:])))
+    if others is None:
+        for start, end in tries:
+            frag = anchors.build_fragment(start, end)
+            if ok(frag):
+                return frag
+            for m in (1, 2, 3, 5, 8, 12):
+                if pre_words and len(pre_words) >= m:
+                    f2 = anchors.build_fragment(start, end, prefix=" ".join(pre_words[-m:]))
+                    if ok(f2):
+                        return f2
+                if suf_words and len(suf_words) >= m:
+                    f3 = anchors.build_fragment(start, end, suffix=" ".join(suf_words[:m]))
+                    if ok(f3):
+                        return f3
+        return None
+    # Second chances for a link the browser did not land on: every other fragment that matches this span first,
+    # plainest first (no context words, then words after the passage, then words before it; longer ones later).
+    plain, after, before = [], [], []
     for start, end in tries:
-        frag = anchors.build_fragment(start, end)
-        if ok(frag):
-            return frag
+        plain.append(anchors.build_fragment(start, end))
         for m in (1, 2, 3, 5, 8, 12):
-            if pre_words and len(pre_words) >= m:
-                f2 = anchors.build_fragment(start, end, prefix=" ".join(pre_words[-m:]))
-                if ok(f2):
-                    return f2
             if suf_words and len(suf_words) >= m:
-                f3 = anchors.build_fragment(start, end, suffix=" ".join(suf_words[:m]))
-                if ok(f3):
-                    return f3
-    return None
+                after.append(anchors.build_fragment(start, end, suffix=" ".join(suf_words[:m])))
+            if pre_words and len(pre_words) >= m:
+                before.append(anchors.build_fragment(start, end, prefix=" ".join(pre_words[-m:])))
+    for frag in plain + after + before:
+        if frag not in others and ok(frag):
+            others.append(frag)
+    return others[0] if others else None
 
 
 def edgar_url(cik, acc: str, doc: str) -> str:

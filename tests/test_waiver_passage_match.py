@@ -1,0 +1,77 @@
+"""Finding a rule's whole paragraph in the filing when the filing prints list marks, a fraction sign or a page
+break inside it; and never accepting a quote that leaves the filing's own words out."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import anchors  # noqa: E402
+import build_waiver_sample as B  # noqa: E402
+
+
+def fold(t: str) -> str:
+    return t.translate(B.FOLD).lower()
+
+
+def test_list_marks_between_joined_items():
+    doc = fold("Waivers: ■ shares sold to pay fees. ◾ Rights of accumulation which entitle shareholders. • Letters of intent.")
+    quote = "shares sold to pay fees. Rights of accumulation which entitle shareholders. Letters of intent."
+    (s, e), = B.spans_of(doc, quote)
+    assert doc[s:e].startswith("shares sold") and doc[s:e].endswith("letters of intent.")
+
+
+def test_fraction_written_either_way():
+    doc = fold("accounts due to the shareholder reaching age 70½ as described in the prospectus.")
+    assert B.spans_of(doc, "reaching age 701⁄2 as described in the prospectus.")
+    assert B.spans_of(fold("reaching age 70 1/2 as described"), "reaching age 70 ½ as described")
+    assert not B.spans_of(doc, "reaching age 72 as described in the prospectus.")
+
+
+def test_quote_across_a_page_break():
+    doc = fold("the shares being purchased are held by a Prospectus February 1, 2022 19 Investing in the Fund "
+               "Table of Contents bank or registered investment adviser that has an agreement with the distributor.")
+    quote = "the shares being purchased are held by a bank or registered investment adviser that has an agreement with the distributor."
+    (s, e), = B.spans_of(doc, quote)
+    assert doc[s:e].startswith("the shares being purchased") and doc[s:e].endswith("with the distributor.")
+
+
+def test_heading_marks_in_a_stored_quote_are_not_words():
+    doc = fold("Rights of Accumulation (\"ROA\") ■ The applicable sales charge on a purchase of Class A shares is determined by "
+               "taking into account all share classes of the funds held by the shareholder.")
+    assert B.spans_of(doc, "## Rights of Accumulation (\"ROA\") The applicable sales charge on a purchase of Class A shares is "
+                           "determined by taking into account all share classes of the funds held by the shareholder.")
+
+
+def test_filing_words_left_out_of_the_quote_are_refused():
+    # A table, or any other words of the filing, between two pieces is not a page break.
+    doc = fold("The public offering price is net asset value plus a sales charge Amount of Purchase Under $50,000 5.75% "
+               "as set forth below in the table that follows here.")
+    assert not B.spans_of(doc, "The public offering price is net asset value plus a sales charge as set forth below in the "
+                               "table that follows here.")
+    doc = fold("shares purchased by (16) BB&T Investment Services Inc. (17) Berthel, Fisher & Company Inc. "
+               "(24) Cetera Advisor Networks LLC and their clients in fee accounts.")
+    assert not B.spans_of(doc, "shares purchased by (24) Cetera Advisor Networks LLC and their clients in fee accounts.")
+
+
+def test_changed_wording_is_refused():
+    doc = fold("as described in the prospectus of the fund). Front-end load discounts available at Merrill")
+    assert not B.spans_of(doc, "as described in the prospectus of the fund. Front-end load discounts available at Merrill")
+
+
+def test_second_chance_fragments_all_match_the_same_spot():
+    html = ("<html><body><p>(16) exchanging an investment in Class A shares of another fund for an investment in the fund.</p>"
+            "<p>(17) exchanging an investment in Class C shares of the fund for an investment in Class A shares of the "
+            "same fund pursuant to one of the exchange privileges described in the prospectus.</p>"
+            "<p>(18) exchanging an investment in Class S shares for something else entirely.</p></body></html>")
+    hay, blocks = anchors.visible_document(html)
+    folded = fold(hay)
+    quote = ("exchanging an investment in Class C shares of the fund for an investment in Class A shares of the same fund "
+             "pursuant to one of the exchange privileges described in the prospectus.")
+    span, = B.spans_of(folded, quote)
+    first = B.fragment_for(hay, blocks, span)
+    others: list[str] = []
+    B.fragment_for(hay, blocks, span, others)
+    assert first in others and len(others) > 1
+    for f in others:
+        assert anchors.fragment_matches(hay, f, blocks=None)[0] == span
+    # the plainest (no words borrowed from before or after the passage) come first
+    assert "-," not in others[0] and ",-" not in others[0]
