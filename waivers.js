@@ -200,7 +200,8 @@
      [summary.counts.filings_linked, "SEC filings linked"], [fams.length, "fund families: " + fams.join(" and ")],
      [summary.counts.changes, "changes with before and after"]]
       .forEach(function (f) { facts.appendChild(el("div", { class: "fact" }, [el("b", { text: String(f[0]) }), el("span", { text: f[1] })])); });
-    document.getElementById("gen").textContent = "Data through " + fmtDate(summary.data_through) + ", the newest filing read.";
+    throughSummary = summary.data_through;
+    stamp();
     famSel.addEventListener("change", function () { state.family = famSel.value; refresh(); });
     var firmSel = document.getElementById("firm");
     firmSel.addEventListener("change", function () { state.firm = firmSel.value; refresh(); });
@@ -241,7 +242,26 @@
     document.title = v === "find" ? HOME_TITLE : h1.textContent + " \u2014 Loadmap";
     if (toPanel) document.getElementById("view-" + v).scrollIntoView();
     else window.scrollTo(0, 0);
+    stamp();
   }
+  // The line under the page: how current the tab on screen is. The API says it (contract "freshness": the newest
+  // filing the tab's data comes from, and, for a tab whose new filings are checked on a schedule, the day that check
+  // ran through). The newest filings may print nothing for the tab, so the check's day comes first: without it the
+  // tab looks weeks behind when it is not (CEO, 31 Dec). This page dates nothing itself.
+  var throughSummary = "", fresh = null;
+  function stamp() {
+    var gen = document.getElementById("gen"), page = "waivers.html#" + viewNow(), text = "";
+    ((fresh && fresh.tabs) || []).forEach(function (t) {
+      if (t.page !== page || !t.data_through) return;
+      var basis = String(t.basis || "").replace(/\.$/, "");
+      text = t.checked_through
+        ? "New filings checked through " + fmtDate(t.checked_through) + ". " + basis + ": " + fmtDate(t.data_through) + "."
+        : "Data through " + fmtDate(t.data_through) + ". " + (t.basis || "");
+    });
+    if (!text && throughSummary) text = "Data through " + fmtDate(throughSummary) + ", the newest filing read.";
+    gen.textContent = text;
+  }
+  LOADMAP.ask("freshness").then(function (answer) { fresh = answer; stamp(); }).catch(function () { /* the summary's date stays */ });
   var nextToPanel = false;
   function go(v, toPanel) {
     if (viewNow() === v) { show(toPanel); return; }
