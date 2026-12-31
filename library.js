@@ -93,9 +93,11 @@
           : "No results. Try fewer words, a ticker, or part of the fund name.";
         more.hidden = shown >= b.total;
       })
-      .catch(function () {
+      .catch(function (e) {
         if (mine !== seq) return;
-        status.textContent = "Search is not available right now. Please try again shortly.";
+        list.textContent = "";
+        status.textContent = e && e.said ? "That search could not be run: " + e.said + "."
+                                         : "Search is not available right now. Please try again shortly.";
         more.hidden = true;
       });
   }

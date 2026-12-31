@@ -62,12 +62,17 @@ def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:
         return e.code, e.read()
 
 
+# After a quiet spell the API takes 8 to 12 seconds to wake up (measured 31 Dec 2026); a question that fails is asked
+# again after these waits, the same ones the site's pages use (loadmap_api.js).
+WAITS = (1, 3, 6)
+
+
 def ask(name: str, params: dict | None = None) -> dict:
     """One contract's answer, exactly as the API gave it."""
     if name not in CONTRACTS:
         raise Refused("contracts are: " + ", ".join(CONTRACTS))
     url = address(name, params)
-    for attempt in range(3):
+    for wait in (*WAITS, None):                      # None: the last try, nothing to wait for after it
         try:
             status, body = fetch(url)
         except OSError:
@@ -79,6 +84,6 @@ def ask(name: str, params: dict | None = None) -> dict:
                 raise Refused(json.loads(body)["error"])
             except (ValueError, KeyError, TypeError):
                 raise Refused(f"the API refused the question (status {status})") from None
-        if attempt < 2:
-            time.sleep(0.9)
+        if wait:
+            time.sleep(wait)
     raise Refused("the API did not answer; try again in a minute")

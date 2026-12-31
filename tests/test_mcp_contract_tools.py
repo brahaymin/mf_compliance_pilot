@@ -120,6 +120,17 @@ def test_an_api_that_is_down_is_said_plainly(monkeypatch):
     assert "did not answer" in str(e.value)
 
 
+def test_a_waking_api_is_asked_again_with_the_same_waits_the_page_uses(monkeypatch):
+    """After a quiet spell the API needs 8 to 12 seconds; the page and the MCP both wait 1, 3 and 6 seconds."""
+    waited, answers = [], iter([(502, b"{}"), (0, b""), (502, b"{}"), (200, b'{"contract": "summary", "ok": 1}')])
+    monkeypatch.setattr(C.time, "sleep", waited.append)
+    monkeypatch.setattr(C, "fetch", lambda url, timeout=45: next(answers))
+    assert call("loadmap_summary") == {"contract": "summary", "ok": 1}
+    assert waited == [1, 3, 6] == list(C.WAITS)
+    js = (ROOT / "loadmap_api.js").read_text(encoding="utf-8")
+    assert "var WAITS = [1000, 3000, 6000];" in js
+
+
 # ------------------------------------------------------------ the hourly same-answer check itself
 
 sys.path.insert(0, str(ROOT / "scripts"))

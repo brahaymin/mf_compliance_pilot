@@ -41,14 +41,21 @@
   var base = (new URLSearchParams(root.location.search).get("api") || DEFAULT).replace(/\/$/, "");
   var asked = {}, busy = 0;
   function mark(n) { busy += n; if (busy > 0) document.body.setAttribute("data-busy", ""); else document.body.removeAttribute("data-busy"); }
-  function get(url, triesLeft) {
+  // After a quiet spell the API takes 8 to 12 seconds to wake up (measured 31 Dec 2026), and a question sent in
+  // that time can fail at once. So a failed question is asked again after 1, 3 and then 6 seconds before giving up.
+  var WAITS = [1000, 3000, 6000];
+  function get(url, tried) {
+    tried = tried || 0;
     return fetch(url).then(function (r) {
       if (r.ok) return r.json();
-      var e = new Error("status " + r.status); e.status = r.status; throw e;
+      // The API says in a plain sentence why it refuses a question; the error carries it as .said.
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        var e = new Error("status " + r.status); e.status = r.status; e.said = b && b.error; throw e;
+      });
     }).catch(function (e) {
-      // A question the API refuses (400, 404) is not asked again; anything else is tried twice more.
-      if ((e.status >= 400 && e.status < 500) || !triesLeft) throw e;
-      return new Promise(function (ok) { root.setTimeout(ok, 900); }).then(function () { return get(url, triesLeft - 1); });
+      // A question the API refuses (400, 404) is not asked again.
+      if ((e.status >= 400 && e.status < 500) || tried >= WAITS.length) throw e;
+      return new Promise(function (ok) { root.setTimeout(ok, WAITS[tried]); }).then(function () { return get(url, tried + 1); });
     });
   }
   // Ask one question. The same question asked again on this visit is answered from the first answer.
@@ -56,7 +63,7 @@
     var url = address(base, name, params);
     if (!asked[url]) {
       mark(1);
-      asked[url] = get(url, 2).then(function (d) { mark(-1); return d; }, function (e) { mark(-1); delete asked[url]; throw e; });
+      asked[url] = get(url).then(function (d) { mark(-1); return d; }, function (e) { mark(-1); delete asked[url]; throw e; });
     }
     return asked[url];
   };
