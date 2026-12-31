@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names", "coverage")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 

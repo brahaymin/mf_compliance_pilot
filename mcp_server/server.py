@@ -89,6 +89,21 @@ def loadmap_freshness() -> dict:
 
 @mcp.tool()
 @_refusal
+def library_coverage() -> dict:
+    """How big the library of filings is, and how much of each kind the website shows: the Coverage tab's answer.
+
+    Returns library (as last counted after a load: counted_on, filings, first_filing, newest_filing, trusts,
+    trusts_with_a_filing, funds, share_classes, by_year, by_form_type), families (the fund families whose waiver
+    passages are shown) and shown: one entry per kind the website shows (waiver passages, wording changes, sales
+    charge tables, breakpoint passages, Names rule rows) with label, page, count and current (filed in the past
+    12 months, where that applies). The library is every prospectus filing on file, whether or not anything was
+    read from it; shown is counted from the same data the other tools answer from. Use it to say how much is
+    covered before relying on an answer being complete."""
+    return C.ask("coverage")
+
+
+@mcp.tool()
+@_refusal
 def find_waiver_passages(situation: str | None = None, family: str | None = None, firm: str | None = None,
                          benefit: str | None = None, q: str | None = None, when: str = "current",
                          offset: int = 0, limit: int = 10) -> dict:

@@ -1,0 +1,91 @@
+{
+ "contract": "coverage",
+ "data_through": "2026-12-23",
+ "families": [
+  "Alger",
+  "DWS"
+ ],
+ "library": {
+  "by_form_type": [
+   {
+    "filings": 255900,
+    "form_type": "497K"
+   },
+   {
+    "filings": 107600,
+    "form_type": "497"
+   },
+   {
+    "filings": 55404,
+    "form_type": "485BPOS"
+   },
+   {
+    "filings": 1,
+    "form_type": "N-1A/A"
+   }
+  ],
+  "by_year": [
+   {
+    "filings": 16859,
+    "year": 2010
+   },
+   {
+    "filings": 30112,
+    "year": 2025
+   },
+   {
+    "filings": 28431,
+    "year": 2026
+   }
+  ],
+  "counted_at_utc": "2026-12-30 20:50",
+  "counted_on": "2026-12-30",
+  "filings": 418905,
+  "first_filing": "2010-01-04",
+  "funds": 34628,
+  "newest_filing": "2026-12-23",
+  "share_classes": null,
+  "trusts": 3362,
+  "trusts_with_a_filing": 1961
+ },
+ "note": "The library is every prospectus filing on file, whether or not anything has been read from it. What the website shows is counted from the same data its tabs answer from. Public SEC EDGAR data. Not legal advice.",
+ "shown": [
+  {
+   "count": 42,
+   "current": 22,
+   "kind": "waiver",
+   "label": "Waiver passages",
+   "page": "waivers.html#find"
+  },
+  {
+   "count": 5,
+   "current": null,
+   "kind": "change",
+   "label": "Wording changes",
+   "page": "waivers.html#changes"
+  },
+  {
+   "count": 10,
+   "current": null,
+   "kind": "sales_charge_table",
+   "label": "Sales charge tables",
+   "page": "waivers.html#calc"
+  },
+  {
+   "count": 6,
+   "current": 5,
+   "kind": "breakpoint",
+   "label": "Breakpoint passages",
+   "page": "library.html"
+  },
+  {
+   "count": 20,
+   "current": null,
+   "kind": "names_policy",
+   "label": "Names rule rows",
+   "page": "index.html"
+  }
+ ],
+ "source": "database",
+ "version": "1.0"
+}

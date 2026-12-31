@@ -73,63 +73,54 @@
     return article;
   }
 
-  // What the database holds, counted from the database itself (the data set "coverage", through the API).
-  function render(data) {
+  // The API's "coverage" answer, shown as it came: the library's size as last counted, and how much of each kind
+  // the website shows. Every number, name and date is the API's; this only writes them out.
+  function render(answer) {
     els.results.innerHTML = "";
-    var meta = (data && data.meta) || {};
-    var filings = (data && data.filings) || {};
-    var trusts = (data && data.trusts) || {};
-    var rules = (data && data.rules) || {};
+    var lib = answer.library, families = answer.families.join(" and ");
 
-    els.results.appendChild(card("What the database holds", function (article) {
+    els.results.appendChild(card("What the library holds", function (article) {
       var p = el("p", { className: "coverage-meta" });
-      text(p, (meta.counted_at_utc ? "Counted from the database on " + meta.counted_at_utc + " UTC. " : "") +
-        (filings.count != null ? fmt(filings.count) + " filings" : "Filings unavailable") +
-        (filings.filing_date_min && filings.filing_date_max
-          ? " dated " + filings.filing_date_min + " to " + filings.filing_date_max
-          : "") +
-        (trusts.count != null ? " · " + fmt(trusts.count) + " trusts" : "") +
-        (data.funds && data.funds.count != null ? " · " + fmt(data.funds.count) + " funds" : "") +
-        (data.share_classes && data.share_classes.count != null ? " · " + fmt(data.share_classes.count) + " share classes" : "") +
-        (rules.count != null ? " · " + fmt(rules.count) + " rules on this site" : "") +
+      text(p, (lib.counted_at_utc ? "Counted from the database on " + lib.counted_at_utc + " UTC. " : "") +
+        (lib.filings != null ? fmt(lib.filings) + " filings" : "Filings unavailable") +
+        (lib.first_filing && lib.newest_filing ? " dated " + lib.first_filing + " to " + lib.newest_filing : "") +
+        (lib.trusts != null ? " · " + fmt(lib.trusts) + " trusts" : "") +
+        (lib.funds != null ? " · " + fmt(lib.funds) + " funds" : "") +
+        (lib.share_classes != null ? " · " + fmt(lib.share_classes) + " share classes" : "") +
         ".");
       article.appendChild(p);
-      if (meta.coverage_note) article.appendChild(el("p", { className: "coverage-meta", text: meta.coverage_note }));
+    }));
+
+    els.results.appendChild(card("What this site shows", function (article) {
+      if (families) {
+        article.appendChild(el("p", { className: "coverage-meta",
+          text: "Waiver and breakpoint passages are read trust by trust; so far from " + families + "." }));
+      }
+      article.appendChild(table(
+        [
+          { label: "What", key: "label" },
+          { label: "On file", key: "count", numeric: true },
+          { label: "Filed in the past 12 months", key: "current", numeric: true }
+        ],
+        answer.shown
+      ));
     }));
 
     els.results.appendChild(card("Filings by year", function (article) {
       article.appendChild(table(
-        [{ label: "Year", key: "year" }, { label: "Filings", key: "count", numeric: true }],
-        filings.by_year || []
+        [{ label: "Year", key: "year" }, { label: "Filings", key: "filings", numeric: true }],
+        lib.by_year
       ));
     }));
 
     els.results.appendChild(card("Filings by form type", function (article) {
       article.appendChild(table(
-        [{ label: "Form type", key: "form_type" }, { label: "Filings", key: "count", numeric: true }],
-        filings.by_form_type || []
+        [{ label: "Form type", key: "form_type" }, { label: "Filings", key: "filings", numeric: true }],
+        lib.by_form_type
       ));
     }));
 
-    els.results.appendChild(card("Rules on this site", function (article) {
-      var p = el("p", { className: "coverage-meta" });
-      text(p, fmt(rules.count) + " rules, each quoted word for word from a filing, from " + fmt(rules.trusts) +
-        " trusts and " + fmt(rules.filings) + " filings." +
-        (data.sales_charge_tables && data.sales_charge_tables.count != null
-          ? " " + fmt(data.sales_charge_tables.count) + " sales charge tables." : ""));
-      article.appendChild(p);
-      article.appendChild(table(
-        [
-          { label: "Kind of rule", key: "topic_label" },
-          { label: "Rules", key: "count", numeric: true },
-          { label: "Trusts", key: "trusts", numeric: true }
-        ],
-        rules.by_topic || []
-      ));
-    }));
-
-    var note = meta.privacy_note || "Aggregated public-filing counts only; not legal advice.";
-    setStatus("info", note);
+    setStatus("info", answer.note);
   }
 
   // How current each tab is: the API's freshness answer (freshness.js asked it), shown as it came. The dates and
@@ -158,8 +149,8 @@
   }
   if (window.MF_FRESH) window.MF_FRESH.answer.then(freshness).catch(function () {});
 
-  // The data comes from the database through the API (data.js); the page keeps no data file.
-  window.MF_DATA.get("coverage", "coverage")
+  // One question to the API's "coverage" contract (loadmap_api.js); the page keeps no data and counts nothing.
+  window.LOADMAP.ask("coverage")
     .then(render)
     .catch(function (err) {
       setStatus("error", err.message || "Could not load coverage.");

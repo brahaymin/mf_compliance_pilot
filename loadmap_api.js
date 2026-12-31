@@ -1,5 +1,5 @@
 // The one way a Loadmap tab asks the API. The questions and their answers are the contracts (API repository,
-// contracts/): summary, passages, changes, breakpoints, freshness, search, names. A tab shows what comes back. It does not filter, count,
+// contracts/): summary, passages, changes, breakpoints, freshness, search, names, coverage. A tab shows what comes back. It does not filter, count,
 // name, order or date anything itself, so the website and the MCP server give the same answer.
 // Also loaded by the same-answer check (scripts/same_answer_check.py, through node) to build the very addresses
 // the tabs ask.

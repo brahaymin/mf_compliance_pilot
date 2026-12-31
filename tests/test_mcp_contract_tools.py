@@ -22,7 +22,8 @@ import server as S  # noqa: E402
 
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
          "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search",
-         "find_names_rule_rows": "names", "find_names_policy": "names", "list_names_events": "names"}
+         "find_names_rule_rows": "names", "find_names_policy": "names", "list_names_events": "names",
+         "library_coverage": "coverage"}
 # a tool that cannot be called with nothing
 NEEDS = {"search_library": {"query": "rights of accumulation"}, "find_names_policy": {"fund": "Federated Hermes"},
          "list_names_events": {"label": "liquidating"}}
@@ -76,7 +77,7 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == len(TOOLS) == 9 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 10 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
     assert tools.count("@mcp.tool()") == len(TOOLS), "every tool of the server is one of these"
 
 
@@ -100,6 +101,7 @@ SAME_QUESTIONS = [
     ({"tab": "search", "q": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20},
      ("search_library", {"query": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20})),
     ({"tab": "search", "q": "DWS", "scope": "names", "limit": 5}, ("search_library", {"query": "DWS", "scope": "names", "limit": 5})),
+    ({"tab": "coverage"}, ("library_coverage", {})),
     # The Names rule tab. Its page asks 100 rows at a time; the tools are told the same.
     ({"tab": "names", "choice": {}}, ("find_names_rule_rows", {"limit": 100})),
     ({"tab": "names", "choice": {"q": "  Federated Hermes ", "ticker": "fhesx, BOAT", "label": ["merger", "liquidating"],
@@ -188,12 +190,19 @@ def stand_in(alter=None):
         body = {"summary": summary, "passages": {"contract": "passages", "total": 7, "passages": [{"quote": url}]},
                 "changes": {"contract": "changes", "total": 2, "changes": []},
                 "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]},
-                "freshness": {"contract": "freshness", "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23"}
+                "freshness": {"contract": "freshness", "library": {"newest_filing": None, "filings": None}, "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23"}
                                                                  for href in MENU]},
                 # One result of each kind; a search of one kind totals 1, of everything 3.
                 "search": {"contract": "search", "total": 3 if "scope=all" in url else 1,
                            "by_kind": {"names_policy": 1, "waiver": 1, "breakpoint": 1},
                            "results": [{"passage_id": 9, "quote": NINE, "link": "L"}] if "scope=waivers" in url else []},
+                # The Coverage tab's numbers: the same as the other answers of this stand-in give.
+                "coverage": {"contract": "coverage", "library": {"newest_filing": None, "filings": None},
+                             "shown": [{"kind": "waiver", "page": MENU[0], "count": 7, "current": 7},
+                                       {"kind": "change", "page": MENU[0], "count": 2, "current": None},
+                                       {"kind": "sales_charge_table", "page": MENU[0], "count": 1, "current": None},
+                                       {"kind": "breakpoint", "page": MENU[0], "count": 3, "current": 1},
+                                       {"kind": "names_policy", "page": MENU[0], "count": 4, "current": None}]},
                 # Every names question totals 4 of 4 rows; the row a Names search result must be is asked for by
                 # its accession number.
                 "names": {"contract": "names", "data_through": "2026-12-30", "total": 4, "all_rows": 4,
@@ -277,6 +286,13 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(not_every_row))
     assert K.main() == 1
     assert "names: asking with no choice does not total every row" in capsys.readouterr().out
+
+    # A Coverage answer whose count is not the count of the tab that shows the thing: the check must fail.
+    def coverage_off(url, nth, body):
+        return {**body, "shown": [{**x, "count": 5} if x["kind"] == "names_policy" else x for x in body["shown"]]} if url.endswith("/coverage") else body
+    monkeypatch.setattr(C, "fetch", stand_in(coverage_off))
+    assert K.main() == 1
+    assert "coverage says 5 Names rule rows; the tab that shows them says 4" in capsys.readouterr().out
 
     # A freshness answer that leaves a tab of the menu out: the check must fail.
     def a_tab_missing(url, nth, body):

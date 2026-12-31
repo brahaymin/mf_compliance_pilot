@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 TABS = ("waivers.js", "breakpoints.js")
-ASKING = TABS + ("names.js",)          # every script that asks a contract
+ASKING = TABS + ("names.js", "coverage.js")          # every script that asks a contract
 
 
 def read(name: str) -> str:
@@ -223,3 +223,24 @@ def test_the_names_page_sets_its_controls_from_the_address_and_says_why_a_choice
     assert refused["asked"][:2] == [API + "label=nonsense&offset=0&limit=100", API + "offset=0&limit=100"]
     assert refused["first"]["status"] == "That choice could not be used: label is one or more of: liquidating, merger."
     assert refused["first"]["rows"] == 20
+
+
+# ------------------------------------------------------------ the Coverage tab (contract "coverage")
+
+def test_the_coverage_page_loads_the_one_way_to_ask_and_no_data_set():
+    html = read("coverage.html")
+    assert html.index('<script src="loadmap_api.js?') < html.index('<script src="coverage.js?')
+    assert 'src="data.js' not in html and 'src="query.js' not in html
+
+
+def test_the_coverage_tab_counts_nothing_itself():
+    js = code("coverage.js")
+    assert 'LOADMAP.ask("coverage")' in js and "MF_DATA" not in js
+    for banned in (".sort(", ".reduce(", ".filter(", ".some(", ".every(", ".find(", ".length", "Date(", "Math.", " + 1", "RegExp",
+                   ".test(", ".match("):
+        assert banned not in js, f"coverage.js: {banned} is the API's work (engine/loadmap.py)"
+    # It names no kind of thing itself: what the site shows, and what each is called, come from the answer.
+    for word in ("Waiver passages", "Names rule rows", "Sales charge tables", "names_policy", "sales_charge_table", "rules on this site"):
+        assert word not in js, f"coverage.js names {word}; the answer's `shown` does"
+    for field in ("answer.shown", "answer.families", "answer.note", "lib.by_year", "lib.by_form_type", "lib.filings", "lib.counted_at_utc"):
+        assert field in js, field

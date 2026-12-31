@@ -32,6 +32,7 @@ const L = require(process.argv[1]), base = process.argv[2], asks = JSON.parse(re
 console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "summary") return L.address(base, "summary");
   if (a.tab === "freshness") return L.address(base, "freshness");
+  if (a.tab === "coverage") return L.address(base, "coverage");
   if (a.tab === "passages") return L.address(base, "passages", L.passagesQuestion(a.choice, a.offset, a.limit));
   if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
   if (a.tab === "search") return L.address(base, "search", L.searchQuestion(a.q, a.scope, a.offset, a.limit));
@@ -72,6 +73,7 @@ def mcp_answer(server, ask: dict) -> dict:
     name, args = {
         "summary": ("loadmap_summary", {}),
         "freshness": ("loadmap_freshness", {}),
+        "coverage": ("library_coverage", {}),
         "passages": ("find_waiver_passages", {
             "when": c.get("when", "current"), "situation": c.get("situation"), "family": c.get("family"),
             "firm": C.FUND_OWN if c.get("firm") == "_fund" else c.get("firm"), "benefit": c.get("charge"),
@@ -119,7 +121,8 @@ def names_questions(names: dict) -> list[dict]:
 
 
 def questions(summary: dict, tables: list[dict]) -> list[dict]:
-    asks: list[dict] = [{"tab": "summary"}, {"tab": "freshness"}, {"tab": "passages", "choice": {"when": "current"}},
+    asks: list[dict] = [{"tab": "summary"}, {"tab": "freshness"}, {"tab": "coverage"},
+                        {"tab": "passages", "choice": {"when": "current"}},
                         {"tab": "passages", "choice": {"when": "all"}, "limit": 10}]
     for f in summary["families"]:
         asks.append({"tab": "passages", "choice": {"family": f["family"]}})
@@ -187,6 +190,21 @@ def main() -> int:
     menu = [href for href, _, _ in site_chrome.LINKS]
     if [t["page"] for t in fresh["tabs"]] != menu:
         wrong.append("freshness tabs are not the site's menu: " + ", ".join(t["page"] for t in fresh["tabs"]))
+    # The Coverage tab's numbers are the numbers of the tabs that show the things: asked again here, right after
+    # one another, from the answers the other contracts give.
+    cov = C.ask("coverage")
+    again = C.ask("summary")["counts"]
+    shown = {x["kind"]: x for x in cov["shown"]}
+    said = {"waiver passages": (shown["waiver"]["count"], again["all_passages"]),
+            "current waiver passages": (shown["waiver"]["current"], again["current_passages"]),
+            "wording changes": (shown["change"]["count"], again["changes"]),
+            "sales charge tables": (shown["sales_charge_table"]["count"], len(tables)),
+            "Names rule rows": (shown["names_policy"]["count"], names["all_rows"]),
+            "library newest filing": (cov["library"]["newest_filing"], fresh["library"]["newest_filing"]),
+            "library filings": (cov["library"]["filings"], fresh["library"]["filings"])}
+    wrong += [f"coverage says {a} {what}; the tab that shows them says {b}" for what, (a, b) in said.items() if a != b]
+    if not all(x["page"] in menu for x in cov["shown"]):
+        wrong.append("coverage names a page that is not in the site's menu")
     # A search for one scope finds what the search for everything counts for that kind, and a waiver result is the
     # passage the passages contract gives (same quote, same source filing).
     everything = C.ask("search", C.search_question("sales charge"))

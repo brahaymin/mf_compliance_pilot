@@ -11,7 +11,7 @@ const TABS = [
   { name: "names", html: "index.html", script: "names.js", pre: ["loadmap_api.js"], selector: "#names tbody tr" },
   { name: "priorities", html: "priorities.html", script: "priorities.js", selector: "#priorityList article, #priorityList .card, #priorityList li, #priorityList .idea" },
   { name: "family-contacts", html: "family-contacts.html", script: "family-contacts.js", selector: "#family-contacts article, #family-contacts .card, #family-contacts section, #family-contacts li" },
-  { name: "coverage", html: "coverage.html", script: "coverage.js", selector: "#coverage table, #coverage article, #coverage .card, #coverage section, #coverage tbody tr" },
+  { name: "coverage", html: "coverage.html", script: "coverage.js", pre: ["loadmap_api.js"], selector: "#coverage tbody tr" },
 ];
 
 // The pages ask the API for their data by name (data.js). Here the test stands in for the API: a data set is
@@ -22,8 +22,14 @@ const SITE_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "site_data_fil
 // (tests/fixtures/names_contract_answer.json, taken from the API repository's locked answers).
 const NAMES_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "names_contract_answer.json"), "utf8");
 
+// The Coverage tab asks the API's "coverage" contract; a locked answer of it stands in the same way.
+const COVERAGE_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "coverage_contract_answer.json"), "utf8");
+
 function localFetch(url) {
   const raw = String(url);
+  if (/\/api\/v1\/coverage(\?|$)/.test(raw)) {
+    return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(COVERAGE_ANSWER), text: async () => COVERAGE_ANSWER });
+  }
   if (/\/api\/v1\/names(\?|$)/.test(raw)) {
     return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(NAMES_ANSWER), text: async () => NAMES_ANSWER });
   }
@@ -368,6 +374,28 @@ async function runTab(tab) {
     if (!fimuHref || fimuHref.indexOf("#:~:text=") < 0) {
       errors.push(new Error("etf FIMU href missing text fragment"));
     }
+  }
+  if (tab.name === "coverage") {
+    const answer = JSON.parse(COVERAGE_ANSWER), lib = answer.library, doc = window.document;
+    const cells = (card) => Array.prototype.map.call(card.querySelectorAll("tbody tr"), (tr) =>
+      Array.prototype.map.call(tr.children, (td) => td.textContent));
+    const cards = {};
+    Array.prototype.forEach.call(doc.querySelectorAll("#coverage article"), (c) => { cards[c.querySelector("h2").textContent] = c; });
+    const n = (v) => (v == null ? "—" : Number(v).toLocaleString("en-US"));
+    const want = {
+      "What this site shows": answer.shown.map((s) => [s.label, n(s.count), n(s.current)]),
+      "Filings by year": lib.by_year.map((r) => [String(r.year), n(r.filings)]),
+      "Filings by form type": lib.by_form_type.map((r) => [r.form_type, n(r.filings)]),
+    };
+    Object.keys(want).forEach((title) => {
+      if (!cards[title]) errors.push(new Error("coverage has no card " + title));
+      else if (JSON.stringify(cells(cards[title])) !== JSON.stringify(want[title])) errors.push(new Error("coverage card " + title + " is not the answer's rows"));
+    });
+    const top = cards["What the library holds"] ? cards["What the library holds"].textContent : "";
+    [lib.counted_at_utc, n(lib.filings) + " filings", lib.first_filing + " to " + lib.newest_filing, n(lib.trusts) + " trusts", n(lib.funds) + " funds"]
+      .forEach((piece) => { if (top.indexOf(piece) < 0) errors.push(new Error("coverage top card lacks: " + piece)); });
+    if (/share classes/.test(top) !== (lib.share_classes != null)) errors.push(new Error("coverage shows a number the answer does not give"));
+    if (doc.getElementById("status").textContent !== answer.note) errors.push(new Error("coverage note is not the answer's"));
   }
   if (tab.name === "names") {
     const answer = JSON.parse(NAMES_ANSWER);

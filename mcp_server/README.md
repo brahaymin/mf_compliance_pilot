@@ -7,11 +7,11 @@ opens the SEC filing at that sentence.
 ## How the site and the MCP stay in sync
 
 **One answer, worked out once.** Loadmap's four tabs (Find a passage, Breakpoints, What changed, Firms), the Search
-tab and the Names rule tab:
+tab, the Names rule tab and the Coverage tab:
 
 ```
                     the API's contracts  (/api/v1/summary, /passages, /changes, /breakpoints, /freshness,
-                    /search, /names): every definition in one place; fields never renamed or removed; locked tests
+                    /search, /names, /coverage): every definition in one place; fields never renamed or removed; locked tests
                        /                                             \
    site tabs: loadmap_api.js                             MCP server: mcp_server/contract.py
    (ask, then draw the answer)                           (ask, then hand the answer back unchanged)
@@ -36,6 +36,7 @@ tab and the Names rule tab:
 |---|---|
 | `loadmap_summary` | What Loadmap has on file: counts, the date the data runs through, and every fund family, situation, firm and charge to choose from. |
 | `loadmap_freshness` | How current the data is: the date each tab of the website runs through, and the library's newest filing |
+| `library_coverage` | How big the library of filings is and how much of each kind the website shows: the same answer as the Coverage tab. |
 | `find_waiver_passages(situation, family, firm, benefit, q, when, offset, limit)` | Waiver passages word for word with their filing and a checked link: the same answer as the Find a passage tab. |
 | `list_wording_changes(offset, limit)` | Wording before and after, each with its filing: the same answer as the What changed tab. |
 | `get_breakpoints(table, amount)` | Sales charge tables as printed, and the printed row that holds an amount: the same answer as the Breakpoints tab. |
