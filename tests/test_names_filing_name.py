@@ -107,8 +107,9 @@ def _ensure_jsdom() -> None:
     )
 
 
-def test_jsdom_renders_rename_typography_and_formerly_labels():
+def test_jsdom_renders_rename_typography_and_formerly_labels(tmp_path):
     _ensure_jsdom()
+    JSON_TMP = tmp_path
     script = r"""
     const fs = require("fs");
     const path = require("path");
@@ -120,18 +121,14 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
     virtualConsole.on("jsdomError", (e) => errors.push(String(e)));
     const dom = new JSDOM(html, { url: "https://pilot.test/index.html", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole });
     const { window } = dom;
-    // The page asks the API for its data by name (data.js); the test stands in for the API and serves each
-    // data set from the file it is built as (tests/site_data_files.json).
-    const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "site_data_files.json"), "utf8"));
+    // The page asks the API's "names" contract (loadmap_api.js); the test stands in for the API with the rows of
+    // the example funds, shaped as the contract hands them over (tests/helpers.py, names_contract_answer).
+    const answer = fs.readFileSync(process.env.NAMES_ANSWER, "utf8");
     window.fetch = (url) => {
-      const asked = String(url).split("?")[0].match(/\/api\/site-data\/([a-z0-9_]+)$/);
-      const rel = asked ? SITE_DATA[asked[1]] : String(url).split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
-      const file = rel.startsWith("datasets/") ? path.join(ROOT, rel) : path.join(ROOT, path.basename(rel));
-      const text = fs.readFileSync(file, "utf8");
-      return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text });
+      if (!/\/api\/v1\/names\?/.test(String(url))) return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+      return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(answer), text: async () => answer });
     };
-    window.eval(fs.readFileSync(path.join(ROOT, "data.js"), "utf8"));
-    window.eval(fs.readFileSync(path.join(ROOT, "query.js"), "utf8"));
+    window.eval(fs.readFileSync(path.join(ROOT, "loadmap_api.js"), "utf8"));
     window.eval(fs.readFileSync(path.join(ROOT, "names.js"), "utf8"));
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -173,6 +170,13 @@ def test_jsdom_renders_rename_typography_and_formerly_labels():
     # Example rows checked only while their series is on the page (left-off rows are on the review list).
     env["PRESENT_SIDS"] = ",".join(sorted({r["series_id"] for r in DATA["rows"]}))
     env["REBUILT"] = "1" if isinstance(DATA["meta"].get("verification"), dict) else "0"
+    # The rows of the example funds, as the API's contract would hand them to the page.
+    from helpers import names_contract_answer
+    examples = ("S000106178", "S000107709", "S000102868", "S000006986", "S000033013")
+    shown = [r for r in DATA["rows"] if r["series_id"] in examples] + DATA["rows"][:20]
+    answer = JSON_TMP / "names_answer.json"
+    answer.write_text(json.dumps(names_contract_answer(DATA, shown)), encoding="utf-8")
+    env["NAMES_ANSWER"] = str(answer)
     proc = subprocess.run(
         ["node", "-e", script],
         cwd=ROOT,

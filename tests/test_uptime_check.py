@@ -6,12 +6,18 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import uptime_check  # noqa: E402
 
-# The home page opens on Loadmap (a redirect on the live site); the Names data comes from the database through
-# the API, and here from the file it is built as.
-LOCAL = {"": "waivers.html", uptime_check.API + "names_policy80": "names_policy80.json"}
+# The home page opens on Loadmap (a redirect on the live site). The Names page's rows come from the API's "names"
+# contract; here a locked answer of that contract stands in, written the compact way the API writes it.
+import json  # noqa: E402
+
+LOCAL = {"": "waivers.html"}
+NAMES = next(path for path, _ in uptime_check.CHECKS if "/api/v1/names" in path)
 
 
 def _local_fetch(url):
+    if url == NAMES:
+        answer = json.loads((ROOT / "tests" / "fixtures" / "names_contract_answer.json").read_text(encoding="utf-8"))
+        return 200, json.dumps(answer, separators=(",", ":"))
     name = url if url in LOCAL else url.replace(uptime_check.BASE, "")
     return 200, (ROOT / LOCAL.get(name, name)).read_text(encoding="utf-8")
 

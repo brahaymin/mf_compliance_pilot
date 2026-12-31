@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, "..");
 const TABS = [
   { name: "fees", html: "fees.html", script: "fees.js", selector: "#fees .fund-card" },
   { name: "etf", html: "etf.html", script: "etf.js", selector: "#etf .fund-card" },
-  { name: "names", html: "index.html", script: "names.js", pre: ["query.js"], selector: "#names tbody tr, #names .name-row, #names article, #names li, #names .card" },
+  { name: "names", html: "index.html", script: "names.js", pre: ["loadmap_api.js"], selector: "#names tbody tr" },
   { name: "priorities", html: "priorities.html", script: "priorities.js", selector: "#priorityList article, #priorityList .card, #priorityList li, #priorityList .idea" },
   { name: "family-contacts", html: "family-contacts.html", script: "family-contacts.js", selector: "#family-contacts article, #family-contacts .card, #family-contacts section, #family-contacts li" },
   { name: "coverage", html: "coverage.html", script: "coverage.js", selector: "#coverage table, #coverage article, #coverage .card, #coverage section, #coverage tbody tr" },
@@ -18,8 +18,15 @@ const TABS = [
 // served from the file it is built as (tests/site_data_files.json; the database is loaded from the same files).
 const SITE_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "site_data_files.json"), "utf8"));
 
+// The Names rule tab asks the API's "names" contract; the test stands in with a locked answer of that contract
+// (tests/fixtures/names_contract_answer.json, taken from the API repository's locked answers).
+const NAMES_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "names_contract_answer.json"), "utf8");
+
 function localFetch(url) {
   const raw = String(url);
+  if (/\/api\/v1\/names(\?|$)/.test(raw)) {
+    return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(NAMES_ANSWER), text: async () => NAMES_ANSWER });
+  }
   const asked = raw.split("?")[0].match(/\/api\/site-data\/([a-z0-9_]+)$/);
   const clean = asked ? (SITE_DATA[asked[1]] || "no-such-data-set") : raw.split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
   const file = path.join(ROOT, path.basename(clean) === clean || clean.startsWith("/")
@@ -361,6 +368,19 @@ async function runTab(tab) {
     if (!fimuHref || fimuHref.indexOf("#:~:text=") < 0) {
       errors.push(new Error("etf FIMU href missing text fragment"));
     }
+  }
+  if (tab.name === "names") {
+    const answer = JSON.parse(NAMES_ANSWER);
+    if (hits !== answer.rows.length) errors.push(new Error("names drew " + hits + " rows; the answer has " + answer.rows.length));
+    const title = (window.document.querySelector("#names .card-title") || { textContent: "" }).textContent;
+    if (title !== "Showing " + answer.rows.length + " of " + answer.total + " rows") errors.push(new Error("names heading: " + title));
+    const quotes = Array.prototype.map.call(window.document.querySelectorAll("#names td.policy .policy-text"), (n) => n.textContent);
+    if (JSON.stringify(quotes) !== JSON.stringify(answer.rows.map((r) => r.quote))) errors.push(new Error("names quotes are not the answer's, in its order"));
+    const links = Array.prototype.map.call(window.document.querySelectorAll("#names td.edgar a"), (a) => a.getAttribute("href"));
+    if (JSON.stringify(links) !== JSON.stringify(answer.rows.map((r) => r.link))) errors.push(new Error("names links are not the answer's"));
+    const options = Array.prototype.map.call(window.document.querySelectorAll("#namesFilter-label option"), (o) => o.value).filter(Boolean);
+    if (JSON.stringify(options) !== JSON.stringify(answer.menus.labels.map((m) => m.id))) errors.push(new Error("names label menu is not the answer's"));
+    if (!/Every policy sentence was checked word for word/.test(window.document.getElementById("names-meta").textContent)) errors.push(new Error("names card lacks its checks line"));
   }
   if (tab.name === "fees") {
     window.document.querySelectorAll("#fees .ticker").forEach(function (n) {

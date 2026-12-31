@@ -6,48 +6,29 @@ opens the SEC filing at that sentence.
 
 ## How the site and the MCP stay in sync
 
-**Loadmap's four tabs (Find a passage, Breakpoints, What changed, Firms): one answer, worked out once.**
+**One answer, worked out once.** Loadmap's four tabs (Find a passage, Breakpoints, What changed, Firms), the Search
+tab and the Names rule tab:
 
 ```
-                    the API's contracts  (/api/v1/summary, /passages, /changes, /breakpoints)
-                    every definition in one place; fields never renamed or removed; locked tests
+                    the API's contracts  (/api/v1/summary, /passages, /changes, /breakpoints, /freshness,
+                    /search, /names): every definition in one place; fields never renamed or removed; locked tests
                        /                                             \
    site tabs: loadmap_api.js                             MCP server: mcp_server/contract.py
    (ask, then draw the answer)                           (ask, then hand the answer back unchanged)
 ```
 
 - Neither side filters, counts, names, orders or dates anything. What "current" means, which wording is a change,
-  the one name a firm goes by, the counts and the row an amount falls in are the API's answers. The contracts are
-  written down in the API repository (`contracts/`).
+  the one name a firm goes by, which Names rows fit a choice, the counts and the row an amount falls in are the
+  API's answers. The contracts are written down in the API repository (`contracts/`).
+- The server holds no data: every tool is one question to one contract.
 - `tests/test_tabs_ask_the_contract.py` and `tests/test_mcp_contract_tools.py` fail if a tab or a tool works
   something out itself, and prove the MCP asks the very address the tab asks.
-- `scripts/same_answer_check.py` runs every hour: it asks every choice the live summary offers through the site's
+- `scripts/same_answer_check.py` runs every hour: it asks every choice the live answers offer through the site's
   route and through the MCP tools and fails on any difference.
-
-**The older pages (Names rule, Search, ...): one definition, two engines proven equal.**
-
-```
-              datasets/<id>.json  (fields, filters, labels + rules, fingerprint of the data)
-                 /                                      \
-   site page: query.js                         MCP server: mcp_server/datasets.py
-   (draws its filter controls                  (offers exactly those filters as
-    from the definition)                        tool arguments)
-```
-
-- **One definition per page.** `scripts/build_datasets.py` writes `datasets/<id>.json` from the data
-  and the label rules (`scripts/names_labels.py`). CI fails if a definition is out of date.
-- **Same filters, two engines, proven equal.** `query.js` (site) and `mcp_server/datasets.py` (MCP)
-  apply only the filters in the definition. `tests/test_dataset_parity.py` runs fixed and 300 random
-  questions through both, and opens the real page with filters in its address; any difference fails
-  the build.
-- **The MCP serves only what the site serves.** By default it reads the published files from the live
-  site and refuses data whose sha256 does not match its definition (e.g. mid-deploy). A successful site
-  release is therefore also the MCP release; there is no second publish step.
-- **Every answer says which data it used** (`version`: generated_at, data fingerprint) and links to the
-  same filtered view on the site (`site_link`).
-- **Learning from mistakes** happens through the same release path: a wrong label or a refused question
-  becomes a real example in the tests (`tests/test_names_labels.py`), the rule is fixed once, and both
-  the site and the MCP pick it up in the next release. The MCP never changes data or rules on its own.
+- The older arrangement (one definition file per page, filtered by `query.js` on the page and its twin
+  `mcp_server/datasets.py` in the server, with the general tools `list_datasets`, `describe_dataset`,
+  `query_dataset`, `get_record` and `get_methodology`) was retired for the Names rule tab on 31 Dec 2026. Those
+  tools are gone; the files stay only until the daily jobs stop building the definitions.
 
 ## Tools
 
@@ -58,31 +39,27 @@ opens the SEC filing at that sentence.
 | `find_waiver_passages(situation, family, firm, benefit, q, when, offset, limit)` | Waiver passages word for word with their filing and a checked link: the same answer as the Find a passage tab. |
 | `list_wording_changes(offset, limit)` | Wording before and after, each with its filing: the same answer as the What changed tab. |
 | `get_breakpoints(table, amount)` | Sales charge tables as printed, and the printed row that holds an amount: the same answer as the Breakpoints tab. |
-| `list_datasets` | The datasets (site pages) available, with size and data version. |
-| `describe_dataset(dataset)` | Fields, the filters (same as the page), every label and its rule, quality checks. |
-| `query_dataset(dataset, filters, limit, offset)` | Rows matching the filters, exactly as the page shows them, with citations and a site link. |
-| `get_record(dataset, key)` | One row by its key. |
-| `get_methodology(dataset)` | Labels and rules, quality checks, the person-review result. |
+| `search_library(query, scope, when, limit, offset)` | Everything published, by words: the same answer as the Search tab. |
+| `find_names_rule_rows(q, ticker, label, form, role, filed_from, filed_to, latest_only, series_id, accession, offset, limit)` | Rows of the Names rule tab that fit every choice given: the same answer as the Names rule tab. |
 | `find_names_policy(fund, series_id or ticker, latest_only)` | A fund's 80% policy, word for word, by name, series ID or share-class ticker; `latest_only=False` gives its filing history. |
 | `list_names_events(label, since)` | Funds liquidating, merging, changing their 80% policy, etc. |
 
 Every Names row also carries the fund's SEC identifiers from the filing's own header: trust, CIK,
 811- number, share classes and tickers (`id_match` says where they come from). Where the fund could only
-be tied to its trust (the filing has a single filer, `header_filer`), trust and CIK are given without
-tickers; where the header also lists share classes under the fund's series ID (`header_series`), those
-classes and tickers are given too; otherwise they are blank (never guessed). A fund without tickers is found by name, not by ticker. The `ticker` filter
-matches whole tickers, any case, one or several (`{"ticker": "fifgx"}`, `{"ticker": "FIFGX, FSKAX"}`).
+be tied to its trust, trust and CIK are given without tickers; where it could not be tied at all they are
+`null` (never guessed). A fund without tickers is found by name, not by ticker. A ticker is matched whole,
+in any case, one or several (`"fifgx"`, `"FIFGX, FSKAX"`).
 
-A question the data cannot answer (unknown filter, unknown dataset) is refused with a message listing
-what is available, so the model can correct its question.
+A question the API refuses (a choice that does not exist) reaches the model as the API's own sentence, which
+says what can be asked, so the model can correct its question.
 
 ## Run it
 
 Needs Python 3.11+ and `pip install mcp==2.3.0`.
 
 ```bash
-python mcp_server/server.py                                  # reads the live site
-MF_PILOT_SOURCE=/path/to/mf_compliance_pilot python mcp_server/server.py   # a local copy
+python mcp_server/server.py                                  # asks the live API
+MF_API=https://another-copy python mcp_server/server.py     # another copy of the same API
 ```
 
 Claude Desktop (`claude_desktop_config.json`):

@@ -1,5 +1,5 @@
-"""The MCP server's Loadmap tools ask the API's contracts, the same questions the site's tabs ask, and hand the
-answer back unchanged (CEO, 31 Dec: the site and the MCP stay in sync). No network here: the API is stood in for."""
+"""Every tool of the MCP server asks one of the API's contracts, the same question the site's tab asks, and hands
+the answer back unchanged (CEO, 31 Dec: the site and the MCP stay in sync). No network here: the API is stood in for."""
 import asyncio
 import importlib.util
 import json
@@ -21,8 +21,11 @@ import contract as C  # noqa: E402
 import server as S  # noqa: E402
 
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
-         "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search"}
-NEEDS = {"search_library": {"query": "rights of accumulation"}}      # a tool that cannot be called with nothing
+         "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search",
+         "find_names_rule_rows": "names", "find_names_policy": "names", "list_names_events": "names"}
+# a tool that cannot be called with nothing
+NEEDS = {"search_library": {"query": "rights of accumulation"}, "find_names_policy": {"fund": "Federated Hermes"},
+         "list_names_events": {"label": "liquidating"}}
 needs_node = pytest.mark.skipif(not shutil.which("node"), reason="node builds the addresses the site's tabs ask")
 
 
@@ -47,9 +50,15 @@ def api(monkeypatch):
     return asked
 
 
-def test_the_four_loadmap_tools_are_offered():
+def test_the_contract_tools_are_the_only_tools_offered():
+    """The server offers the contract tools and nothing else. The older general tools (list_datasets,
+    describe_dataset, query_dataset, get_record, get_methodology) filtered data sets themselves and also handed out
+    the one-off 4 Dec sample, which is shown nowhere; they were retired on 31 Dec 2026."""
     names = {t.name for t in asyncio.run(S.mcp.list_tools())}
-    assert set(TOOLS) <= names
+    assert names == set(TOOLS)
+    code = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
+    for gone in ("import datasets", "site-data", "MF_PILOT_SOURCE", "rules_library", ".json"):
+        assert gone not in code, f"server.py: {gone} is a way to data other than the contracts"
 
 
 @pytest.mark.parametrize("tool, contract", sorted(TOOLS.items()))
@@ -67,7 +76,8 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == len(TOOLS) == 6 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 9 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert tools.count("@mcp.tool()") == len(TOOLS), "every tool of the server is one of these"
 
 
 SAME_QUESTIONS = [
@@ -90,6 +100,22 @@ SAME_QUESTIONS = [
     ({"tab": "search", "q": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20},
      ("search_library", {"query": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20})),
     ({"tab": "search", "q": "DWS", "scope": "names", "limit": 5}, ("search_library", {"query": "DWS", "scope": "names", "limit": 5})),
+    # The Names rule tab. Its page asks 100 rows at a time; the tools are told the same.
+    ({"tab": "names", "choice": {}}, ("find_names_rule_rows", {"limit": 100})),
+    ({"tab": "names", "choice": {"q": "  Federated Hermes ", "ticker": "fhesx, BOAT", "label": ["merger", "liquidating"],
+                                 "form": "497", "role": "notice", "filed_from": "2026-10-01", "filed_to": "2026-10-31",
+                                 "latest_only": True, "series_id": "S000045893"}, "offset": 100},
+     ("find_names_rule_rows", {"q": "  Federated Hermes ", "ticker": "fhesx, BOAT", "label": ["merger", "liquidating"],
+                               "form": "497", "role": "notice", "filed_from": "2026-10-01", "filed_to": "2026-10-31",
+                               "latest_only": True, "series_id": "S000045893", "offset": 100, "limit": 100})),
+    ({"tab": "names", "choice": {"q": "caf\u00e9 & S&P 500 \u2014 80%", "latest_only": True}, "limit": 25},
+     ("find_names_policy", {"fund": "caf\u00e9 & S&P 500 \u2014 80%"})),
+    ({"tab": "names", "choice": {"ticker": "fhesx", "series_id": "S000063461"}, "limit": 25},
+     ("find_names_policy", {"ticker": "fhesx", "series_id": "S000063461", "latest_only": False})),
+    ({"tab": "names", "choice": {"label": ["liquidating"], "latest_only": True}, "limit": 50},
+     ("list_names_events", {"label": "liquidating"})),
+    ({"tab": "names", "choice": {"label": ["policy_change_pending", "merger"], "filed_from": "2026-10-01"}, "offset": 50, "limit": 50},
+     ("list_names_events", {"label": ["policy_change_pending", "merger"], "since": "2026-10-01", "latest_only": False, "offset": 50})),
 ]
 
 
@@ -110,6 +136,14 @@ def test_a_question_the_api_refuses_reaches_the_model_as_the_apis_own_sentence(m
     with pytest.raises(Exception) as e:
         call("find_waiver_passages", family="Vanguard")
     assert "fund families are: Alger, DWS" in str(e.value)
+
+
+def test_a_names_question_with_nothing_to_look_for_is_refused_before_the_api_is_asked(api):
+    with pytest.raises(Exception) as e:
+        call("find_names_policy")
+    assert "give a fund name, a series_id or a ticker" in str(e.value) and api == []
+    monkeypatch_free = [call("find_names_policy", ticker="ZZZZZ")]         # a ticker no fund has is still a question
+    assert monkeypatch_free[0]["contract"] == "names" and "ticker=ZZZZZ" in api[0]
 
 
 def test_an_api_that_is_down_is_said_plainly(monkeypatch):
@@ -160,7 +194,17 @@ def stand_in(alter=None):
                 "search": {"contract": "search", "total": 3 if "scope=all" in url else 1,
                            "by_kind": {"names_policy": 1, "waiver": 1, "breakpoint": 1},
                            "results": [{"passage_id": 9, "quote": NINE, "link": "L"}] if "scope=waivers" in url else []},
+                # Every names question totals 4 of 4 rows; the row a Names search result must be is asked for by
+                # its accession number.
+                "names": {"contract": "names", "data_through": "2026-12-30", "total": 4, "all_rows": 4,
+                          "menus": {"labels": [{"id": "liquidating"}, {"id": "merger"}], "forms": ["485BPOS", "497"],
+                                    "roles": [{"id": "policy"}, {"id": "notice"}]},
+                          "rows": [{"series_id": "S000000001", "accession": "0000000001-26-000001", "tickers": ["AAAAX", "BBBBX"],
+                                    "quote": "invests at least 80%" if "accession=" in url else url, "link": "N"}]},
                 }[name]
+        if name == "search" and "scope=names" in url and "q=fund" in url:      # one Names rule result of the search
+            body = {**body, "results": [{"series_id": "S000000001", "accession": "0000000001-26-000001",
+                                         "quote": "invests at least 80%", "link": "N"}]}
         if name == "passages" and "passage%20nine" in url:       # the passage a waiver search result must be
             body = {**body, "passages": [{"passage_id": 9, "quote": NINE, "source": {"link": "L"}}]}
         return 200, json.dumps(alter(url, seen[url], body) if alter else body).encode()
@@ -174,7 +218,7 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     spec.loader.exec_module(K)
     monkeypatch.setattr(C, "fetch", stand_in())
     assert K.main() == 0
-    assert json.loads(capsys.readouterr().out)["questions"] > 15
+    assert json.loads(capsys.readouterr().out)["questions"] > 30
 
     # One word of one answer differs between the two routes: the check must fail and name the question.
     def one_word(url, nth, body):
@@ -211,6 +255,28 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(not_the_passage))
     assert K.main() == 1
     assert "search result 9 is not the passage of the passages contract" in capsys.readouterr().out
+
+    # A Names rule answer that differs between the two routes: the check must fail and name the question.
+    def names_differ(url, nth, body):
+        return {**body, "total": 5} if "/names?" in url and "form=497" in url and "label=" not in url and nth == 2 else body
+    monkeypatch.setattr(C, "fetch", stand_in(names_differ))
+    assert K.main() == 1
+    assert [d["question"] for d in json.loads(capsys.readouterr().out)["site_and_mcp_differ"]] == [
+        {"tab": "names", "choice": {"form": "497"}, "limit": 20}]
+
+    # A Names rule result of the search that is not a row of the names contract: the check must fail.
+    def not_the_row(url, nth, body):
+        return {**body, "rows": [{**body["rows"][0], "quote": "other words"}]} if "/names?" in url and "accession=" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(not_the_row))
+    assert K.main() == 1
+    assert "is not a row of the names contract" in capsys.readouterr().out
+
+    # Asking the Names rule tab with no choice must total every row.
+    def not_every_row(url, nth, body):
+        return {**body, "all_rows": 9} if "/names?" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(not_every_row))
+    assert K.main() == 1
+    assert "names: asking with no choice does not total every row" in capsys.readouterr().out
 
     # A freshness answer that leaves a tab of the menu out: the check must fail.
     def a_tab_missing(url, nth, body):

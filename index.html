@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css?v=20261230-tabs">
 <!-- /site-chrome:head -->
-  <link rel="stylesheet" href="names.css?v=20261230-look">
+  <link rel="stylesheet" href="names.css?v=20261231-more">
   <script>
     (function () {
       // Old Rules-page links (from when this address was the Rules page) move to rules.html.
@@ -53,7 +53,7 @@
         <h1>Names Rule (80% policy)</h1>
         <p>
           Pilot extract of 80% investment-policy sentences from public SEC EDGAR
-          filings (Rule 35d-1). Only the fields published in the JSON are shown.
+          filings (Rule 35d-1).
         </p>
         <dl id="names-meta" class="names-meta"></dl>
       </div>
@@ -95,10 +95,11 @@
 
     <p id="status" class="notice info" role="status">Loading names rule data…</p>
     <section id="names" class="results" aria-live="polite" aria-label="Names rule rows"></section>
+    <div class="names-more"><button type="button" id="more" class="more" hidden>Show more rows</button></div>
 
     <footer class="footer">
       <p>
-        Source: <code>names_policy80.json</code>, public SEC EDGAR filings only.
+        Source: public SEC EDGAR filings only.
         Pilot data, not legal advice.
       </p>
     </footer>
@@ -113,12 +114,10 @@
   <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
 </footer>
 <script src="site.js?v=20261230-tabs" defer></script>
-<script src="loadmap_api.js?v=20261231-patient" defer></script>
+<script src="loadmap_api.js?v=20261231-names" defer></script>
 <script src="freshness.js?v=20261231b" defer></script>
 <script src="chat.js?v=20261230-tabs" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="query.js?v=20261204-tickers" defer></script>
-  <script src="data.js?v=20261230-db" defer></script>
-  <script src="names.js?v=20261230-db" defer></script>
+  <script src="names.js?v=20261231-contract" defer></script>
 </body>
 </html>

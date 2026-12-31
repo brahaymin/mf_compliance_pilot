@@ -7,9 +7,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# page, its script, the data sets it asks for
+# page, its script, the data sets it asks for. A page that has gone one step further and asks an API contract
+# (the Names rule tab, 31 Dec 2026) is covered by tests/test_tabs_ask_the_contract.py instead.
 MOVED = [
-    ("index.html", "names.js", ["names_policy80", "datasets_names"]),
     ("fees.html", "fees.js", ["fee_changes"]),
     ("etf.html", "etf.js", ["etf_lineage"]),
     ("family-contacts.html", "family-contacts.js", ["family_contacts"]),

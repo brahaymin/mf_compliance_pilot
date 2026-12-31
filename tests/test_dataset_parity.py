@@ -1,10 +1,10 @@
-"""The site and the MCP server must give the same answer to the same question.
+"""The older filter engine and its twin still agree (kept until both are removed).
 
-Every question runs through query.js (the site's filter engine, in Node) and mcp_server/datasets.py
-(the MCP's engine), against the published files, and the matching rows must be identical. The
-questions are fixed examples plus random combinations drawn from the filters the definition lists,
-so a new filter is covered automatically. A last test opens the real page with filters in its address
-and checks it shows the same rows. If any of these fail, the site and the MCP have drifted apart.
+Until 31 Dec 2026 the Names rule page filtered its rows itself (query.js) and the MCP server did the same with a
+twin (mcp_server/datasets.py); this file proved them equal. Since then the page and the MCP both ask the API's
+"names" contract and neither filters anything (tests/test_tabs_ask_the_contract.py, tests/test_mcp_contract_tools.py,
+scripts/same_answer_check.py), so nothing on the site or in the MCP uses these two engines any more. The tests stay
+while the files do: the data set definitions are still built and loaded by the daily jobs.
 """
 import json
 import os
@@ -158,69 +158,3 @@ def test_random_questions_same_rows_on_site_and_mcp():
 def test_unknown_filter_refused_by_both():
     js, py = js_keys([{"isin": "US0000000000"}]), py_keys([{"isin": "US0000000000"}])
     assert js[0].startswith("ERROR unknown filter") and py[0].startswith("ERROR unknown filter")
-
-
-def test_every_filter_on_the_page_is_in_the_definition():
-    """The page draws its controls from the definition; nothing filters outside it."""
-    src = (ROOT / "names.js").read_text(encoding="utf-8")
-    assert "DatasetQuery.apply(allRows, def, state)" in src
-    assert "rowMatches" not in src
-
-
-def _ensure_jsdom():
-    jsdom = ROOT / "tests" / ".jsdom"
-    if not (jsdom / "node_modules" / "jsdom").exists():
-        jsdom.mkdir(parents=True, exist_ok=True)
-        subprocess.check_call([shutil.which("npm") or "npm", "install", "jsdom@25", "--prefix", str(jsdom), "--no-audit", "--no-fund"],
-                              cwd=ROOT)
-    return jsdom
-
-
-@pytest.mark.parametrize("address,question", [
-    ("?label=liquidating", {"label": ["liquidating"]}),
-    ("?q=federated&latest_only=1", {"q": "federated", "latest_only": True}),
-    ("?form=497&filed_from=2026-10-01", {"form": "497", "filed_from": "2026-10-01"}),
-    # several values of one filter, as the MCP's site_link writes them (list_names_events with a list)
-    ("?label=policy_change_pending&label=merger&filed_to=2026-11-30",
-     {"label": ["policy_change_pending", "merger"], "filed_to": "2026-11-30"}),
-    ("?ticker=fhesx", {"ticker": "fhesx"}),
-    ("?ticker=FHESX&ticker=BOAT&latest_only=1", {"ticker": ["FHESX", "BOAT"], "latest_only": True}),
-])
-def test_page_with_filters_in_address_shows_the_same_rows(address, question):
-    jsdom = _ensure_jsdom()
-    want = len(py_keys([question])[0])
-    script = r"""
-    const fs = require("fs"), path = require("path");
-    const { JSDOM, VirtualConsole } = require("jsdom");
-    const ROOT = process.cwd();
-    const vc = new VirtualConsole(); const errors = [];
-    vc.on("jsdomError", e => errors.push(String(e)));
-    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    const dom = new JSDOM(html, { url: "https://pilot.test/index.html" + process.env.ADDRESS, runScripts: "outside-only",
-                                  pretendToBeVisual: true, virtualConsole: vc });
-    const w = dom.window;
-    // The page asks the API for its data by name (data.js); the test stands in for the API and serves each
-    // data set from the file it is built as (tests/site_data_files.json).
-    const SITE_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "site_data_files.json"), "utf8"));
-    w.fetch = (url) => {
-      const asked = String(url).split("?")[0].match(/\/api\/site-data\/([a-z0-9_]+)$/);
-      const rel = asked ? (SITE_DATA[asked[1]] || "no-such-data-set") : String(url).split("?")[0].replace(/^https?:\/\/[^/]+\//, "");
-      const p = path.join(ROOT, rel);
-      return Promise.resolve({ ok: fs.existsSync(p), status: fs.existsSync(p) ? 200 : 404,
-                               json: () => Promise.resolve(JSON.parse(fs.readFileSync(p, "utf8"))) });
-    };
-    for (const s of ["data.js", "query.js", "names.js"]) w.eval(fs.readFileSync(path.join(ROOT, s), "utf8"));
-    setTimeout(() => {
-      const n = w.document.querySelectorAll("#names tbody tr").length;
-      const shown = w.document.querySelector("#names .card-title");
-      process.stdout.write(JSON.stringify({ rows: n, title: shown ? shown.textContent : "", errors,
-                                            address: w.location.search }));
-    }, 500);
-    """
-    env = dict(os.environ, NODE_PATH=str(jsdom / "node_modules"), ADDRESS=address)
-    proc = subprocess.run(["node", "-e", script], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
-    assert proc.returncode == 0, proc.stderr
-    got = json.loads(proc.stdout)
-    assert not got["errors"], got["errors"]
-    assert got["rows"] == want, (address, got, want)
-    assert got["title"].startswith(f"Showing {want:,} of")

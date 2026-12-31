@@ -32,7 +32,7 @@ goes to Loadmap. Some sections below still describe them and are kept only as hi
 | File | Role |
 | --- | --- |
 | `theme.css` | The one look of every page: colours, fonts, top bar, dropdowns, buttons, boxes, tables |
-| `index.html` / `names.js` / `query.js` | Names rule page (reads the database through the API) |
+| `index.html` / `names.js` | Names rule page (asks the API's "names" contract through `loadmap_api.js`) |
 | `data.js` | Where every page gets its data: the API address of a data set, by name |
 | `loadmap_api.js` | The one way Loadmap's four tabs ask the API. The questions and answers are the contracts (API repository, `contracts/`). The tabs show what comes back and work nothing out themselves (`tests/test_tabs_ask_the_contract.py`), so the website and the MCP server give the same answer |
 | `freshness.js` | Writes "Data through <date>" in the top bar of every page and keeps the answer for the Coverage table. The date is the API's (contract `freshness`, one entry per tab of the menu); the script dates nothing itself (`tests/test_freshness_line.py`). |

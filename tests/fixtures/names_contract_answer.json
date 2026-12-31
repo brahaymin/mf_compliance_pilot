@@ -1,0 +1,1068 @@
+{
+ "about": {
+  "checked_on": "2026-12-31",
+  "last_updated": "2026-12-31T14:31:27+00:00",
+  "links_checked": 1211,
+  "person_review": {
+   "checked_on": "2026-12-02",
+   "correct": 20,
+   "n": 20
+  },
+  "quotes_checked": 1211,
+  "rows_checked": 1211
+ },
+ "all_rows": 20,
+ "contract": "names",
+ "data_through": "2026-11-05",
+ "limit": 200,
+ "menus": {
+  "forms": [
+   "485BPOS",
+   "497"
+  ],
+  "labels": [
+   {
+    "id": "earlier_filing",
+    "label": "Earlier filing",
+    "rule": "A later filing is shown for the same fund; the latest one is the current status."
+   },
+   {
+    "id": "liquidating",
+    "label": "Liquidating",
+    "rule": "The filing is a supplement (short notice) that mentions liquidating the fund, or the sentence itself does."
+   },
+   {
+    "id": "may_deviate",
+    "label": "May deviate from 80% policy",
+    "rule": "The sentence, or a supplement, says the fund may deviate from its investment policy or strategies."
+   },
+   {
+    "id": "merger",
+    "label": "Merger / reorganization",
+    "rule": "The filing is a supplement that announces a reorganization or merger of the fund."
+   },
+   {
+    "id": "policy_change_effective",
+    "label": "Policy change in effect",
+    "rule": "A supplement announced a change to the fund's 80% policy with an effective date that has passed."
+   },
+   {
+    "id": "policy_change_pending",
+    "label": "Policy change pending",
+    "rule": "A supplement announces a change to the fund's 80% policy with an effective date that is still in the future."
+   },
+   {
+    "id": "same_text_as_earlier",
+    "label": "Same text as earlier filing",
+    "rule": "The policy sentence is word for word the same as in an earlier filing shown for this fund (a re-filed prospectus, not a change)."
+   }
+  ],
+  "roles": [
+   {
+    "id": "policy",
+    "label": "The 80% policy"
+   },
+   {
+    "id": "notice",
+    "label": "A notice about the policy (not the policy itself)"
+   }
+  ]
+ },
+ "offset": 0,
+ "question": {
+  "accession": null,
+  "filed_from": null,
+  "filed_to": null,
+  "form": null,
+  "label": [],
+  "latest_only": false,
+  "q": "",
+  "role": null,
+  "series_id": null,
+  "ticker": []
+ },
+ "rows": [
+  {
+   "accession": "0001213900-26-116203",
+   "cik": 1318342,
+   "file_no_811": "811-21719",
+   "filing_date": "2026-11-05",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "AAM/HIMCO SHORT DURATION FUND",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "same_text_as_earlier",
+     "label": "Same text as earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1318342/000121390026116203/ea0310930-01_497.htm#:~:text=Investment%20Management%20Company%20%28%E2%80%9CHIMCO%E2%80%9D%20or%20the%20%E2%80%9CSub%2DAdvisor%E2%80%9D%29%2C%20considers%20to%20be%20attractive%2C%20based%20on%20current%20and%20historical%20yield%20and%20total%20return.-,The%20Fund%20has%20an%20investment%20policy%20whereby%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20will%20be%20invested%2C%20under%20normal%20circumstances%2C%20in%20fixed%20income%20instruments.%20This%20policy%20may%20be%20changed%20by%20the%20Board%20of%20Trustees%20without%20shareholder%20approval.,-The%20Fund%20normally%20invests%20at%20least%2065%25%20of%20its%20total%20assets%20in%20%E2%80%9Cinvestment%20grade%E2%80%9D%20securities.%20The%20Fund%20may%20invest%20up",
+   "name_class": "typography",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund has an investment policy whereby at least 80% of the Fund’s net assets (plus any borrowings for investment purposes) will be invested, under normal circumstances, in fixed income instruments. This policy may be changed by the Board of Trustees without shareholder approval.",
+   "row_role": "policy",
+   "sec_list_name": "AAM/HIMCO Short Duration Fund",
+   "series_id": "S000045893",
+   "share_classes": [
+    {
+     "class_contract_id": "C000142996",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "ASDAX"
+    },
+    {
+     "class_contract_id": "C000142997",
+     "class_name": "Class C",
+     "source": "header",
+     "ticker": "ASDCX"
+    },
+    {
+     "class_contract_id": "C000142998",
+     "class_name": "Class I",
+     "source": "header",
+     "ticker": "ASDIX"
+    }
+   ],
+   "status_note": "Same policy text as the 2026-10-27 485BPOS filing.",
+   "tickers": [
+    "ASDAX",
+    "ASDCX",
+    "ASDIX"
+   ],
+   "trust": "Investment Managers Series Trust"
+  },
+  {
+   "accession": "0001213900-26-112597",
+   "cik": 1318342,
+   "file_no_811": "811-21719",
+   "filing_date": "2026-10-27",
+   "form_type": "485BPOS",
+   "formerly_named": [],
+   "fund_name": "AAM/HIMCO SHORT DURATION FUND",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "earlier_filing",
+     "label": "Earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1318342/000121390026112597/ea0309385-01_485bpos.htm#:~:text=Investment%20Management%20Company%20%28%E2%80%9CHIMCO%E2%80%9D%20or%20the%20%E2%80%9CSub%2DAdvisor%E2%80%9D%29%2C%20considers%20to%20be%20attractive%2C%20based%20on%20current%20and%20historical%20yield%20and%20total%20return.-,The%20Fund%20has%20an%20investment%20policy%20whereby%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20will%20be%20invested%2C%20under%20normal%20circumstances%2C%20in%20fixed%20income%20instruments.%20This%20policy%20may%20be%20changed%20by%20the%20Board%20of%20Trustees%20without%20shareholder%20approval.,-The%20Fund%20normally%20invests%20at%20least%2065%25%20of%20its%20total%20assets%20in%20%E2%80%9Cinvestment%20grade%E2%80%9D%20securities.%20The%20Fund%20may%20invest%20up",
+   "name_class": "typography",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund has an investment policy whereby at least 80% of the Fund’s net assets (plus any borrowings for investment purposes) will be invested, under normal circumstances, in fixed income instruments. This policy may be changed by the Board of Trustees without shareholder approval.",
+   "row_role": "policy",
+   "sec_list_name": "AAM/HIMCO Short Duration Fund",
+   "series_id": "S000045893",
+   "share_classes": [
+    {
+     "class_contract_id": "C000142996",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "ASDAX"
+    },
+    {
+     "class_contract_id": "C000142997",
+     "class_name": "Class C",
+     "source": "header",
+     "ticker": "ASDCX"
+    },
+    {
+     "class_contract_id": "C000142998",
+     "class_name": "Class I",
+     "source": "header",
+     "ticker": "ASDIX"
+    }
+   ],
+   "status_note": "A later filing (2026-11-05 497) is shown for this fund.",
+   "tickers": [
+    "ASDAX",
+    "ASDCX",
+    "ASDIX"
+   ],
+   "trust": "Investment Managers Series Trust"
+  },
+  {
+   "accession": "0000919574-26-007360",
+   "cik": null,
+   "file_no_811": null,
+   "filing_date": "2026-11-03",
+   "form_type": "497",
+   "formerly_named": [
+    {
+     "name": "ALLIANCEBERNSTEIN CORE OPPORTUNITIES FUND, INC.",
+     "years": "2010–2014"
+    }
+   ],
+   "fund_name": "AB Core Opportunities Fund",
+   "id_match": null,
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/19614/000091957426007360/d87995d8k.htm#:~:text=For%20purposes%20of%20Select%20US%20Equity%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20equity%20securities%20of%20U.S.%20companies%2C%20a%20U.S.%20company%20is%20a%20company%20%281%29%20that%20is%20organized%20under%20the%20laws%20of%20the%20United%20States%20or%20a%20political%20subdivision%20of%20the%20United%20States%2C%20%282%29%20the%20equity%20securities%20of%20which%20are%20principally%20traded%20on%20a%20U.S.%20exchange%20or%20in%20a%20U.S.%20market%2C%20or%20%283%29%20that%2C%20in%20its%20most%20recent%20fiscal%20year%2C%20derived%20at%20least%2050%25%20of%20its%20revenues%20or%20profits%20from%20goods%20produced%20or%20sold%2C%20investments%20made%2C%20or%20services%20performed%20in%20the%20United%20States%20or%20that%20has%20at%20least%2050%25%20of%20its%20assets%20in%20the%20United%20States.",
+   "name_class": "typography",
+   "name_note": null,
+   "note": "Policy sentence appears in a filing covering 19 other funds; it may not apply to every fund.",
+   "other_funds_count": 19,
+   "quote": "For purposes of Select US Equity’s policy to invest at least 80% of its net assets in equity securities of U.S. companies, a U.S. company is a company (1) that is organized under the laws of the United States or a political subdivision of the United States, (2) the equity securities of which are principally traded on a U.S. exchange or in a U.S. market, or (3) that, in its most recent fiscal year, derived at least 50% of its revenues or profits from goods produced or sold, investments made, or services performed in the United States or that has at least 50% of its assets in the United States.",
+   "row_role": "policy",
+   "sec_list_name": "AB CORE OPPORTUNITIES FUND, INC.",
+   "series_id": "S000009999",
+   "share_classes": [],
+   "status_note": null,
+   "tickers": [],
+   "trust": null
+  },
+  {
+   "accession": "0000919574-26-007272",
+   "cik": 19614,
+   "file_no_811": "811-00204",
+   "filing_date": "2026-10-28",
+   "form_type": "485BPOS",
+   "formerly_named": [
+    {
+     "name": "ALLIANCEBERNSTEIN SMALL MID CAP GROWTH FUND INC",
+     "years": "2010–2012"
+    },
+    {
+     "name": "ALLIANCEBERNSTEIN DISCOVERY GROWTH FUND, INC.",
+     "years": "2013–2014"
+    }
+   ],
+   "fund_name": "AB Discovery Growth Fund",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/19614/000091957426007272/d111176d485bpos.htm#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20small%2D%20and%20mid%E2%80%91capitalization%20companies%20meeting%20the%20Adviser%E2%80%99s%20growth%20criteria.",
+   "name_class": "typography",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund invests, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities of small- and mid‑capitalization companies meeting the Adviser’s growth criteria.",
+   "row_role": "policy",
+   "sec_list_name": "AB DISCOVERY GROWTH FUND, INC.",
+   "series_id": "S000010117",
+   "share_classes": [
+    {
+     "class_contract_id": "C000028067",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "CHCLX"
+    },
+    {
+     "class_contract_id": "C000028069",
+     "class_name": "Class C",
+     "source": "header",
+     "ticker": "CHCCX"
+    },
+    {
+     "class_contract_id": "C000028070",
+     "class_name": "Advisor Class",
+     "source": "header",
+     "ticker": "CHCYX"
+    },
+    {
+     "class_contract_id": "C000028073",
+     "class_name": "Class I",
+     "source": "header",
+     "ticker": "CHCIX"
+    },
+    {
+     "class_contract_id": "C000144785",
+     "class_name": "Class Z",
+     "source": "header",
+     "ticker": "CHCZX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "CHCLX",
+    "CHCCX",
+    "CHCYX",
+    "CHCIX",
+    "CHCZX"
+   ],
+   "trust": "AB DISCOVERY GROWTH FUND, INC."
+  },
+  {
+   "accession": "0000919574-26-007281",
+   "cik": 81443,
+   "file_no_811": "811-01716",
+   "filing_date": "2026-10-28",
+   "form_type": "485BPOS",
+   "formerly_named": [
+    {
+     "name": "AllianceBernstein Emerging Markets Multi-Asset Portfolio",
+     "years": "2012–2014"
+    }
+   ],
+   "fund_name": "AB Emerging Markets Multi-Asset Portfolio",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "same_text_as_earlier",
+     "label": "Same text as earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/81443/000091957426007281/d80487d485bpos.htm#:~:text=The%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20under%20normal%20circumstances%20in%20securities%20of%20emerging%20market%20issuers%20and%2For%20the%20currencies%20of%20emerging%20market%20countries.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund invests at least 80% of its net assets under normal circumstances in securities of emerging market issuers and/or the currencies of emerging market countries.",
+   "row_role": "policy",
+   "sec_list_name": "AB Emerging Markets Multi-Asset Portfolio",
+   "series_id": "S000033729",
+   "share_classes": [
+    {
+     "class_contract_id": "C000103967",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "ABAEX"
+    },
+    {
+     "class_contract_id": "C000103968",
+     "class_name": "Class C",
+     "source": "header",
+     "ticker": "ABCEX"
+    },
+    {
+     "class_contract_id": "C000103969",
+     "class_name": "Advisor Class",
+     "source": "header",
+     "ticker": "ABYEX"
+    },
+    {
+     "class_contract_id": "C000103972",
+     "class_name": "Class I",
+     "source": "header",
+     "ticker": "ABIEX"
+    }
+   ],
+   "status_note": "Same policy text as the 2026-07-28 485BPOS filing.",
+   "tickers": [
+    "ABAEX",
+    "ABCEX",
+    "ABYEX",
+    "ABIEX"
+   ],
+   "trust": "AB CAP FUND, INC."
+  },
+  {
+   "accession": "0000919574-26-005807",
+   "cik": 1274676,
+   "file_no_811": "811-21497",
+   "filing_date": "2026-08-27",
+   "form_type": "485BPOS",
+   "formerly_named": [],
+   "fund_name": "AB Municipal Income Shares N",
+   "id_match": "header_series",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1274676/000091957426005807/d144944d485bpos.htm#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20U.S.%20corporate%20bonds.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund invests, under normal circumstances, at least 80% of its net assets (plus any borrowings for investment purposes) in U.S. corporate bonds.",
+   "row_role": "policy",
+   "sec_list_name": "AB Municipal Income Shares N",
+   "series_id": "S000101030",
+   "share_classes": [
+    {
+     "class_contract_id": "C000270957",
+     "class_name": "AB Municipal Income Shares N",
+     "source": "header",
+     "ticker": "MISNX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "MISNX"
+   ],
+   "trust": "AB CORPORATE SHARES"
+  },
+  {
+   "accession": "0001999371-26-022907",
+   "cik": 1742912,
+   "file_no_811": "811-23377",
+   "filing_date": "2026-10-16",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "ADASINA SOCIAL JUSTICE ALL CAP GLOBAL ETF",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "policy_change_effective",
+     "label": "Policy change in effect"
+    },
+    {
+     "id": "earlier_filing",
+     "label": "Earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126022907/jstc-497_101626.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20in%20securities%20that%20fulfill%20Adasina%E2%80%99s%20Social%20Justice%20Investment%20Criteria.",
+   "name_class": "typography",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus borrowings for investment purposes, in securities that fulfill Adasina’s Social Justice Investment Criteria.",
+   "row_role": "policy",
+   "sec_list_name": "Adasina Social Justice All Cap Global ETF",
+   "series_id": "S000069950",
+   "share_classes": [
+    {
+     "class_contract_id": "C000222783",
+     "class_name": "Adasina Social Justice All Cap Global ETF",
+     "source": "header",
+     "ticker": "JSTC"
+    }
+   ],
+   "status_note": "Policy change announced 2026-10-16, effective 2026-12-14. A later filing (2026-12-14 485BPOS) is shown for this fund.",
+   "tickers": [
+    "JSTC"
+   ],
+   "trust": "Tidal Trust I"
+  },
+  {
+   "accession": "0001162044-26-000644",
+   "cik": 1311981,
+   "file_no_811": "811-21691",
+   "filing_date": "2026-07-29",
+   "form_type": "485BPOS",
+   "formerly_named": [],
+   "fund_name": "Adirondack Small Cap Fund",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1311981/000116204426000644/adirondack485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20assets%20will%20be%20invested%20in%20common%20stocks%20of%20small%20capitalization%20companies.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal circumstances, at least 80% of the Fund’s assets will be invested in common stocks of small capitalization companies.",
+   "row_role": "policy",
+   "sec_list_name": "Adirondack Small Cap Fund",
+   "series_id": "S000004764",
+   "share_classes": [
+    {
+     "class_contract_id": "C000012957",
+     "class_name": "Adirondack Small Cap Fund",
+     "source": "header",
+     "ticker": "ADKSX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "ADKSX"
+   ],
+   "trust": "Adirondack Funds"
+  },
+  {
+   "accession": "0000919574-26-006964",
+   "cik": 1251896,
+   "file_no_811": "811-21399",
+   "filing_date": "2026-10-14",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "Aegis Value Fund",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "policy_change_pending",
+     "label": "Policy change pending"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1251896/000091957426006964/d15098775_497.htm#:~:text=The%20Fund%20invests%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%2C%20including%20any%20borrowings%20for%20investment%20purposes%2C%20in%20value%20securities.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Fund invests, under normal circumstances, at least 80% of its net assets, including any borrowings for investment purposes, in value securities.",
+   "row_role": "policy",
+   "sec_list_name": "Aegis Value Fund",
+   "series_id": "S000043790",
+   "share_classes": [
+    {
+     "class_contract_id": "C000135823",
+     "class_name": "Class I",
+     "source": "header",
+     "ticker": "AVALX"
+    },
+    {
+     "class_contract_id": "C000135824",
+     "class_name": "Class A",
+     "source": "sec_ticker_file",
+     "ticker": "AVFAX"
+    }
+   ],
+   "status_note": "Policy change announced 2026-10-14, effective about 2027-04-30.",
+   "tickers": [
+    "AVALX",
+    "AVFAX"
+   ],
+   "trust": "AEGIS FUNDS"
+  },
+  {
+   "accession": "0001133228-26-009882",
+   "cik": 1797318,
+   "file_no_811": "811-23504",
+   "filing_date": "2026-07-01",
+   "form_type": "497",
+   "formerly_named": [
+    {
+     "name": "AllianzIM U.S. Large Cap Buffer10 Jul ETF",
+     "years": "2020–2025"
+    }
+   ],
+   "fund_name": "AllianzIM U.S. Equity Buffer10 Jul ETF",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1797318/000113322826009882/aept-efp25688_497.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20instruments%20with%20economic%20characteristics%20similar%20to%20U.S.%20equity%20securities.",
+   "name_class": "same",
+   "name_note": null,
+   "note": "Policy sentence appears in a filing covering 5 other funds; it may not apply to every fund.",
+   "other_funds_count": 5,
+   "quote": "Under normal market conditions, the Fund invests at least 80% of its net assets in instruments with economic characteristics similar to U.S. equity securities.",
+   "row_role": "policy",
+   "sec_list_name": "AllianzIM U.S. Equity Buffer10 Jul ETF",
+   "series_id": "S000069181",
+   "share_classes": [
+    {
+     "class_contract_id": "C000221038",
+     "class_name": "AllianzIM U.S. Equity Buffer10 Jul ETF",
+     "source": "header",
+     "ticker": "JULT"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "JULT"
+   ],
+   "trust": "AIM ETF Products Trust"
+  },
+  {
+   "accession": "0001133228-26-012999",
+   "cik": 1797318,
+   "file_no_811": "811-23504",
+   "filing_date": "2026-10-01",
+   "form_type": "497",
+   "formerly_named": [
+    {
+     "name": "AllianzIM U.S. Large Cap Buffer10 Oct ETF",
+     "years": "2020–2025"
+    }
+   ],
+   "fund_name": "AllianzIM U.S. Equity Buffer10 Oct ETF",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1797318/000113322826012999/aimetf-efp27682_497.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20instruments%20with%20economic%20characteristics%20similar%20to%20U.S.%20equity%20securities.",
+   "name_class": "same",
+   "name_note": null,
+   "note": "Policy sentence appears in a filing covering 5 other funds; it may not apply to every fund.",
+   "other_funds_count": 5,
+   "quote": "Under normal market conditions, the Fund invests at least 80% of its net assets in instruments with economic characteristics similar to U.S. equity securities.",
+   "row_role": "policy",
+   "sec_list_name": "AllianzIM U.S. Equity Buffer10 Oct ETF",
+   "series_id": "S000069521",
+   "share_classes": [
+    {
+     "class_contract_id": "C000221854",
+     "class_name": "AllianzIM U.S. Equity Buffer10 Oct ETF",
+     "source": "header",
+     "ticker": "OCTT"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "OCTT"
+   ],
+   "trust": "AIM ETF Products Trust"
+  },
+  {
+   "accession": "0001081400-26-000477",
+   "cik": 1081400,
+   "file_no_811": "811-09253",
+   "filing_date": "2026-09-29",
+   "form_type": "497",
+   "formerly_named": [
+    {
+     "name": "Specialized Technology Fund",
+     "years": "2010–2012"
+    },
+    {
+     "name": "Wells Fargo Advantage Specialized Technology Fund",
+     "years": "2013–2015"
+    },
+    {
+     "name": "Wells Fargo Specialized Technology Fund",
+     "years": "2016–2021"
+    },
+    {
+     "name": "Allspring Specialized Technology Fund",
+     "years": "2022"
+    },
+    {
+     "name": "Allspring Discovery Innovation Fund",
+     "years": "2023–2024"
+    }
+   ],
+   "fund_name": "Allspring Innovation Fund",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1081400/000108140026000477/innovationproxy.htm#:~:text=The%20Target%20Fund%20is%20not%20required%20to%20invest%20a%20specified%20percentage%20of%20its%20assets%20in%20companies%20with%20growth%20characteristics%2C%20but%20is%20required%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20in%20companies%20that%20are%20relevant%20to%20the%20Fund%E2%80%99s%20investment%20theme%20of%20innovation.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "The Target Fund is not required to invest a specified percentage of its assets in companies with growth characteristics, but is required to invest at least 80% of its net assets in companies that are relevant to the Fund’s investment theme of innovation.",
+   "row_role": "policy",
+   "sec_list_name": "Allspring Innovation Fund",
+   "series_id": "S000007340",
+   "share_classes": [
+    {
+     "class_contract_id": "C000020148",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "WFSTX"
+    },
+    {
+     "class_contract_id": "C000176622",
+     "class_name": "Institutional Class",
+     "source": "header",
+     "ticker": "WFTIX"
+    },
+    {
+     "class_contract_id": "C000020150",
+     "class_name": null,
+     "source": "sec_ticker_file",
+     "ticker": "WFTCX"
+    },
+    {
+     "class_contract_id": "C000092785",
+     "class_name": null,
+     "source": "sec_ticker_file",
+     "ticker": "WFTDX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "WFSTX",
+    "WFTIX",
+    "WFTCX",
+    "WFTDX"
+   ],
+   "trust": "ALLSPRING FUNDS TRUST"
+  },
+  {
+   "accession": "0001710607-26-000327",
+   "cik": 1710607,
+   "file_no_811": null,
+   "filing_date": "2026-10-22",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "American Century ® Mid Cap Growth Insights ETF",
+   "id_match": "header_series",
+   "labels": [
+    {
+     "id": "same_text_as_earlier",
+     "label": "Same text as earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1710607/000171060726000327/ck0001710607-20261022.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20portfolio%20managers%20will%20invest%20at%20least%2080%25%20of%20the%20fund%E2%80%99s%20assets%20in%20securities%20of%20medium%2Dcapitalization%20companies.",
+   "name_class": "rename",
+   "name_note": "SEC series list shows: American Century Mid Cap Growth Impact ETF",
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal market conditions, the portfolio managers will invest at least 80% of the fund’s assets in securities of medium-capitalization companies.",
+   "row_role": "policy",
+   "sec_list_name": "American Century Mid Cap Growth Impact ETF",
+   "series_id": "S000068306",
+   "share_classes": [
+    {
+     "class_contract_id": "C000218645",
+     "class_name": "American Century Mid Cap Growth Insights ETF",
+     "source": "header",
+     "ticker": "ACMG"
+    }
+   ],
+   "status_note": "Same policy text as the 2026-10-09 497 filing.",
+   "tickers": [
+    "ACMG"
+   ],
+   "trust": "AMERICAN CENTURY ETF TRUST"
+  },
+  {
+   "accession": "0001193125-26-401979",
+   "cik": 765199,
+   "file_no_811": "811-04264",
+   "filing_date": "2026-09-25",
+   "form_type": "485BPOS",
+   "formerly_named": [
+    {
+     "name": "BlackRock California Municipal Bond Fund",
+     "years": "2010–2014"
+    }
+   ],
+   "fund_name": "BlackRock California Municipal Opportunities Fund",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/765199/000119312526401979/d133352d485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20assets%20in%20California%20municipal%20bonds.%20For%20the%20purposes%20of%20the%20foregoing%2080%25%20policy%2C%20%E2%80%9Cassets%E2%80%9D%20are%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal circumstances, the Fund will invest at least 80% of its assets in California municipal bonds. For the purposes of the foregoing 80% policy, “assets” are the Fund’s net assets, plus the amount of any borrowings for investment purposes.",
+   "row_role": "policy",
+   "sec_list_name": "BlackRock California Municipal Opportunities Fund",
+   "series_id": "S000004030",
+   "share_classes": [
+    {
+     "class_contract_id": "C000011299",
+     "class_name": "Investor A1",
+     "source": "header",
+     "ticker": null
+    },
+    {
+     "class_contract_id": "C000011302",
+     "class_name": "Institutional",
+     "source": "header",
+     "ticker": null
+    },
+    {
+     "class_contract_id": "C000038561",
+     "class_name": "Investor A",
+     "source": "header",
+     "ticker": null
+    },
+    {
+     "class_contract_id": "C000038562",
+     "class_name": "Investor C",
+     "source": "header",
+     "ticker": null
+    },
+    {
+     "class_contract_id": "C000199773",
+     "class_name": "Class K",
+     "source": "header",
+     "ticker": null
+    }
+   ],
+   "status_note": null,
+   "tickers": [],
+   "trust": "BLACKROCK CALIFORNIA MUNICIPAL SERIES TRUST"
+  },
+  {
+   "accession": "0001133228-26-010477",
+   "cik": 835663,
+   "file_no_811": null,
+   "filing_date": "2026-07-16",
+   "form_type": "497",
+   "formerly_named": [
+    {
+     "name": "Quantitative U.S. Large Cap Value Equity Portfolio",
+     "years": "2017–2024"
+    }
+   ],
+   "fund_name": "Disciplined U.S. Value Equity Portfolio",
+   "id_match": "header_series",
+   "labels": [
+    {
+     "id": "merger",
+     "label": "Merger / reorganization"
+    },
+    {
+     "id": "earlier_filing",
+     "label": "Earlier filing"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/835663/000113322826010477/gfi-efp25690_497.htm#:~:text=Using%20factor%2Dbased%20analysis%2C%20under%20normal%20market%20circumstances%2C%20the%20Portfolio%20invests%20at%20least%2080%25%20of%20the%20value%20of%20its%20net%20assets%20%28including%20borrowings%20for%20investment%20purposes%29%20in%20income%2Dproducing%20common%20stocks%20of%20large%20cap%20companies%20tied%20economically%20to%20the%20U.S.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Using factor-based analysis, under normal market circumstances, the Portfolio invests at least 80% of the value of its net assets (including borrowings for investment purposes) in income-producing common stocks of large cap companies tied economically to the U.S.",
+   "row_role": "policy",
+   "sec_list_name": "Disciplined U.S. Value Equity Portfolio",
+   "series_id": "S000059607",
+   "share_classes": [
+    {
+     "class_contract_id": "C000195215",
+     "class_name": "Disciplined U.S. Value Equity Portfolio",
+     "source": "header",
+     "ticker": "GQLVX"
+    }
+   ],
+   "status_note": "Reorganization or merger notice filed 2026-07-16 (this fund may be the one acquired or the one acquiring; see the filing). A later filing (2026-09-14 497) is shown for this fund.",
+   "tickers": [
+    "GQLVX"
+   ],
+   "trust": "GLENMEDE FUND INC"
+  },
+  {
+   "accession": "0000088053-26-000764",
+   "cik": 88048,
+   "file_no_811": "811-02021",
+   "filing_date": "2026-09-24",
+   "form_type": "485BPOS",
+   "formerly_named": [
+    {
+     "name": "Deutsche Enhanced Commodity Strategy Fund",
+     "years": "2015–2017"
+    }
+   ],
+   "fund_name": "DWS Enhanced Commodity Strategy Fund",
+   "id_match": "header",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/88048/000008805326000764/ddst-20260924.htm#:~:text=Main%20investments.Under%20normal%20circumstances%2C%20the%20fund%20invests%20at%20least%2080%25%20of%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20commodity%2Dlinked%20derivative%20instruments%20backed%20by%20a%20portfolio%20of%20fixed%20income%20instruments.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Main investments.Under normal circumstances, the fund invests at least 80% of net assets, plus the amount of any borrowings for investment purposes, in commodity-linked derivative instruments backed by a portfolio of fixed income instruments.",
+   "row_role": "policy",
+   "sec_list_name": "DWS Enhanced Commodity Strategy Fund",
+   "series_id": "S000032043",
+   "share_classes": [
+    {
+     "class_contract_id": "C000099774",
+     "class_name": "Institutional Class",
+     "source": "header",
+     "ticker": "SKIRX"
+    },
+    {
+     "class_contract_id": "C000099775",
+     "class_name": "Class A",
+     "source": "header",
+     "ticker": "SKNRX"
+    },
+    {
+     "class_contract_id": "C000099777",
+     "class_name": "Class C",
+     "source": "header",
+     "ticker": "SKCRX"
+    },
+    {
+     "class_contract_id": "C000099779",
+     "class_name": "Class S",
+     "source": "header",
+     "ticker": "SKSRX"
+    },
+    {
+     "class_contract_id": "C000172345",
+     "class_name": "Class R6",
+     "source": "header",
+     "ticker": "SKRRX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "SKIRX",
+    "SKNRX",
+    "SKCRX",
+    "SKSRX",
+    "SKRRX"
+   ],
+   "trust": "DEUTSCHE DWS SECURITIES TRUST"
+  },
+  {
+   "accession": "0001580642-26-007296",
+   "cik": 1355064,
+   "file_no_811": null,
+   "filing_date": "2026-11-02",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "Eventide Large Cap Focus Fund",
+   "id_match": "header_series",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1355064/000158064226007296/mfst_497.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20in%20large%20capitalization%20companies.",
+   "name_class": "unconfirmed",
+   "name_note": "Filing name not confirmed in the stored document; SEC series list name shown.",
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal market conditions, the Fund invests at least 80% of its net assets in large capitalization companies.",
+   "row_role": "policy",
+   "sec_list_name": "Eventide Large Cap Focus Fund",
+   "series_id": "S000076523",
+   "share_classes": [
+    {
+     "class_contract_id": "C000236479",
+     "class_name": "Eventide Large Cap Focus Fund Class N",
+     "source": "header",
+     "ticker": "ETLNX"
+    },
+    {
+     "class_contract_id": "C000236480",
+     "class_name": "Eventide Large Cap Focus Fund Class A",
+     "source": "header",
+     "ticker": "ETLAX"
+    },
+    {
+     "class_contract_id": "C000236481",
+     "class_name": "Eventide Large Cap Focus Fund Class C",
+     "source": "header",
+     "ticker": "ETLCX"
+    },
+    {
+     "class_contract_id": "C000236482",
+     "class_name": "Eventide Large Cap Focus Fund Class I",
+     "source": "header",
+     "ticker": "ETLIX"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "ETLNX",
+    "ETLAX",
+    "ETLCX",
+    "ETLIX"
+   ],
+   "trust": "MUTUAL FUND SERIES TRUST"
+  },
+  {
+   "accession": "0001623632-26-001188",
+   "cik": 1707560,
+   "file_no_811": "811-23259",
+   "filing_date": "2026-08-17",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "Federated Hermes SDG Engagement Equity Fund",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "liquidating",
+     "label": "Liquidating"
+    },
+    {
+     "id": "may_deviate",
+     "label": "May deviate from 80% policy"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001188/fheefsuppq457306edg.htm#:~:text=Accordingly%2C%20the%20Fund%E2%80%99s%20investment%20adviser%20will%20begin%20positioning%20the%20Fund%20for%20liquidation%2C%20which%20may%20cause%20the%20Fund%20to%20deviate%20from%20its%20stated%20investment%20objectives%20and%20strategies%2C%20including%2C%20but%20not%20limited%20to%2C%20the%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20which%20in%20the%20Adviser%E2%80%99s%20view%20also%20provide%20the%20potential%20for%20contributing%20to%20positive%20societal%20impact%20aligned%20to%20the%20United%20Nations%20Sustainable%20Development%20Goals.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Accordingly, the Fund’s investment adviser will begin positioning the Fund for liquidation, which may cause the Fund to deviate from its stated investment objectives and strategies, including, but not limited to, the Fund’s policy to invest at least 80% of its net assets (plus any borrowings for investment purposes) in equity securities which in the Adviser’s view also provide the potential for contributing to positive societal impact aligned to the United Nations Sustainable Development Goals.",
+   "row_role": "notice",
+   "sec_list_name": "Federated Hermes SDG Engagement Equity Fund",
+   "series_id": "S000063461",
+   "share_classes": [
+    {
+     "class_contract_id": "C000205625",
+     "class_name": "Institutional Shares",
+     "source": "header",
+     "ticker": "FHESX"
+    },
+    {
+     "class_contract_id": "C000205626",
+     "class_name": "Class A Shares",
+     "source": "header",
+     "ticker": "FHEQX"
+    },
+    {
+     "class_contract_id": "C000205628",
+     "class_name": "Class R6 Shares",
+     "source": "header",
+     "ticker": "FHERX"
+    }
+   ],
+   "status_note": "Liquidation notice filed 2026-08-17: the fund may deviate from its 80% policy.",
+   "tickers": [
+    "FHESX",
+    "FHEQX",
+    "FHERX"
+   ],
+   "trust": "Federated Hermes Adviser Series"
+  },
+  {
+   "accession": "0001623632-26-001024",
+   "cik": 1707560,
+   "file_no_811": "811-23259",
+   "filing_date": "2026-07-20",
+   "form_type": "497",
+   "formerly_named": [],
+   "fund_name": "Federated Hermes U.S. SMID Fund",
+   "id_match": "header",
+   "labels": [
+    {
+     "id": "liquidating",
+     "label": "Liquidating"
+    },
+    {
+     "id": "may_deviate",
+     "label": "May deviate from 80% policy"
+    }
+   ],
+   "link": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001024/fhsmidprosupq457304edg.htm#:~:text=Accordingly%2C%20the%20Fund%E2%80%99s%20investment%20adviser%20will%20begin%20positioning%20the%20Fund%20for%20liquidation%2C%20which%20may%20cause%20the%20Fund%20to%20deviate%20from%20its%20stated%20investment%20objectives%20and%20strategies%2C%20including%2C%20but%20not%20limited%20to%2C%20the%20Fund%E2%80%99s%20policy%20to%20invest%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20U.S.%20equity%20securities%20of%20small%2D%20to%20mid%2Dcapitalization%20%28SMID%29%20companies.",
+   "name_class": "same",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Accordingly, the Fund’s investment adviser will begin positioning the Fund for liquidation, which may cause the Fund to deviate from its stated investment objectives and strategies, including, but not limited to, the Fund’s policy to invest at least 80% of its net assets (plus the amount of any borrowings for investment purposes) in U.S. equity securities of small- to mid-capitalization (SMID) companies.",
+   "row_role": "notice",
+   "sec_list_name": "Federated Hermes U.S. SMID Fund",
+   "series_id": "S000068640",
+   "share_classes": [
+    {
+     "class_contract_id": "C000219574",
+     "class_name": "Institutional Shares",
+     "source": "header",
+     "ticker": "FHUMX"
+    },
+    {
+     "class_contract_id": "C000219575",
+     "class_name": "Class A Shares",
+     "source": "header",
+     "ticker": null
+    },
+    {
+     "class_contract_id": "C000219576",
+     "class_name": "Class C Shares",
+     "source": "header",
+     "ticker": null
+    }
+   ],
+   "status_note": "Liquidation notice filed 2026-07-20: the fund may deviate from its 80% policy.",
+   "tickers": [
+    "FHUMX"
+   ],
+   "trust": "Federated Hermes Adviser Series"
+  },
+  {
+   "accession": "0001999371-26-015925",
+   "cik": 1742912,
+   "file_no_811": "811-23377",
+   "filing_date": "2026-07-27",
+   "form_type": "485BPOS",
+   "formerly_named": [],
+   "fund_name": "SonicShares TM Global Shipping ETF",
+   "id_match": "sec_list",
+   "labels": [],
+   "link": "https://www.sec.gov/Archives/edgar/data/1742912/000199937126015925/boat-485bpos_072726.htm#:~:text=Under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20the%20Fund%E2%80%99s%20net%20assets%2C%20plus%20borrowings%20for%20investment%20purposes%2C%20will%20be%20invested%20in%20Global%20Shipping%20Companies%2C%20as%20defined%20above.",
+   "name_class": "typography",
+   "name_note": null,
+   "note": null,
+   "other_funds_count": 0,
+   "quote": "Under normal circumstances, at least 80% of the Fund’s net assets, plus borrowings for investment purposes, will be invested in Global Shipping Companies, as defined above.",
+   "row_role": "policy",
+   "sec_list_name": "SonicShares Global Shipping ETF",
+   "series_id": "S000072647",
+   "share_classes": [
+    {
+     "class_contract_id": "C000229056",
+     "class_name": "SonicSharesTM Global Shipping ETF",
+     "source": "header",
+     "ticker": "BOAT"
+    }
+   ],
+   "status_note": null,
+   "tickers": [
+    "BOAT"
+   ],
+   "trust": "Tidal Trust I"
+  }
+ ],
+ "source": "database",
+ "total": 20,
+ "version": "1.0"
+}

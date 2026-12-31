@@ -97,3 +97,4 @@
 .names-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; align-items: flex-end; }
 .names-filters .names-filter { display: inline-flex; flex-direction: column; gap: 4px; }
 .names-filters .filter-exclude_label { flex-direction: row; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; color: var(--ink); }
+.names-more { text-align: center; margin: 16px 0 24px; }

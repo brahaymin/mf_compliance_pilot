@@ -21,7 +21,8 @@ CHECKS = (
     ("family-contacts.html", ("Family contacts", "Not legal advice")),
     ("coverage.html", ("Library coverage", "Not legal advice")),
     ("fees.html", ("Fee changes", "Supervised pilot")),
-    (API + "names_policy80", ('"review_score"', '"rows"')),          # the Names page's data, from the database
+    # the Names page's rows, from the API's "names" contract
+    ("https://mf-api-ochre.vercel.app/api/v1/names?offset=0&limit=100", ('"contract":"names"', '"rows":[{', '"accession":"')),
 )
 
 

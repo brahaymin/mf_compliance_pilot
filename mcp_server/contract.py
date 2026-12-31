@@ -1,6 +1,6 @@
 """Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
 
-The contracts (summary, passages, changes, breakpoints, freshness, search) are written down in the API repository, contracts/.
+The contracts (summary, passages, changes, breakpoints, freshness, search, names) are written down in the API repository, contracts/.
 The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
 orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
 """
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 
@@ -51,6 +51,19 @@ def search_question(q: str | None = None, scope: str | None = None, when: str | 
                     offset: int = 0, limit: int = 20) -> dict:
     return {"q": (q or "").strip(), "scope": scope or "all", "when": when or "current", "offset": offset or 0,
             "limit": limit or 20}
+
+
+def names_question(q: str | None = None, ticker: str | list[str] | None = None, label: str | list[str] | None = None,
+                   form: str | None = None, role: str | None = None, filed_from: str | None = None,
+                   filed_to: str | None = None, latest_only: bool = False, series_id: str | None = None,
+                   accession: str | None = None, offset: int = 0, limit: int = 100) -> dict:
+    """What the Names rule tab asks for these choices (loadmap_api.js, namesQuestion): several tickers or labels
+    go as one list."""
+    def many(value) -> str:
+        return ",".join(str(v) for v in value) if isinstance(value, (list, tuple)) else (value or "")
+    return {"q": (q or "").strip(), "ticker": many(ticker).strip(), "label": many(label), "form": form, "role": role,
+            "filed_from": filed_from, "filed_to": filed_to, "latest_only": "true" if latest_only else None,
+            "series_id": series_id, "accession": accession, "offset": offset or 0, "limit": limit or 100}
 
 
 def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:

@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
-ASK = "loadmap_api.js?v=20261231-patient"   # the one script that asks the API's contracts, on every page
+ASK = "loadmap_api.js?v=20261231-names"   # the one script that asks the API's contracts, on every page
 FRESH = "20261231b"         # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).

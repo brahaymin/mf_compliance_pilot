@@ -7,7 +7,8 @@ For each question:
   the MCP's route    the MCP tool is called through the MCP layer, as Claude would call it.
 The two answers must be identical in every field. The questions are every choice the live summary offers (each
 fund family, situation, firm, charge), some combinations, every sales charge table with an amount, the
-wording changes and searches of every kind. The summary's numbers must also equal the totals the passages contract gives.
+wording changes, searches of every kind and every choice of the Names rule tab. The summary's numbers must also
+equal the totals the passages contract gives.
 
 Exit 1 on any difference. Free: no AI, public data. Run hourly by .github/workflows/uptime.yml.
 
@@ -34,6 +35,7 @@ console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "passages") return L.address(base, "passages", L.passagesQuestion(a.choice, a.offset, a.limit));
   if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
   if (a.tab === "search") return L.address(base, "search", L.searchQuestion(a.q, a.scope, a.offset, a.limit));
+  if (a.tab === "names") return L.address(base, "names", L.namesQuestion(a.choice, a.offset, a.limit));
   return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
 })));
 """
@@ -47,7 +49,17 @@ def site_addresses(asks: list[dict]) -> list[str]:
 
 
 def site_answer(url: str) -> dict:
-    status, body = C.fetch(url)
+    """The answer at the address a tab asks. A connection that drops or an API still waking is asked again after
+    the same waits the page uses (loadmap_api.js); a refusal is an answer."""
+    import time
+    for wait in (*C.WAITS, None):
+        try:
+            status, body = C.fetch(url)
+        except OSError:
+            status, body = 0, b""
+        if status == 200 or 400 <= status < 500 or not wait:
+            break
+        time.sleep(wait)
     try:
         return {"status": status, "answer": json.loads(body)}
     except ValueError:
@@ -68,6 +80,8 @@ def mcp_answer(server, ask: dict) -> dict:
         "breakpoints": ("get_breakpoints", {"table": ask.get("table"), "amount": ask.get("amount")}),
         "search": ("search_library", {"query": ask.get("q"), "scope": ask.get("scope") or "all",
                                       "offset": ask.get("offset", 0), "limit": ask.get("limit", 20)}),
+        "names": ("find_names_rule_rows", {**{k: c.get(k) for k in NAMES_CHOICES}, "latest_only": bool(c.get("latest_only")),
+                                           "offset": ask.get("offset", 0), "limit": ask.get("limit", 100)}),
     }[ask["tab"]]
     args = {k: v for k, v in args.items() if v is not None}
     try:
@@ -78,6 +92,30 @@ def mcp_answer(server, ask: dict) -> dict:
     if sc is None:
         sc = json.loads(res.content[0].text)
     return {"status": 200, "answer": sc.get("result", sc) if isinstance(sc, dict) and set(sc) == {"result"} else sc}
+
+
+NAMES_CHOICES = ("q", "ticker", "label", "form", "role", "filed_from", "filed_to", "latest_only", "series_id", "accession")
+
+
+def names_questions(names: dict) -> list[dict]:
+    """The Names rule tab: no choice, every label, form and row type the answer's menus offer, words, tickers,
+    dates, one fund, a second page, some combinations, words in no filing."""
+    menus, first = names["menus"], (names["rows"] or [{}])[0]
+    with_ticker = next((r for r in names["rows"] if r.get("tickers")), {})
+    asks = [{"tab": "names", "choice": {}}, {"tab": "names", "choice": {"latest_only": True}, "offset": 100, "limit": 20}]
+    asks += [{"tab": "names", "choice": {"label": [m["id"]]}, "limit": 20} for m in menus["labels"]]
+    asks += [{"tab": "names", "choice": {"form": f}, "limit": 20} for f in menus["forms"]]
+    asks += [{"tab": "names", "choice": {"role": r["id"]}, "limit": 20} for r in menus["roles"]]
+    asks += [
+        {"tab": "names", "choice": {"q": " Municipal ", "latest_only": True}, "limit": 20},
+        {"tab": "names", "choice": {"q": "S&P 500 caf\u00e9"}, "limit": 20},
+        {"tab": "names", "choice": {"q": "zzzz not in any filing"}},
+        {"tab": "names", "choice": {"ticker": ", ".join(with_ticker.get("tickers", [])[:2]).lower()}, "limit": 20},
+        {"tab": "names", "choice": {"label": [m["id"] for m in menus["labels"][:2]], "form": menus["forms"][-1],
+                                    "filed_from": "2026-07-01", "filed_to": names["data_through"]}, "limit": 20},
+        {"tab": "names", "choice": {"series_id": first.get("series_id")}, "limit": 20},
+    ]
+    return asks
 
 
 def questions(summary: dict, tables: list[dict]) -> list[dict]:
@@ -118,7 +156,8 @@ def main() -> int:
     import server as S
     summary = C.ask("summary")
     tables = C.ask("breakpoints")["tables"]
-    asks = questions(summary, tables)
+    names = C.ask("names", C.names_question(limit=20))
+    asks = questions(summary, tables) + names_questions(names)
     urls = site_addresses(asks)
     differ, totals = [], {}
     for ask, url in zip(asks, urls):
@@ -162,6 +201,14 @@ def main() -> int:
                 if p["passage_id"] == r["passage_id"]]
         if not same or (same[0]["quote"], same[0]["source"]["link"]) != (r["quote"], r["link"]):
             wrong.append(f"search result {r['passage_id']} is not the passage of the passages contract")
+    # A Names rule result of the search is a row of the Names rule tab (same quote, same link), and the tab's
+    # count of every row is what asking with no choice totals.
+    if names["total"] != names["all_rows"]:
+        wrong.append("names: asking with no choice does not total every row")
+    for r in C.ask("search", C.search_question("fund", "names", limit=3))["results"]:
+        same = C.ask("names", C.names_question(series_id=r["series_id"], accession=r["accession"], limit=5))["rows"]
+        if not same or (same[0]["quote"], same[0]["link"]) != (r["quote"], r["link"]):
+            wrong.append(f"search result {r['accession']} {r['series_id']} is not a row of the names contract")
     print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
                       "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
     return 1 if differ or wrong else 0
