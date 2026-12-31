@@ -35,11 +35,14 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-let browser = await playwright.chromium.launch();
+// LANDING_CHANNEL names an installed browser to use instead of Playwright's own download ("msedge" on the PC:
+// Edge is Chromium and handles text fragments the same way).
+const LAUNCH = process.env.LANDING_CHANNEL ? { channel: process.env.LANDING_CHANNEL } : {};
+let browser = await playwright.chromium.launch(LAUNCH);
 let relaunching = null;
 async function liveBrowser() {
   if (browser.isConnected()) return browser;
-  if (!relaunching) relaunching = playwright.chromium.launch().then((b) => { browser = b; relaunching = null; return b; });
+  if (!relaunching) relaunching = playwright.chromium.launch(LAUNCH).then((b) => { browser = b; relaunching = null; return b; });
   return relaunching;
 }
 const out = [];
