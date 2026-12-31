@@ -7,9 +7,9 @@
   "parse_seconds_max": 6.5316
  },
  "counts": {
-  "anchor:unique_range": 653,
-  "anchor:context_range": 242,
-  "anchor:first_match": 310
+  "anchor:unique_range": 655,
+  "anchor:context_range": 243,
+  "anchor:first_match": 313
  },
  "rows": [
   {
@@ -15675,6 +15675,84 @@
    "match_count": 2,
    "anchor_type": "first_match",
    "doc_sha256": "87c4f297b869f5f34cd84ce48aa555ba4b032e28f7ce1047772780ba5bd62443",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001445546-26-009840",
+    "tab": "Names",
+    "data_point_id": "S000053970",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20municipal%20debt%20securities%20that%20pay%20interest%20that%20is%20exempt%20from%20regular%20federal%20income%20taxes.,-Municipal%20debt%20securities%20are%20generally%20issued%20by%20or%20on%20behalf%20of%20states%2C%20territories%20or%20possessions%20of%20the%20United%20States%20and%20the%20District%20of%20Columbia%20and%20their%20political%20subdivisions%2C%20agencies%2C%20authorities%20and%20other%20instrumentalities.%20The%20Fund%20may%20invest%20in%20a%20range",
+   "match_count": 1,
+   "anchor_type": "context_range",
+   "doc_sha256": "1444c9c9a9fdd7b947a6d9baf3edbcff1d8a82219a061ee2556179714c1e1905",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001623632-26-001897",
+    "tab": "Names",
+    "data_point_id": "S000058355",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20large%2Dcap%20value%20investments.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "8f56dc75b04c0fa31914d0825b9e51343fd4c83c72a906d476035a3a0b2080db",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001214659-26-015884",
+    "tab": "Names",
+    "data_point_id": "S000033843",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20Emerging%20Markets%20Corporate%20Debt%2A.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "dba5929bc1e42c1a529da501e066756bf137f4e0bde6bc27cbf3b466b527e615",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001398344-26-022444",
+    "tab": "Names",
+    "data_point_id": "S000001106",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=The%20Fund%20pursues%20its%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20borrowings%20for%20investment%20purposes%29%20in%20a%20diversified%20portfolio%20consisting%20primarily%20of%20equity%20securities%2C%20such%20as%20common%20stocks%20of%20issuers%20across%20the%20capitalization%20spectrum%20and%20identified%20by%20the%20Adviser%20as%20having%20value%20characteristics.",
+   "match_count": 1,
+   "anchor_type": "unique_range",
+   "doc_sha256": "bef2d83a28353ed6fc18f37cf138e94e1cbb8aac97b941ec9abe4e87d33badcd",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001398344-26-022444",
+    "tab": "Names",
+    "data_point_id": "S000093696",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=The%20Fund%20has%20adopted%20an%20investment%20policy%20that%20it%20will%2C%20under%20normal%20conditions%2C%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20U.S.%20and%20foreign%20companies%2C%20principally%20common%20stocks%20and%20preferred%20stocks%2C%20identified%20by%20the%20Adviser%20as%20having%20growth%20characteristics.",
+   "match_count": 2,
+   "anchor_type": "first_match",
+   "doc_sha256": "bef2d83a28353ed6fc18f37cf138e94e1cbb8aac97b941ec9abe4e87d33badcd",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001580642-26-008770",
+    "tab": "Names",
+    "data_point_id": "S000055029",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%2C%20directly%20or%20indirectly%20through%20unaffiliated%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20and%20mutual%20funds%20%28together%20with%20ETFs%2C%20%E2%80%9CUnderlying%20Funds%E2%80%9D%29%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%29%20in%20long%20and%20short%20positions%20in%20equity%20securities.",
+   "match_count": 2,
+   "anchor_type": "first_match",
+   "doc_sha256": "eafd65f927254f895513d3bb5f814a1ab2d3383dc7c2fce2bccaa5e90b4b5b07",
    "reason": null
   }
  ]

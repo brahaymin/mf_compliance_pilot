@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1205,
+  "row_count": 1211,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-30",
-   "rows": 1205,
-   "quote_checked": 1205,
-   "highlight_checked": 1205,
+   "checked_at": "2026-12-31",
+   "rows": 1211,
+   "quote_checked": 1211,
+   "highlight_checked": 1211,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,14 +143,14 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-30",
+  "labels_as_of": "2026-12-31",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1200,
+   "rows_matched": 1206,
    "rows_trust_only": 0,
-   "rows_with_tickers": 960,
-   "distinct_tickers": 1878,
+   "rows_with_tickers": 966,
+   "distinct_tickers": 1881,
    "rows_series_classes": 276
   },
   "daily_updates": [
@@ -475,6 +475,45 @@
      [
       "S000089760",
       "0001193125-26-510633"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-29-2026-12-30",
+    "applied_at": "2026-12-31T14:31:27+00:00",
+    "days": [
+     "2026-12-29",
+     "2026-12-30"
+    ],
+    "filings_sent": 17,
+    "rows_added": 6,
+    "left_off": 52,
+    "measured_usd": 1.33,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000053970",
+      "0001445546-26-009840"
+     ],
+     [
+      "S000058355",
+      "0001623632-26-001897"
+     ],
+     [
+      "S000033843",
+      "0001214659-26-015884"
+     ],
+     [
+      "S000001106",
+      "0001398344-26-022444"
+     ],
+     [
+      "S000093696",
+      "0001398344-26-022444"
+     ],
+     [
+      "S000055029",
+      "0001580642-26-008770"
      ]
     ]
    }
@@ -4855,6 +4894,55 @@
   },
   {
    "fund_name": "Anchor Risk Managed Equity Strategies Fund",
+   "sec_list_name": "Anchor Risk Managed Equity Strategies Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Anchor Tactical Equity Strategies Fund",
+     "years": "2016–2019"
+    }
+   ],
+   "series_id": "S000055029",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-30",
+   "form": "497",
+   "accession": "0001580642-26-008770",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1644419/000158064226008770/anchor_497.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20invests%2C%20directly%20or%20indirectly%20through%20unaffiliated%20exchange%2Dtraded%20funds%20%28%E2%80%9CETFs%E2%80%9D%29%20and%20mutual%20funds%20%28together%20with%20ETFs%2C%20%E2%80%9CUnderlying%20Funds%E2%80%9D%29%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%29%20in%20long%20and%20short%20positions%20in%20equity%20securities.",
+   "policy_sentence": "Under normal market conditions, the Fund invests, directly or indirectly through unaffiliated exchange-traded funds (“ETFs”) and mutual funds (together with ETFs, “Underlying Funds”), at least 80% of its net assets (plus the amount of borrowings, if any) in long and short positions in equity securities.",
+   "status": "pilot",
+   "trust": "Northern Lights Fund Trust IV",
+   "cik": "1644419",
+   "file_no_811": "811-23066",
+   "share_classes": [
+    {
+     "class_contract_id": "C000173045",
+     "class_name": "Anchor Risk Managed Equity Strategies Fund Institutional Class",
+     "ticker": "ATESX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000173046",
+     "class_name": "Anchor Risk Managed Equity Strategies Fund Advisor Class",
+     "ticker": "ATEAX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "ATESX",
+    "ATEAX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-02 497 filing."
+  },
+  {
+   "fund_name": "Anchor Risk Managed Equity Strategies Fund",
    "series_id": "S000055029",
    "other_funds_count": 0,
    "note": "",
@@ -4876,9 +4964,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-09-02 497 filing.",
+   "status_note": "Same policy text as the 2026-09-02 497 filing. A later filing (2026-12-30 497) is shown for this fund.",
    "trust": "Northern Lights Fund Trust IV",
    "cik": "1644419",
    "file_no_811": "811-23066",
@@ -4927,7 +5016,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-09-02 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-30 497) is shown for this fund.",
    "trust": "Northern Lights Fund Trust IV",
    "cik": "1644419",
    "file_no_811": "811-23066",
@@ -9940,9 +10029,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
+   "status_note": "Policy change announced 2026-10-30, effective 2026-12-31.",
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
@@ -10142,9 +10231,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
+   "status_note": "Policy change announced 2026-10-30, effective 2026-12-31.",
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
@@ -10479,9 +10568,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-10-30, effective about 2026-12-31.",
+   "status_note": "Policy change announced 2026-10-30, effective 2026-12-31.",
    "trust": "BNY Mellon Advantage Funds, Inc.",
    "cik": "914775",
    "file_no_811": "",
@@ -10551,6 +10640,55 @@
    ],
    "tickers": [],
    "id_match": "header"
+  },
+  {
+   "fund_name": "Boston Partners All-Cap Value Fund",
+   "sec_list_name": "Boston Partners All-Cap Value Fund",
+   "fund_name_source": "sec_header",
+   "name_class": "same",
+   "name_note": "Name from the SEC filing header.",
+   "formerly_named": [],
+   "series_id": "S000001106",
+   "other_funds_count": 98,
+   "note": "",
+   "filing_date": "2026-12-30",
+   "form": "485BPOS",
+   "accession": "0001398344-26-022444",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/831114/000139834426022444/fp0101877-1_485bpos.htm#:~:text=The%20Fund%20pursues%20its%20objective%20by%20investing%2C%20under%20normal%20circumstances%2C%20at%20least%2080%25%20of%20its%20net%20assets%20%28including%20borrowings%20for%20investment%20purposes%29%20in%20a%20diversified%20portfolio%20consisting%20primarily%20of%20equity%20securities%2C%20such%20as%20common%20stocks%20of%20issuers%20across%20the%20capitalization%20spectrum%20and%20identified%20by%20the%20Adviser%20as%20having%20value%20characteristics.",
+   "policy_sentence": "The Fund pursues its objective by investing, under normal circumstances, at least 80% of its net assets (including borrowings for investment purposes) in a diversified portfolio consisting primarily of equity securities, such as common stocks of issuers across the capitalization spectrum and identified by the Adviser as having value characteristics.",
+   "status": "pilot",
+   "trust": "RBB FUND, INC.",
+   "cik": "831114",
+   "file_no_811": "811-05518",
+   "share_classes": [
+    {
+     "class_contract_id": "C000002997",
+     "class_name": "INSTITUTIONAL",
+     "ticker": "BPAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000002998",
+     "class_name": "INVESTOR",
+     "ticker": "BPAVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000277321",
+     "class_name": "R6 Class",
+     "ticker": "BPARX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "BPAIX",
+    "BPAVX",
+    "BPARX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
   },
   {
    "fund_name": "Brandes International Equity Fund",
@@ -10970,9 +11108,9 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-10-08, effective about 2026-12-31.",
+   "status_note": "Policy change announced 2026-10-08, effective 2026-12-31.",
    "trust": "CALAMOS INVESTMENT TRUST/IL",
    "cik": "826732",
    "file_no_811": "811-05443",
@@ -17531,6 +17669,64 @@
   },
   {
    "fund_name": "EMERALD GROWTH FUND",
+   "sec_list_name": "Emerald Growth Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000093696",
+   "other_funds_count": 98,
+   "note": "",
+   "filing_date": "2026-12-30",
+   "form": "485BPOS",
+   "accession": "0001398344-26-022444",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/831114/000139834426022444/fp0101877-1_485bpos.htm#:~:text=The%20Fund%20has%20adopted%20an%20investment%20policy%20that%20it%20will%2C%20under%20normal%20conditions%2C%20invest%20at%20least%2080%25%20of%20the%20value%20of%20its%20assets%20%28net%20assets%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20U.S.%20and%20foreign%20companies%2C%20principally%20common%20stocks%20and%20preferred%20stocks%2C%20identified%20by%20the%20Adviser%20as%20having%20growth%20characteristics.",
+   "policy_sentence": "The Fund has adopted an investment policy that it will, under normal conditions, invest at least 80% of the value of its assets (net assets plus the amount of any borrowings for investment purposes) in equity securities of U.S. and foreign companies, principally common stocks and preferred stocks, identified by the Adviser as having growth characteristics.",
+   "status": "pilot",
+   "trust": "RBB FUND, INC.",
+   "cik": "831114",
+   "file_no_811": "811-05518",
+   "share_classes": [
+    {
+     "class_contract_id": "C000262141",
+     "class_name": "Class C",
+     "ticker": "HSPCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000262142",
+     "class_name": "Institutional Class",
+     "ticker": "FGROX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000262143",
+     "class_name": "Investor Class",
+     "ticker": "FFGRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000262144",
+     "class_name": "Class A",
+     "ticker": "HSPGX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "HSPCX",
+    "FGROX",
+    "FFGRX",
+    "HSPGX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-09-08 497 filing."
+  },
+  {
+   "fund_name": "EMERALD GROWTH FUND",
    "series_id": "S000093696",
    "other_funds_count": 0,
    "note": "",
@@ -17547,9 +17743,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-08-31 485BPOS filing.",
+   "status_note": "Same policy text as the 2026-08-31 485BPOS filing. A later filing (2026-12-30 485BPOS) is shown for this fund.",
    "trust": "RBB FUND, INC.",
    "cik": "831114",
    "file_no_811": "811-05518",
@@ -17607,7 +17804,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-09-08 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-30 485BPOS) is shown for this fund.",
    "trust": "RBB FUND, INC.",
    "cik": "831114",
    "file_no_811": "811-05518",
@@ -18870,6 +19067,83 @@
   },
   {
    "fund_name": "Federated Hermes MDT Large Cap Value Fund",
+   "sec_list_name": "Federated Hermes MDT Large Cap Value Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Federated MDT Large Cap Value Fund",
+     "years": "2017–2019"
+    }
+   ],
+   "series_id": "S000058355",
+   "other_funds_count": 0,
+   "note": "",
+   "filing_date": "2026-12-29",
+   "form": "485BPOS",
+   "accession": "0001623632-26-001897",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1707560/000162363226001897/fadvs2874-form.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20large%2Dcap%20value%20investments.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in large-cap value investments.",
+   "status": "pilot",
+   "trust": "Federated Hermes Adviser Series",
+   "cik": "1707560",
+   "file_no_811": "811-23259",
+   "share_classes": [
+    {
+     "class_contract_id": "C000191475",
+     "class_name": "Class A Shares",
+     "ticker": "FSTRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000191477",
+     "class_name": "Class C Shares",
+     "ticker": "QCLVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000191478",
+     "class_name": "Class R Shares",
+     "ticker": "QRLVX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000191479",
+     "class_name": "Class R6 Shares",
+     "ticker": "FSTLX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000191481",
+     "class_name": "Institutional Shares",
+     "ticker": "FMSTX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000191482",
+     "class_name": "Service Shares",
+     "ticker": "FSTKX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FSTRX",
+    "QCLVX",
+    "QRLVX",
+    "FSTLX",
+    "FMSTX",
+    "FSTKX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-16 497 filing."
+  },
+  {
+   "fund_name": "Federated Hermes MDT Large Cap Value Fund",
    "series_id": "S000058355",
    "other_funds_count": 0,
    "note": "",
@@ -18891,9 +19165,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_effective"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-12-29 485BPOS) is shown for this fund.",
    "trust": "Federated Hermes Adviser Series",
    "cik": "1707560",
    "file_no_811": "811-23259",
@@ -21795,6 +22070,48 @@
   },
   {
    "fund_name": "First Trust Flexible Municipal High Income ETF",
+   "sec_list_name": "First Trust Flexible Municipal High Income ETF",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "First Trust Municipal CEF Income Opportunity ETF",
+     "years": "2016–2021"
+    }
+   ],
+   "series_id": "S000053970",
+   "other_funds_count": 14,
+   "note": "",
+   "filing_date": "2026-12-29",
+   "form": "485BPOS",
+   "accession": "0001445546-26-009840",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1667919/000144554626009840/ft-20260831.htm#:~:text=Under%20normal%20market%20conditions%2C%20the%20Fund%20seeks%20to%20achieve%20its%20investment%20objective%20by%20investing%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20investment%20borrowings%29%20in%20municipal%20debt%20securities%20that%20pay%20interest%20that%20is%20exempt%20from%20regular%20federal%20income%20taxes.,-Municipal%20debt%20securities%20are%20generally%20issued%20by%20or%20on%20behalf%20of%20states%2C%20territories%20or%20possessions%20of%20the%20United%20States%20and%20the%20District%20of%20Columbia%20and%20their%20political%20subdivisions%2C%20agencies%2C%20authorities%20and%20other%20instrumentalities.%20The%20Fund%20may%20invest%20in%20a%20range",
+   "policy_sentence": "Under normal market conditions, the Fund seeks to achieve its investment objective by investing at least 80% of its net assets (plus any investment borrowings) in municipal debt securities that pay interest that is exempt from regular federal income taxes.",
+   "status": "pilot",
+   "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
+   "cik": "1667919",
+   "file_no_811": "811-23147",
+   "share_classes": [
+    {
+     "class_contract_id": "C000169822",
+     "class_name": "First Trust Flexible Municipal High Income ETF",
+     "ticker": "MFLX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MFLX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-10-19 497 filing."
+  },
+  {
+   "fund_name": "First Trust Flexible Municipal High Income ETF",
    "series_id": "S000053970",
    "other_funds_count": 0,
    "note": "",
@@ -21816,9 +22133,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "same_text_as_earlier"
+    "same_text_as_earlier",
+    "earlier_filing"
    ],
-   "status_note": "Same policy text as the 2026-09-18 497 filing.",
+   "status_note": "Same policy text as the 2026-09-18 497 filing. A later filing (2026-12-29 485BPOS) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
@@ -21860,7 +22178,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-10-19 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-29 485BPOS) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
@@ -21902,7 +22220,7 @@
    "labels": [
     "earlier_filing"
    ],
-   "status_note": "A later filing (2026-10-19 497) is shown for this fund.",
+   "status_note": "A later filing (2026-12-29 485BPOS) is shown for this fund.",
    "trust": "FIRST TRUST EXCHANGE-TRADED FUND VIII",
    "cik": "1667919",
    "file_no_811": "811-23147",
@@ -55311,6 +55629,41 @@
   },
   {
    "fund_name": "WisdomTree Emerging Markets Corporate Bond Fund",
+   "sec_list_name": "WisdomTree Emerging Markets Corporate Bond Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000033843",
+   "other_funds_count": 29,
+   "note": "",
+   "filing_date": "2026-12-29",
+   "form": "485BPOS",
+   "accession": "0001214659-26-015884",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/1350487/000121465926015884/pea1018121726485bpos.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20at%20least%2080%25%20of%20its%20net%20assets%2C%20plus%20the%20amount%20of%20any%20borrowings%20for%20investment%20purposes%2C%20in%20Emerging%20Markets%20Corporate%20Debt%2A.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in Emerging Markets Corporate Debt*.",
+   "status": "pilot",
+   "trust": "WisdomTree Trust",
+   "cik": "1350487",
+   "file_no_811": "811-21864",
+   "share_classes": [
+    {
+     "class_contract_id": "C000104506",
+     "class_name": "WisdomTree Emerging Markets Corporate Bond Fund",
+     "ticker": "EMCB",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "EMCB"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "WisdomTree Emerging Markets Corporate Bond Fund",
    "series_id": "S000033843",
    "other_funds_count": 0,
    "note": "",
@@ -55327,9 +55680,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_pending",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-11-09, effective about 2027-01-11.",
+   "status_note": "Policy change announced 2026-11-09, effective about 2027-01-11. A later filing (2026-12-29 485BPOS) is shown for this fund.",
    "trust": "WisdomTree Trust",
    "cik": "1350487",
    "file_no_811": "811-21864",
