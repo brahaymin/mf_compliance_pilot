@@ -19,3 +19,8 @@ jobs:
           python-version: "3.13"
       - name: Check live pages
         run: python scripts/uptime_check.py
+      # One answer, whoever asks: the address a tab asks and the MCP tool, same questions, must agree in every field.
+      - name: Same answer from the site's route and the MCP
+        run: |
+          python -m pip install -q -r requirements-dev.txt
+          python scripts/same_answer_check.py

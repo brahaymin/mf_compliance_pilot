@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import contract as C  # noqa: E402
 import datasets as D  # noqa: E402
 import library_search as S  # noqa: E402
 
@@ -30,13 +31,17 @@ MAX_LIMIT = 200
 
 mcp = MCPServer(
     name="mf-pilot",
-    title="MF Feedback Pilot data",
+    title="Loadmap: mutual fund rules from SEC filings",
     instructions=(
-        "Mutual fund rules and facts from public SEC filings, as shown on mfcompliancepilot.vercel.app. "
-        "Answers match the site's pages exactly. Always cite each row's accession number, filing date "
-        "and sec_filing_url (it opens the filing at the quoted sentence). Quote policy sentences word for "
-        "word. Rows whose row_role is 'notice' are notices (e.g. liquidation), not the fund's policy. "
-        "Pilot data, not legal or compliance advice. If the data does not cover something, say so."),
+        "Mutual fund rules and facts from public SEC filings, as shown on mfcompliancepilot.vercel.app (Loadmap). "
+        "Answers match the site's pages exactly. For sales charge waivers, firm-specific waivers, wording changes "
+        "and breakpoint tables use loadmap_summary, find_waiver_passages, list_wording_changes and get_breakpoints: "
+        "they return the API's contract answers, the same ones the site's tabs show; do not recount, re-filter or "
+        "reorder them, and report data_through as how far the data runs. Always cite each row's accession number, "
+        "filing date and link (it opens the filing at the quoted words). Quote wording word for word; never "
+        "summarize a quote as if it were the filing. Rows whose row_role is 'notice' are notices (e.g. "
+        "liquidation), not the fund's policy. Not legal or compliance advice. If the data does not cover "
+        "something, say so."),
     website_url=D.SITE,
 )
 
@@ -67,7 +72,7 @@ def _refusal(fn):
     def wrapped(*a, **k):
         try:
             return fn(*a, **k)
-        except D.DatasetError as e:
+        except (D.DatasetError, C.Refused) as e:
             raise ToolError(str(e)) from e
     return wrapped
 
@@ -221,6 +226,69 @@ def list_names_events(label: str | list[str], since: str | None = None, latest_o
     if since:
         filters["filed_from"] = since
     return _run("names", filters, limit, offset)
+
+
+# ---------------------------------------------------------------- Loadmap (the API's contracts)
+# The same four questions the site's Loadmap tabs ask (loadmap_api.js), answered by the API and handed back
+# unchanged. Nothing here filters, counts, names, orders or dates: that is the API's work (its contracts/).
+
+@mcp.tool()
+@_refusal
+def loadmap_summary() -> dict:
+    """What Loadmap has on file, and every choice you can make. Call this first.
+
+    Returns data_through (the newest filing read), counts (current_passages, all_passages, filings_linked,
+    changes) and the fund families, situations (with the key to ask with), firms and charges, each with its
+    number of passages. Use these exact values as arguments to find_waiver_passages. Covered fund families
+    are the ones listed; a family not listed has not been read."""
+    return C.ask("summary")
+
+
+@mcp.tool()
+@_refusal
+def find_waiver_passages(situation: str | None = None, family: str | None = None, firm: str | None = None,
+                         benefit: str | None = None, q: str | None = None, when: str = "current",
+                         offset: int = 0, limit: int = 10) -> dict:
+    """Sales charge waiver passages in the fund's own words, most recently filed first: the same answer as the
+    site's "Find a passage" tab.
+
+    situation: a key from loadmap_summary (e.g. "ira", "death_disability", "wrap_fee").
+    family: a fund family from loadmap_summary (e.g. "DWS").
+    firm: a firm (e.g. "Merrill", "Edward Jones"; any spelling a filing uses is understood), or "none" for
+      the fund's own waivers that name no firm.
+    benefit: "waive_front_end" (front-end sales charge) or "waive_cdsc" (contingent deferred sales charge).
+    q: text the quote must contain.
+    when: "current" (default; wording filed in the past 12 months) or "all" (older wording too).
+    offset, limit: paging (limit up to 100). total is how many passages fit.
+
+    Each passage has the quote (the filing's words, unchanged), its trust, share classes, whether it is
+    current, first_filed and last_filed, source (form, date, accession and a link checked to open the filing at
+    the quote) and filings (every filing that prints the same wording). Cite source for every quote."""
+    return C.ask("passages", C.passages_question(when, situation, family, firm, benefit, q, offset, limit))
+
+
+@mcp.tool()
+@_refusal
+def list_wording_changes(offset: int = 0, limit: int = 5) -> dict:
+    """Where waiver wording changed, newest first: the same answer as the site's "What changed" tab.
+
+    Each change has changed_on (the first filing with the new wording), the trust, the firm if it is one
+    firm's, and before / after: the old and the new wording word for word, each with its filing (form, date,
+    accession) and a checked link. total is how many changes are on file; limit up to 50."""
+    return C.ask("changes", C.changes_question(offset, limit))
+
+
+@mcp.tool()
+@_refusal
+def get_breakpoints(table: int | None = None, amount: str | None = None) -> dict:
+    """Sales charge (breakpoint) tables exactly as the filings print them: the same answer as the site's
+    "Breakpoints" tab.
+
+    With no arguments, every table (table_id, label, trust, filing, heading, columns, rows, footnotes, link).
+    table: one table_id. amount: a purchase amount in dollars ("30000" or "$30,000"); the printed row whose
+    range holds it comes back with holds_amount true. Nothing is calculated: report the row's printed
+    figures and cite the table's accession and link."""
+    return C.ask("breakpoints", C.breakpoints_question(table, amount))
 
 
 def main() -> None:

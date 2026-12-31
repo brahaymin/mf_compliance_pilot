@@ -1,10 +1,30 @@
-# MF Feedback Pilot: MCP server
+# Loadmap: MCP server
 
 Ask the data on mfcompliancepilot.vercel.app from Claude (or any MCP client) and get the same answer
 the site's pages give, with the proof: the exact quote, accession number, filing date, and a link that
 opens the SEC filing at that sentence.
 
 ## How the site and the MCP stay in sync
+
+**Loadmap's four tabs (Find a passage, Breakpoints, What changed, Firms): one answer, worked out once.**
+
+```
+                    the API's contracts  (/api/v1/summary, /passages, /changes, /breakpoints)
+                    every definition in one place; fields never renamed or removed; locked tests
+                       /                                             \
+   site tabs: loadmap_api.js                             MCP server: mcp_server/contract.py
+   (ask, then draw the answer)                           (ask, then hand the answer back unchanged)
+```
+
+- Neither side filters, counts, names, orders or dates anything. What "current" means, which wording is a change,
+  the one name a firm goes by, the counts and the row an amount falls in are the API's answers. The contracts are
+  written down in the API repository (`contracts/`).
+- `tests/test_tabs_ask_the_contract.py` and `tests/test_mcp_contract_tools.py` fail if a tab or a tool works
+  something out itself, and prove the MCP asks the very address the tab asks.
+- `scripts/same_answer_check.py` runs every hour: it asks every choice the live summary offers through the site's
+  route and through the MCP tools and fails on any difference.
+
+**The older pages (Names rule, Search, ...): one definition, two engines proven equal.**
 
 ```
               datasets/<id>.json  (fields, filters, labels + rules, fingerprint of the data)
@@ -33,6 +53,10 @@ opens the SEC filing at that sentence.
 
 | Tool | What it does |
 |---|---|
+| `loadmap_summary` | What Loadmap has on file: counts, the date the data runs through, and every fund family, situation, firm and charge to choose from. |
+| `find_waiver_passages(situation, family, firm, benefit, q, when, offset, limit)` | Waiver passages word for word with their filing and a checked link: the same answer as the Find a passage tab. |
+| `list_wording_changes(offset, limit)` | Wording before and after, each with its filing: the same answer as the What changed tab. |
+| `get_breakpoints(table, amount)` | Sales charge tables as printed, and the printed row that holds an amount: the same answer as the Breakpoints tab. |
 | `list_datasets` | The datasets (site pages) available, with size and data version. |
 | `describe_dataset(dataset)` | Fields, the filters (same as the page), every label and its rule, quality checks. |
 | `query_dataset(dataset, filters, limit, offset)` | Rows matching the filters, exactly as the page shows them, with citations and a site link. |

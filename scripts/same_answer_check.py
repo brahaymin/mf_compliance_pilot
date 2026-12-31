@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Same answer, whoever asks: the website's route and the MCP server, asked the same questions, must agree.
+
+For each question:
+  the site's route   node runs loadmap_api.js (the very script the tabs load) to build the address a tab asks
+                     for those choices; that address is fetched.
+  the MCP's route    the MCP tool is called through the MCP layer, as Claude would call it.
+The two answers must be identical in every field. The questions are every choice the live summary offers (each
+fund family, situation, firm, charge), some combinations, every sales charge table with an amount, and the
+wording changes. The summary's numbers must also equal the totals the passages contract gives.
+
+Exit 1 on any difference. Free: no AI, public data. Run hourly by .github/workflows/uptime.yml.
+
+  python scripts/same_answer_check.py            # against the live API
+  MF_API=https://another-copy python scripts/same_answer_check.py
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "mcp_server"))
+import contract as C  # noqa: E402
+
+NODE = """
+const L = require(process.argv[1]), base = process.argv[2], asks = JSON.parse(require("fs").readFileSync(0, "utf8"));
+console.log(JSON.stringify(asks.map(function (a) {
+  if (a.tab === "summary") return L.address(base, "summary");
+  if (a.tab === "passages") return L.address(base, "passages", L.passagesQuestion(a.choice, a.offset, a.limit));
+  if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
+  return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
+})));
+"""
+
+
+def site_addresses(asks: list[dict]) -> list[str]:
+    """The addresses the site's tabs ask for these choices, built by the site's own script."""
+    out = subprocess.run(["node", "-e", NODE, str(ROOT / "loadmap_api.js"), C.API], input=json.dumps(asks),
+                         capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def site_answer(url: str) -> dict:
+    status, body = C.fetch(url)
+    try:
+        return {"status": status, "answer": json.loads(body)}
+    except ValueError:
+        return {"status": status, "answer": None}
+
+
+def mcp_answer(server, ask: dict) -> dict:
+    """The same question through the MCP tool. The page's "the fund's own waivers only" is firm="none"."""
+    c = ask.get("choice") or {}
+    name, args = {
+        "summary": ("loadmap_summary", {}),
+        "passages": ("find_waiver_passages", {
+            "when": c.get("when", "current"), "situation": c.get("situation"), "family": c.get("family"),
+            "firm": C.FUND_OWN if c.get("firm") == "_fund" else c.get("firm"), "benefit": c.get("charge"),
+            "q": c.get("q"), "offset": ask.get("offset", 0), "limit": ask.get("limit", 10)}),
+        "changes": ("list_wording_changes", {"offset": ask.get("offset", 0), "limit": ask.get("limit", 5)}),
+        "breakpoints": ("get_breakpoints", {"table": ask.get("table"), "amount": ask.get("amount")}),
+    }[ask["tab"]]
+    args = {k: v for k, v in args.items() if v is not None}
+    try:
+        res = asyncio.run(server.mcp.call_tool(name, args))
+    except Exception as e:  # noqa: BLE001  (a refusal reaches the model as the API's sentence)
+        return {"status": "refused", "answer": {"error": str(e)}}
+    sc = getattr(res, "structured_content", None) or getattr(res, "structuredContent", None)
+    if sc is None:
+        sc = json.loads(res.content[0].text)
+    return {"status": 200, "answer": sc.get("result", sc) if isinstance(sc, dict) and set(sc) == {"result"} else sc}
+
+
+def questions(summary: dict, tables: list[dict]) -> list[dict]:
+    asks: list[dict] = [{"tab": "summary"}, {"tab": "passages", "choice": {"when": "current"}},
+                        {"tab": "passages", "choice": {"when": "all"}, "limit": 10}]
+    for f in summary["families"]:
+        asks.append({"tab": "passages", "choice": {"family": f["family"]}})
+    for s in summary["situations"]:
+        asks.append({"tab": "passages", "choice": {"situation": s["situation"]}})
+    for f in summary["firms"]:
+        asks.append({"tab": "passages", "choice": {"firm": f["firm"]}})
+    for c in summary["charges"]:
+        asks.append({"tab": "passages", "choice": {"charge": c["benefit"]}})
+    asks += [
+        {"tab": "passages", "choice": {"firm": "_fund"}},
+        {"tab": "passages", "choice": {"firm": "_fund", "when": "all", "charge": "waive_cdsc"}, "offset": 10},
+        {"tab": "passages", "choice": {"q": " Rollover ", "when": "all"}},
+        {"tab": "passages", "choice": {"q": "403(b) plans & IRAs", "family": summary["families"][0]["family"]}},
+        {"tab": "passages", "choice": {"q": "zzzz not in any filing"}},
+        {"tab": "passages", "choice": {"situation": summary["situations"][0]["situation"], "when": "all",
+                                       "family": summary["families"][-1]["family"]}, "offset": 20},
+        {"tab": "changes"}, {"tab": "changes", "offset": 5}, {"tab": "changes", "offset": 150, "limit": 5},
+        {"tab": "breakpoints"},
+    ]
+    for i, t in enumerate(tables):
+        asks.append({"tab": "breakpoints", "table": str(t["table_id"]), "amount": ("100,000", "$24,999.99", "1000000")[i % 3]})
+    asks.append({"tab": "breakpoints", "table": str(tables[0]["table_id"]), "amount": ""})
+    return asks
+
+
+def main() -> int:
+    import server as S
+    summary = C.ask("summary")
+    tables = C.ask("breakpoints")["tables"]
+    asks = questions(summary, tables)
+    urls = site_addresses(asks)
+    differ, totals = [], {}
+    for ask, url in zip(asks, urls):
+        site, mcp = site_answer(url), mcp_answer(S, ask)
+        if site["status"] != 200 or site != mcp:
+            differ.append({"question": ask, "site_address": url, "site_status": site["status"], "mcp_status": mcp["status"]})
+        elif ask["tab"] == "passages" and not ask.get("offset"):
+            totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
+
+    def total(**choice):
+        return totals.get(json.dumps(choice, sort_keys=True))
+    # The summary's numbers are the totals the passages contract gives for the same choice.
+    wrong = []
+    if total(when="current") != summary["counts"]["current_passages"] or total(when="all") != summary["counts"]["all_passages"]:
+        wrong.append("counts")
+    wrong += [f"family {f['family']}" for f in summary["families"] if total(family=f["family"]) != f["current_passages"]]
+    wrong += [f"situation {s['situation']}" for s in summary["situations"] if total(situation=s["situation"]) != s["current_passages"]]
+    wrong += [f"firm {f['firm']}" for f in summary["firms"] if total(firm=f["firm"]) != f["current_passages"]]
+    wrong += [f"charge {c['benefit']}" for c in summary["charges"] if total(charge=c["benefit"]) != c["current_passages"]]
+    if total(firm="_fund") != summary["fund_own"]["current_passages"]:
+        wrong.append("the funds' own waivers")
+    print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
+                      "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
+    return 1 if differ or wrong else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

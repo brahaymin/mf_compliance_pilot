@@ -1,0 +1,78 @@
+"""Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
+
+The contracts (summary, passages, changes, breakpoints) are written down in the API repository, contracts/.
+The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
+orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints")
+FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
+
+
+class Refused(Exception):
+    """The API's plain sentence for a question it cannot answer (a choice that does not exist, a bad amount)."""
+
+
+def address(name: str, params: dict | None = None, base: str | None = None) -> str:
+    """The address of one question, built the way loadmap_api.js builds it: what was not chosen is left out."""
+    parts = [f"{urllib.parse.quote(str(k), safe=_KEEP)}={urllib.parse.quote(str(v), safe=_KEEP)}"
+             for k, v in (params or {}).items() if v is not None and v != ""]
+    return f"{(base or API).rstrip('/')}/api/v1/{name}" + ("?" + "&".join(parts) if parts else "")
+
+
+_KEEP = "-_.!~*'()"         # the characters JavaScript's encodeURIComponent leaves as they are
+
+
+def passages_question(when: str = "current", situation: str | None = None, family: str | None = None,
+                      firm: str | None = None, benefit: str | None = None, q: str | None = None,
+                      offset: int = 0, limit: int = 10) -> dict:
+    return {"when": when or "current", "situation": situation, "family": family, "firm": firm, "benefit": benefit,
+            "q": (q or "").strip(), "offset": offset or 0, "limit": limit or 10}
+
+
+def changes_question(offset: int = 0, limit: int = 5) -> dict:
+    return {"offset": offset or 0, "limit": limit or 5}
+
+
+def breakpoints_question(table: int | str | None = None, amount: str | None = None) -> dict:
+    return {"table": table, "amount": (str(amount) if amount is not None else "").strip()}
+
+
+def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:
+    req = urllib.request.Request(url, headers={"User-Agent": "loadmap-mcp/1", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (the API's https address)
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def ask(name: str, params: dict | None = None) -> dict:
+    """One contract's answer, exactly as the API gave it."""
+    if name not in CONTRACTS:
+        raise Refused("contracts are: " + ", ".join(CONTRACTS))
+    url = address(name, params)
+    for attempt in range(3):
+        try:
+            status, body = fetch(url)
+        except OSError:
+            status, body = 0, b""
+        if status == 200:
+            return json.loads(body)
+        if 400 <= status < 500:                      # the API refuses the question: say why, do not ask again
+            try:
+                raise Refused(json.loads(body)["error"])
+            except (ValueError, KeyError, TypeError):
+                raise Refused(f"the API refused the question (status {status})") from None
+        if attempt < 2:
+            time.sleep(0.9)
+    raise Refused("the API did not answer; try again in a minute")

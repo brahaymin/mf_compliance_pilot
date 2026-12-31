@@ -22,6 +22,8 @@ CHECKS = (
     ("coverage.html", ("Library coverage", "Not legal advice")),
     ("fees.html", ("Fee changes", "Supervised pilot")),
     (API + "names_policy80", ('"review_score"', '"rows"')),          # the Names page's data, from the database
+    # Loadmap's tabs ask the API's contracts (what the site and the MCP both ask).
+    ("https://mf-api-ochre.vercel.app/api/v1/summary", ('"contract":"summary"', '"current_passages"', '"data_through"')),
 )
 
 
