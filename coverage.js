@@ -135,10 +135,13 @@
         : "The library's newest filing is not on file.");
       article.appendChild(p);
       article.appendChild(table(
-        [{ label: "Tab", key: "label" }, { label: "Data through", key: "through" }, { label: "What that date is", key: "basis" },
-         { label: "New filings checked through", key: "checked" }],
+        // one date per tab (CEO, 31 Dec): the day its new filings have been read through, where the API gives it
+        // (t.checked_through), else the newest filing its data comes from
+        [{ label: "Tab", key: "label" }, { label: "Data through", key: "through" }, { label: "What that date is", key: "basis" }],
         answer.tabs.map(function (t) {
-          return { label: t.label, through: day(t.data_through) || null, basis: t.basis, checked: day(t.checked_through) || null };
+          return t.checked_through
+            ? { label: t.label, through: day(t.checked_through), basis: "Every new filing through that day has been read for this tab." }
+            : { label: t.label, through: day(t.data_through) || null, basis: t.basis };
         })
       ));
     });

@@ -16,12 +16,12 @@
     var page = marked.getAttribute("href"), text = "", basis = "";
     answer.tabs.forEach(function (t) {
       if (t.page === page && t.data_through) { text = "Data through " + day(t.data_through); basis = t.basis; }
-      // A tab whose new filings are checked on a schedule says how far the check ran (the API's checked_through):
-      // the newest filings may print nothing for the tab, so no passage carries their date.
+      // One date per tab (CEO, 31 Dec: "I don't think there should be two dates"). For a tab whose new filings are
+      // read on a schedule the API also says how far that reading ran (checked_through); that is the date shown,
+      // because the newest filings may print nothing for the tab and then no passage carries their date.
       if (t.page === page && t.checked_through) {
-        text = "Filings checked through " + day(t.checked_through);
-        basis = "Every new filing of the fund families on this tab through that day was compared with the record. " +
-          t.basis + " " + day(t.data_through);
+        text = "Data through " + day(t.checked_through);
+        basis = "Every new filing of the fund families on this tab through that day has been read.";
       }
     });
     spot.textContent = text;

@@ -246,16 +246,17 @@
   }
   // The line under the page: how current the tab on screen is. The API says it (contract "freshness": the newest
   // filing the tab's data comes from, and, for a tab whose new filings are checked on a schedule, the day that check
-  // ran through). The newest filings may print nothing for the tab, so the check's day comes first: without it the
-  // tab looks weeks behind when it is not (CEO, 31 Dec). This page dates nothing itself.
+  // ran through). The newest filings may print nothing for the tab, so the check's day is the one date shown: without
+  // it the tab looks weeks behind when it is not, and two dates side by side confuse (CEO, 31 Dec). This page dates
+  // nothing itself.
   var throughSummary = "", fresh = null;
   function stamp() {
     var gen = document.getElementById("gen"), page = "waivers.html#" + viewNow(), text = "";
     ((fresh && fresh.tabs) || []).forEach(function (t) {
       if (t.page !== page || !t.data_through) return;
-      var basis = String(t.basis || "").replace(/\.$/, "");
+      // one date (CEO, 31 Dec): the day the tab's new filings have been read through, where the API gives it
       text = t.checked_through
-        ? "New filings checked through " + fmtDate(t.checked_through) + ". " + basis + ": " + fmtDate(t.data_through) + "."
+        ? "Data through " + fmtDate(t.checked_through) + ". Every new filing through that day has been read for this tab."
         : "Data through " + fmtDate(t.data_through) + ". " + (t.basis || "");
     });
     if (!text && throughSummary) text = "Data through " + fmtDate(throughSummary) + ", the newest filing read.";

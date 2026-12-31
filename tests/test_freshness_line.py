@@ -54,3 +54,20 @@ def test_the_menu_addresses_are_the_pages_the_contract_names():
     menu = [href for href, _, _ in SC.LINKS]
     assert menu == ["waivers.html#find", "waivers.html#calc", "waivers.html#changes", "waivers.html#firms", "library.html",
                     "index.html", "priorities.html", "family-contacts.html", "coverage.html", "fees.html", "etf.html"]
+
+
+def test_a_tab_shows_one_date_never_two():
+    """CEO, 31 Dec: "I don't think there should be two dates." Where the API says how far a tab's new filings have been
+    read (checked_through) that day is the tab's date; the older date of the newest passage is not printed beside it."""
+    line = code("freshness.js")
+    checked = line[line.index("if (t.page === page && t.checked_through)"):line.index("spot.textContent")]
+    assert '"Data through " + day(t.checked_through)' in checked and "t.data_through" not in checked
+    under = code("waivers.js")
+    stamp = under[under.index("function stamp()"):under.index('LOADMAP.ask("freshness")')]
+    one, other = stamp[stamp.index("t.checked_through"):].split(":", 1)
+    assert "fmtDate(t.checked_through)" in one and "t.data_through" not in one
+    cov = code("coverage.js")
+    card = cov[cov.index("function freshness(answer)"):cov.index("if (window.MF_FRESH)")]
+    assert "New filings checked through" not in card and card.count('label: "Data through"') == 1
+    for script in (line, under, card):
+        assert "checked through" not in script.lower().replace("checked_through", "")
