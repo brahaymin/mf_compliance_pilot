@@ -302,6 +302,23 @@ def from_line_above(hay: str, blocks, span: tuple[int, int], lead: str = "", rea
     return (blocks[i][0], e)
 
 
+_GAPS = dict.fromkeys([32, 160, 9, 10, 11, 12, 13])
+
+
+def copy_number(hay: str, span: tuple[int, int]) -> tuple[int, int]:
+    """(which copy, of how many): where a filing prints the very same passage more than once, the number of the copy
+    this span is, counted down the document, with spaces left out of the comparison. The browser check counts the
+    copies on the page the same way and wants the highlight on this one."""
+    squeezed = hay.translate(_GAPS).lower()
+    p = hay[span[0]:span[1]].translate(_GAPS).lower()
+    at = len(hay[:span[0]].translate(_GAPS))
+    starts, i = [], squeezed.find(p)
+    while p and i >= 0:
+        starts.append(i)
+        i = squeezed.find(p, i + 1)
+    return (starts.index(at) + 1 if at in starts else 0), len(starts)
+
+
 def edgar_url(cik, acc: str, doc: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/{doc}"
 
@@ -371,10 +388,11 @@ def locate(docs: Docs, quote: str, lead: str, src: dict) -> dict:
         lead_in_doc = bool(lead) and bool(spans_of(folded, lead))
         start_term = anchors.parse_text_fragment(frag)["start"]
         ordinal = sum(1 for a, _ in anchors.fragment_matches(hay, start_term, blocks=blocks) if a <= span[0])
+        copy, copies = copy_number(hay, span)
         return {"status": "ok", "doc": name, "url": edgar_url(src["cik"], acc, name), "fragment": frag,
                 "occurrences": len(sp), "lead_in_filing": lead_in_doc, "start_term": start_term,
                 "start_ordinal": ordinal, "passage": hay[span[0]:span[1]], "starts_line_above": above,
-                "closing_marks_differ": closing}
+                "closing_marks_differ": closing, "passage_copy": copy, "passage_copies": copies}
     return {"status": "not_in_filing"}
 
 
@@ -449,7 +467,8 @@ def main() -> int:
         sides = [ch.get(s) for s in ("old", "new") if ch.get(s)]
         if sides and all(s.get("status") == "ok" for s in sides):
             for s in sides:
-                for k in ("status", "occurrences", "lead_in_filing", "start_term", "start_ordinal", "passage"):
+                for k in ("status", "occurrences", "lead_in_filing", "start_term", "start_ordinal", "passage",
+                          "passage_copy", "passage_copies"):
                     s.pop(k, None)
             ok_changes.append(ch)
         else:
@@ -466,7 +485,8 @@ def main() -> int:
         "passages_shown": len(out_rows), "changes_shown": len(ok_changes), "changes_total": len(changes),
         "left_out": report_rows,
         "browser_jobs": [{"accession": k[2], "quote": k[0], "url": c["url"], "fragment": c["fragment"],
-                          "start": c["start_term"], "ordinal": c["start_ordinal"], "passage": c["passage"]}
+                          "start": c["start_term"], "ordinal": c["start_ordinal"], "passage": c["passage"],
+                          "passage_copy": c["passage_copy"], "passage_copies": c["passage_copies"]}
                          for k, c in memo.items() if c["status"] == "ok"],
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"pairs {len(memo)}, exact-spot {len(checks)}, passages shown {len(out_rows)}, changes {len(ok_changes)}/{len(changes)}")

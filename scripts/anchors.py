@@ -509,26 +509,35 @@ def fragment_matches(
                 continue
             if not term_in_one_block(blocks, i - len(pre), e):
                 continue
+        def suffix_follows(end_at: int) -> bool:
+            if not suffix:
+                return True
+            if not _immediate_suffix_ok(folded, end_at, suffix):
+                return False
+            suf = norm_space(suffix).lower()
+            i = end_at
+            while i < len(folded) and folded[i].isspace():
+                i += 1
+            return term_in_one_block(blocks, i, i + len(suf))
+
         end_at = e
         if end:
+            # Browser rule (the URL Fragment Text Directives algorithm): from one start, the browser takes the
+            # first end term that the suffix follows. An end term the suffix does not follow is passed over and the
+            # search goes on from the SAME start, however far; only a start with no such end at all is given up.
+            # (Giving the start up at the first end without its suffix, as this did until 31 Dec 2026, made links
+            # that open on an earlier look-alike sentence and run on to the passage's end.)
             found_end = None
             for es, ee in word_bounded_finds(folded[e:], end):
                 abs_s, abs_e = e + es, e + ee
-                if term_in_one_block(blocks, abs_s, abs_e):
+                if term_in_one_block(blocks, abs_s, abs_e) and suffix_follows(abs_e):
                     found_end = abs_e
                     break
             if found_end is None:
                 continue
             end_at = found_end
-        if suffix:
-            if not _immediate_suffix_ok(folded, end_at, suffix):
-                continue
-            suf = norm_space(suffix).lower()
-            i = end_at
-            while i < len(folded) and folded[i].isspace():
-                i += 1
-            if not term_in_one_block(blocks, i, i + len(suf)):
-                continue
+        elif not suffix_follows(end_at):
+            continue
         hits.append((s, end_at))
     return hits
 

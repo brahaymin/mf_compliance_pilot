@@ -7,6 +7,16 @@
  * fragment's start term (the occurrence the builder intended) is on screen after Chrome scrolls to the fragment,
  * and that the visible text from there on begins with the passage itself.
  *
+ * What decides (since 31 Dec 2026) is the browser's own highlight. Chrome paints the text a link matched; the check
+ * turns that paint a colour no filing uses and looks at the screen: the passage's first and last words must be
+ * painted, the words just before and just after it must not be, and its first line must be on screen as the page
+ * opens. That is the reader's own experience, so a link Chrome cannot match, or one that opens on an earlier
+ * look-alike sentence, can never count as landed, wherever the passage sits on the page. Where a filing prints the
+ * passage more than once, the painted copy must also be the one the builder's start-term number points at.
+ * The older position-based ways (the start term's number; the passage sitting where Chrome scrolls to, byPassage)
+ * are still measured and reported, and decide only if this browser turns out not to paint a highlight at all
+ * (a self-test at the start says so; the output's "decided_by" names what was used).
+ *
  *   node scripts/check_waiver_landing.mjs <report.json> <docs-dir> <out.json>
  */
 import fs from "node:fs";
@@ -24,6 +34,7 @@ const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
 const jobs = report.browser_jobs;
 
 const server = http.createServer((req, res) => {
+  if (req.url.split("#")[0] === "/__selftest") { res.writeHead(200, { "content-type": "text/html" }); return res.end(SELFTEST); }
   const m = req.url.split("#")[0].match(/^\/Archives\/edgar\/data\/\d+\/(\d{10})(\d{2})(\d{6})\/([^/?]+)$/);
   if (!m) { res.writeHead(404); return res.end(); }
   const acc = `${m[1]}-${m[2]}-${m[3]}`;
@@ -45,6 +56,129 @@ async function liveBrowser() {
   if (!relaunching) relaunching = playwright.chromium.launch(LAUNCH).then((b) => { browser = b; relaunching = null; return b; });
   return relaunching;
 }
+// ---------------------------------------------------------------- the browser's own highlight
+const PAINT = "::target-text{background-color:#ff00ff !important;color:#000 !important}";
+function decodePng(buf) {          // 8-bit RGB or RGBA, not interlaced: what a Chromium screenshot is
+  let p = 8, w = 0, h = 0, type = 0; const parts = [];
+  while (p < buf.length) {
+    const len = buf.readUInt32BE(p), name = buf.toString("latin1", p + 4, p + 8), d = buf.subarray(p + 8, p + 8 + len);
+    if (name === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); type = d[9]; if (d[8] !== 8 || (type !== 2 && type !== 6) || d[12]) throw new Error("unexpected PNG"); }
+    else if (name === "IDAT") parts.push(d);
+    p += 12 + len;
+  }
+  const ch = type === 6 ? 4 : 3, raw = zlib.inflateSync(Buffer.concat(parts)), row = w * ch, px = Buffer.alloc(h * row);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (row + 1)], a = y * (row + 1) + 1, o = y * row;
+    for (let x = 0; x < row; x++) {
+      const left = x >= ch ? px[o + x - ch] : 0, up = y ? px[o + x - row] : 0, ul = y && x >= ch ? px[o + x - row - ch] : 0;
+      let v = raw[a + x];
+      if (f === 1) v += left; else if (f === 2) v += up; else if (f === 3) v += (left + up) >> 1;
+      else if (f === 4) { const q = left + up - ul, pa = Math.abs(q - left), pb = Math.abs(q - up), pc = Math.abs(q - ul); v += pa <= pb && pa <= pc ? left : pb <= pc ? up : ul; }
+      px[o + x] = v & 255;
+    }
+  }
+  return { w, h, ch, px };
+}
+function painted(img, r) {         // "painted" | "plain" | "unclear": the share of highlight-coloured pixels in a box
+  const x0 = Math.max(0, Math.ceil(r.x)), x1 = Math.min(img.w, Math.floor(r.x + r.w)), y0 = Math.max(0, Math.ceil(r.y)), y1 = Math.min(img.h, Math.floor(r.y + r.h));
+  if (x1 - x0 < 2 || y1 - y0 < 4) return "unclear";
+  let hit = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (y * img.w + x) * img.ch; if (img.px[k] > 200 && img.px[k + 1] < 90 && img.px[k + 2] > 200) hit++; }
+  const share = hit / ((x1 - x0) * (y1 - y0));
+  return share >= 0.3 ? "painted" : share <= 0.03 ? "plain" : "unclear";
+}
+// Where the passage's edges are on the page: for each copy of the passage in the visible text (compared without
+// spaces), boxes round its first three characters, the three before it, its last three and the three after.
+const EDGES = ({ passage }) => {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [], pos = []; let T = "", node; const seen = new Map();
+  while ((node = walker.nextNode())) {
+    const el = node.parentElement; if (!el) continue;
+    let vis = seen.get(el); if (vis === undefined) { vis = el.checkVisibility ? el.checkVisibility() : true; seen.set(el, vis); }
+    if (!vis) continue;
+    for (let i = 0; i < node.data.length; i++) { const c = node.data.charCodeAt(i); if (c === 32 || c === 160 || (c >= 9 && c <= 13)) continue; T += node.data[i].toLowerCase(); nodes.push(node); pos.push(i); }
+  }
+  const P = passage.replace(/[\u00a0\s]+/g, "").toLowerCase();
+  if (P.length < 6) return { copies: 0 };
+  const box = (a, b) => {
+    if (a < 0 || b > nodes.length || a >= b) return null;
+    const g = document.createRange(); g.setStart(nodes[a], pos[a]); g.setEnd(nodes[b - 1], pos[b - 1] + 1);
+    const r = [...g.getClientRects()].find((q) => q.width > 0 && q.height > 0);
+    return r ? { x: r.left, y: r.top + window.scrollY, w: r.width, h: r.height } : null;      // y from the top of the page
+  };
+  const list = [];
+  for (let f = 0; list.length < 6; ) {
+    const i = T.indexOf(P, f); if (i < 0) break; f = i + 1;
+    const e = i + P.length;
+    // a piece of the passage that is on screen as the page opens (three characters, sampled down the passage): the
+    // first line where the passage is one run of text, a later piece where it starts at the foot of one column
+    // and Chrome shows the top of the next
+    let shown = null;
+    for (let a = i, n = 0; a + 3 <= e && n < 400 && !shown; a += Math.max(3, Math.floor(P.length / 400)), n++) {
+      const b = box(a, a + 3);
+      if (b && b.y >= window.scrollY && b.y + b.h <= window.scrollY + window.innerHeight && b.x >= 0 && b.x + b.w <= window.innerWidth) shown = b;
+    }
+    list.push({ first: box(i, i + 3), before: i >= 3 ? box(i - 3, i) : null, last: box(e - 3, e), after: e + 3 <= nodes.length ? box(e, e + 3) : null,
+                text_before: i >= 3, text_after: e + 3 <= nodes.length, shown });
+  }
+  let copies = list.length; if (copies === 6 && T.indexOf(P, T.lastIndexOf(P) + 1) < 0) copies = T.split(P).length - 1;
+  return { copies, list, scrollY: window.scrollY, H: window.innerHeight, W: window.innerWidth };
+};
+async function highlight(page, j, r) {
+  const g = await page.evaluate(EDGES, { passage: j.passage });
+  if (!g.copies) return { landed: false, copies: 0, why: "the passage is not in the page's visible text" };
+  await page.addStyleTag({ content: PAINT });
+  let shotAt = null, img = null;
+  const look = async (b) => {                    // is this box painted? (scrolls it into the window if it is not there)
+    if (!b) return "none";
+    if (b.x < 0 || b.x + b.w > g.W) return "unclear";
+    let top = await page.evaluate(() => window.scrollY);
+    if (b.y < top || b.y + b.h > top + g.H) { await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, b.y - g.H / 2)); top = await page.evaluate(() => window.scrollY); }
+    if (shotAt !== top) { img = decodePng(await page.screenshot()); shotAt = top; }
+    return painted(img, { x: b.x, y: b.y - top, w: b.w, h: b.h });
+  };
+  const seen = [];
+  for (const c of g.list) {
+    // read first, before anything is scrolled: is a piece of this copy on screen as the page opened, and painted?
+    const shown = c.shown ? await look(c.shown) : "none";
+    const firstLine = !!c.first && c.first.y >= g.scrollY && c.first.y + c.first.h <= g.scrollY + g.H;
+    seen.push({ c, shown, firstLine });
+  }
+  for (const s of seen) {
+    const c = s.c;
+    const m = { first: await look(c.first), before: c.text_before ? await look(c.before) : "none",
+                last: await look(c.last), after: c.text_after ? await look(c.after) : "none" };
+    Object.assign(s, m, { exact: m.first === "painted" && m.last === "painted" && (m.before === "plain" || m.before === "none") &&
+                                 (m.after === "plain" || m.after === "none"),
+                          top: c.first ? Math.round(c.first.y - g.scrollY) : null });
+    delete s.c;
+  }
+  const exact = seen.filter((c) => c.exact), k = exact.length === 1 ? seen.indexOf(exact[0]) + 1 : 0;
+  let landed = false, why;
+  if (exact.length !== 1) why = exact.length ? "more than one copy of the passage is painted exactly" : "the highlight is not exactly on the passage";
+  else if (exact[0].shown !== "painted") why = "no painted part of the passage is on screen as the page opens";
+  else if (g.copies > 1) {
+    // which copy was meant: the builder's own count of the copies, when the job carries it; else the start term's number
+    const meant = j.passage_copies ? (j.passage_copies === g.copies && j.passage_copy === k)
+                                   : !!(r.found && r.inView && r.centred && r.passageFollows && Math.abs(r.top - exact[0].top) <= 3);
+    if (meant) landed = true; else why = "the filing prints the passage more than once and the painted copy is not shown to be the one meant";
+  } else landed = true;
+  return { landed, copies: g.copies, ...(landed ? { starts_off_screen: !exact[0].firstLine } : { why }), edges: seen.slice(0, 3) };
+}
+const SELFTEST = "<html><head><meta charset='utf-8'></head><body>" + "<p>filler line</p>".repeat(80) +
+  "<p>alpha beta gamma delta epsilon</p>" + "<p>filler line</p>".repeat(80) + "</body></html>";
+async function highlightWorks() {                // does this browser paint the text a link matched, and can we see it?
+  try {
+    const p = await (await liveBrowser()).newPage({ viewport: { width: 1280, height: 900 } });
+    try {
+      const probe = async (frag) => { await p.goto("about:blank"); await p.goto(`${base}/__selftest${frag}`, { waitUntil: "load", timeout: 30000 }); await p.waitForTimeout(350);
+        return highlight(p, { passage: "beta gamma delta" }, {}); };
+      const yes = await probe("#:~:text=beta%20gamma%20delta"), early = await probe("#:~:text=alpha,delta"), none = await probe("#:~:text=nothing%20like%20this");
+      return yes.landed === true && early.landed === false && none.landed === false;
+    } finally { try { await p.close(); } catch {} }
+  } catch { return false; }
+}
+
 const out = [];
 let n = 0, next = 0;
 const WORKERS = Number(process.env.LANDING_WORKERS || 3);
@@ -109,7 +243,47 @@ while (next < jobs.length) {
         occ.push({ i, top: r.top, bottom: r.bottom, h: r.height });
         from = i + 1;
       }
-      if (occ.length < ordinal) return { found: false, occurrences: occ.length };
+      // A second way to know the same thing, for when the start term's number does not pick the passage out: the
+      // builder counts a start term only where Chrome can match it (at word boundaries, inside one block), while
+      // the count above is of plain text, so "as described in the" is also counted inside "has described in the"
+      // and the numbers drift apart. This way does not count at all. It holds only when ALL of these do:
+      //   - the passage itself, whole, is in the page's visible text exactly once (compared without spaces), and
+      //     begins with the link's start term;
+      //   - Chrome moved the page, and the passage's first line is on the very line Chrome scrolls its match to
+      //     (the middle of the window, measured: within 3px), or as near to it as the end of the page allows.
+      //     The top of the page is not accepted: a link Chrome did not match at all leaves the page there;
+      //   - no other copy of the start term begins on that same line (Chrome's match could then be that one).
+      const byPassage = () => {
+        const sq = [], at = [];
+        for (let k = 0; k < chars.length; k++) if (chars[k] !== " ") { sq.push(chars[k].toLowerCase()); at.push(k); }
+        const T = sq.join(""), P = norm(passage).replace(/\s/g, ""), S = norm(start).replace(/\s/g, "");
+        if (P.length < 40 || !S || !P.startsWith(S)) return { copies: null };
+        const i = T.indexOf(P);
+        if (i < 0) return { copies: 0 };
+        if (T.indexOf(P, i + 1) >= 0) return { copies: 2 };
+        const lineTop = (a, len) => {
+          const g = document.createRange();
+          g.setStart(...at2(at[a]));
+          g.setEnd(...at2(Math.min(at[Math.min(a + len - 1, at.length - 1)] + 1, map.length - 1)));
+          const r = g.getClientRects()[0] || g.getBoundingClientRect();
+          return r.height > 0 ? r.top : null;
+        };
+        const H = window.innerHeight, top = lineTop(i, S.length);
+        if (top === null) return { copies: 1, placed: false };
+        const atEnd = window.scrollY + H >= document.documentElement.scrollHeight - 2;
+        const placed = window.scrollY > 0 && (Math.abs(top - H / 2) <= 3 || (atEnd && top > H / 2 && top < H));
+        let sameLine = 0;
+        for (let f = 0, n = 0; placed && n < 5000; n++) {
+          const a = T.indexOf(S, f);
+          if (a < 0) break;
+          f = a + 1;
+          if (a === i) continue;
+          const t = lineTop(a, S.length);
+          if (t !== null && Math.abs(t - top) <= 3) sameLine++;
+        }
+        return { copies: 1, passage_top: Math.round(top), placed, same_line_rivals: sameLine, ok: placed && sameLine === 0 };
+      };
+      if (occ.length < ordinal) return { found: false, occurrences: occ.length, by_passage: byPassage() };
       const mine = occ[ordinal - 1];
       const H = window.innerHeight;
       const inView = mine.bottom > 0 && mine.top < H && mine.h > 0;
@@ -120,26 +294,35 @@ while (next < jobs.length) {
       const centred = rivals.every((o) => dist(o) > dist(mine));
       const p = norm(passage).trim().replace(/\s/g, "");
       const after = text.slice(mine.i, mine.i + passage.length * 2 + 200).replace(/\s/g, "");
+      const follows = after.startsWith(p.slice(0, Math.min(p.length, 400)));
       return { found: true, inView, centred, rivals_on_screen: rivals.length, top: Math.round(mine.top),
-               scrollY: Math.round(window.scrollY),
-               passageFollows: after.startsWith(p.slice(0, Math.min(p.length, 400))) };
+               scrollY: Math.round(window.scrollY), passageFollows: follows,
+               ...(inView && centred && follows ? {} : { by_passage: byPassage() }) };
     }, { start: j.start, ordinal: j.ordinal, passage: j.passage });
   } catch (e) {
     r = { error: String(e.message || e) };
     // A crashed page or browser is not a verdict on the link: start a fresh page and try this link once more.
     if (!j.retried) { j.retried = true; jobs.push(j); n--; try { await page.close(); } catch {} page = await newPage(); continue; }
   }
-  const landed = !!(r.found && r.inView && r.centred && r.passageFollows);
-  out.push({ accession: j.accession, quote: j.quote, url: j.url, fragment: j.fragment, landed, ...r });
+  const byNumber = !!(r.found && r.inView && r.centred && r.passageFollows);
+  const byPosition = byNumber || !!(r.by_passage && r.by_passage.ok);
+  let hl = null;
+  if (HIGHLIGHT && !r.error) { try { hl = await highlight(page, j, r); } catch (e) { hl = { error: String(e.message || e) }; } }
+  const decided = hl && !hl.error ? "the browser's highlight" : "position on the page (no highlight check)";
+  const landed = hl && !hl.error ? hl.landed : byPosition;
+  out.push({ accession: j.accession, quote: j.quote, url: j.url, fragment: j.fragment, landed, decided_by: decided,
+             by_position: byPosition, ...(hl ? { highlight: hl } : {}), ...r });
   if (n % 100 === 0) process.stderr.write(`${n}/${jobs.length}\n`);
 }
 try { await page.close(); } catch {}
 }
+const HIGHLIGHT = await highlightWorks();
+if (!HIGHLIGHT) console.error("NOTE: this browser does not show a highlight the check can see; links are judged by position only.");
 await Promise.all(Array.from({ length: WORKERS }, worker));
 await browser.close();
 server.closeAllConnections(); server.close();
 const bad = out.filter((x) => !x.landed);
-fs.writeFileSync(outPath, JSON.stringify({ checked: out.length, landed: out.length - bad.length, not_landed: bad,
+fs.writeFileSync(outPath, JSON.stringify({ checked: out.length, landed: out.length - bad.length, highlight_check: HIGHLIGHT, not_landed: bad,
   landed_links: out.filter((x) => x.landed).map((x) => ({ accession: x.accession, quote: x.quote, link: x.url + x.fragment })) }, null, 1));
 console.log(`checked ${out.length}, landed ${out.length - bad.length}, not landed ${bad.length}`);
 process.exit(bad.length ? 1 : 0);
