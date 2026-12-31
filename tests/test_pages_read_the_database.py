@@ -37,14 +37,14 @@ def test_the_api_address_can_only_be_swapped_on_a_local_test_page():
 
 def test_the_search_and_chat_services_ship_with_no_data_file():
     """The site's two services ship no data file. The older search address asks the API's "search" contract
-    (tests/test_search.py); the chat, which is switched off, reads the database through the API."""
+    (tests/test_search.py), and so does the chat, which is switched off (tests/test_chat.py)."""
     import json
     functions = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"]
     for service in ("api/search.py", "api/chat.py"):
         assert ".json" not in functions[service]["includeFiles"] and "datasets/**" not in functions[service]["includeFiles"]
-    assert functions["api/search.py"]["includeFiles"] == "mcp_server/contract.py"
+        assert functions[service]["includeFiles"] == "mcp_server/contract.py"
     assert 'C.ask("search", question)' in (ROOT / "api" / "search.py").read_text(encoding="utf-8")
-    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / "api" / "chat.py").read_text(encoding="utf-8")
+    assert 'C.ask("search", C.search_question(' in (ROOT / "api" / "chat.py").read_text(encoding="utf-8")
 
 
 def test_the_live_site_deploys_no_data_file():

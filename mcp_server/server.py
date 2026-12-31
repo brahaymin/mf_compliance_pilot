@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MCP server for the MF Feedback Pilot site: ask the data the site shows, get the same answer.
+"""MCP server for the Loadmap site (mfcompliancepilot.vercel.app): ask the data the site shows, get the same answer.
 
 Every tool reads the published site files (dataset definitions + data, fingerprint-checked; see
 datasets.py) and filters them with the same filters the site's pages use. Every row comes back with

@@ -4,7 +4,7 @@
       "includeFiles": "mcp_server/contract.py"
     },
     "api/chat.py": {
-      "includeFiles": "{mcp_server/datasets.py,mcp_server/library_search.py}",
+      "includeFiles": "mcp_server/contract.py",
       "maxDuration": 60
     }
   },
