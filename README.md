@@ -11,7 +11,7 @@ data file, and the live site deploys none (`.vercelignore`; `tests/test_pages_re
 
 | Page | Reads |
 | --- | --- |
-| Loadmap (`waivers.html`, the home page) | `/api/rules`, `/api/sales-charges` |
+| Loadmap (`waivers.html`, the home page): Find a passage, Breakpoints, What changed, Firms | the API's contracts, `/api/v1/summary`, `/passages`, `/changes`, `/breakpoints`, via `loadmap_api.js` |
 | Search (`library.html`), the chat | the site's `api/search` and `api/chat`, which read `/api/site-data/…` |
 | Names rule (`index.html`), Fee changes, MF to ETF, Family contacts, Free guide | `/api/site-data/<name>` via `data.js` |
 | Coverage (`coverage.html`) | `/api/site-data/coverage`, counted from the database itself |
@@ -34,6 +34,7 @@ goes to Loadmap. Some sections below still describe them and are kept only as hi
 | `theme.css` | The one look of every page: colours, fonts, top bar, dropdowns, buttons, boxes, tables |
 | `index.html` / `names.js` / `query.js` | Names rule page (reads the database through the API) |
 | `data.js` | Where every page gets its data: the API address of a data set, by name |
+| `loadmap_api.js` | The one way Loadmap's four tabs ask the API. The questions and answers are the contracts (API repository, `contracts/`). The tabs show what comes back and work nothing out themselves (`tests/test_tabs_ask_the_contract.py`), so the website and the MCP server give the same answer |
 | `priorities.html` / `priorities.css` / `priorities.js` | Compliance priorities and feature guide |
 | `priorities_ideas.json` | The Free guide's list of ideas (loaded into the database) |
 | `issue_map.json` | The list of regulatory issues with their FINRA/SEC sources. Not shown by any page and not deployed; the database loader reads it (mf_compliance: `pg_load.py extras`) |
