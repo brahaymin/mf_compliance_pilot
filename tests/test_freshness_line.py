@@ -39,11 +39,13 @@ def test_the_line_and_the_coverage_table_only_write_what_the_api_answered():
     for banned in ("fetch(", "/api/", "new Date", "Date.now", ".sort(", ".reduce(", ".filter(", "Math.max", "Math.min"):
         assert banned not in line, f"freshness.js: {banned} is the API's work"
     assert "t.data_through" in line and "t.basis" in line and "t.page === page" in line
+    assert "t.checked_through" in line, "the line says how far the new filings were checked, when the API says so"
     cov = code("coverage.js")
     card = cov[cov.index("function freshness(answer)"):cov.index("if (window.MF_FRESH)")]
     for banned in ("fetch(", "new Date", ".sort(", ".reduce(", ".filter(", "Math.max"):
         assert banned not in card, f"coverage.js freshness table: {banned} is the API's work"
     assert "answer.tabs.map(" in card and "lib.newest_filing" in card and "t.data_through" in card
+    assert "t.checked_through" in card
 
 
 def test_the_menu_addresses_are_the_pages_the_contract_names():

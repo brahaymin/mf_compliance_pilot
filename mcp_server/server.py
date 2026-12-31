@@ -251,7 +251,9 @@ def loadmap_freshness() -> dict:
 
     Returns library (filings, newest_filing, counted_on) and tabs: one entry per tab of the website in menu
     order, with tab (its key), label, page, data_through (the filing date of the newest filing that tab's data
-    was taken from, or null when the tab is not built from dated filings) and basis (what that date is).
+    was taken from, or null when the tab is not built from dated filings), basis (what that date is) and
+    checked_through (for the waiver tabs: the day through which the fund families' new filings were compared with
+    the record; it can be later than data_through when the newest filings print no waiver wording; null elsewhere).
     Use it to say how recent an answer can be before relying on it."""
     return C.ask("freshness")
 

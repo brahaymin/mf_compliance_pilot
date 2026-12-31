@@ -26,7 +26,7 @@ SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 D
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
 ASK = "loadmap_api.js?v=20261231-contract"   # the one script that asks the API's contracts, on every page
-FRESH = "20261231"          # version stamp of freshness.js (the "Data through" line in the top bar)
+FRESH = "20261231b"         # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
 # A page with no accuracy kind carries no accuracy box.

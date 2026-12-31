@@ -144,8 +144,11 @@
         : "The library's newest filing is not on file.");
       article.appendChild(p);
       article.appendChild(table(
-        [{ label: "Tab", key: "label" }, { label: "Data through", key: "through" }, { label: "What that date is", key: "basis" }],
-        answer.tabs.map(function (t) { return { label: t.label, through: day(t.data_through) || null, basis: t.basis }; })
+        [{ label: "Tab", key: "label" }, { label: "Data through", key: "through" }, { label: "What that date is", key: "basis" },
+         { label: "New filings checked through", key: "checked" }],
+        answer.tabs.map(function (t) {
+          return { label: t.label, through: day(t.data_through) || null, basis: t.basis, checked: day(t.checked_through) || null };
+        })
       ));
     });
     box.id = "fresh-card";
