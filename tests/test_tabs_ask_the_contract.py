@@ -148,7 +148,7 @@ const ROOT = process.cwd();
 const vc = new VirtualConsole(); const errors = [];
 vc.on("jsdomError", e => errors.push(String(e)));
 const dom = new JSDOM(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"),
-                      { url: "https://pilot.test/index.html" + process.env.ADDRESS, runScripts: "outside-only",
+                      { url: "https://pilot.test/index.html" + (process.env.ADDRESS || ""), runScripts: "outside-only",
                         pretendToBeVisual: true, virtualConsole: vc });
 const w = dom.window, asked = [];
 // The test stands in for the API: it remembers each address asked and answers with a locked answer of the
