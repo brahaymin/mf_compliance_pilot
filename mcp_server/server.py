@@ -79,10 +79,13 @@ def loadmap_freshness() -> dict:
     """How current the data is: the date each tab of the website runs through, and the library's newest filing.
 
     Returns library (filings, newest_filing, counted_on) and tabs: one entry per tab of the website in menu
-    order, with tab (its key), label, page, data_through (the filing date of the newest filing that tab's data
-    was taken from, or null when the tab is not built from dated filings), basis (what that date is) and
-    checked_through (for the waiver tabs: the day through which the fund families' new filings were compared with
-    the record; it can be later than data_through when the newest filings print no waiver wording; null elsewhere).
+    order, with tab (its key), label, page, current_through (the ONE date to quote for the tab, the same date
+    the website shows as "Data through") and current_basis (one sentence saying what that date is). Quote these
+    two and no other date. The answer also carries the two dates current_through is picked from: data_through
+    (the filing date of the newest filing that tab's data was taken from, or null when the tab is not built from
+    dated filings, with basis saying so) and checked_through (the day through which the fund families' new
+    filings have been read for the tab; it can be later than data_through when the newest filings print nothing
+    for the tab; null where no such check runs).
     Use it to say how recent an answer can be before relying on it."""
     return C.ask("freshness")
 

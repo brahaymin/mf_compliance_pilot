@@ -253,11 +253,8 @@
   function stamp() {
     var gen = document.getElementById("gen"), page = "waivers.html#" + viewNow(), text = "";
     ((fresh && fresh.tabs) || []).forEach(function (t) {
-      if (t.page !== page || !t.data_through) return;
-      // one date (CEO, 31 Dec): the day the tab's new filings have been read through, where the API gives it
-      text = t.checked_through
-        ? "Data through " + fmtDate(t.checked_through) + ". Every new filing through that day has been read for this tab."
-        : "Data through " + fmtDate(t.data_through) + ". " + (t.basis || "");
+      // one date (CEO, 31 Dec), and the API picks it: current_through and the sentence saying what it is
+      if (t.page === page && t.current_through) text = "Data through " + fmtDate(t.current_through) + ". " + t.current_basis;
     });
     if (!text && throughSummary) text = "Data through " + fmtDate(throughSummary) + ", the newest filing read.";
     gen.textContent = text;

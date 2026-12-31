@@ -38,14 +38,12 @@ def test_the_line_and_the_coverage_table_only_write_what_the_api_answered():
     assert line.count('LOADMAP.ask("freshness")') == 1
     for banned in ("fetch(", "/api/", "new Date", "Date.now", ".sort(", ".reduce(", ".filter(", "Math.max", "Math.min"):
         assert banned not in line, f"freshness.js: {banned} is the API's work"
-    assert "t.data_through" in line and "t.basis" in line and "t.page === page" in line
-    assert "t.checked_through" in line, "the line says how far the new filings were checked, when the API says so"
+    assert "t.current_through" in line and "t.current_basis" in line and "t.page === page" in line
     cov = code("coverage.js")
     card = cov[cov.index("function freshness(answer)"):cov.index("if (window.MF_FRESH)")]
     for banned in ("fetch(", "new Date", ".sort(", ".reduce(", ".filter(", "Math.max"):
         assert banned not in card, f"coverage.js freshness table: {banned} is the API's work"
-    assert "answer.tabs.map(" in card and "lib.newest_filing" in card and "t.data_through" in card
-    assert "t.checked_through" in card
+    assert "answer.tabs.map(" in card and "lib.newest_filing" in card and "t.current_through" in card
 
 
 def test_the_menu_addresses_are_the_pages_the_contract_names():
@@ -56,18 +54,17 @@ def test_the_menu_addresses_are_the_pages_the_contract_names():
                     "index.html", "priorities.html", "family-contacts.html", "coverage.html", "fees.html", "etf.html"]
 
 
-def test_a_tab_shows_one_date_never_two():
-    """CEO, 31 Dec: "I don't think there should be two dates." Where the API says how far a tab's new filings have been
-    read (checked_through) that day is the tab's date; the older date of the newest passage is not printed beside it."""
+def test_a_tab_shows_one_date_never_two_and_the_api_picks_it():
+    """CEO, 31 Dec: "I don't think there should be two dates." The API's freshness answer gives the one date a tab
+    shows (current_through) and what it is (current_basis); the top bar, the line under the waiver tabs and the
+    Coverage table write those and choose nothing between the two dates it is picked from."""
     line = code("freshness.js")
-    checked = line[line.index("if (t.page === page && t.checked_through)"):line.index("spot.textContent")]
-    assert '"Data through " + day(t.checked_through)' in checked and "t.data_through" not in checked
     under = code("waivers.js")
     stamp = under[under.index("function stamp()"):under.index('LOADMAP.ask("freshness")')]
-    one, other = stamp[stamp.index("t.checked_through"):].split(":", 1)
-    assert "fmtDate(t.checked_through)" in one and "t.data_through" not in one
     cov = code("coverage.js")
     card = cov[cov.index("function freshness(answer)"):cov.index("if (window.MF_FRESH)")]
-    assert "New filings checked through" not in card and card.count('label: "Data through"') == 1
-    for script in (line, under, card):
-        assert "checked through" not in script.lower().replace("checked_through", "")
+    for script in (line, stamp, card):
+        assert "t.current_through" in script and "t.current_basis" in script
+        assert "t.checked_through" not in script and "t.data_through" not in script and "t.basis" not in script
+        assert "checked through" not in script.lower()
+    assert card.count('label: "Data through"') == 1

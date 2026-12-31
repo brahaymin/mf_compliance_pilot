@@ -14,15 +14,10 @@
     var marked = document.querySelector('#navbar nav a[aria-current="page"]');
     if (!spot || !marked) return;
     var page = marked.getAttribute("href"), text = "", basis = "";
+    // One date per tab (CEO, 31 Dec: "I don't think there should be two dates"), and the API picks it
+    // (current_through: the day the tab's new filings have been read through, where that is on file).
     answer.tabs.forEach(function (t) {
-      if (t.page === page && t.data_through) { text = "Data through " + day(t.data_through); basis = t.basis; }
-      // One date per tab (CEO, 31 Dec: "I don't think there should be two dates"). For a tab whose new filings are
-      // read on a schedule the API also says how far that reading ran (checked_through); that is the date shown,
-      // because the newest filings may print nothing for the tab and then no passage carries their date.
-      if (t.page === page && t.checked_through) {
-        text = "Data through " + day(t.checked_through);
-        basis = "Every new filing of the fund families on this tab through that day has been read.";
-      }
+      if (t.page === page && t.current_through) { text = "Data through " + day(t.current_through); basis = t.current_basis; }
     });
     spot.textContent = text;
     spot.title = basis;
