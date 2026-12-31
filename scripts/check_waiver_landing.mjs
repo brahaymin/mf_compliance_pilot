@@ -98,7 +98,7 @@ function painted(img, r) {         // "painted" | "plain" | "unclear": is the ba
 }
 // Where the passage's edges are on the page: for each copy of the passage in the visible text (compared without
 // spaces), boxes round its first three characters, the three before it, its last three and the three after.
-const EDGES = ({ passage }) => {
+const EDGES = ({ passage, want }) => {
   const GAP = /[\s\u00ad\u200b-\u200d\u2060\ufeff]/;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [], pos = []; let T = "", node; const seen = new Map();
@@ -117,9 +117,14 @@ const EDGES = ({ passage }) => {
     const r = [...g.getClientRects()].find((q) => q.width > 0 && q.height > 0);
     return r ? { x: r.left, y: r.top + window.scrollY, w: r.width, h: r.height } : null;      // y from the top of the page
   };
+  // Every copy is counted; the first six are looked at, and so is the copy the link was built for when the page
+  // prints the passage more often than that (a fee table's row label is printed once for every fund).
   const list = [];
-  for (let f = 0; list.length < 6; ) {
+  let copies = 0;
+  for (let f = 0; ; ) {
     const i = T.indexOf(P, f); if (i < 0) break; f = i + 1;
+    copies++;
+    if (copies > 6 && copies !== want) continue;
     const e = i + P.length;
     // a piece of the passage that is on screen as the page opens (three characters, sampled down the passage): the
     // first line where the passage is one run of text, a later piece where it starts at the foot of one column
@@ -140,15 +145,14 @@ const EDGES = ({ passage }) => {
       if (!out.length) { const g = box(from, from + 3); if (g) out.push(g); }
       return out;
     };
-    list.push({ first: groups(i, 1, i, e), before: i >= 3 ? groups(i - 3, -1, 0, i) : [],
+    list.push({ n: copies, first: groups(i, 1, i, e), before: i >= 3 ? groups(i - 3, -1, 0, i) : [],
                 last: groups(e - 3, -1, i, e), after: e + 3 <= nodes.length ? groups(e, 1, e, nodes.length) : [],
                 text_before: i >= 3, text_after: e + 3 <= nodes.length, shown });
   }
-  let copies = list.length; if (copies === 6 && T.indexOf(P, T.lastIndexOf(P) + 1) < 0) copies = T.split(P).length - 1;
   return { copies, list, scrollY: window.scrollY, H: window.innerHeight, W: window.innerWidth };
 };
 async function highlight(page, j, r) {
-  const g = await page.evaluate(EDGES, { passage: j.passage });
+  const g = await page.evaluate(EDGES, { passage: j.passage, want: j.passage_copies ? j.passage_copy : 0 });
   if (!g.copies) return { landed: false, copies: 0, why: "the passage is not in the page's visible text" };
   await page.addStyleTag({ content: PAINT });
   let shotAt = null, img = null;
@@ -170,7 +174,7 @@ async function highlight(page, j, r) {
     const shown = c.shown ? await look(c.shown) : "none";
     const f0 = c.first[0];
     const firstLine = !!f0 && f0.y >= g.scrollY && f0.y + f0.h <= g.scrollY + g.H;
-    seen.push({ c, shown, firstLine });
+    seen.push({ c, n: c.n, shown, firstLine });
   }
   for (const s of seen) {
     const c = s.c;
@@ -181,7 +185,7 @@ async function highlight(page, j, r) {
                           top: c.first[0] ? Math.round(c.first[0].y - g.scrollY) : null });
     delete s.c;
   }
-  const exact = seen.filter((c) => c.exact), k = exact.length === 1 ? seen.indexOf(exact[0]) + 1 : 0;
+  const exact = seen.filter((c) => c.exact), k = exact.length === 1 ? exact[0].n : 0;
   let landed = false, why;
   if (exact.length !== 1) why = exact.length ? "more than one copy of the passage is painted exactly" : "the highlight is not exactly on the passage";
   else if (exact[0].shown !== "painted") why = "no painted part of the passage is on screen as the page opens";
