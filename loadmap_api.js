@@ -1,5 +1,5 @@
 // The one way a Loadmap tab asks the API. The questions and their answers are the contracts (API repository,
-// contracts/): summary, passages, changes, breakpoints, freshness. A tab shows what comes back. It does not filter, count,
+// contracts/): summary, passages, changes, breakpoints, freshness, search. A tab shows what comes back. It does not filter, count,
 // name, order or date anything itself, so the website and the MCP server give the same answer.
 // Also loaded by the same-answer check (scripts/same_answer_check.py, through node) to build the very addresses
 // the tabs ask.
@@ -27,9 +27,13 @@
   }
   function changesQuestion(offset, limit) { return { offset: offset || 0, limit: limit || 5 }; }
   function breakpointsQuestion(table, amount) { return { table: table, amount: (amount || "").trim() }; }
+  // What the Search tab asks: the words typed, one kind or everything, wording filed in the past 12 months.
+  function searchQuestion(q, scope, offset, limit) {
+    return { q: (q || "").trim(), scope: scope || "all", when: "current", offset: offset || 0, limit: limit || 20 };
+  }
 
   var api = { DEFAULT: DEFAULT, address: address, passagesQuestion: passagesQuestion, changesQuestion: changesQuestion,
-              breakpointsQuestion: breakpointsQuestion };
+              breakpointsQuestion: breakpointsQuestion, searchQuestion: searchQuestion };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 

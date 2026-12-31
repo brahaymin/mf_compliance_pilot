@@ -6,8 +6,8 @@ For each question:
                      for those choices; that address is fetched.
   the MCP's route    the MCP tool is called through the MCP layer, as Claude would call it.
 The two answers must be identical in every field. The questions are every choice the live summary offers (each
-fund family, situation, firm, charge), some combinations, every sales charge table with an amount, and the
-wording changes. The summary's numbers must also equal the totals the passages contract gives.
+fund family, situation, firm, charge), some combinations, every sales charge table with an amount, the
+wording changes and searches of every kind. The summary's numbers must also equal the totals the passages contract gives.
 
 Exit 1 on any difference. Free: no AI, public data. Run hourly by .github/workflows/uptime.yml.
 
@@ -33,6 +33,7 @@ console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "freshness") return L.address(base, "freshness");
   if (a.tab === "passages") return L.address(base, "passages", L.passagesQuestion(a.choice, a.offset, a.limit));
   if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
+  if (a.tab === "search") return L.address(base, "search", L.searchQuestion(a.q, a.scope, a.offset, a.limit));
   return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
 })));
 """
@@ -65,6 +66,8 @@ def mcp_answer(server, ask: dict) -> dict:
             "q": c.get("q"), "offset": ask.get("offset", 0), "limit": ask.get("limit", 10)}),
         "changes": ("list_wording_changes", {"offset": ask.get("offset", 0), "limit": ask.get("limit", 5)}),
         "breakpoints": ("get_breakpoints", {"table": ask.get("table"), "amount": ask.get("amount")}),
+        "search": ("search_library", {"query": ask.get("q"), "scope": ask.get("scope") or "all",
+                                      "offset": ask.get("offset", 0), "limit": ask.get("limit", 20)}),
     }[ask["tab"]]
     args = {k: v for k, v in args.items() if v is not None}
     try:
@@ -102,6 +105,12 @@ def questions(summary: dict, tables: list[dict]) -> list[dict]:
     for i, t in enumerate(tables):
         asks.append({"tab": "breakpoints", "table": str(t["table_id"]), "amount": ("100,000", "$24,999.99", "1000000")[i % 3]})
     asks.append({"tab": "breakpoints", "table": str(tables[0]["table_id"]), "amount": ""})
+    # The Search tab: everything, each kind, a quoted phrase, a second page, a firm, words in no filing.
+    asks += [{"tab": "search", "q": "rights of accumulation"}, {"tab": "search", "q": '"letter of intent"', "scope": "breakpoints"},
+             {"tab": "search", "q": "80% municipal", "scope": "names"}, {"tab": "search", "q": " rollover IRA ", "scope": "waivers"},
+             {"tab": "search", "q": summary["families"][0]["family"], "offset": 20},
+             {"tab": "search", "q": "zzzz not in any filing"}]
+    asks += [{"tab": "search", "q": f["firm"], "scope": "waivers", "limit": 5} for f in summary["firms"][:3]]
     return asks
 
 
@@ -139,6 +148,20 @@ def main() -> int:
     menu = [href for href, _, _ in site_chrome.LINKS]
     if [t["page"] for t in fresh["tabs"]] != menu:
         wrong.append("freshness tabs are not the site's menu: " + ", ".join(t["page"] for t in fresh["tabs"]))
+    # A search for one scope finds what the search for everything counts for that kind, and a waiver result is the
+    # passage the passages contract gives (same quote, same source filing).
+    everything = C.ask("search", C.search_question("sales charge"))
+    for scope, kind in (("names", "names_policy"), ("waivers", "waiver"), ("breakpoints", "breakpoint")):
+        if C.ask("search", C.search_question("sales charge", scope))["total"] != everything["by_kind"][kind]:
+            wrong.append(f"search scope {scope} does not total its own count")
+    if everything["total"] != sum(everything["by_kind"].values()):
+        wrong.append("search total is not the sum of its kinds")
+    for r in C.ask("search", C.search_question("sales charge", "waivers", limit=5))["results"]:
+        # The passages contract takes up to 100 characters of the quote to look for.
+        same = [p for p in C.ask("passages", C.passages_question(q=r["quote"][:80], limit=100))["passages"]
+                if p["passage_id"] == r["passage_id"]]
+        if not same or (same[0]["quote"], same[0]["source"]["link"]) != (r["quote"], r["link"]):
+            wrong.append(f"search result {r['passage_id']} is not the passage of the passages contract")
     print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
                       "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
     return 1 if differ or wrong else 0

@@ -8,12 +8,10 @@
 .lib-results { display: grid; gap: 14px; }
 .hit-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .hit h3 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
-.hit-kind[data-dataset="library"] { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-bg); }
 .hit-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 .hit-summary { margin: 10px 0 0; font-weight: 600; font-size: 15px; }
 .hit-foot { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 10px; font: 13px var(--mono); color: var(--muted); }
 .hit-status { color: var(--muted); }
 .hit-status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--good); }
-.hit-status[data-dataset="library"]::before { background: var(--warn); }
 .lib-more { text-align: center; margin: 16px 0 24px; }
 @media (max-width: 600px) { .lib-row { flex-direction: column; } }

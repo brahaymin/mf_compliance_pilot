@@ -35,14 +35,16 @@ def test_the_api_address_can_only_be_swapped_on_a_local_test_page():
     assert "localhost|127" in js and js.index("localhost|127") < js.index('get("api")')
 
 
-@pytest.mark.parametrize("service", ["api/search.py", "api/chat.py"])
-def test_the_search_and_chat_services_ship_with_no_data_file(service):
-    """The Search page and the chat ask the site's own services; each service reads the database through the API
-    (tests/test_search.py), so no data file is deployed with it."""
+def test_the_search_and_chat_services_ship_with_no_data_file():
+    """The site's two services ship no data file. The older search address asks the API's "search" contract
+    (tests/test_search.py); the chat, which is switched off, reads the database through the API."""
     import json
-    bundled = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"][service]["includeFiles"]
-    assert ".json" not in bundled and "datasets/**" not in bundled
-    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / service).read_text(encoding="utf-8")
+    functions = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"]
+    for service in ("api/search.py", "api/chat.py"):
+        assert ".json" not in functions[service]["includeFiles"] and "datasets/**" not in functions[service]["includeFiles"]
+    assert functions["api/search.py"]["includeFiles"] == "mcp_server/contract.py"
+    assert 'C.ask("search", question)' in (ROOT / "api" / "search.py").read_text(encoding="utf-8")
+    assert 'D.Source(os.environ.get("MF_PILOT_SOURCE") or D.DATABASE)' in (ROOT / "api" / "chat.py").read_text(encoding="utf-8")
 
 
 def test_the_live_site_deploys_no_data_file():

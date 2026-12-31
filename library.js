@@ -1,4 +1,5 @@
-/* Search page: asks /api/search (the same engine as the MCP tool search_library) and shows the results. */
+/* Search page: asks the API's "search" contract (loadmap_api.js), the same question the MCP tool search_library
+   asks, and shows what comes back. It does not filter, count, order or date anything itself. */
 (function () {
   "use strict";
   var PAGE = 20;
@@ -10,6 +11,9 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var state = { q: "", scope: "", offset: 0 };
   var seq = 0;
+  // Addresses saved before 31 Dec 2026 named the old sample's kinds.
+  var OLD_SCOPE = { "library:waivers": "waivers", "library:breakpoints": "breakpoints", "library:privileges": "breakpoints",
+                    "library": "" };
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -38,43 +42,27 @@
   function card(r, terms) {
     var c = el("article", "hit");
     var top = el("div", "hit-top");
-    top.appendChild(marked(el("h3"), r.title || "(fund not named)", terms));
-    var k = el("span", "hit-kind", r.kind || r.dataset_title);
-    k.setAttribute("data-dataset", r.dataset);
+    top.appendChild(marked(el("h3"), r.title, terms));
+    var k = el("span", "hit-kind", r.kind_label);
+    k.setAttribute("data-kind", r.kind);
     top.appendChild(k);
     c.appendChild(top);
-    var sub = [r.trust, (r.tickers || []).slice(0, 6).join(", "), r.form && r.filing_date ? r.form + " filed " + r.filing_date : r.filing_date]
+    var sub = [r.trust, r.firm !== r.title ? r.firm : null, r.share_classes ? "Share classes: " + r.share_classes : null,
+               (r.tickers || []).slice(0, 6).join(", "),
+               r.form_type ? r.form_type + " filed " + r.filing_date : r.filing_date]
       .filter(Boolean).join(" · ");
     if (sub) c.appendChild(el("p", "hit-sub", sub));
-    if (r.summary) c.appendChild(el("p", "hit-summary", r.summary));
-    if (r.snippet) c.appendChild(marked(el("blockquote"), r.snippet, terms));
+    c.appendChild(marked(el("blockquote"), r.snippet, terms));
     var foot = el("div", "hit-foot");
-    if (r.sec_filing_url) {
-      var a = el("a", null, "Open the SEC filing");
-      a.href = r.sec_filing_url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      foot.appendChild(a);
-    }
-    if (r.accession) foot.appendChild(el("span", "hit-sub", "Accession " + r.accession));
-    var st = el("span", "hit-status", r.status || "");
-    st.setAttribute("data-dataset", r.dataset);
-    foot.appendChild(st);
+    var a = el("a", null, "Open the SEC filing at these words");
+    a.href = r.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    foot.appendChild(a);
+    foot.appendChild(el("span", "hit-sub", "Accession " + r.accession));
+    foot.appendChild(el("span", "hit-status", "Quote and link checked against the filing"));
     c.appendChild(foot);
     return c;
-  }
-
-  function params() {
-    var p = new URLSearchParams();
-    p.set("q", state.q);
-    if (state.scope) {
-      var parts = state.scope.split(":");
-      p.set("dataset", parts[0]);
-      if (parts[1]) p.set("kind", parts[1]);
-    }
-    p.set("limit", String(PAGE));
-    p.set("offset", String(state.offset));
-    return p;
   }
 
   function syncAddress() {
@@ -94,23 +82,20 @@
       return;
     }
     status.textContent = "Searching…";
-    fetch("api/search?" + params().toString(), { headers: { Accept: "application/json" } })
-      .then(function (res) { return res.json().then(function (b) { return { ok: res.ok, body: b }; }); })
-      .then(function (r) {
+    window.LOADMAP.ask("search", window.LOADMAP.searchQuestion(state.q, state.scope, state.offset, PAGE))
+      .then(function (b) {
         if (mine !== seq) return;
-        if (!r.ok) throw new Error(r.body && r.body.error || "search failed");
-        var b = r.body;
         if (!append) list.textContent = "";
-        b.results.forEach(function (x) { list.appendChild(card(x, b.terms || [])); });
-        var shown = b.offset + b.returned;
-        status.textContent = b.total_matching
-          ? "Showing " + shown.toLocaleString("en-US") + " of " + b.total_matching.toLocaleString("en-US") + " results."
+        b.results.forEach(function (x) { list.appendChild(card(x, b.question.terms)); });
+        var shown = b.offset + b.results.length;
+        status.textContent = b.total
+          ? "Showing " + shown.toLocaleString("en-US") + " of " + b.total.toLocaleString("en-US") + " results."
           : "No results. Try fewer words, a ticker, or part of the fund name.";
-        more.hidden = !b.more;
+        more.hidden = shown >= b.total;
       })
-      .catch(function (e) {
+      .catch(function () {
         if (mine !== seq) return;
-        status.textContent = "Search is not available right now (" + e.message + "). Please try again shortly.";
+        status.textContent = "Search is not available right now. Please try again shortly.";
         more.hidden = true;
       });
   }
@@ -130,6 +115,7 @@
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       setScope(c.getAttribute("data-scope"));
+      state.q = input.value.trim();          // a chip searches what is typed now
       state.offset = 0;
       syncAddress();
       run(false);
@@ -139,6 +125,7 @@
 
   var start = new URLSearchParams(window.location.search);
   input.value = state.q = (start.get("q") || "").trim();
-  setScope(start.get("scope") || "");
+  var asked = start.get("scope") || "";
+  setScope(Object.prototype.hasOwnProperty.call(OLD_SCOPE, asked) ? OLD_SCOPE[asked] : asked);
   run(false);
 })();

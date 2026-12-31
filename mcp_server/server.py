@@ -21,7 +21,6 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contract as C  # noqa: E402
 import datasets as D  # noqa: E402
-import library_search as S  # noqa: E402
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
@@ -35,7 +34,8 @@ mcp = MCPServer(
     instructions=(
         "Mutual fund rules and facts from public SEC filings, as shown on mfcompliancepilot.vercel.app (Loadmap). "
         "Answers match the site's pages exactly. For sales charge waivers, firm-specific waivers, wording changes "
-        "and breakpoint tables use loadmap_summary, find_waiver_passages, list_wording_changes and get_breakpoints: "
+        "and breakpoint tables use loadmap_summary, find_waiver_passages, list_wording_changes and get_breakpoints, "
+        "and to search everything published by words use search_library: "
         "they return the API's contract answers, the same ones the site's tabs show; do not recount, re-filter or "
         "reorder them, and report data_through as how far the data runs. Always cite each row's accession number, "
         "filing date and link (it opens the filing at the quoted words). Quote wording word for word; never "
@@ -170,22 +170,6 @@ def get_methodology(dataset: str = "names") -> dict:
             "methodology": d.get("methodology"), "not_advice": d.get("not_advice")}
 
 
-@mcp.tool()
-@_refusal
-def search_library(query: str, dataset: str | None = None, filters: dict[str, Any] | None = None,
-                   limit: int = 20, offset: int = 0) -> dict:
-    """Search everything the site publishes at once (the site's Search page gives the same results).
-
-    query: words that must all appear (any order, any case), or a "quoted phrase"; a fund name, ticker,
-    series ID, trust, or words of the rule, e.g. "rights of accumulation AGTHX" or "letter of intent 13 months".
-    dataset: limit to one dataset ("names" for 80% policies, "library" for sales-charge waivers, breakpoints
-    and discount privileges); filters: that dataset's own filters (describe_dataset), e.g.
-    {"kind": ["breakpoints"]}. Results are ranked (fund name and ticker matches first, then newest filing);
-    each has the quote snippet, the filing's accession, date, form and sec_filing_url, and a status saying
-    whether a person has checked that dataset. Cite them."""
-    return S.search(SOURCE, query, dataset, filters, limit, offset)
-
-
 # ---------------------------------------------------------------- Names Rule tools (friendly names)
 
 @mcp.tool()
@@ -303,6 +287,22 @@ def get_breakpoints(table: int | None = None, amount: str | None = None) -> dict
     range holds it comes back with holds_amount true. Nothing is calculated: report the row's printed
     figures and cite the table's accession and link."""
     return C.ask("breakpoints", C.breakpoints_question(table, amount))
+
+
+@mcp.tool()
+@_refusal
+def search_library(query: str, scope: str = "all", when: str = "current", limit: int = 20, offset: int = 0) -> dict:
+    """Search everything the site publishes at once (the site's Search tab gives the same answer).
+
+    query: words that must all appear (any order, any case), or a "quoted phrase": a fund name, ticker, trust,
+    firm, or words of the rule, e.g. "rights of accumulation" or "Merrill rollover".
+    scope: all (default), names (80% name policies), waivers (sales-charge waiver passages) or breakpoints
+    (breakpoint passages). when: current (default: passages filed in the past 12 months) or all (older wording too).
+    Returns the API's "search" contract unchanged: total, by_kind (how many results of each kind fit the words),
+    and results, best match first, each with kind_label, title, quote (word for word), snippet, form_type,
+    filing_date, accession and link (opens the filing at the quote). Waiver and breakpoint passages cover the
+    fund families read so far (see loadmap_summary); 80% name policies cover every family. Cite accession and link."""
+    return C.ask("search", C.search_question(query, scope, when, offset, limit))
 
 
 def main() -> None:

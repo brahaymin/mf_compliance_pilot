@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
-ASK = "loadmap_api.js?v=20261231-contract"   # the one script that asks the API's contracts, on every page
+ASK = "loadmap_api.js?v=20261231-search"   # the one script that asks the API's contracts, on every page
 FRESH = "20261231b"         # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
@@ -83,9 +83,9 @@ ETF = (
 
 LIBRARY = (
     "Accuracy: depends on the result. 80% name policies: checked word for word against each filing, every "
-    "link checked, and a random sample checked by a person. Sales-charge waivers, breakpoints and discount "
-    "privileges: each quote matched word for word in its filing and tied to the fund's SEC series ID, but not "
-    "yet checked by a person; each result says which applies."
+    "link checked, and a random sample checked by a person. Sales-charge waivers and breakpoints (DWS and "
+    "Alger): each quote matched word for word in its filing and each link checked to open the filing at those "
+    "words; built automatically, and not every passage has been checked by a person. Check the linked SEC document."
 )
 
 UNREVIEWED = (

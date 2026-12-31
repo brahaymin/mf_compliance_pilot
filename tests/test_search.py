@@ -1,9 +1,11 @@
-"""The search service: one engine (mcp_server/search.py) behind the site's Search page (api/search.py) and
-the MCP tool search_library. On the site it reads the database through the API; these tests read the same
-data sets from the files they are built as."""
+"""Search. Since 31 Dec 2026 the Search tab, the MCP tool search_library and the site's older address api/search.py
+all ask the API's "search" contract and show its answer unchanged (the answers themselves are locked in the API's
+own tests). The older engine (mcp_server/library_search.py) is still what the switched-off chat would search with;
+its tests stay until the chat is moved to the contract."""
 import asyncio
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -58,52 +60,57 @@ def load_api():
     return api
 
 
-def test_the_site_search_reads_the_database_and_no_file(monkeypatch):
-    monkeypatch.delenv("MF_PILOT_SOURCE", raising=False)
+def test_the_sites_older_search_address_hands_back_the_contract_answer_unchanged(monkeypatch):
+    """api/search.py works nothing out: it asks the API's "search" contract the way the Search tab does and returns
+    what comes back."""
     api = load_api()
-    assert api.SOURCE.base == D.DATABASE == "https://mf-api-ochre.vercel.app/api/site-data/"
-    files = json.loads((ROOT / "tests" / "site_data_files.json").read_text(encoding="utf-8"))
     asked = []
 
-    class Reply:
-        def __init__(self, raw): self.raw = raw
-        def __enter__(self): return self
-        def __exit__(self, *a): return False
-        def read(self): return self.raw
-
-    def the_api(req, timeout=None):                       # stands in for the API: a data set by name
-        assert req.full_url.startswith(D.DATABASE)
-        name = req.full_url[len(D.DATABASE):]
-        asked.append(name)
-        return Reply((ROOT / files[name]).read_bytes())
-    monkeypatch.setattr(D.urllib.request, "urlopen", the_api)
-    status, body = api.answer({"q": ["rights of accumulation"], "limit": ["50"]})
-    assert status == 200 and body == S.search(SRC, "rights of accumulation", limit=50)     # same answer as the files
-    assert sorted(set(asked)) == ["datasets_index", "datasets_library", "datasets_names", "names_policy80",
-                                  "rules_library"]
+    def fetch(url, timeout=45):
+        asked.append(url)
+        return 200, json.dumps({"contract": "search", "said_by": "the API", "results": [{"quote": "word for word"}], "total": 41}).encode()
+    monkeypatch.setattr(api.C, "fetch", fetch)
+    status, body = api.answer({"q": ["  rights of accumulation "], "scope": ["breakpoints"], "offset": ["20"]})
+    assert status == 200 and body == {"contract": "search", "said_by": "the API", "results": [{"quote": "word for word"}], "total": 41}
+    assert asked == [api.C.address("search", {"q": "rights of accumulation", "scope": "breakpoints", "when": "current",
+                                              "offset": 20, "limit": 20})]
+    code = (ROOT / "api" / "search.py").read_text(encoding="utf-8")
+    for banned in ("library_search", "datasets", "sorted(", ".sort(", "len(", '["results"]', '["total"]'):
+        assert banned not in code.split('"""', 2)[2], f"api/search.py: {banned} is the API's work"
 
 
-def test_search_says_so_plainly_when_the_database_cannot_be_reached(monkeypatch):
-    monkeypatch.delenv("MF_PILOT_SOURCE", raising=False)
+def test_search_says_so_plainly_when_the_api_cannot_be_reached_or_refuses(monkeypatch):
     api = load_api()
-
-    def down(req, timeout=None):
-        raise D.urllib.error.URLError("no route")
-    import urllib.error  # noqa: F401
-    monkeypatch.setattr(D.urllib.request, "urlopen", down)
+    monkeypatch.setattr(api.C.time, "sleep", lambda s: None)
+    monkeypatch.setattr(api.C, "fetch", lambda url, timeout=45: (502, b"{}"))
     status, body = api.answer({"q": ["breakpoint"]})
-    assert status == 503 and "database" in body["error"]
-
-
-def test_api_answers_like_the_engine(monkeypatch):
-    sys.path.insert(0, str(ROOT))
-    monkeypatch.setenv("MF_PILOT_SOURCE", str(ROOT))
-    api = load_api()
-    status, body = api.answer({"q": ["letter of intent"], "dataset": ["library"], "kind": ["privileges"], "limit": ["5"]})
-    assert status == 200
-    assert body["results"] == S.search(SRC, "letter of intent", "library", {"kind": "privileges"}, 5)["results"]
+    assert status == 503 and "did not answer" in body["error"]
+    monkeypatch.setattr(api.C, "fetch", lambda url, timeout=45: (400, b'{"error": "type at least one word to search for (up to 200 characters)"}'))
     status, body = api.answer({"q": [""]})
-    assert status == 400 and "error" in body
+    assert status == 400 and "at least one word" in body["error"]
+    status, body = api.answer({"q": ["x"], "limit": ["many"]})
+    assert status == 400 and "whole numbers" in body["error"]
+
+
+def test_the_search_page_only_asks_the_contract_and_shows_what_comes_back():
+    js = re.sub(r"/\*.*?\*/", "", (ROOT / "library.js").read_text(encoding="utf-8"), flags=re.S)
+    js = re.sub(r"^\s*//.*$", "", js, flags=re.M)
+    assert js.count('LOADMAP.ask("search", window.LOADMAP.searchQuestion(') == 1
+    for banned in ("fetch(", "api/search", ".json", ".sort(", ".reduce(", "Math.max", "new Date"):
+        assert banned not in js, f"library.js: {banned} is the API's work"
+    assert js.count(".filter(") == 2            # both only drop empty pieces of a line of text it is laying out
+    html = (ROOT / "library.html").read_text(encoding="utf-8")
+    assert html.index('src="loadmap_api.js') < html.index('src="library.js')
+    scopes = re.findall(r'class="chip" data-scope="([^"]*)"', html)
+    assert scopes == ["", "names", "waivers", "breakpoints"]           # the contract's scopes ("" = all)
+    node = __import__("shutil").which("node")
+    if node:
+        out = __import__("subprocess").run(
+            [node, "-e", "const L=require(process.argv[1]);console.log(JSON.stringify(L.searchQuestion(' a b ','',0,20)))",
+             str(ROOT / "loadmap_api.js")], capture_output=True, text=True, check=True).stdout
+        sys.path.insert(0, str(ROOT / "mcp_server"))
+        import contract as C
+        assert json.loads(out) == C.search_question(" a b ")
 
 
 def test_library_rows_are_only_checked_rows_with_sec_links():
@@ -115,10 +122,17 @@ def test_library_rows_are_only_checked_rows_with_sec_links():
         assert ("#:~:text=" in r["sec_filing_url"]) == r["exact_spot"]
 
 
-def test_mcp_tool_returns_the_same_results():
+def test_mcp_tool_and_the_older_address_give_the_one_answer(monkeypatch):
     pytest.importorskip("mcp.server.mcpserver")
-    os.environ["MF_PILOT_SOURCE"] = str(ROOT)
     import server
+    api = load_api()
+    asked = []
+
+    def fetch(url, timeout=45):
+        asked.append(url)
+        return 200, json.dumps({"contract": "search", "asked": url, "total": 3}).encode()
+    monkeypatch.setattr(server.C, "fetch", fetch)
+    monkeypatch.setattr(api.C, "fetch", fetch)
     names = {t.name for t in asyncio.run(server.mcp.list_tools())}
     assert "search_library" in names
     res = asyncio.run(server.mcp.call_tool("search_library", {"query": "breakpoint", "limit": 5}))
@@ -126,4 +140,5 @@ def test_mcp_tool_returns_the_same_results():
     sc = sc.get("result", sc) if isinstance(sc, dict) and set(sc) == {"result"} else sc
     if sc is None:
         sc = json.loads(res.content[0].text)
-    assert sc["results"] == S.search(SRC, "breakpoint", limit=5)["results"]
+    status, body = api.answer({"q": ["breakpoint"], "limit": ["5"]})
+    assert status == 200 and sc == body and asked[0] == asked[1]

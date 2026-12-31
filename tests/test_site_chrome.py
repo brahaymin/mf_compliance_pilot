@@ -112,7 +112,10 @@ def test_accuracy_status_is_honest():
             assert f"{score:.2f}" not in acc  # do not present the stale 0.90 names grade
         elif page == "library.html":
             assert 'data-accuracy="mixed"' in acc
-            assert "not yet checked by a person" in acc and "sample checked by a person" in acc
+            # The Search tab shows the Names rows and the published passages (31 Dec 2026): it says what was checked
+            # for each and does not claim a person checked every passage.
+            assert "not every passage has been checked by a person" in acc and "sample checked by a person" in acc
+            assert "each link checked to open the filing at those words" in acc
         elif page == "fees.html":
             assert 'data-accuracy="supervised"' in acc
         elif page == "etf.html":

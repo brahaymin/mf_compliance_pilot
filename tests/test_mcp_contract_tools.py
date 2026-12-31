@@ -21,7 +21,8 @@ import contract as C  # noqa: E402
 import server as S  # noqa: E402
 
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
-         "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness"}
+         "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search"}
+NEEDS = {"search_library": {"query": "rights of accumulation"}}      # a tool that cannot be called with nothing
 needs_node = pytest.mark.skipif(not shutil.which("node"), reason="node builds the addresses the site's tabs ask")
 
 
@@ -53,7 +54,7 @@ def test_the_four_loadmap_tools_are_offered():
 
 @pytest.mark.parametrize("tool, contract", sorted(TOOLS.items()))
 def test_a_tool_hands_back_the_api_answer_unchanged(api, tool, contract):
-    got = call(tool)
+    got = call(tool, **NEEDS.get(tool, {}))
     assert got == {"contract": contract, "said_by": "the API",
                    "nested": {"order": [3, 1, 2], "quote": "word for word \u2014 unchanged"}, "total": 41}
     assert len(api) == 1 and api[0].startswith(f"{C.API}/api/v1/{contract}")
@@ -66,7 +67,7 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == len(TOOLS) == 5 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 6 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
 
 
 SAME_QUESTIONS = [
@@ -85,6 +86,10 @@ SAME_QUESTIONS = [
     ({"tab": "breakpoints"}, ("get_breakpoints", {})),
     ({"tab": "breakpoints", "table": "17", "amount": " $30,000 "}, ("get_breakpoints", {"table": 17, "amount": " $30,000 "})),
     ({"tab": "breakpoints", "table": "17", "amount": ""}, ("get_breakpoints", {"table": 17})),
+    ({"tab": "search", "q": " rights of accumulation "}, ("search_library", {"query": " rights of accumulation "})),
+    ({"tab": "search", "q": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20},
+     ("search_library", {"query": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20})),
+    ({"tab": "search", "q": "DWS", "scope": "names", "limit": 5}, ("search_library", {"query": "DWS", "scope": "names", "limit": 5})),
 ]
 
 
@@ -121,6 +126,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import site_chrome  # noqa: E402
 MENU = [href for href, _, _ in site_chrome.LINKS]
 
+NINE = "the words of passage nine, " * 6          # longer than the 80 characters the check looks a passage up by
+
+
 def stand_in(alter=None):
     """An API for the check: consistent answers, with `alter(url, nth time asked)` able to change one."""
     seen = {}
@@ -136,7 +144,14 @@ def stand_in(alter=None):
                 "changes": {"contract": "changes", "total": 2, "changes": []},
                 "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]},
                 "freshness": {"contract": "freshness", "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23"}
-                                                                 for href in MENU]}}[name]
+                                                                 for href in MENU]},
+                # One result of each kind; a search of one kind totals 1, of everything 3.
+                "search": {"contract": "search", "total": 3 if "scope=all" in url else 1,
+                           "by_kind": {"names_policy": 1, "waiver": 1, "breakpoint": 1},
+                           "results": [{"passage_id": 9, "quote": NINE, "link": "L"}] if "scope=waivers" in url else []},
+                }[name]
+        if name == "passages" and "passage%20nine" in url:       # the passage a waiver search result must be
+            body = {**body, "passages": [{"passage_id": 9, "quote": NINE, "source": {"link": "L"}}]}
         return 200, json.dumps(alter(url, seen[url], body) if alter else body).encode()
     return fetch
 
@@ -164,6 +179,27 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(wrong_count))
     assert K.main() == 1
     assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == ["situation ira"]
+
+    # A search answered differently on the two routes: the check must fail and name the question.
+    def search_differs(url, nth, body):
+        return {**body, "total": 99} if "/search?" in url and "zzzz" in url and nth == 2 else body
+    monkeypatch.setattr(C, "fetch", stand_in(search_differs))
+    assert K.main() == 1
+    assert [d["question"]["q"] for d in json.loads(capsys.readouterr().out)["site_and_mcp_differ"]] == ["zzzz not in any filing"]
+
+    # A search of one kind that does not total what the search of everything counts for it: the check must fail.
+    def scope_miscounts(url, nth, body):
+        return {**body, "total": 2} if "/search?" in url and "sales%20charge" in url and "scope=names" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(scope_miscounts))
+    assert K.main() == 1
+    assert "search scope names does not total its own count" in capsys.readouterr().out
+
+    # A waiver search result that is not the passage the passages contract gives: the check must fail.
+    def not_the_passage(url, nth, body):
+        return {**body, "passages": [{"passage_id": 9, "quote": "other words", "source": {"link": "L"}}]} if "passage%20nine" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(not_the_passage))
+    assert K.main() == 1
+    assert "search result 9 is not the passage of the passages contract" in capsys.readouterr().out
 
     # A freshness answer that leaves a tab of the menu out: the check must fail.
     def a_tab_missing(url, nth, body):

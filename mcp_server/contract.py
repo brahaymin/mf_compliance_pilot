@@ -1,6 +1,6 @@
 """Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
 
-The contracts (summary, passages, changes, breakpoints, freshness) are written down in the API repository, contracts/.
+The contracts (summary, passages, changes, breakpoints, freshness, search) are written down in the API repository, contracts/.
 The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
 orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
 """
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 
@@ -45,6 +45,12 @@ def changes_question(offset: int = 0, limit: int = 5) -> dict:
 
 def breakpoints_question(table: int | str | None = None, amount: str | None = None) -> dict:
     return {"table": table, "amount": (str(amount) if amount is not None else "").strip()}
+
+
+def search_question(q: str | None = None, scope: str | None = None, when: str | None = None,
+                    offset: int = 0, limit: int = 20) -> dict:
+    return {"q": (q or "").strip(), "scope": scope or "all", "when": when or "current", "offset": offset or 0,
+            "limit": limit or 20}
 
 
 def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:
