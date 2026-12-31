@@ -233,3 +233,16 @@ def test_tightly_set_lines_above_and_below_the_passage_are_not_mistaken_for_high
     assert landing(tight, WAIVER, frag, 1)[0]
     wider = anchors.build_fragment("The sentence printed just before", "members of their families.")
     assert not landing(tight, WAIVER, wider, 1)[0]            # a highlight that starts a sentence early is still caught
+
+
+def test_small_bold_print_and_square_bullets_round_the_passage_can_still_be_read(landing):
+    # a list set in small bold print with solid square bullets in a column of their own (real DWS and Alger lists)
+    rows = "".join(f"<tr><td style='width:14px'>\u25a0</td><td>{t}</td></tr>" for t in
+                   ["Shares bought by the item printed just before this one.", WAIVER, "Shares acquired through a right of reinstatement."])
+    listed = page(FILL, f"<table style='font:bold 9px Arial;width:330px'>{rows}</table>", FILL)
+    frag = anchors.build_fragment("As described in the relevant prospectus", "members of their families.")
+    assert landing(listed, WAIVER, frag, 1)[0]
+    early = anchors.build_fragment("Shares bought by the item", "members of their families.")
+    assert not landing(listed, WAIVER, early, 1)[0]           # a highlight that takes in the item before is still caught
+    late = anchors.build_fragment("As described in the relevant prospectus", "a right of reinstatement.")
+    assert not landing(listed, WAIVER, late, 1)[0]            # and one that runs on into the item after

@@ -79,15 +79,22 @@ function decodePng(buf) {          // 8-bit RGB or RGBA, not interlaced: what a 
   }
   return { w, h, ch, px };
 }
-function painted(img, r) {         // "painted" | "plain" | "unclear": the share of highlight-coloured pixels in a box
-  // the middle third of the box's height: on tightly set lines the paint of the line above or below laps over its edge
-  const x0 = Math.max(0, Math.ceil(r.x)), x1 = Math.min(img.w, Math.floor(r.x + r.w));
+function painted(img, r) {         // "painted" | "plain" | "unclear": is the background behind these letters the highlight's colour?
+  // Read the middle third of the box's height (on tightly set lines the paint of the line above or below laps over
+  // its edge) and leave a pixel off each side (the paint's own edge falls part-way across a pixel). The letters
+  // are black on a painted line, so dark pixels say nothing; of the rest, count the highlight's colour (and its
+  // blends with black at the letters' edges) against the light pixels of an unpainted background.
+  const x0 = Math.max(0, Math.ceil(r.x) + 1), x1 = Math.min(img.w, Math.floor(r.x + r.w) - 1);
   const y0 = Math.max(0, Math.ceil(r.y + r.h / 3)), y1 = Math.min(img.h, Math.floor(r.y + r.h * 2 / 3));
   if (x1 - x0 < 2 || y1 - y0 < 2) return "unclear";
-  let hit = 0;
-  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (y * img.w + x) * img.ch; if (img.px[k] > 200 && img.px[k + 1] < 90 && img.px[k + 2] > 200) hit++; }
-  const share = hit / ((x1 - x0) * (y1 - y0));
-  return share >= 0.3 ? "painted" : share <= 0.03 ? "plain" : "unclear";
+  let hit = 0, light = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const k = (y * img.w + x) * img.ch, R = img.px[k], G = img.px[k + 1], B = img.px[k + 2];
+    if (G < 100 && R > 100 && B > 100 && Math.abs(R - B) < 40) hit++; else if (G >= 150) light++;
+  }
+  if (hit + light < 4) return "unclear";
+  const share = hit / (hit + light);
+  return share >= 0.6 ? "painted" : share <= 0.1 ? "plain" : "unclear";
 }
 // Where the passage's edges are on the page: for each copy of the passage in the visible text (compared without
 // spaces), boxes round its first three characters, the three before it, its last three and the three after.
@@ -122,7 +129,19 @@ const EDGES = ({ passage }) => {
       const b = box(a, a + 3);
       if (b && b.y >= window.scrollY && b.y + b.h <= window.scrollY + window.innerHeight && b.x >= 0 && b.x + b.w <= window.innerWidth) shown = b;
     }
-    list.push({ first: box(i, i + 3), before: i >= 3 ? box(i - 3, i) : null, last: box(e - 3, e), after: e + 3 <= nodes.length ? box(e, e + 3) : null,
+    // three characters at each edge, and two more groups a little further from it: where one group cannot be read
+    // (a full stop is too narrow; a list's square bullet is all ink), the next one is
+    const groups = (from, step, lo, hi) => {
+      const out = [];
+      for (let n = 0, a = from; n < 12 && out.length < 3 && a >= lo && a + 3 <= hi; n++, a += step) {
+        const g = box(a, a + 3);
+        if (g && g.w >= 7 && !out.some((o) => Math.abs(o.x - g.x) < 4 && Math.abs(o.y - g.y) < 2)) { out.push(g); a += 2 * step; n += 2; }
+      }
+      if (!out.length) { const g = box(from, from + 3); if (g) out.push(g); }
+      return out;
+    };
+    list.push({ first: groups(i, 1, i, e), before: i >= 3 ? groups(i - 3, -1, 0, i) : [],
+                last: groups(e - 3, -1, i, e), after: e + 3 <= nodes.length ? groups(e, 1, e, nodes.length) : [],
                 text_before: i >= 3, text_after: e + 3 <= nodes.length, shown });
   }
   let copies = list.length; if (copies === 6 && T.indexOf(P, T.lastIndexOf(P) + 1) < 0) copies = T.split(P).length - 1;
@@ -141,20 +160,25 @@ async function highlight(page, j, r) {
     if (shotAt !== top) { img = decodePng(await page.screenshot()); shotAt = top; }
     return painted(img, { x: b.x, y: b.y - top, w: b.w, h: b.h });
   };
+  const read = async (boxes) => {               // the first group at this edge that can be read
+    for (const b of boxes) { const v = await look(b); if (v !== "unclear") return v; }
+    return boxes.length ? "unclear" : "none";
+  };
   const seen = [];
   for (const c of g.list) {
     // read first, before anything is scrolled: is a piece of this copy on screen as the page opened, and painted?
     const shown = c.shown ? await look(c.shown) : "none";
-    const firstLine = !!c.first && c.first.y >= g.scrollY && c.first.y + c.first.h <= g.scrollY + g.H;
+    const f0 = c.first[0];
+    const firstLine = !!f0 && f0.y >= g.scrollY && f0.y + f0.h <= g.scrollY + g.H;
     seen.push({ c, shown, firstLine });
   }
   for (const s of seen) {
     const c = s.c;
-    const m = { first: await look(c.first), before: c.text_before ? await look(c.before) : "none",
-                last: await look(c.last), after: c.text_after ? await look(c.after) : "none" };
+    const m = { first: await read(c.first), before: c.text_before ? await read(c.before) : "none",
+                last: await read(c.last), after: c.text_after ? await read(c.after) : "none" };
     Object.assign(s, m, { exact: m.first === "painted" && m.last === "painted" && (m.before === "plain" || m.before === "none") &&
                                  (m.after === "plain" || m.after === "none"),
-                          top: c.first ? Math.round(c.first.y - g.scrollY) : null });
+                          top: c.first[0] ? Math.round(c.first[0].y - g.scrollY) : null });
     delete s.c;
   }
   const exact = seen.filter((c) => c.exact), k = exact.length === 1 ? seen.indexOf(exact[0]) + 1 : 0;
