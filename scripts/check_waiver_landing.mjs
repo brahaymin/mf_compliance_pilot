@@ -129,10 +129,13 @@ const EDGES = ({ passage, want }) => {
     // a piece of the passage that is on screen as the page opens (three characters, sampled down the passage): the
     // first line where the passage is one run of text, a later piece where it starts at the foot of one column
     // and Chrome shows the top of the next
-    let shown = null;
-    for (let a = i, n = 0; a + 3 <= e && n < 400 && !shown; a += Math.max(3, Math.floor(P.length / 400)), n++) {
+    // (the samples reach the passage's last characters; up to three pieces are kept, because the first one may
+    // be unreadable: a footnote's small raised number at the start of the passage)
+    const shown = [], step = Math.max(3, Math.ceil(P.length / 400));
+    for (let a = i, n = 0; a + 3 <= e && n < 400 && shown.length < 3; a += step, n++) {
       const b = box(a, a + 3);
-      if (b && b.y >= window.scrollY && b.y + b.h <= window.scrollY + window.innerHeight && b.x >= 0 && b.x + b.w <= window.innerWidth) shown = b;
+      if (b && b.y >= window.scrollY && b.y + b.h <= window.scrollY + window.innerHeight && b.x >= 0 && b.x + b.w <= window.innerWidth &&
+          !shown.some((o) => Math.abs(o.x - b.x) < 4 && Math.abs(o.y - b.y) < 2)) shown.push(b);
     }
     // three characters at each edge, and two more groups a little further from it: where one group cannot be read
     // (a full stop is too narrow; a list's square bullet is all ink), the next one is
@@ -171,7 +174,7 @@ async function highlight(page, j, r) {
   const seen = [];
   for (const c of g.list) {
     // read first, before anything is scrolled: is a piece of this copy on screen as the page opened, and painted?
-    const shown = c.shown ? await look(c.shown) : "none";
+    const shown = await read(c.shown);
     const f0 = c.first[0];
     const firstLine = !!f0 && f0.y >= g.scrollY && f0.y + f0.h <= g.scrollY + g.H;
     seen.push({ c, n: c.n, shown, firstLine });

@@ -246,3 +246,32 @@ def test_small_bold_print_and_square_bullets_round_the_passage_can_still_be_read
     assert not landing(listed, WAIVER, early, 1)[0]           # a highlight that takes in the item before is still caught
     late = anchors.build_fragment("As described in the relevant prospectus", "a right of reinstatement.")
     assert not landing(listed, WAIVER, late, 1)[0]            # and one that runs on into the item after
+
+
+HEAD = "The automatic conversion of Class C shares " + " ".join(
+    f"is described in item {n} of the account application and" for n in range(1, 29)) + " in every case"
+TAIL = "into Class A shares happens without sales charges or other charges."
+LONG_COLUMNS = page(FILL, "<table><tr><td style='vertical-align:top;width:50%'>", FILL, FILL, f"<p>{HEAD}</p></td>"
+                    f"<td style='vertical-align:top'><p>{TAIL}</p>", FILL, FILL, "</td></tr></table>", FILL)
+
+
+def test_a_long_passage_whose_only_part_on_screen_is_its_last_lines_is_still_seen_to_be_highlighted(landing):
+    # more than 1,200 characters at the foot of one column and two lines at the top of the next, which is what the
+    # browser shows: the check has to look at the passage's last characters too (real DWS page, found by the audit)
+    assert 1200 < len("".join(HEAD.split())) and len("".join((HEAD + TAIL).split())) < 1600
+    frag = anchors.build_fragment("The automatic conversion", "or other charges.")
+    assert landing(LONG_COLUMNS, HEAD + " " + TAIL, frag, 1)[0]
+    assert not landing(LONG_COLUMNS, HEAD + " " + TAIL, anchors.build_fragment("The automatic conversion", "never printed"), 1)[0]
+
+
+def test_a_footnote_whose_first_character_is_a_small_raised_number_lands(landing):
+    note = ("<p style='font:10px Arial'><sup style='font-size:5px'>1</sup>Investments of $1,000,000 or more may be eligible "
+            "to buy Class A shares without a sales charge, and may be subject to a charge of 1.00% if redeemed within "
+            "the following six months.</p>")
+    text = ("1Investments of $1,000,000 or more may be eligible to buy Class A shares without a sales charge, and may be "
+            "subject to a charge of 1.00% if redeemed within the following six months.")
+    doc = page(FILL, note, FILL)
+    assert text in anchors.visible_document(doc)[0]
+    frag = anchors.build_fragment("1Investments of $1,000,000 or", "the following six months.")
+    assert landing(doc, text, frag, 1)[0]
+    assert not landing(doc, text, anchors.build_fragment("1Investments of $1,000,000 or", "a charge of 1.00%"), 1)[0]
