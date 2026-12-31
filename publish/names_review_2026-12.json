@@ -4,13 +4,13 @@
  "counts": {
   "verdict:new_none": 115,
   "verdict:sentence_under_other_fund": 72,
-  "no_exact_highlight_possible": 20,
+  "no_exact_highlight_possible": 21,
   "no_extracted_row": 12,
   "repeated_sentence_location_unknown": 14,
   "verdict:no_output (succeeded/max_tokens)": 4,
   "verdict:differs_unattributed": 7,
   "sentence_not_in_visible_text": 3,
-  "no_policy_for_this_fund": 88,
+  "no_policy_for_this_fund": 94,
   "no_answer:succeeded/max_tokens": 1,
   "quote_check_failed": 1
  },
@@ -3829,6 +3829,90 @@
    "new_sentence": "",
    "verdict": "daily_update",
    "run": "daily-2026-12-11-2026-12-25"
+  },
+  {
+   "series_id": "S000000374",
+   "fund_name": "BNY Mellon Asset Allocation Fund",
+   "accession": "0000030146-26-000545",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000000461",
+   "fund_name": "BNY Mellon Midcap Value Fund",
+   "accession": "0000030146-26-000543",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in common stock of mid-cap companies that the fund considers to be value companies.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000000498",
+   "fund_name": "BNY Mellon Dynamic Value Fund",
+   "accession": "0000030146-26-000543",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in common stock of companies that the fund considers to be value companies.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000000500",
+   "fund_name": "BNY Mellon Technology Growth Fund",
+   "accession": "0000030146-26-000543",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in common stocks of growth companies of any size that the fund believes to be leading producers or beneficiaries of technological innovation.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000042108",
+   "fund_name": "BNY Mellon Floating Rate Income Fund",
+   "accession": "0000030146-26-000544",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000105447",
+   "fund_name": "Fidelity® Series Canada Index Fund",
+   "accession": "0000819118-26-000219",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_exact_highlight_possible",
+   "site_sentence": "Normally investing at least 80% of assets in securities included in the MSCI Canada Index and in depositary receipts representing securities included in the index.",
+   "new_sentence": "Normally investing at least 80% of assets in securities included in the MSCI Canada Index and in depositary receipts representing securities included in the index.",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
+  },
+  {
+   "series_id": "S000106366",
+   "fund_name": "Fidelity Total International Equity K6 Fund",
+   "accession": "0000744822-26-000190",
+   "form": "485BPOS",
+   "filing_date": "2026-12-28",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Normally investing at least 80% of assets in equity securities.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-28-2026-12-28"
   }
  ]
 }

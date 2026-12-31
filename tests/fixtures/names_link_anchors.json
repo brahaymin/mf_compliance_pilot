@@ -9,7 +9,7 @@
  "counts": {
   "anchor:unique_range": 653,
   "anchor:context_range": 242,
-  "anchor:first_match": 305
+  "anchor:first_match": 310
  },
  "rows": [
   {
@@ -15610,6 +15610,71 @@
    "match_count": 1,
    "anchor_type": "context_range",
    "doc_sha256": "c79f998c494a6d792ef134c002d7747ee30b3283656d244e04e12bc597c91337",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001623632-26-001853",
+    "tab": "Names",
+    "data_point_id": "S000009733",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20mid%2Dcap%20growth%20investments.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "586efcab70cd35aa1e74754bcf6e44d191d32b0d250102471b725fa2d2c0600b",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001623632-26-001853",
+    "tab": "Names",
+    "data_point_id": "S000009734",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20dividend%2Dpaying%20value%20investments.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "586efcab70cd35aa1e74754bcf6e44d191d32b0d250102471b725fa2d2c0600b",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001623632-26-001867",
+    "tab": "Names",
+    "data_point_id": "S000009097",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20net%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20Max%2DCap%20investments.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "e693c3474bee18144599bee82a48e8f23cd74172504920dc2f9e3f8d3bfc19e4",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001623632-26-001867",
+    "tab": "Names",
+    "data_point_id": "S000009098",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20net%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20Mid%2DCap%20investments.",
+   "match_count": 3,
+   "anchor_type": "first_match",
+   "doc_sha256": "e693c3474bee18144599bee82a48e8f23cd74172504920dc2f9e3f8d3bfc19e4",
+   "reason": null
+  },
+  {
+   "key": {
+    "accession": "0001193125-26-510633",
+    "tab": "Names",
+    "data_point_id": "S000089760",
+    "rule_type": "names_policy"
+   },
+   "anchor": "#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%2C%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20growth%20companies.",
+   "match_count": 2,
+   "anchor_type": "first_match",
+   "doc_sha256": "87c4f297b869f5f34cd84ce48aa555ba4b032e28f7ce1047772780ba5bd62443",
    "reason": null
   }
  ]

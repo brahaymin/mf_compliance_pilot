@@ -3,7 +3,7 @@
   "generated_at": "2026-12-02T06:27:17+00:00",
   "source": "SEC EDGAR public filings",
   "item": "80% investment policy (Rule 35d-1)",
-  "row_count": 1200,
+  "row_count": 1205,
   "review_score": {
    "seed": 202611181100,
    "n": 20,
@@ -100,10 +100,10 @@
   "extraction": "Each policy sentence was extracted by Claude from the filing and kept only if it appears word for word in that filing; each link opens the filing with the sentence highlighted.",
   "superseded_rows": 243,
   "verification": {
-   "checked_at": "2026-12-28",
-   "rows": 1200,
-   "quote_checked": 1200,
-   "highlight_checked": 1200,
+   "checked_at": "2026-12-30",
+   "rows": 1205,
+   "quote_checked": 1205,
+   "highlight_checked": 1205,
    "person_review": {
     "n": 20,
     "correct": 20,
@@ -143,13 +143,13 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-28",
+  "labels_as_of": "2026-12-30",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
-   "rows_matched": 1195,
+   "rows_matched": 1200,
    "rows_trust_only": 0,
-   "rows_with_tickers": 955,
+   "rows_with_tickers": 960,
    "distinct_tickers": 1878,
    "rows_series_classes": 276
   },
@@ -441,6 +441,40 @@
      [
       "S000106037",
       "0001193125-26-507831"
+     ]
+    ]
+   },
+   {
+    "run": "daily-2026-12-28-2026-12-28",
+    "applied_at": "2026-12-31T02:54:18+00:00",
+    "days": [
+     "2026-12-28"
+    ],
+    "filings_sent": 8,
+    "rows_added": 5,
+    "left_off": 7,
+    "measured_usd": 0.44,
+    "cik_disagreements": 0,
+    "rows": [
+     [
+      "S000009733",
+      "0001623632-26-001853"
+     ],
+     [
+      "S000009734",
+      "0001623632-26-001853"
+     ],
+     [
+      "S000009097",
+      "0001623632-26-001867"
+     ],
+     [
+      "S000009098",
+      "0001623632-26-001867"
+     ],
+     [
+      "S000089760",
+      "0001193125-26-510633"
      ]
     ]
    }
@@ -18671,6 +18705,67 @@
   },
   {
    "fund_name": "Federated Hermes Max-Cap Index Fund",
+   "sec_list_name": "Federated Hermes Max-Cap Index Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Federated Max-Cap Index Fund",
+     "years": "2010–2019"
+    }
+   ],
+   "series_id": "S000009097",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-28",
+   "form": "485BPOS",
+   "accession": "0001623632-26-001867",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/861469/000162363226001867/findex2915-form.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20net%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20Max%2DCap%20investments.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest its net assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in Max-Cap investments.",
+   "status": "pilot",
+   "trust": "Federated Hermes Index Trust",
+   "cik": "861469",
+   "file_no_811": "811-06061",
+   "share_classes": [
+    {
+     "class_contract_id": "C000024708",
+     "class_name": "Class C Shares",
+     "ticker": "MXCCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000024709",
+     "class_name": "Class R Shares",
+     "ticker": "FMXKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000024710",
+     "class_name": "Institutional Shares",
+     "ticker": "FISPX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000024711",
+     "class_name": "Service Shares",
+     "ticker": "FMXSX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "MXCCX",
+    "FMXKX",
+    "FISPX",
+    "FMXSX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "Federated Hermes Max-Cap Index Fund",
    "series_id": "S000009097",
    "other_funds_count": 0,
    "note": "",
@@ -18692,9 +18787,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-12-28 485BPOS) is shown for this fund.",
    "trust": "Federated Hermes Index Trust",
    "cik": "861469",
    "file_no_811": "811-06061",
@@ -18795,9 +18891,9 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29.",
    "trust": "Federated Hermes Adviser Series",
    "cik": "1707560",
    "file_no_811": "811-23259",
@@ -18851,6 +18947,75 @@
   },
   {
    "fund_name": "Federated Hermes MDT Mid Cap Growth Fund",
+   "sec_list_name": "Federated Hermes MDT Mid Cap Growth Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Federated Mid Cap Growth Strategies Fund",
+     "years": "2010–2012"
+    },
+    {
+     "name": "Federated MDT Mid-Cap Growth Strategies Fund",
+     "years": "2013–2016"
+    },
+    {
+     "name": "Federated MDT Mid Cap Growth Fund",
+     "years": "2017–2019"
+    }
+   ],
+   "series_id": "S000009733",
+   "other_funds_count": 4,
+   "note": "",
+   "filing_date": "2026-12-28",
+   "form": "485BPOS",
+   "accession": "0001623632-26-001853",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/745968/000162363226001853/fef2881-form.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20mid%2Dcap%20growth%20investments.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in mid-cap growth investments.",
+   "status": "pilot",
+   "trust": "Federated Hermes Equity Funds",
+   "cik": "745968",
+   "file_no_811": "811-04017",
+   "share_classes": [
+    {
+     "class_contract_id": "C000026743",
+     "class_name": "Class A Shares",
+     "ticker": "FGSAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000026745",
+     "class_name": "Class C Shares",
+     "ticker": "FGSCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000043493",
+     "class_name": "Class R6 Shares",
+     "ticker": "FGSKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000082649",
+     "class_name": "Institutional Shares",
+     "ticker": "FGSIX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FGSAX",
+    "FGSCX",
+    "FGSKX",
+    "FGSIX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "Federated Hermes MDT Mid Cap Growth Fund",
    "series_id": "S000009733",
    "other_funds_count": 0,
    "note": "",
@@ -18880,9 +19045,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-12-28 485BPOS) is shown for this fund.",
    "trust": "Federated Hermes Equity Funds",
    "cik": "745968",
    "file_no_811": "811-04017",
@@ -18983,6 +19149,60 @@
   },
   {
    "fund_name": "Federated Hermes Mid-Cap Index Fund",
+   "sec_list_name": "Federated Hermes Mid-Cap Index Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Federated Mid-Cap Index Fund",
+     "years": "2010–2019"
+    }
+   ],
+   "series_id": "S000009098",
+   "other_funds_count": 1,
+   "note": "",
+   "filing_date": "2026-12-28",
+   "form": "485BPOS",
+   "accession": "0001623632-26-001867",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/861469/000162363226001867/findex2915-form.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20net%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20Mid%2DCap%20investments.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest its net assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in Mid-Cap investments.",
+   "status": "pilot",
+   "trust": "Federated Hermes Index Trust",
+   "cik": "861469",
+   "file_no_811": "811-06061",
+   "share_classes": [
+    {
+     "class_contract_id": "C000024712",
+     "class_name": "Service Shares",
+     "ticker": "FMDCX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000111618",
+     "class_name": "Institutional Shares",
+     "ticker": "FMCRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000174245",
+     "class_name": "Class R6 Shares",
+     "ticker": "FMCLX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "FMDCX",
+    "FMCRX",
+    "FMCLX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [],
+   "status_note": ""
+  },
+  {
+   "fund_name": "Federated Hermes Mid-Cap Index Fund",
    "series_id": "S000009098",
    "other_funds_count": 0,
    "note": "",
@@ -19004,9 +19224,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-12-28 485BPOS) is shown for this fund.",
    "trust": "Federated Hermes Index Trust",
    "cik": "861469",
    "file_no_811": "811-06061",
@@ -19254,10 +19475,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending",
+    "policy_change_effective",
     "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29. A later filing (2026-08-17 497) is shown for this fund.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-08-17 497) is shown for this fund.",
    "trust": "Federated Hermes Adviser Series",
    "cik": "1707560",
    "file_no_811": "811-23259",
@@ -19444,6 +19665,73 @@
   },
   {
    "fund_name": "Federated Hermes Strategic Value Dividend Fund",
+   "sec_list_name": "Federated Hermes Strategic Value Dividend Fund",
+   "fund_name_source": "filing_text",
+   "name_class": "same",
+   "name_note": "",
+   "formerly_named": [
+    {
+     "name": "Federated Strategic Value Fund",
+     "years": "2010"
+    },
+    {
+     "name": "Federated Strategic Value Dividend Fund",
+     "years": "2011–2019"
+    }
+   ],
+   "series_id": "S000009734",
+   "other_funds_count": 4,
+   "note": "",
+   "filing_date": "2026-12-28",
+   "form": "485BPOS",
+   "accession": "0001623632-26-001853",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/745968/000162363226001853/fef2881-form.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20will%20invest%20its%20assets%20so%20that%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20any%20borrowings%20for%20investment%20purposes%29%20are%20invested%20in%20dividend%2Dpaying%20value%20investments.",
+   "policy_sentence": "Under normal circumstances, the Fund will invest its assets so that at least 80% of its net assets (plus any borrowings for investment purposes) are invested in dividend-paying value investments.",
+   "status": "pilot",
+   "trust": "Federated Hermes Equity Funds",
+   "cik": "745968",
+   "file_no_811": "811-04017",
+   "share_classes": [
+    {
+     "class_contract_id": "C000026746",
+     "class_name": "Class A Shares",
+     "ticker": "SVAAX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000026747",
+     "class_name": "Class C Shares",
+     "ticker": "SVACX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000026748",
+     "class_name": "Institutional Shares",
+     "ticker": "SVAIX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000170851",
+     "class_name": "Class R6 Shares",
+     "ticker": "SVALX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "SVAAX",
+    "SVACX",
+    "SVAIX",
+    "SVALX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-06-16 497 filing."
+  },
+  {
+   "fund_name": "Federated Hermes Strategic Value Dividend Fund",
    "series_id": "S000009734",
    "other_funds_count": 0,
    "note": "",
@@ -19469,9 +19757,10 @@
    ],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending"
+    "policy_change_effective",
+    "earlier_filing"
    ],
-   "status_note": "Policy change announced 2026-06-16, effective about 2026-12-29.",
+   "status_note": "Policy change announced 2026-06-16, effective 2026-12-29. A later filing (2026-12-28 485BPOS) is shown for this fund.",
    "trust": "Federated Hermes Equity Funds",
    "cik": "745968",
    "file_no_811": "811-04017",
@@ -53268,6 +53557,71 @@
   },
   {
    "fund_name": "Victory Pioneer Fundamental Growth",
+   "sec_list_name": "Victory Pioneer Fundamental Growth Fund",
+   "fund_name_source": "filing_ixbrl",
+   "name_class": "typography",
+   "name_note": "",
+   "formerly_named": [],
+   "series_id": "S000089760",
+   "other_funds_count": 7,
+   "note": "",
+   "filing_date": "2026-12-28",
+   "form": "485BPOS",
+   "accession": "0001193125-26-510633",
+   "sec_filing_url": "https://www.sec.gov/Archives/edgar/data/2042316/000119312526510633/f47086d1.htm#:~:text=Under%20normal%20circumstances%2C%20the%20Fund%20invests%20at%20least%2080%25%20of%20its%20net%20assets%20%28plus%20the%20amount%20of%20borrowings%2C%20if%20any%2C%20for%20investment%20purposes%29%20in%20equity%20securities%20of%20growth%20companies.",
+   "policy_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus the amount of borrowings, if any, for investment purposes) in equity securities of growth companies.",
+   "status": "pilot",
+   "trust": "Victory Portfolios IV",
+   "cik": "2042316",
+   "file_no_811": "811-24019",
+   "share_classes": [
+    {
+     "class_contract_id": "C000256495",
+     "class_name": "Class R",
+     "ticker": "PFGRX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000256496",
+     "class_name": "Class R6",
+     "ticker": "PFGKX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000256497",
+     "class_name": "Class A",
+     "ticker": "PIGFX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000256498",
+     "class_name": "Class Y",
+     "ticker": "FUNYX",
+     "source": "header"
+    },
+    {
+     "class_contract_id": "C000256499",
+     "class_name": "Class C",
+     "ticker": "FUNCX",
+     "source": "header"
+    }
+   ],
+   "tickers": [
+    "PFGRX",
+    "PFGKX",
+    "PIGFX",
+    "FUNYX",
+    "FUNCX"
+   ],
+   "id_match": "header",
+   "row_role": "policy",
+   "labels": [
+    "same_text_as_earlier"
+   ],
+   "status_note": "Same policy text as the 2026-07-28 485BPOS filing."
+  },
+  {
+   "fund_name": "Victory Pioneer Fundamental Growth",
    "series_id": "S000089760",
    "other_funds_count": 0,
    "note": "",
@@ -53283,8 +53637,10 @@
    "name_note": "",
    "formerly_named": [],
    "row_role": "policy",
-   "labels": [],
-   "status_note": "",
+   "labels": [
+    "earlier_filing"
+   ],
+   "status_note": "A later filing (2026-12-28 485BPOS) is shown for this fund.",
    "trust": "Victory Portfolios IV",
    "cik": "2042316",
    "file_no_811": "811-24019",
