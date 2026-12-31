@@ -140,6 +140,36 @@ def tables_in(docs: B.Docs, src: dict) -> tuple[str, list[dict]]:
     return "", []
 
 
+def one_source(docs: B.Docs, src: dict) -> tuple[dict, list[dict], int]:
+    """One filing's tables as printed, the links to check in a browser, and the count of rows with no link at all.
+    (Used here for the fixed SOURCES and by the weekly refresh for a newer filing of the same trust.)"""
+    jobs, missing = [], 0
+    name, tables = tables_in(docs, src)
+    url = B.edgar_url(src["cik"], src["accession"], name) if name else None
+    hay = docs.text(src["accession"], name)[0] if name else ""
+    if src["family"] == "DWS" and name:
+        m = re.search(r"Part II: Appendix II-F—Class A Sales Charge Schedule Class A Purchases\..*?Deutsche DWS "
+                      r"Investments VIT Funds\.", hay)
+        src = {**src, "intro": m.group(0) if m else ""}
+    for t in tables:
+        ts, te = t.pop("span")
+        if t["fragment"]:
+            st = anchors.parse_text_fragment(t["fragment"])["start"]
+            jobs.append({"accession": src["accession"], "quote": hay[ts:te], "url": url, "fragment": t["fragment"],
+                         "start": st, "ordinal": sum(1 for x, _ in anchors.fragment_matches(hay, st, blocks=None)
+                                                     if x <= ts), "passage": hay[ts:te]})
+        for r in t["rows"]:
+            s, e = r.pop("span")
+            if not r["fragment"]:
+                missing += 1
+                continue
+            st = anchors.parse_text_fragment(r["fragment"])["start"]
+            ordinal = sum(1 for x, _ in anchors.fragment_matches(hay, st, blocks=None) if x <= s)
+            jobs.append({"accession": src["accession"], "quote": r["text"], "url": url,
+                         "fragment": r["fragment"], "start": st, "ordinal": ordinal, "passage": hay[s:e]})
+    return {**src, "doc": name, "url": url, "tables": tables}, jobs, missing
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docs", required=True, type=Path)
@@ -149,31 +179,11 @@ def main() -> int:
     docs = B.Docs(a.docs)
     result, jobs, missing = [], [], 0
     for src in SOURCES:
-        name, tables = tables_in(docs, src)
-        url = B.edgar_url(src["cik"], src["accession"], name) if name else None
-        hay = docs.text(src["accession"], name)[0] if name else ""
-        if src["family"] == "DWS" and name:
-            m = re.search(r"Part II: Appendix II-F—Class A Sales Charge Schedule Class A Purchases\..*?Deutsche DWS "
-                          r"Investments VIT Funds\.", hay)
-            src = {**src, "intro": m.group(0) if m else ""}
-        for t in tables:
-            ts, te = t.pop("span")
-            if t["fragment"]:
-                st = anchors.parse_text_fragment(t["fragment"])["start"]
-                jobs.append({"accession": src["accession"], "quote": hay[ts:te], "url": url, "fragment": t["fragment"],
-                             "start": st, "ordinal": sum(1 for x, _ in anchors.fragment_matches(hay, st, blocks=None)
-                                                         if x <= ts), "passage": hay[ts:te]})
-            for r in t["rows"]:
-                s, e = r.pop("span")
-                if not r["fragment"]:
-                    missing += 1
-                    continue
-                st = anchors.parse_text_fragment(r["fragment"])["start"]
-                ordinal = sum(1 for x, _ in anchors.fragment_matches(hay, st, blocks=None) if x <= s)
-                jobs.append({"accession": src["accession"], "quote": r["text"], "url": url,
-                             "fragment": r["fragment"], "start": st, "ordinal": ordinal, "passage": hay[s:e]})
-        result.append({**src, "doc": name, "url": url, "tables": tables})
-        print(src["trust"], name, len(tables), "tables", sum(len(t["rows"]) for t in tables), "rows")
+        one, its_jobs, its_missing = one_source(docs, src)
+        result.append(one)
+        jobs += its_jobs
+        missing += its_missing
+        print(src["trust"], one["doc"], len(one["tables"]), "tables", sum(len(t["rows"]) for t in one["tables"]), "rows")
     a.out.write_text(json.dumps({"sources": result}, indent=1, ensure_ascii=False))
     a.report.write_text(json.dumps({"browser_jobs": jobs}, indent=1, ensure_ascii=False))
     print("rows without a unique link:", missing, "| links to check:", len(jobs))
