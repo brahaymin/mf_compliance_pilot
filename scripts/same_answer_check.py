@@ -30,6 +30,7 @@ NODE = """
 const L = require(process.argv[1]), base = process.argv[2], asks = JSON.parse(require("fs").readFileSync(0, "utf8"));
 console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "summary") return L.address(base, "summary");
+  if (a.tab === "freshness") return L.address(base, "freshness");
   if (a.tab === "passages") return L.address(base, "passages", L.passagesQuestion(a.choice, a.offset, a.limit));
   if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
   return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
@@ -57,6 +58,7 @@ def mcp_answer(server, ask: dict) -> dict:
     c = ask.get("choice") or {}
     name, args = {
         "summary": ("loadmap_summary", {}),
+        "freshness": ("loadmap_freshness", {}),
         "passages": ("find_waiver_passages", {
             "when": c.get("when", "current"), "situation": c.get("situation"), "family": c.get("family"),
             "firm": C.FUND_OWN if c.get("firm") == "_fund" else c.get("firm"), "benefit": c.get("charge"),
@@ -76,7 +78,7 @@ def mcp_answer(server, ask: dict) -> dict:
 
 
 def questions(summary: dict, tables: list[dict]) -> list[dict]:
-    asks: list[dict] = [{"tab": "summary"}, {"tab": "passages", "choice": {"when": "current"}},
+    asks: list[dict] = [{"tab": "summary"}, {"tab": "freshness"}, {"tab": "passages", "choice": {"when": "current"}},
                         {"tab": "passages", "choice": {"when": "all"}, "limit": 10}]
     for f in summary["families"]:
         asks.append({"tab": "passages", "choice": {"family": f["family"]}})
@@ -129,6 +131,14 @@ def main() -> int:
     wrong += [f"charge {c['benefit']}" for c in summary["charges"] if total(charge=c["benefit"]) != c["current_passages"]]
     if total(firm="_fund") != summary["fund_own"]["current_passages"]:
         wrong.append("the funds' own waivers")
+    # The freshness answer names every tab of the site's menu, each once, in menu order (the "Data through" line
+    # of a page finds its tab by the menu's own address).
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import site_chrome
+    fresh = C.ask("freshness")
+    menu = [href for href, _, _ in site_chrome.LINKS]
+    if [t["page"] for t in fresh["tabs"]] != menu:
+        wrong.append("freshness tabs are not the site's menu: " + ", ".join(t["page"] for t in fresh["tabs"]))
     print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
                       "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
     return 1 if differ or wrong else 0

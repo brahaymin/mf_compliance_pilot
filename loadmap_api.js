@@ -1,10 +1,11 @@
 // The one way a Loadmap tab asks the API. The questions and their answers are the contracts (API repository,
-// contracts/): summary, passages, changes, breakpoints. A tab shows what comes back. It does not filter, count,
+// contracts/): summary, passages, changes, breakpoints, freshness. A tab shows what comes back. It does not filter, count,
 // name, order or date anything itself, so the website and the MCP server give the same answer.
 // Also loaded by the same-answer check (scripts/same_answer_check.py, through node) to build the very addresses
 // the tabs ask.
 (function (root) {
   "use strict";
+  if (root.LOADMAP) return;   // loaded once per page, however many script tags name it
   var DEFAULT = "https://mf-api-ochre.vercel.app";
 
   // The address of one question: /api/v1/<contract>?<what was chosen>, leaving out what was not chosen.

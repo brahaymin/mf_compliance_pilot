@@ -21,7 +21,7 @@ import contract as C  # noqa: E402
 import server as S  # noqa: E402
 
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
-         "get_breakpoints": "breakpoints"}
+         "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness"}
 needs_node = pytest.mark.skipif(not shutil.which("node"), reason="node builds the addresses the site's tabs ask")
 
 
@@ -66,12 +66,13 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == 4 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 5 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
 
 
 SAME_QUESTIONS = [
     # the choices on the site's page            the same question to the MCP tool
     ({"tab": "summary"}, ("loadmap_summary", {})),
+    ({"tab": "freshness"}, ("loadmap_freshness", {})),
     ({"tab": "passages", "choice": {"when": "current"}}, ("find_waiver_passages", {})),
     ({"tab": "passages", "choice": {"when": "all", "situation": "ira", "family": "DWS", "firm": "Merrill",
                                    "charge": "waive_cdsc", "q": "  403(b) & Roth's "}, "offset": 20},
@@ -116,6 +117,10 @@ def test_an_api_that_is_down_is_said_plainly(monkeypatch):
 
 # ------------------------------------------------------------ the hourly same-answer check itself
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import site_chrome  # noqa: E402
+MENU = [href for href, _, _ in site_chrome.LINKS]
+
 def stand_in(alter=None):
     """An API for the check: consistent answers, with `alter(url, nth time asked)` able to change one."""
     seen = {}
@@ -129,7 +134,9 @@ def stand_in(alter=None):
         name = url.split("/api/v1/")[1].split("?")[0]
         body = {"summary": summary, "passages": {"contract": "passages", "total": 7, "passages": [{"quote": url}]},
                 "changes": {"contract": "changes", "total": 2, "changes": []},
-                "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]}}[name]
+                "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]},
+                "freshness": {"contract": "freshness", "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23"}
+                                                                 for href in MENU]}}[name]
         return 200, json.dumps(alter(url, seen[url], body) if alter else body).encode()
     return fetch
 
@@ -157,3 +164,10 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(wrong_count))
     assert K.main() == 1
     assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == ["situation ira"]
+
+    # A freshness answer that leaves a tab of the menu out: the check must fail.
+    def a_tab_missing(url, nth, body):
+        return {**body, "tabs": body["tabs"][1:]} if url.endswith("/freshness") else body
+    monkeypatch.setattr(C, "fetch", stand_in(a_tab_missing))
+    assert K.main() == 1
+    assert "freshness tabs are not the site's menu" in capsys.readouterr().out

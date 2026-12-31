@@ -1,6 +1,6 @@
 """Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
 
-The contracts (summary, passages, changes, breakpoints) are written down in the API repository, contracts/.
+The contracts (summary, passages, changes, breakpoints, freshness) are written down in the API repository, contracts/.
 The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
 orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
 """
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 

@@ -132,6 +132,29 @@
     setStatus("info", note);
   }
 
+  // How current each tab is: the API's freshness answer (freshness.js asked it), shown as it came. The dates and
+  // their order are the API's; this only writes them out.
+  function freshness(answer) {
+    var lib = answer.library || {}, day = window.MF_FRESH.day;
+    var box = card("How current each tab is", function (article) {
+      var p = el("p", { className: "coverage-meta" });
+      text(p, lib.newest_filing
+        ? "Newest filing in the library: " + day(lib.newest_filing) +
+          (lib.filings != null ? " (" + fmt(lib.filings) + " filings" + (lib.counted_on ? ", counted " + day(lib.counted_on) : "") + ")." : ".")
+        : "The library's newest filing is not on file.");
+      article.appendChild(p);
+      article.appendChild(table(
+        [{ label: "Tab", key: "label" }, { label: "Data through", key: "through" }, { label: "What that date is", key: "basis" }],
+        answer.tabs.map(function (t) { return { label: t.label, through: day(t.data_through) || null, basis: t.basis }; })
+      ));
+    });
+    box.id = "fresh-card";
+    var holder = document.getElementById("fresh-tabs");
+    holder.innerHTML = "";
+    holder.appendChild(box);
+  }
+  if (window.MF_FRESH) window.MF_FRESH.answer.then(freshness).catch(function () {});
+
   // The data comes from the database through the API (data.js); the page keeps no data file.
   window.MF_DATA.get("coverage", "coverage")
     .then(render)

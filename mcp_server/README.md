@@ -54,6 +54,7 @@ opens the SEC filing at that sentence.
 | Tool | What it does |
 |---|---|
 | `loadmap_summary` | What Loadmap has on file: counts, the date the data runs through, and every fund family, situation, firm and charge to choose from. |
+| `loadmap_freshness` | How current the data is: the date each tab of the website runs through, and the library's newest filing |
 | `find_waiver_passages(situation, family, firm, benefit, q, when, offset, limit)` | Waiver passages word for word with their filing and a checked link: the same answer as the Find a passage tab. |
 | `list_wording_changes(offset, limit)` | Wording before and after, each with its filing: the same answer as the What changed tab. |
 | `get_breakpoints(table, amount)` | Sales charge tables as printed, and the printed row that holds an amount: the same answer as the Breakpoints tab. |

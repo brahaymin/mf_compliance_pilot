@@ -25,6 +25,8 @@ REPO = Path(__file__).resolve().parent.parent
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
+ASK = "loadmap_api.js?v=20261231-contract"   # the one script that asks the API's contracts, on every page
+FRESH = "20261231"          # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
 # A page with no accuracy kind carries no accuracy box.
@@ -178,7 +180,9 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
         "    </nav>\n"
         "  </div>\n"
         "</div>\n"
-        f'<div class="site-banner" role="note"><div class="wrap">{html.escape(BANNER)}</div></div>'
+        f'<div class="site-banner" role="note"><div class="wrap"><span>{html.escape(BANNER)}</span>'
+        # How current the tab on screen is: written by freshness.js from the API's answer (contract "freshness").
+        '<span class="fresh" id="fresh"></span></div></div>'
     )
     blocks = {"head": HEAD, "header": header}
     if kind is not None:
@@ -205,6 +209,8 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
         f"  <p class=\"foot-fine\">{html.escape(FOOTER)}</p>\n"
         "</footer>\n"
         f'<script src="site.js?v={LOOK}" defer></script>\n'
+        f'<script src="{ASK}" defer></script>\n'
+        f'<script src="freshness.js?v={FRESH}" defer></script>\n'
         f'<script src="chat.js?v={LOOK}" defer></script>'
     )
     return blocks

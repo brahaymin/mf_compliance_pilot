@@ -229,7 +229,7 @@ def list_names_events(label: str | list[str], since: str | None = None, latest_o
 
 
 # ---------------------------------------------------------------- Loadmap (the API's contracts)
-# The same four questions the site's Loadmap tabs ask (loadmap_api.js), answered by the API and handed back
+# The same questions the site's tabs ask (loadmap_api.js), answered by the API and handed back
 # unchanged. Nothing here filters, counts, names, orders or dates: that is the API's work (its contracts/).
 
 @mcp.tool()
@@ -242,6 +242,18 @@ def loadmap_summary() -> dict:
     number of passages. Use these exact values as arguments to find_waiver_passages. Covered fund families
     are the ones listed; a family not listed has not been read."""
     return C.ask("summary")
+
+
+@mcp.tool()
+@_refusal
+def loadmap_freshness() -> dict:
+    """How current the data is: the date each tab of the website runs through, and the library's newest filing.
+
+    Returns library (filings, newest_filing, counted_on) and tabs: one entry per tab of the website in menu
+    order, with tab (its key), label, page, data_through (the filing date of the newest filing that tab's data
+    was taken from, or null when the tab is not built from dated filings) and basis (what that date is).
+    Use it to say how recent an answer can be before relying on it."""
+    return C.ask("freshness")
 
 
 @mcp.tool()
