@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -101,7 +102,7 @@ def _ensure_jsdom() -> None:
         return
     JSDOM.mkdir(parents=True, exist_ok=True)
     subprocess.check_call(
-        ["npm", "install", "jsdom@25", "--prefix", str(JSDOM), "--no-audit", "--no-fund"],
+        [shutil.which("npm") or "npm", "install", "jsdom@25", "--prefix", str(JSDOM), "--no-audit", "--no-fund"],
         cwd=ROOT,
     )
 

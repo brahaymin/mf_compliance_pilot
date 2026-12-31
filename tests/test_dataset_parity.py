@@ -9,6 +9,7 @@ and checks it shows the same rows. If any of these fail, the site and the MCP ha
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -170,7 +171,7 @@ def _ensure_jsdom():
     jsdom = ROOT / "tests" / ".jsdom"
     if not (jsdom / "node_modules" / "jsdom").exists():
         jsdom.mkdir(parents=True, exist_ok=True)
-        subprocess.check_call(["npm", "install", "jsdom@25", "--prefix", str(jsdom), "--no-audit", "--no-fund"],
+        subprocess.check_call([shutil.which("npm") or "npm", "install", "jsdom@25", "--prefix", str(jsdom), "--no-audit", "--no-fund"],
                               cwd=ROOT)
     return jsdom
 

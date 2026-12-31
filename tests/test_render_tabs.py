@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ def _ensure_jsdom() -> None:
     JSDOM.mkdir(parents=True, exist_ok=True)
     subprocess.check_call(
         [
-            "npm",
+            shutil.which("npm") or "npm",
             "install",
             "jsdom@25",
             "--prefix",
