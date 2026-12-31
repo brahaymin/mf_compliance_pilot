@@ -213,3 +213,23 @@ def test_a_highlight_the_reader_is_not_taken_to_is_not_a_landing(landing):
     landed, why = landing(jumps_back, WAIVER, frag, 1)
     assert not landed and why["highlight"]["why"] == "no painted part of the passage is on screen as the page opens"
     assert why["highlight"]["edges"][0]["exact"] is True
+
+
+def test_an_em_space_or_other_odd_space_inside_the_passage_does_not_hide_it_from_the_check(landing):
+    # a page footer printed inside the paragraph, its words set apart by an em space (real DWS filings do this)
+    odd = WAIVER.replace("Class A NAV Sales sub-heading,", "Class A NAV Sales\u2003sub-heading,\u200b").replace("net asset", "net\u00a0asset")
+    html = page(FILL, f"<p>{odd}</p>", FILL)
+    hay, _ = anchors.visible_document(html)
+    frag = anchors.build_fragment("As described in the relevant prospectus", "members of their families.")
+    (s, e), = anchors.fragment_matches(hay, frag, blocks=None)
+    assert landing(html, hay[s:e], frag, 1)[0]
+
+
+def test_tightly_set_lines_above_and_below_the_passage_are_not_mistaken_for_highlighted_text(landing):
+    # with lines set closer than the letters are tall, the highlight's paint laps a little over the neighbouring lines
+    tight = page(FILL, "<div style='line-height:0.8;width:420px;font-size:18px'>The sentence printed just before it ends here. "
+                 f"{WAIVER} And the sentence printed just after it starts here and runs on for a while.</div>", FILL)
+    frag = anchors.build_fragment("As described in the relevant prospectus", "members of their families.")
+    assert landing(tight, WAIVER, frag, 1)[0]
+    wider = anchors.build_fragment("The sentence printed just before", "members of their families.")
+    assert not landing(tight, WAIVER, wider, 1)[0]            # a highlight that starts a sentence early is still caught

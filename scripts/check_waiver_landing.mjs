@@ -80,8 +80,10 @@ function decodePng(buf) {          // 8-bit RGB or RGBA, not interlaced: what a 
   return { w, h, ch, px };
 }
 function painted(img, r) {         // "painted" | "plain" | "unclear": the share of highlight-coloured pixels in a box
-  const x0 = Math.max(0, Math.ceil(r.x)), x1 = Math.min(img.w, Math.floor(r.x + r.w)), y0 = Math.max(0, Math.ceil(r.y)), y1 = Math.min(img.h, Math.floor(r.y + r.h));
-  if (x1 - x0 < 2 || y1 - y0 < 4) return "unclear";
+  // the middle third of the box's height: on tightly set lines the paint of the line above or below laps over its edge
+  const x0 = Math.max(0, Math.ceil(r.x)), x1 = Math.min(img.w, Math.floor(r.x + r.w));
+  const y0 = Math.max(0, Math.ceil(r.y + r.h / 3)), y1 = Math.min(img.h, Math.floor(r.y + r.h * 2 / 3));
+  if (x1 - x0 < 2 || y1 - y0 < 2) return "unclear";
   let hit = 0;
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = (y * img.w + x) * img.ch; if (img.px[k] > 200 && img.px[k + 1] < 90 && img.px[k + 2] > 200) hit++; }
   const share = hit / ((x1 - x0) * (y1 - y0));
@@ -90,15 +92,17 @@ function painted(img, r) {         // "painted" | "plain" | "unclear": the share
 // Where the passage's edges are on the page: for each copy of the passage in the visible text (compared without
 // spaces), boxes round its first three characters, the three before it, its last three and the three after.
 const EDGES = ({ passage }) => {
+  const GAP = /[\s\u00ad\u200b-\u200d\u2060\ufeff]/;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [], pos = []; let T = "", node; const seen = new Map();
   while ((node = walker.nextNode())) {
     const el = node.parentElement; if (!el) continue;
     let vis = seen.get(el); if (vis === undefined) { vis = el.checkVisibility ? el.checkVisibility() : true; seen.set(el, vis); }
     if (!vis) continue;
-    for (let i = 0; i < node.data.length; i++) { const c = node.data.charCodeAt(i); if (c === 32 || c === 160 || (c >= 9 && c <= 13)) continue; T += node.data[i].toLowerCase(); nodes.push(node); pos.push(i); }
+    // compared without spaces of any kind (an em space between a page's footer words, a no-break space, ...)
+    for (let i = 0; i < node.data.length; i++) { if (GAP.test(node.data[i])) continue; T += node.data[i].toLowerCase(); nodes.push(node); pos.push(i); }
   }
-  const P = passage.replace(/[\u00a0\s]+/g, "").toLowerCase();
+  const P = passage.replace(new RegExp(GAP.source, "g"), "").toLowerCase();
   if (P.length < 6) return { copies: 0 };
   const box = (a, b) => {
     if (a < 0 || b > nodes.length || a >= b) return null;
