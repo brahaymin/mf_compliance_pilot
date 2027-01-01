@@ -5,7 +5,7 @@
    "id": "names",
    "title": "Names Rule: 80% investment policies",
    "definition": "datasets/names.json",
-   "data_sha256": "a389b156e2216887a0651b36e98777548c7db532a0c31b2aefe6e3a896013925",
+   "data_sha256": "d3aec35eaed21bf1eb4d055733f7c1baf6103b4b5b0c3abb7e0c0460cc9776d3",
    "row_count": 1211
   },
   {

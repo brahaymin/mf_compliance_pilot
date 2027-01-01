@@ -10,9 +10,9 @@
   "verdict:no_output (succeeded/max_tokens)": 4,
   "verdict:differs_unattributed": 7,
   "sentence_not_in_visible_text": 3,
-  "no_policy_for_this_fund": 145,
+  "no_policy_for_this_fund": 150,
   "no_answer:succeeded/max_tokens": 1,
-  "quote_check_failed": 2
+  "quote_check_failed": 3
  },
  "rows": [
   {
@@ -4537,6 +4537,78 @@
    "new_sentence": "",
    "verdict": "daily_update",
    "run": "daily-2026-12-29-2026-12-30"
+  },
+  {
+   "series_id": "S000101983",
+   "fund_name": "Equity Partners ETF",
+   "accession": "0001398344-26-022533",
+   "form": "485BPOS",
+   "filing_date": "2026-12-31",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Under normal conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in equity and equity-related securities issued by U.S. and non-U.S. issuers.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
+  },
+  {
+   "series_id": "S000104922",
+   "fund_name": "Synera Funds Japan Active ETF",
+   "accession": "0001398344-26-022533",
+   "form": "485BPOS",
+   "filing_date": "2026-12-31",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "Under normal conditions, the Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in Japanese equity and equity-related securities.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
+  },
+  {
+   "series_id": "S000000374",
+   "fund_name": "BNY Mellon Asset Allocation Fund",
+   "accession": "0000030146-26-000588",
+   "form": "497",
+   "filing_date": "2026-12-31",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
+  },
+  {
+   "series_id": "S000000500",
+   "fund_name": "BNY Mellon Technology Growth Fund",
+   "accession": "0000030146-26-000587",
+   "form": "497",
+   "filing_date": "2026-12-31",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "To pursue its goal, the fund normally invests at least 80% of its net assets, plus any borrowings for investment purposes, in common stocks of growth companies of any size that the fund believes to be leading producers or beneficiaries of technological innovation.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
+  },
+  {
+   "series_id": "S000080125",
+   "fund_name": "FT Vest DJIA ® Dogs 10 Target Income ETF",
+   "accession": "0001445546-26-009903",
+   "form": "497",
+   "filing_date": "2026-12-31",
+   "reason": "no_policy_for_this_fund",
+   "site_sentence": "The Fund will invest at least 80% of its net assets (plus any borrowings for investment purposes) in securities comprising the “Dogs of the Dow” or in options contracts that utilize “Dogs of the Dow” constituents as the reference asset.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
+  },
+  {
+   "series_id": "S000103358",
+   "fund_name": "Easterly Snow All Cap Value Fund",
+   "accession": "0001580642-26-008798",
+   "form": "497",
+   "filing_date": "2026-12-31",
+   "reason": "quote_check_failed",
+   "site_sentence": "Under normal circumstances, the Fund invests at least 80% of its net assets (plus borrowings for investment purposes) in securities of value companies.",
+   "new_sentence": "",
+   "verdict": "daily_update",
+   "run": "daily-2026-12-31-2026-12-31"
   }
  ]
 }

@@ -143,7 +143,7 @@
     "rule": "A later filing is shown for the same fund; the latest one is the current status."
    }
   },
-  "labels_as_of": "2026-12-31",
+  "labels_as_of": "2027-01-01",
   "identifiers": {
    "source": "Each filing's SEC header (trust, CIK, 811- number, series, share classes, tickers) and the SEC mutual fund ticker list; run names_rule site-compare-all-2026-12.",
    "rule": "All identifiers when the fund was tied to this filing's series by the SEC header or an exact SEC fund-list name match (id_match header / sec_list). Otherwise trust, CIK and 811- only when the filing's SEC header lists the series and has a single filer (header_filer), plus the share classes and tickers the header lists under that series ID (header_series). Otherwise left blank, never guessed.",
@@ -516,6 +516,19 @@
       "0001580642-26-008770"
      ]
     ]
+   },
+   {
+    "run": "daily-2026-12-31-2026-12-31",
+    "applied_at": "2027-01-01T22:20:40+00:00",
+    "days": [
+     "2026-12-31"
+    ],
+    "filings_sent": 5,
+    "rows_added": 0,
+    "left_off": 6,
+    "measured_usd": 0.31,
+    "cik_disagreements": 0,
+    "rows": []
    }
   ]
  },
@@ -36691,10 +36704,10 @@
    "formerly_named": [],
    "row_role": "policy",
    "labels": [
-    "policy_change_pending",
+    "policy_change_effective",
     "same_text_as_earlier"
    ],
-   "status_note": "Policy change announced 2026-11-06, effective about 2027-01-01. Same policy text as the 2026-11-05 497 filing.",
+   "status_note": "Policy change announced 2026-11-06, effective 2027-01-01. Same policy text as the 2026-11-05 497 filing.",
    "trust": "SHELTON FUNDS",
    "cik": "778206",
    "file_no_811": "811-04417",
