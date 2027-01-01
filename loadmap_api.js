@@ -1,5 +1,5 @@
 // The one way a Loadmap tab asks the API. The questions and their answers are the contracts (API repository,
-// contracts/): summary, passages, changes, breakpoints, freshness, search, names, coverage. A tab shows what comes back. It does not filter, count,
+// contracts/): summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes. A tab shows what comes back. It does not filter, count,
 // name, order or date anything itself, so the website and the MCP server give the same answer.
 // Also loaded by the same-answer check (scripts/same_answer_check.py, through node) to build the very addresses
 // the tabs ask.
@@ -42,8 +42,17 @@
              accession: choice.accession, offset: offset || 0, limit: limit || 100 };
   }
 
+  // What the Fee changes tab asks for the choices on screen: words (a fund, trust, class or ticker), one fee
+  // line, up or down, and how large a change at least.
+  function feeChangesQuestion(choice, offset, limit) {
+    choice = choice || {};
+    return { q: (choice.q || "").trim(), field: choice.field, direction: choice.direction, min_change: choice.min_change,
+             series_id: choice.series_id, accession: choice.accession, offset: offset || 0, limit: limit || 50 };
+  }
+
   var api = { DEFAULT: DEFAULT, address: address, passagesQuestion: passagesQuestion, changesQuestion: changesQuestion,
-              breakpointsQuestion: breakpointsQuestion, searchQuestion: searchQuestion, namesQuestion: namesQuestion };
+              breakpointsQuestion: breakpointsQuestion, searchQuestion: searchQuestion, namesQuestion: namesQuestion,
+              feeChangesQuestion: feeChangesQuestion };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 

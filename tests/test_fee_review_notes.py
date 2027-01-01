@@ -126,10 +126,22 @@ def test_gate_skips_when_review_file_missing(tmp_path):
     assert g.fee_review_note_findings(load, review=tmp_path / "missing.json", root=tmp_path) == []
 
 
-def test_fees_js_renders_currency_note():
-    js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert "currency_note" in js
-    assert "currency-note" in js
+def test_a_page_that_draws_the_sample_must_show_its_notes(tmp_path):
+    """The gate holds a page to the notes only while it draws the sample. The Fee changes tab asks the API's
+    "fee_changes" contract since 1 Jan 2027 and draws no sample row, so it is not held to them."""
+    review = rev.load_fee_currency_review(SYNTHETIC)
+    labeled = [_sample_fee_row()]
+    assert rev.apply_fee_review_notes(labeled, review) == 1
+    load = lambda name, rows=labeled: {"rows": rows}  # noqa: E731
+    (tmp_path / "fees.js").write_text('window.MF_DATA.get("fee_changes", "fee changes").then(draw);', encoding="utf-8")
+    hits = g.fee_review_note_findings(load, review=review, root=tmp_path)
+    assert [f["check"] for f in hits] == ["fee_review_note_not_shown"] and hits[0]["item"] == "fees.js"
+    (tmp_path / "fees.js").write_text('window.MF_DATA.get("fee_changes", "fee changes").then(function (d) { show(d.rows[0].currency_note); });',
+                                      encoding="utf-8")
+    assert g.fee_review_note_findings(load, review=review, root=tmp_path) == []
+    (tmp_path / "fees.js").write_text('window.LOADMAP.ask("fee_changes", {}).then(draw);', encoding="utf-8")
+    assert g.fee_review_note_findings(load, review=review, root=tmp_path) == []
+    assert 'MF_DATA.get("fee_changes"' not in (ROOT / "fees.js").read_text(encoding="utf-8")
 
 
 def test_live_fee_changes_rows_display_review_notes_when_file_present():

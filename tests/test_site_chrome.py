@@ -117,7 +117,11 @@ def test_accuracy_status_is_honest():
             assert "not every passage has been checked by a person" in acc and "sample checked by a person" in acc
             assert "each link checked to open the filing at those words" in acc
         elif page == "fees.html":
-            assert 'data-accuracy="supervised"' in acc
+            # The tab's rows are read automatically from the funds' own tagged figures (1 Jan 2027): it claims no
+            # check by a person and says the list is not complete.
+            assert 'data-accuracy="automated"' in acc and "Automated, every link checked" in acc
+            assert "Not checked by a person" in acc and "not complete" in acc and "held back" in acc
+            assert "by hand" not in acc and "Supervised" not in acc
         elif page == "etf.html":
             assert 'data-accuracy="supervised"' in acc
             assert "lineage: unreviewed" in acc

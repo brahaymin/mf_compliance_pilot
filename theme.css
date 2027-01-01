@@ -198,6 +198,7 @@ span.chip, a.chip, .type-badge, .ticker-source, .etf-tag, .status-badge, .hit-ki
 .acc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); flex: 0 0 auto; }
 .accuracy-box[data-accuracy="graded"] .acc-dot { background: var(--good); }
 .accuracy-box[data-accuracy="supervised"] .acc-dot { background: var(--link); }
+.accuracy-box[data-accuracy="automated"] .acc-dot { background: var(--link); }
 .acc-more { margin-left: auto; color: var(--link); font-weight: 600; font-size: 14px; }
 .acc-more::after { content: " \25BE"; }
 .accuracy-box[open] .acc-more::after { content: " \25B4"; }

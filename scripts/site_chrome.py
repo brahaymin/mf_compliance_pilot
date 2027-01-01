@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
-ASK = "loadmap_api.js?v=20261231-names"   # the one script that asks the API's contracts, on every page
+ASK = "loadmap_api.js?v=20270101-fees"   # the one script that asks the API's contracts, on every page
 FRESH = "20261231d"         # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
@@ -66,9 +66,10 @@ FOOTER = (
 )
 
 FEES = (
-    "Accuracy: supervised pilot. Every change shown was checked by hand against the fee "
-    "tables of both filings; unconfirmed rows are not published. Not graded on a random "
-    "sample, and not complete: filings without a single Series ID are skipped."
+    "Accuracy: automated, no AI. Every figure is the one the fund tagged in its own yearly update, and both "
+    "links of every row were opened in a real browser and seen to highlight that row of the fee table. Not "
+    "checked by a person. A change that could not be settled from the two filings themselves is held back, so "
+    "the list is not complete. Check the linked SEC document."
 )
 
 ETF = (
@@ -149,6 +150,7 @@ def names_accuracy(names_json: Path) -> str:
 
 
 STATUS_LABEL = {"graded": "Checked against the filings", "supervised": "Supervised pilot",
+                "automated": "Automated, every link checked",
                 "unreviewed": "Not yet graded", "mixed": "Shown on each result"}
 
 # The fonts and the one shared style file, the same on every page. A page's own style file comes after it.
@@ -187,7 +189,7 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
     blocks = {"head": HEAD, "header": header}
     if kind is not None:
         text = {"names": names_text, "fees": FEES, "etf": ETF, "library": LIBRARY}.get(kind, UNREVIEWED)
-        status = {"names": "graded", "fees": "supervised", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
+        status = {"names": "graded", "fees": "automated", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
         blocks["accuracy"] = (
             f'<details class="accuracy-box" data-accuracy="{status}">'
             f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'

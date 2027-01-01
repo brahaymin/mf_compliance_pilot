@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Supervised pilot: confirmed fund expense changes between consecutive public SEC EDGAR prospectus filings. Not legal advice.">
-  <title>Fee changes (supervised pilot) — Loadmap</title>
+  <meta name="description" content="Fee table lines that changed between a fund's yearly prospectus updates, from public SEC EDGAR filings, each linked to the row in the filing. Not legal advice.">
+  <title>Fee changes — Loadmap</title>
 <!-- site-chrome:head -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css?v=20261230-tabs">
 <!-- /site-chrome:head -->
-  <link rel="stylesheet" href="fees.css?v=20261230-look">
+  <link rel="stylesheet" href="fees.css?v=20270101-contract">
 </head>
 <body>
   <a class="sr-only" href="#fees">Skip to fee changes</a>
@@ -39,25 +39,40 @@
   <main class="wrap">
     <header class="hero">
       <div class="hero-card">
-        <p class="pilot-disclaimer">Supervised pilot</p>
+        <p class="pilot-disclaimer">Automated, not legal advice</p>
         <h1>Fee changes</h1>
         <p>
-          Changes in fund expense-table lines between a fund's new prospectus filing and its
-          prior one about a year earlier. Only changes confirmed by hand against both filings
-          are shown. Values are percent of net assets, as filed.
+          Lines of a fund's fee table that differ between its yearly prospectus update and the one before it,
+          by share class. The figures are the ones the fund itself tagged in each filing, in percent of net
+          assets. Each figure opens its filing at that row of the fee table.
         </p>
-        <dl id="fees-meta" class="names-meta"></dl>
+        <p id="feeOnFile" class="sub"></p>
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<details class="accuracy-box" data-accuracy="supervised"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Supervised pilot<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="supervised">Accuracy: supervised pilot. Every change shown was checked by hand against the fee tables of both filings; unconfirmed rows are not published. Not graded on a random sample, and not complete: filings without a single Series ID are skipped.</p></details>
+<details class="accuracy-box" data-accuracy="automated"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Automated, every link checked<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="automated">Accuracy: automated, no AI. Every figure is the one the fund tagged in its own yearly update, and both links of every row were opened in a real browser and seen to highlight that row of the fee table. Not checked by a person. A change that could not be settled from the two filings themselves is held back, so the list is not complete. Check the linked SEC document.</p></details>
 <!-- /site-chrome:accuracy -->
 
-    <p id="status" class="notice info" role="status">Loading fee changes…</p>
+    <div class="filters fees-controls">
+      <label class="grow">Fund, trust, share class or ticker <input id="feeQ" type="search" autocomplete="off" placeholder="for example: balanced, DGIBX, Northern Lights"></label>
+      <label>Fee line <select id="feeField"><option value="">Any</option></select></label>
+      <label>Direction <select id="feeDirection"><option value="">Up or down</option></select></label>
+      <label>Change of at least <select id="feeSize">
+        <option value="">Any size</option>
+        <option value="0.01">0.01 point</option>
+        <option value="0.05">0.05 point</option>
+        <option value="0.1">0.10 point</option>
+        <option value="0.25">0.25 point</option>
+        <option value="1">1.00 point</option>
+      </select></label>
+      <button type="button" id="feeClear" class="clear" hidden>Clear</button>
+    </div>
+    <p id="status" class="notice info" role="status">Loading…</p>
     <section id="fees" class="results" aria-live="polite" aria-label="Fee changes by fund"></section>
+    <div class="fees-more"><button type="button" id="feeMore" class="more" hidden>Show more</button></div>
 
     <footer class="footer">
-      <p>Source: <code>fee_changes.json</code>, confirmed rows from public SEC EDGAR filings only.</p>
+      <p id="feeNote"></p>
     </footer>
   </main>
 <!-- site-chrome:footer -->
@@ -70,11 +85,10 @@
   <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
 </footer>
 <script src="site.js?v=20261230-tabs" defer></script>
-<script src="loadmap_api.js?v=20261231-names" defer></script>
+<script src="loadmap_api.js?v=20270101-fees" defer></script>
 <script src="freshness.js?v=20261231d" defer></script>
 <script src="chat.js?v=20261230-tabs" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="data.js?v=20261230-db" defer></script>
-  <script src="fees.js?v=20261230-db" defer></script>
+  <script src="fees.js?v=20270101-contract" defer></script>
 </body>
 </html>

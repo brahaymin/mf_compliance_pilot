@@ -908,7 +908,10 @@ def fee_review_note_findings(root_load=_load, review=None, root=None):
     js_path = root / "fees.js"
     if js_path.is_file():
         js = js_path.read_text(encoding="utf-8")
-        if "currency_note" not in js:
+        # Only a page that draws this data set has to show its notes. Since 1 Jan 2027 the Fee changes tab asks
+        # the API's "fee_changes" contract (rows read from the yearly updates' own tagged figures) and draws no
+        # row of this sample.
+        if 'MF_DATA.get("fee_changes"' in js and "currency_note" not in js:
             out.append(F(
                 "Fee Changes", "fee_review_note_not_shown", "fees.js",
                 "currency_note not rendered",

@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 TABS = ("waivers.js", "breakpoints.js")
-ASKING = TABS + ("names.js", "coverage.js")          # every script that asks a contract
+ASKING = TABS + ("names.js", "coverage.js", "fees.js")          # every script that asks a contract
 
 
 def read(name: str) -> str:
@@ -37,7 +37,7 @@ def test_a_tab_reaches_the_database_only_through_the_contracts(name):
         assert banned not in js, f"{name} must ask through loadmap_api.js, not {banned}"
 
 
-@pytest.mark.parametrize("name", TABS)
+@pytest.mark.parametrize("name", TABS + ("fees.js",))
 def test_a_tab_works_nothing_out_itself(name):
     js = code(name)
     # No ordering, no picking rows out, no totals of its own, no names of families or firms, no date arithmetic.

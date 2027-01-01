@@ -18,6 +18,9 @@ def _local_fetch(url):
     if url == NAMES:
         answer = json.loads((ROOT / "tests" / "fixtures" / "names_contract_answer.json").read_text(encoding="utf-8"))
         return 200, json.dumps(answer, separators=(",", ":"))
+    if "/api/v1/fee_changes" in url:
+        answer = json.loads((ROOT / "tests" / "fixtures" / "fee_changes_contract_answer.json").read_text(encoding="utf-8"))
+        return 200, json.dumps(answer, separators=(",", ":"))
     if url.endswith("/api/v1/coverage"):
         answer = json.loads((ROOT / "tests" / "fixtures" / "coverage_contract_answer.json").read_text(encoding="utf-8"))
         return 200, json.dumps(answer, separators=(",", ":"))

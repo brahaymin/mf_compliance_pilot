@@ -20,3 +20,11 @@
 #feesSearch { min-width: 16rem; }
 .index-link { font-size: 13px; }
 .fund-card .currency-note { margin: 8px 0 12px; font-size: 14px; }
+/* The tab as it asks the API's fee_changes contract (1 Jan 2027). */
+.fees-controls { margin: 0 0 16px; }
+.fee-table td .fee-filed { display: block; font-size: 12px; color: var(--muted); }
+.fee-table .fee-note { display: block; font-size: 12px; color: var(--muted); max-width: 44ch; }
+.fee-table .fee-class { margin-right: 6px; }
+.fees-more { margin: 16px 0; }
+.fees-controls .grow { flex: 1 1 260px; }
+.fees-controls .grow input { width: 100%; }

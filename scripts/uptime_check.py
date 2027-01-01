@@ -20,7 +20,10 @@ CHECKS = (
     ("priorities.html", ("Free guide", "Not legal advice")),
     ("family-contacts.html", ("Family contacts", "Not legal advice")),
     ("coverage.html", ("Library coverage", "Not legal advice")),
-    ("fees.html", ("Fee changes", "Supervised pilot")),
+    ("fees.html", ("Fee changes", "Automated, every link checked", 'id="feeQ"')),
+    # the Fee changes page's rows, from the API's "fee_changes" contract
+    ("https://mf-api-ochre.vercel.app/api/v1/fee_changes?q=fund&offset=0&limit=50",
+     ('"contract":"fee_changes"', '"rows":[{', '"accession":"', '"highlighted":"')),
     ("https://mf-api-ochre.vercel.app/api/v1/coverage", ('"contract":"coverage"', '"shown":[{', '"by_year":[{')),
     # the Names page's rows, from the API's "names" contract
     ("https://mf-api-ochre.vercel.app/api/v1/names?offset=0&limit=100", ('"contract":"names"', '"rows":[{', '"accession":"')),

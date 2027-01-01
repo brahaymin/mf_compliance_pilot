@@ -1,0 +1,882 @@
+{
+ "about": {
+  "form": "485BPOS",
+  "newest_filing": "2026-10-28",
+  "note": "Each row compares one share class's fee line in two yearly prospectus updates (form 485BPOS), using the figures the fund itself tagged in each filing. A change made by a supplement in between shows here when the next yearly update is filed. Each link opens the filing with the fee table row highlighted and was checked in a real browser. Public SEC EDGAR data. Not legal advice.",
+  "read_through": "2026-10-28"
+ },
+ "all_rows": 94,
+ "contract": "fee_changes",
+ "data_through": "2026-10-28",
+ "limit": 50,
+ "menus": {
+  "directions": [
+   {
+    "id": "up",
+    "label": "Went up"
+   },
+   {
+    "id": "down",
+    "label": "Went down"
+   }
+  ],
+  "fields": [
+   {
+    "id": "management",
+    "label": "Management fees"
+   },
+   {
+    "id": "12b1",
+    "label": "Distribution and/or service (12b-1) fees"
+   },
+   {
+    "id": "other",
+    "label": "Other expenses"
+   },
+   {
+    "id": "acquired",
+    "label": "Acquired fund fees and expenses"
+   },
+   {
+    "id": "total",
+    "label": "Total annual fund operating expenses"
+   },
+   {
+    "id": "waiver",
+    "label": "Fee waiver and/or expense reimbursement"
+   },
+   {
+    "id": "net",
+    "label": "Total annual fund operating expenses after fee waiver"
+   }
+  ]
+ },
+ "offset": 0,
+ "question": {
+  "accession": null,
+  "cik": null,
+  "direction": null,
+  "field": [],
+  "filed_from": null,
+  "filed_to": null,
+  "min_change": null,
+  "q": "Class C",
+  "series_id": null,
+  "ticker": []
+ },
+ "rows": [
+  {
+   "change": -0.13,
+   "change_id": 62,
+   "cik": 1843841,
+   "class_contract_id": "C000238993",
+   "class_name": "Class C",
+   "direction": "down",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DGI Balanced Fund",
+   "new": 0.29,
+   "new_filing": {
+    "accession": "0001580642-26-007191",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-28",
+    "form": "485BPOS",
+    "highlighted": "Other Expenses 0.29% 0.29% 0.29% 0.29% 0.29% 0.29%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007191/dgi-investmenttrust_485b.htm#:~:text=Other%20Expenses,0.29%25,-Acquired",
+    "printed": "0.29",
+    "row_label": "Other Expenses",
+    "value": 0.29
+   },
+   "note": null,
+   "old": 0.42,
+   "old_filing": {
+    "accession": "0001580642-25-006779",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-28",
+    "form": "485BPOS",
+    "highlighted": "Other Expenses 0.42% 0.42% 0.42% 0.42% 0.42% 0.42%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006779/dgi-investmenttrust_485b.htm#:~:text=Other%20Expenses,0.42%25,-Acquired",
+    "printed": "0.42",
+    "row_label": "Other Expenses",
+    "value": 0.42
+   },
+   "series_id": "S000071589",
+   "ticker": null,
+   "trust": "DGI Investment Trust"
+  },
+  {
+   "change": 0.01,
+   "change_id": 61,
+   "cik": 1843841,
+   "class_contract_id": "C000238993",
+   "class_name": "Class C",
+   "direction": "up",
+   "field": "acquired",
+   "field_label": "Acquired fund fees and expenses",
+   "fund_name": "DGI Balanced Fund",
+   "new": 0.11,
+   "new_filing": {
+    "accession": "0001580642-26-007191",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-28",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses1 0.11% 0.11% 0.11% 0.11% 0.11% 0.11%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007191/dgi-investmenttrust_485b.htm#:~:text=Acquired%20Fund%20Fees%20and,0.11%25,-Total",
+    "printed": "0.11",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.11
+   },
+   "note": null,
+   "old": 0.1,
+   "old_filing": {
+    "accession": "0001580642-25-006779",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-28",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses1 0.10% 0.10% 0.10% 0.10% 0.10% 0.10%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006779/dgi-investmenttrust_485b.htm#:~:text=Acquired%20Fund%20Fees%20and,0.10%25,-Total",
+    "printed": "0.10",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.1
+   },
+   "series_id": "S000071589",
+   "ticker": null,
+   "trust": "DGI Investment Trust"
+  },
+  {
+   "change": -0.12,
+   "change_id": 63,
+   "cik": 1843841,
+   "class_contract_id": "C000238993",
+   "class_name": "Class C",
+   "direction": "down",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DGI Balanced Fund",
+   "new": 2.33,
+   "new_filing": {
+    "accession": "0001580642-26-007191",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-28",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 1.33% 1.33% 1.33% 1.58% 2.33% 1.33%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064226007191/dgi-investmenttrust_485b.htm#:~:text=Total%20Annual%20Fund%20Operating,1.33%25,-%281%29",
+    "printed": "2.33",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.33
+   },
+   "note": null,
+   "old": 2.45,
+   "old_filing": {
+    "accession": "0001580642-25-006779",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-28",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 1.45% 1.45% 1.45% 1.70% 2.45% 1.45%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1843841/000158064225006779/dgi-investmenttrust_485b.htm#:~:text=Total%20Annual%20Fund%20Operating,1.45%25,-%281%29",
+    "printed": "2.45",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.45
+   },
+   "series_id": "S000071589",
+   "ticker": null,
+   "trust": "DGI Investment Trust"
+  },
+  {
+   "change": 0.04,
+   "change_id": 92,
+   "cik": 1314414,
+   "class_contract_id": "C000199675",
+   "class_name": "DF Tactical Allocation Fund Class C",
+   "direction": "up",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DF Tactical Allocation Fund",
+   "new": 0.87,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Other Expenses 0.87% 0.87% 0.87%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=Other%20Expenses,0.87%25,-Acquired",
+    "printed": "0.87",
+    "row_label": "Other Expenses",
+    "value": 0.87
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 0.83,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Other Expenses 0.83% 0.83% 0.83%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=Other%20Expenses,0.83%25,-Acquired",
+    "printed": "0.83",
+    "row_label": "Other Expenses",
+    "value": 0.83
+   },
+   "series_id": "S000061654",
+   "ticker": "GLACX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": 0.03,
+   "change_id": 90,
+   "cik": 1314414,
+   "class_contract_id": "C000199675",
+   "class_name": "DF Tactical Allocation Fund Class C",
+   "direction": "up",
+   "field": "acquired",
+   "field_label": "Acquired fund fees and expenses",
+   "fund_name": "DF Tactical Allocation Fund",
+   "new": 0.94,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.94% 0.94% 0.94%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=Acquired%20Fund%20Fees%20and,0.94%25,-Total",
+    "printed": "0.94",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.94
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 0.91,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.91% 0.91% 0.91%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=Acquired%20Fund%20Fees%20and,0.91%25,-Total",
+    "printed": "0.91",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.91
+   },
+   "series_id": "S000061654",
+   "ticker": "GLACX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": 0.07,
+   "change_id": 93,
+   "cik": 1314414,
+   "class_contract_id": "C000199675",
+   "class_name": "DF Tactical Allocation Fund Class C",
+   "direction": "up",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DF Tactical Allocation Fund",
+   "new": 3.56,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.81% 3.56% 2.56%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=Total%20Annual%20Fund%20Operating,2.56%25",
+    "printed": "3.56",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 3.56
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 3.49,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.74% 3.49% 2.49%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating,2.49%25",
+    "printed": "3.49",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 3.49
+   },
+   "series_id": "S000061654",
+   "ticker": "GLACX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.19,
+   "change_id": 94,
+   "cik": 1314414,
+   "class_contract_id": "C000199675",
+   "class_name": "DF Tactical Allocation Fund Class C",
+   "direction": "down",
+   "field": "waiver",
+   "field_label": "Fee waiver and/or expense reimbursement",
+   "fund_name": "DF Tactical Allocation Fund",
+   "new": -0.96,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Fee Waiver and/or Reimbursement(2)(3) (0.96)% (0.96)% (0.96)%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29,%280.96%29%25,-Total",
+    "printed": "0.96",
+    "row_label": "Fee Waiver and/or Reimbursement",
+    "value": -0.96
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": -0.77,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Fee Waiver and/or Reimbursement(2)(3) (0.77)% (0.77)% (0.77)%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=Fee%20Waiver%20and%2For%20Reimbursement%282%29%283%29,%280.77%29%25,-Total",
+    "printed": "0.77",
+    "row_label": "Fee Waiver and/or Reimbursement",
+    "value": -0.77
+   },
+   "series_id": "S000061654",
+   "ticker": "GLACX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.12,
+   "change_id": 91,
+   "cik": 1314414,
+   "class_contract_id": "C000199675",
+   "class_name": "DF Tactical Allocation Fund Class C",
+   "direction": "down",
+   "field": "net",
+   "field_label": "Total annual fund operating expenses after fee waiver",
+   "fund_name": "DF Tactical Allocation Fund",
+   "new": 2.6,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Fee Waiver 1.85% 2.60% 1.60%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=%280.96%29%25-,Total%20Annual%20Fund%20Operating,1.60%25",
+    "printed": "2.60",
+    "row_label": "Total Annual Fund Operating Expenses After Fee Waiver",
+    "value": 2.6
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 2.72,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Fee Waiver 1.97% 2.72% 1.72%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=%280.77%29%25-,Total%20Annual%20Fund%20Operating,1.72%25",
+    "printed": "2.72",
+    "row_label": "Total Annual Fund Operating Expenses After Fee Waiver",
+    "value": 2.72
+   },
+   "series_id": "S000061654",
+   "ticker": "GLACX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.06,
+   "change_id": 15,
+   "cik": 1314414,
+   "class_contract_id": "C000148993",
+   "class_name": "DF Tactical Dividend Fund Class C",
+   "direction": "down",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DF Tactical Dividend Fund",
+   "new": 0.55,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "0.55% 0.55% 0.55%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.55%25,0.55%25,-Total",
+    "printed": "0.55",
+    "row_label": "Other Expenses",
+    "value": 0.55
+   },
+   "note": null,
+   "old": 0.61,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "0.61% 0.61% 0.58%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.61%25,0.58%25",
+    "printed": "0.61",
+    "row_label": "Other Expenses",
+    "value": 0.61
+   },
+   "series_id": "S000042237",
+   "ticker": "PWDCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.08,
+   "change_id": 16,
+   "cik": 1314414,
+   "class_contract_id": "C000148993",
+   "class_name": "DF Tactical Dividend Fund Class C",
+   "direction": "down",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DF Tactical Dividend Fund",
+   "new": 2.55,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Expense Recapture 1.80% 2.55% 1.55%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.55%25-,Total%20Annual%20Fund%20Operating,1.55%25",
+    "printed": "2.55",
+    "row_label": "Total Annual Fund Operating Expenses After Expense Recapture",
+    "value": 2.55
+   },
+   "note": null,
+   "old": 2.63,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Expense Recapture 1.88% 2.63% 1.58%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.00%25-,Total%20Annual%20Fund%20Operating,1.58%25",
+    "printed": "2.63",
+    "row_label": "Total Annual Fund Operating Expenses After Expense Recapture",
+    "value": 2.63
+   },
+   "series_id": "S000042237",
+   "ticker": "PWDCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.06,
+   "change_id": 6,
+   "cik": 1314414,
+   "class_contract_id": "C000091244",
+   "class_name": "DF Tactical Income Fund Class C",
+   "direction": "down",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DF Tactical Income Fund",
+   "new": 0.49,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "0.49% 0.49% 0.49%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.49%25,0.49%25,-Acquired",
+    "printed": "0.49",
+    "row_label": "Other Expenses",
+    "value": 0.49
+   },
+   "note": null,
+   "old": 0.55,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "0.55% 0.55% 0.55%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.55%25,0.55%25,-Acquired",
+    "printed": "0.55",
+    "row_label": "Other Expenses",
+    "value": 0.55
+   },
+   "series_id": "S000029686",
+   "ticker": "PWRCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": 0.08,
+   "change_id": 5,
+   "cik": 1314414,
+   "class_contract_id": "C000091244",
+   "class_name": "DF Tactical Income Fund Class C",
+   "direction": "up",
+   "field": "acquired",
+   "field_label": "Acquired fund fees and expenses",
+   "fund_name": "DF Tactical Income Fund",
+   "new": 0.28,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.28% 0.28% 0.28%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.49%25-,Acquired%20Fund%20Fees%20and,0.28%25,-Total",
+    "printed": "0.28",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.28
+   },
+   "note": null,
+   "old": 0.2,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.20% 0.20% 0.20%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.55%25-,Acquired%20Fund%20Fees%20and,0.20%25,-Total",
+    "printed": "0.20",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.2
+   },
+   "series_id": "S000029686",
+   "ticker": "PWRCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": 0.02,
+   "change_id": 7,
+   "cik": 1314414,
+   "class_contract_id": "C000091244",
+   "class_name": "DF Tactical Income Fund Class C",
+   "direction": "up",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DF Tactical Income Fund",
+   "new": 2.77,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.02% 2.77% 1.77%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.28%25-,Total%20Annual%20Fund%20Operating,1.77%25",
+    "printed": "2.77",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.77
+   },
+   "note": null,
+   "old": 2.75,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.00% 2.75% 1.75%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.20%25-,Total%20Annual%20Fund%20Operating,1.75%25",
+    "printed": "2.75",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.75
+   },
+   "series_id": "S000029686",
+   "ticker": "PWRCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.34,
+   "change_id": 19,
+   "cik": 1314414,
+   "class_contract_id": "C000169556",
+   "class_name": "DF Tactical Momentum Fund Class C Shares",
+   "direction": "down",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DF Tactical Momentum Fund",
+   "new": 0.66,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "0.66% 0.66% 0.66%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=Expenses-,0.66%25,0.66%25,-Total",
+    "printed": "0.66",
+    "row_label": "Other Expenses",
+    "value": 0.66
+   },
+   "note": null,
+   "old": 1.0,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "1.00% 1.00% 0.77%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=Expenses-,1.00%25,0.77%25",
+    "printed": "1.00",
+    "row_label": "Other Expenses",
+    "value": 1.0
+   },
+   "series_id": "S000053876",
+   "ticker": "MOJCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.34,
+   "change_id": 20,
+   "cik": 1314414,
+   "class_contract_id": "C000169556",
+   "class_name": "DF Tactical Momentum Fund Class C Shares",
+   "direction": "down",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DF Tactical Momentum Fund",
+   "new": 2.66,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Expense Recapture 1.91% 2.66% 1.66%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.66%25-,Total%20Annual%20Fund%20Operating,1.66%25",
+    "printed": "2.66",
+    "row_label": "Total Annual Fund Operating Expenses After Expense Recapture",
+    "value": 2.66
+   },
+   "note": null,
+   "old": 3.0,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses After Expense Recapture 2.25% 3.00% 2.00%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.23%25-,Total%20Annual%20Fund%20Operating,2.00%25",
+    "printed": "3.00",
+    "row_label": "Total Annual Fund Operating Expenses After Expense Recapture",
+    "value": 3.0
+   },
+   "series_id": "S000053876",
+   "ticker": "MOJCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": 0.11,
+   "change_id": 83,
+   "cik": 1314414,
+   "class_contract_id": "C000193678",
+   "class_name": "DF Tactical Yield Fund Class C",
+   "direction": "up",
+   "field": "other",
+   "field_label": "Other expenses",
+   "fund_name": "DF Tactical Yield Fund",
+   "new": 0.64,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "0.64% 0.64% 0.64%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.64%25,0.64%25,-Acquired",
+    "printed": "0.64",
+    "row_label": "Other Expenses",
+    "value": 0.64
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 0.53,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "0.53% 0.53% 0.53%",
+    "highlights": "figures",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.53%25,0.53%25,-Acquired",
+    "printed": "0.53",
+    "row_label": "Other Expenses",
+    "value": 0.53
+   },
+   "series_id": "S000059058",
+   "ticker": "FLOCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.2,
+   "change_id": 82,
+   "cik": 1314414,
+   "class_contract_id": "C000193678",
+   "class_name": "DF Tactical Yield Fund Class C",
+   "direction": "down",
+   "field": "acquired",
+   "field_label": "Acquired fund fees and expenses",
+   "fund_name": "DF Tactical Yield Fund",
+   "new": 0.54,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.54% 0.54% 0.54%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.64%25-,Acquired%20Fund%20Fees%20and,0.54%25,-Total",
+    "printed": "0.54",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.54
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 0.74,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Acquired Fund Fees and Expenses(1) 0.74% 0.74% 0.74%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.53%25-,Acquired%20Fund%20Fees%20and,0.74%25,-Total",
+    "printed": "0.74",
+    "row_label": "Acquired Fund Fees and Expenses",
+    "value": 0.74
+   },
+   "series_id": "S000059058",
+   "ticker": "FLOCX",
+   "trust": "Northern Lights Fund Trust"
+  },
+  {
+   "change": -0.09,
+   "change_id": 84,
+   "cik": 1314414,
+   "class_contract_id": "C000193678",
+   "class_name": "DF Tactical Yield Fund Class C",
+   "direction": "down",
+   "field": "total",
+   "field_label": "Total annual fund operating expenses",
+   "fund_name": "DF Tactical Yield Fund",
+   "new": 2.83,
+   "new_filing": {
+    "accession": "0001580642-26-007117",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2026-10-26",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.08% 2.83% 1.83%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064226007117/donoghue-funds_485b.htm#:~:text=0.54%25-,Total%20Annual%20Fund%20Operating,1.83%25",
+    "printed": "2.83",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.83
+   },
+   "note": "the earlier filing tags this class's number onto the column headed \"Class A\"; the figure is taken from the column printed under the class's own name, \"Class C\"",
+   "old": 2.92,
+   "old_filing": {
+    "accession": "0001580642-25-006761",
+    "columns": [
+     "Class C"
+    ],
+    "filing_date": "2025-10-27",
+    "form": "485BPOS",
+    "highlighted": "Total Annual Fund Operating Expenses 2.17% 2.92% 1.92%",
+    "highlights": "row",
+    "link": "https://www.sec.gov/Archives/edgar/data/1314414/000158064225006761/donoghuefunds_485bpos.htm#:~:text=0.74%25-,Total%20Annual%20Fund%20Operating,1.92%25",
+    "printed": "2.92",
+    "row_label": "Total Annual Fund Operating Expenses",
+    "value": 2.92
+   },
+   "series_id": "S000059058",
+   "ticker": "FLOCX",
+   "trust": "Northern Lights Fund Trust"
+  }
+ ],
+ "source": "database",
+ "total": 18,
+ "version": "1.0"
+}

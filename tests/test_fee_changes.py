@@ -115,8 +115,6 @@ def test_fund_type_split_labels_and_newest_first():
     assert fees.fund_type("") == "Unclassified" and fees.fund_type("X Bond Fund") == "Mutual fund"
     dates = [r["filing_date_new"] for r in rows]
     assert dates == sorted(dates, reverse=True)
-    js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert 'filter.value = "all"' in js and "type-badge" in js and 'data-type' in js
 
 
 def test_tickers_never_guessed_and_search_present():
@@ -130,9 +128,6 @@ def test_tickers_never_guessed_and_search_present():
             assert r["ticker_source"] in ("DB", "SEC")
             if r["ticker_source"] == "SEC":
                 assert r["ticker"] in sec_allowed
-    js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert '"no ticker"' in js and "feesSearch" in js and "data-search" in js
-    assert "ticker-source" in js
 
 
 def test_rows_link_primary_documents_from_edgar_map():
@@ -148,17 +143,16 @@ def test_rows_link_primary_documents_from_edgar_map():
             assert base.startswith(fees.EDGAR) and r[acc_key].replace("-", "") in base
             assert frag.startswith(":~:text=")
             assert "Annual%20Fund%20Operating%20Expenses" not in frag or "Total" in frag
-    js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert "index-link" in js and "waiver-link" in js
-    assert "Annual%20Fund%20Operating%20Expenses" not in js
-    assert "doc + FRAG" not in js and "FRAG" not in js
 
 
-def test_fees_js_keeps_index_and_waiver_link_hooks():
-    """A merge that drops index-link or waiver-link from fees.js must fail CI."""
+def test_the_sample_is_no_longer_what_the_tab_draws():
+    """Since 1 Jan 2027 the Fee changes tab asks the API's "fee_changes" contract, whose rows are read from the
+    yearly updates' own tagged figures, and draws no row of this November sample (tests/test_fee_changes_tab.py).
+    The sample's file and its exporter are kept, and the tests here keep checking them, until the CEO decides on
+    removing them (pipeline repository, docs/open-list.md)."""
     js = (ROOT / "fees.js").read_text(encoding="utf-8")
-    assert "index-link" in js
-    assert "waiver-link" in js
+    assert 'LOADMAP.ask("fee_changes"' in js and "MF_DATA" not in js
+    assert (ROOT / "fee_changes.json").is_file()
 
 
 def test_tickers_db_first_then_sec_and_labeled():

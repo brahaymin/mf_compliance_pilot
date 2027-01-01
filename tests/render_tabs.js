@@ -6,7 +6,7 @@ const { JSDOM, VirtualConsole } = require("jsdom");
 const ROOT = path.resolve(__dirname, "..");
 
 const TABS = [
-  { name: "fees", html: "fees.html", script: "fees.js", selector: "#fees .fund-card" },
+  { name: "fees", html: "fees.html", script: "fees.js", pre: ["loadmap_api.js"], selector: "#fees .fund-card", at: "?q=Class%20C" },
   { name: "etf", html: "etf.html", script: "etf.js", selector: "#etf .fund-card" },
   { name: "names", html: "index.html", script: "names.js", pre: ["loadmap_api.js"], selector: "#names tbody tr" },
   { name: "priorities", html: "priorities.html", script: "priorities.js", selector: "#priorityList article, #priorityList .card, #priorityList li, #priorityList .idea" },
@@ -22,6 +22,10 @@ const SITE_DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "site_data_fil
 // (tests/fixtures/names_contract_answer.json, taken from the API repository's locked answers).
 const NAMES_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "names_contract_answer.json"), "utf8");
 
+// The Fee changes tab asks the API's "fee_changes" contract; a locked answer of it (the API repository's locked
+// answer to q=Class C) stands in the same way.
+const FEES_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "fee_changes_contract_answer.json"), "utf8");
+
 // The Coverage tab asks the API's "coverage" contract; a locked answer of it stands in the same way.
 const COVERAGE_ANSWER = fs.readFileSync(path.join(__dirname, "fixtures", "coverage_contract_answer.json"), "utf8");
 
@@ -29,6 +33,9 @@ function localFetch(url) {
   const raw = String(url);
   if (/\/api\/v1\/coverage(\?|$)/.test(raw)) {
     return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(COVERAGE_ANSWER), text: async () => COVERAGE_ANSWER });
+  }
+  if (/\/api\/v1\/fee_changes(\?|$)/.test(raw)) {
+    return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(FEES_ANSWER), text: async () => FEES_ANSWER });
   }
   if (/\/api\/v1\/names(\?|$)/.test(raw)) {
     return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(NAMES_ANSWER), text: async () => NAMES_ANSWER });
@@ -70,7 +77,7 @@ async function runTab(tab) {
   virtualConsole.on("error", (err) => errors.push(err));
   const html = fs.readFileSync(path.join(ROOT, tab.html), "utf8");
   const dom = new JSDOM(html, {
-    url: "https://pilot.test/" + tab.html,
+    url: "https://pilot.test/" + tab.html + (tab.at || ""),
     runScripts: "outside-only",
     pretendToBeVisual: true,
     virtualConsole,
@@ -411,15 +418,36 @@ async function runTab(tab) {
     if (!/Every policy sentence was checked word for word/.test(window.document.getElementById("names-meta").textContent)) errors.push(new Error("names card lacks its checks line"));
   }
   if (tab.name === "fees") {
-    window.document.querySelectorAll("#fees .ticker").forEach(function (n) {
-      var text = (n.textContent || "").trim();
-      if (text === "no ticker") return;
-      var label = n.querySelector(".ticker-source");
-      var src = label && (label.textContent || "").trim();
-      if (!src || (src !== "DB" && src !== "SEC")) {
-        errors.push(new Error("fees ticker lacks source label: " + JSON.stringify(text)));
-      }
+    // The tab draws the answer and nothing else: every row, in the answer's order, with the answer's figures' links.
+    const answer = JSON.parse(FEES_ANSWER);
+    const doc = window.document;
+    const lines = doc.querySelectorAll("#fees .fee-table tbody tr");
+    if (lines.length !== answer.rows.length) errors.push(new Error("fees drew " + lines.length + " rows; the answer has " + answer.rows.length));
+    const links = Array.prototype.map.call(doc.querySelectorAll("#fees .fee-table tbody a"), (a) => a.getAttribute("href"));
+    const want = [];
+    answer.rows.forEach((r) => { want.push(r.old_filing.link, r.new_filing.link); });
+    if (JSON.stringify(links) !== JSON.stringify(want)) errors.push(new Error("fees links are not the answer's, in its order"));
+    const opens = Array.prototype.filter.call(doc.querySelectorAll("#fees .fee-table tbody a"), (a) => a.target !== "_blank" || a.rel !== "noopener");
+    if (opens.length) errors.push(new Error("a fees link does not open in a new tab"));
+    const cards = [];
+    answer.rows.forEach((r) => { const k = r.series_id + "|" + r.new_filing.accession; if (cards[cards.length - 1] !== k) cards.push(k); });
+    if (hits !== cards.length) errors.push(new Error("fees drew " + hits + " cards; the answer changes fund or filing " + cards.length + " times"));
+    const names = Array.prototype.map.call(doc.querySelectorAll("#fees .fund-card h2"), (n) => n.textContent);
+    if (names[0] !== answer.rows[0].fund_name) errors.push(new Error("fees first card is not the answer's first fund: " + names[0]));
+    const first = lines[0].textContent, r0 = answer.rows[0];
+    [r0.class_name, r0.field_label, r0.old_filing.value.toFixed(2) + "%", r0.new_filing.value.toFixed(2) + "%"].forEach((part) => {
+      if (first.indexOf(part) === -1) errors.push(new Error("fees first row lacks " + JSON.stringify(part) + ": " + first));
     });
+    const tickers = Array.prototype.map.call(doc.querySelectorAll("#fees .fee-table .ticker"), (n) => n.textContent);
+    if (JSON.stringify(tickers) !== JSON.stringify(answer.rows.filter((r) => r.ticker).map((r) => r.ticker))) errors.push(new Error("fees tickers are not the answer's"));
+    if (status !== "Showing " + answer.rows.length + " of " + answer.total + " changes that fit. Check each against the SEC filing.") errors.push(new Error("fees status: " + status));
+    const onFile = doc.getElementById("feeOnFile").textContent;
+    if (onFile.indexOf(answer.all_rows.toLocaleString() + " fee changes on file") !== 0) errors.push(new Error("fees count on file: " + onFile));
+    if (doc.getElementById("feeNote").textContent !== answer.about.note) errors.push(new Error("fees note is not the answer's"));
+    const fields = Array.prototype.map.call(doc.querySelectorAll("#feeField option"), (o) => o.value).filter(Boolean);
+    if (JSON.stringify(fields) !== JSON.stringify(answer.menus.fields.map((m) => m.id))) errors.push(new Error("fees fee-line menu is not the answer's"));
+    const ways = Array.prototype.map.call(doc.querySelectorAll("#feeDirection option"), (o) => o.value).filter(Boolean);
+    if (JSON.stringify(ways) !== JSON.stringify(answer.menus.directions.map((m) => m.id))) errors.push(new Error("fees direction menu is not the answer's"));
   }
   if (errors.length) {
     const msg = errors.map((e) => (e && e.stack) || String(e)).join("\n");
