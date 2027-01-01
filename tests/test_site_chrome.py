@@ -123,12 +123,13 @@ def test_accuracy_status_is_honest():
             assert "Not checked by a person" in acc and "not complete" in acc and "held back" in acc
             assert "by hand" not in acc and "Supervised" not in acc
         elif page == "etf.html":
-            assert 'data-accuracy="supervised"' in acc
-            assert "lineage: unreviewed" in acc
-            assert "288 of 297 active share classes" in acc
-            assert "labeled net cap" in acc and "fee-update-pending" in acc
-            assert "Inactive classes are hidden" in acc
-            assert "Read the full filing" in acc
+            # The tab's classes are read automatically from the funds' own tagged figures (1 Jan 2027; until then
+            # it showed the hand-reviewed November sample): it claims no check by a person, says where the "ETF
+            # class" label comes from and says the list is not complete.
+            assert 'data-accuracy="automated"' in acc and "Automated, every link checked" in acc
+            assert "own name for it" in acc and "opened in a real browser" in acc
+            assert "Not checked by a person" in acc and "not complete" in acc and "left out" in acc
+            assert "by hand" not in acc and "Supervised" not in acc and "288 of 297" not in acc
         else:
             assert 'data-accuracy="unreviewed"' in acc
 

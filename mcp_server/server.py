@@ -34,7 +34,8 @@ mcp = MCPServer(
         "and breakpoint tables use loadmap_summary, find_waiver_passages, list_wording_changes and get_breakpoints; "
         "for a fund's 80% investment policy (Names Rule) use find_names_policy, list_names_events and "
         "find_names_rule_rows; for fee table lines that changed between a fund's prospectus updates use "
-        "find_fee_changes; to search everything published by words use search_library. "
+        "find_fee_changes; for funds that offer an ETF share class beside mutual fund share classes, with each "
+        "class's expenses, use find_etf_classes; to search everything published by words use search_library. "
         "They return the API's contract answers, the same ones the site's tabs show; do not recount, re-filter or "
         "reorder them, and report data_through as how far the data runs. Always cite each row's accession number, "
         "filing date and link (it opens the filing at the quoted words). Quote wording word for word; never "
@@ -245,6 +246,31 @@ def find_fee_changes(q: str | None = None, field: str | None = None, direction: 
     supplement in between shows when the next update is filed. Report the figures as given, do not recompute them,
     and cite both accession numbers and links."""
     return C.ask("fee_changes", C.fee_changes_question(q, field, direction, min_change, series_id, accession, offset, limit))
+
+
+@mcp.tool()
+@_refusal
+def find_etf_classes(q: str | None = None, ticker: str | list[str] | None = None, series_id: str | None = None,
+                     cik: int | None = None, offset: int = 0, limit: int = 25) -> dict:
+    """Funds that offer an ETF share class beside mutual fund share classes of the same portfolio, each class with
+    its expenses from the fund's newest prospectus update (form 485BPOS): the same answer as the site's MF to ETF
+    tab.
+
+    q: words to look for, as typed (fund name, trust, share class name, ticker, series or class ID). ticker: one or
+    more tickers; funds with a share class that has any of them. series_id: one fund (S000...). cik: one trust.
+    offset, limit: paging, in funds (limit up to 100).
+
+    Returns the API's "etf_classes" contract unchanged: total (funds that fit), all_funds, all_classes,
+    all_etf_classes, funds (each with fund_name, series_id, trust, cik and classes: the ETF class first, each with
+    class_name, ticker, etf (true for the ETF class), its filing (accession, form, filing_date), total and net
+    (each with value in percent, printed (the filing's own characters), row_label and link, which opens the filing
+    at that row of the fee table; net is null when the filing prints none) and a note where a filer's tagging
+    mistake was put right from the filing itself) and about. A fund always comes with all of its classes shown.
+    Which class is the ETF class is the SEC's own name for it; the figures are the ones the fund tagged. The list
+    is read automatically, is not checked by a person and is not complete: a fund whose figures or links could not
+    be confirmed is left out. Report the figures as given, do not rank the classes or work out a difference unless
+    asked, and cite the accession number and link of each figure."""
+    return C.ask("etf_classes", C.etf_classes_question(q, ticker, series_id, cik, offset, limit))
 
 
 def main() -> None:

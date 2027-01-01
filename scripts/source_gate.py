@@ -988,7 +988,10 @@ def etf_fee_review_note_findings(root_load=_load, review=None, root=None):
     etf = root_load("etf_lineage.json") or {}
     root = Path(root) if root else REPO
     js_path = root / "etf.js"
-    if js_path.is_file():
+    # Only a page that draws this data set has to show its notes. Since 1 Jan 2027 the MF to ETF tab asks the
+    # API's "etf_classes" contract (classes read from the yearly updates' own tagged figures) and draws no row of
+    # this sample.
+    if js_path.is_file() and 'MF_DATA.get("etf_lineage"' in js_path.read_text(encoding="utf-8"):
         js = js_path.read_text(encoding="utf-8")
         for token, why in (
             ("currency_note", "etf.js must render each class currency_note"),

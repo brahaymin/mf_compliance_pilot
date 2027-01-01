@@ -137,11 +137,21 @@ def test_open_item_fund_names_are_unchanged():
             assert r["fund_name"] == LOCKED_NAMES[r["series_id"]]
 
 
-def test_etf_js_renders_notes_index_and_dates():
-    js = (ROOT / "etf.js").read_text(encoding="utf-8")
-    for token in ("currency_note", "currency-note", "index_url", "EDGAR index",
-                  "link_label", "fee-date", "fee_not_current_note"):
-        assert token in js
+def test_a_page_that_draws_the_sample_must_show_its_notes(tmp_path):
+    """The gate holds a page to the sample's notes only while it draws the sample. The MF to ETF tab asks the API's
+    "etf_classes" contract since 1 Jan 2027 and draws no sample row, so it is not held to them (changed on purpose:
+    until then this test read the four tokens in etf.js itself)."""
+    def on_page(script: str) -> list[str]:
+        (tmp_path / "etf.js").write_text(script, encoding="utf-8")
+        return [f["detail"] if "detail" in f else str(f) for f in g.etf_fee_review_note_findings(root=tmp_path)
+                if f.get("item") == "etf.js"]
+
+    draws = 'window.MF_DATA.get("etf_lineage", "the fund list").then(function (d) { show(%s); });'
+    assert len(on_page(draws % "d.rows")) == 4                               # none of the four notes drawn
+    assert len(on_page(draws % "c.currency_note, c.index_url")) == 2
+    assert on_page(draws % 'c.currency_note, c.index_url, c.link_label, "fee-date"') == []
+    assert on_page('window.LOADMAP.ask("etf_classes", {}).then(draw);') == []
+    assert 'MF_DATA.get("etf_lineage"' not in (ROOT / "etf.js").read_text(encoding="utf-8")
 
 
 def test_apply_is_idempotent_on_published_rows(tmp_path):

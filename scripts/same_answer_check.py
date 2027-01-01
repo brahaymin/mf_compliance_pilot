@@ -39,6 +39,7 @@ console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "search") return L.address(base, "search", L.searchQuestion(a.q, a.scope, a.offset, a.limit));
   if (a.tab === "names") return L.address(base, "names", L.namesQuestion(a.choice, a.offset, a.limit));
   if (a.tab === "fee_changes") return L.address(base, "fee_changes", L.feeChangesQuestion(a.choice, a.offset, a.limit));
+  if (a.tab === "etf_classes") return L.address(base, "etf_classes", L.etfClassesQuestion(a.choice, a.offset, a.limit));
   return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
 })));
 """
@@ -88,6 +89,8 @@ def mcp_answer(server, ask: dict) -> dict:
                                            "offset": ask.get("offset", 0), "limit": ask.get("limit", 100)}),
         "fee_changes": ("find_fee_changes", {**{k: c.get(k) for k in FEE_CHOICES},
                                              "offset": ask.get("offset", 0), "limit": ask.get("limit", 50)}),
+        "etf_classes": ("find_etf_classes", {**{k: c.get(k) for k in ETF_CHOICES},
+                                             "offset": ask.get("offset", 0), "limit": ask.get("limit", 25)}),
     }[ask["tab"]]
     args = {k: v for k, v in args.items() if v is not None}
     try:
@@ -125,6 +128,29 @@ def names_questions(names: dict) -> list[dict]:
 
 
 FEE_CHOICES = ("q", "field", "direction", "min_change", "series_id", "accession")
+
+
+ETF_CHOICES = ("q", "ticker", "series_id", "cik")
+
+
+def etf_questions(etfs: dict) -> list[dict]:
+    """The MF to ETF tab: landing (its first ten funds), "Show more", words that fit, words with odd characters,
+    words that fit nothing, and one fund asked for by its name, its series ID, a ticker and its trust."""
+    first = (etfs["funds"] or [{}])[0]
+    ticker = next((c["ticker"] for c in first.get("classes") or [] if c.get("ticker")), None)
+    asks = [
+        {"tab": "etf_classes", "choice": {}, "limit": 10},
+        {"tab": "etf_classes", "choice": {}, "offset": 10},
+        {"tab": "etf_classes", "choice": {"q": " ETF "}},
+        {"tab": "etf_classes", "choice": {"q": "S&P 500 caf\u00e9"}, "limit": 5},
+        {"tab": "etf_classes", "choice": {"q": "zzzz not in any filing"}},
+        {"tab": "etf_classes", "choice": {"q": (first.get("fund_name") or "fund")[:30]}},
+        {"tab": "etf_classes", "choice": {"series_id": first.get("series_id")}},
+        {"tab": "etf_classes", "choice": {"cik": first.get("cik")}, "limit": 5},
+    ]
+    if ticker:
+        asks.append({"tab": "etf_classes", "choice": {"ticker": ticker}})
+    return asks
 
 
 def fee_questions(fees: dict) -> list[dict]:
@@ -192,9 +218,10 @@ def main() -> int:
     tables = C.ask("breakpoints")["tables"]
     names = C.ask("names", C.names_question(limit=20))
     fees = C.ask("fee_changes", C.fee_changes_question(limit=20))
-    asks = questions(summary, tables) + names_questions(names) + fee_questions(fees)
+    etfs = C.ask("etf_classes", C.etf_classes_question(limit=100))
+    asks = questions(summary, tables) + names_questions(names) + fee_questions(fees) + etf_questions(etfs)
     urls = site_addresses(asks)
-    differ, totals, fee_totals = [], {}, {}
+    differ, totals, fee_totals, etf_totals = [], {}, {}, {}
     for ask, url in zip(asks, urls):
         site, mcp = site_answer(url), mcp_answer(S, ask)
         if site["status"] != 200 or site != mcp:
@@ -203,6 +230,8 @@ def main() -> int:
             totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
         elif ask["tab"] == "fee_changes":
             fee_totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
+        elif ask["tab"] == "etf_classes" and not ask.get("offset"):
+            etf_totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
 
     def total(**choice):
         return totals.get(json.dumps(choice, sort_keys=True))
@@ -277,6 +306,20 @@ def main() -> int:
     dated = [t.get("current_through") for t in fresh["tabs"] if t["page"] == "fees.html"]
     if dated != [fees["data_through"]]:
         wrong.append(f"fee changes: the tab's date is {dated}; its own answer says {fees['data_through']}")
+    # The MF to ETF tab: asking with no choice totals every fund; every fund has an ETF class and another class;
+    # when one answer holds every fund, its classes are the counts the answer states; and the date in the tab's top
+    # bar (freshness) is the date the answer itself gives.
+    if etfs["total"] != etfs["all_funds"] or etf_totals.get("{}") != etfs["all_funds"]:
+        wrong.append("mf to etf: asking with no choice does not total every fund")
+    if any(not any(c["etf"] for c in f["classes"]) or all(c["etf"] for c in f["classes"]) for f in etfs["funds"]):
+        wrong.append("mf to etf: a fund is shown without an ETF class and another class")
+    if len(etfs["funds"]) == etfs["all_funds"] and (
+            sum(len(f["classes"]) for f in etfs["funds"]) != etfs["all_classes"]
+            or sum(1 for f in etfs["funds"] for c in f["classes"] if c["etf"]) != etfs["all_etf_classes"]):
+        wrong.append("mf to etf: the classes shown are not the counts the answer states")
+    dated = [t.get("current_through") for t in fresh["tabs"] if t["page"] == "etf.html"]
+    if dated != [etfs["data_through"]]:
+        wrong.append(f"mf to etf: the tab's date is {dated}; its own answer says {etfs['data_through']}")
     print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
                       "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
     return 1 if differ or wrong else 0

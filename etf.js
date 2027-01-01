@@ -1,161 +1,108 @@
+// The MF to ETF tab. It asks the API's "etf_classes" contract (loadmap_api.js) and draws what comes back: which
+// funds fit, their order, their classes and the order of those, the counts, the figures and the links are all the
+// API's. This script only lays the funds out, one card per fund with its share classes, and writes dates and
+// figures the way the site writes them. It ranks and compares nothing.
 (function () {
   "use strict";
-  var list = document.getElementById("etf"), status = document.getElementById("status"),
-    meta = document.getElementById("etf-meta"), q = document.getElementById("etf-q"), cards = [];
-  function el(tag, o, kids) {
-    var n = document.createElement(tag); o = o || {};
-    if (o.text != null) n.textContent = o.text;
-    if (o.cls) n.className = o.cls;
-    if (o.href) { n.href = o.href; n.target = "_blank"; n.rel = "noopener"; }
-    if (o.colspan) n.colSpan = o.colspan;
-    (kids || []).forEach(function (k) { n.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
+  var LOADMAP = window.LOADMAP, FIRST = 10, PAGE = 25;
+  function $(id) { return document.getElementById(id); }
+  var els = { q: $("etfQ"), clear: $("etfClear"), status: $("status"), list: $("etf"), more: $("etfMore"),
+              onFile: $("etfOnFile"), note: $("etfNote") };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var shown = 0, asking = 0, timer = null;
+
+  function el(tag, opts, kids) {
+    var n = document.createElement(tag);
+    opts = opts || {};
+    if (opts.text != null) n.textContent = opts.text;
+    if (opts.cls) n.className = opts.cls;
+    if (opts.title) n.title = opts.title;
+    if (opts.href) { n.href = opts.href; n.target = "_blank"; n.rel = "noopener"; }
+    (kids || []).forEach(function (k) { n.appendChild(k); });
     return n;
   }
-  function addMeta(t, v) { meta.appendChild(el("dt", { text: t })); meta.appendChild(el("dd", { text: v })); }
-  function pct(v) { return (typeof v === "number" && isFinite(v) ? v.toFixed(2) : "—") + "%"; }
-  function feeSource(c) {
-    var srcKids = [];
-    if (c.filing_url) {
-      srcKids.push(el("a", { cls: "fee-filing", text: (c.form ? c.form + " " : "Filing ") + (c.accession || "document"), href: c.filing_url }));
-      srcKids.push(" ");
-      if (c.filing_date) srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date }));
-    }
-    if (c.index_url) {
-      srcKids.push(el("span", { text: " · " }));
-      srcKids.push(el("a", { cls: "index-link", text: "EDGAR index", href: c.index_url }));
-      if (c.filing_date) {
-        srcKids.push(" ");
-        srcKids.push(el("span", { cls: "fee-date", text: "filed " + c.filing_date }));
-      }
-    }
-    if (c.link_label) {
-      srcKids.push(el("span", { cls: "link-label", text: " · " + c.link_label }));
-    }
-    srcKids.push(" ");
-    srcKids.push(el("span", { cls: "fee-source", text: "source: v1 MF DB" + (c.accession ? " · " + c.accession : "") }));
-    if (c.fee_not_current_note) {
-      srcKids.push(el("span", { cls: "fee-not-current", text: " · " + c.fee_not_current_note }));
-    }
-    if (c.currency_note) {
-      srcKids.push(el("p", { cls: "notice info currency-note", text: c.currency_note }));
-    }
-    return srcKids;
+  function day(d) {
+    var p = String(d || "").split("-");
+    return p.length === 3 ? MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : "";
   }
-  function feeCells(c) {
-    if (c && c.fee_basis === "cap") {
-      var capKids = [el("span", { cls: "fee-label", text: c.fee_label || "net cap (see filing)" })];
-      if (c.cap_line) {
-        capKids.push(el("span", { cls: "fee-line fee-cap-line", text: c.cap_line }));
-      }
-      return [
-        el("td", { cls: "num", text: "—" }),
-        el("td", { cls: "num" }, capKids),
-        el("td", { cls: "fee-src" }, feeSource(c))
-      ];
-    }
-    if (c && typeof c.expense_total === "number" && typeof c.expense_net === "number") {
-      var waiver = (typeof c.waiver_amount === "number" && c.waiver_amount > 0)
-        ? c.waiver_amount
-        : Math.round((c.expense_total - c.expense_net) * 100) / 100;
-      var totalKids = [el("span", { cls: "fee-total", text: pct(c.expense_total) })];
-      if (c.total_line) {
-        totalKids.push(el("span", { cls: "fee-line fee-total-line", text: c.total_line }));
-      }
-      var netKids = [el("span", { cls: "fee-net", text: pct(c.expense_net) })];
-      if (waiver > 0) {
-        netKids.push(" ");
-        netKids.push(el("span", { cls: "fee-waiver", text: "Waiver " + pct(waiver) }));
-      }
-      if (c.fee_label) {
-        netKids.push(el("span", { cls: "fee-label", text: c.fee_label }));
-      }
-      if (c.net_line) {
-        netKids.push(el("span", { cls: "fee-line fee-net-line", text: c.net_line }));
-      } else {
-        netKids.push(el("span", { cls: "fee-note", text: "no waiver in filing" }));
-      }
-      if (c.fee_pending_note) {
-        netKids.push(el("span", { cls: "fee-pending", text: c.fee_pending_note }));
-      }
-      return [
-        el("td", { cls: "num" }, totalKids),
-        el("td", { cls: "num" }, netKids),
-        el("td", { cls: "fee-src" }, feeSource(c))
-      ];
-    }
-    if (c && c.reason) {
-      return [el("td", { cls: "fees blank", colspan: 3 }, [el("span", { cls: "fee-reason", text: c.reason })])];
-    }
-    return [el("td", { cls: "num", text: "—" }), el("td", { cls: "num", text: "—" }), el("td", { text: "" })];
+  // A figure as the site writes it: two decimals, or as many as the figure has (0.025).
+  function figure(v) {
+    var two = v.toFixed(2);
+    return (Number(two) === v ? two : String(v)).replace("-", "\u2212");
   }
-  function render(d) {
-    var m = d.meta || {};
-    addMeta("Status", m.label + "; fees " + m.fee_status);
-    addMeta("Series", m.active_series + " active, " + m.closed_series + " closed, " + m.series + " total. " + m.status_rule);
-    addMeta("Coverage", m.series + " fund series, " + m.etf_classes + " ETF classes, " + m.other_classes +
-      " mutual fund classes, " + m.registrants + " registrants (SEC class list " + m.source_year + ")");
-    addMeta("Prospectus links", (m.links_from_fee != null
-      ? m.links_from_fee + " cards link the filing their fees were read from (most recent one when classes differ; " +
-        (m.links_mixed || 0) + " cards say so); " + (m.links_from_db || 0) + " from the v1 DB document map (series_primary_document); "
-      : m.links_from_db + " from the v1 DB (series_primary_document); ") + m.links_none + " with no filing");
-    if (m.fees_published != null) {
-      var activeFees = m.fees_published_active, activeBlank = m.fees_blank_active;
-      var line = m.fees_published + " with Total and Net; " + (m.fees_blank || 0) +
-        " with no usable fee table (reason shown).";
-      if (activeFees != null) {
-        var cap = m.fees_capped_active || 0;
-        line = activeFees + " of " + (activeFees + cap + (activeBlank || 0)) +
-          " active share classes with Total and Net; " + cap +
-          " with a labeled net cap (not an exact Net); " + (activeBlank || 0) +
-          " active ETF classes with no usable fee table (reason shown). " +
-          m.fees_published + " published in all, including closed series.";
-      }
-      addMeta("Expense ratios", line + " Source: " + (m.fee_source || "v1 MF DB") + ".");
-    }
-    addMeta("Scope", m.scope);
-    addMeta("Source", m.source + ". Outside SEC sources: " + m.outside_sources + ".");
-    if (m.hidden_series) addMeta("Hidden series", m.hidden_series + " omitted. " + (m.hide_rule || "") + " Source: " + (m.hide_source || "v1 MF DB") + ".");
-    (d.rows || []).forEach(function (r) {
-      var body = (r.classes || []).map(function (c) {
-        return el("tr", {}, [el("td", {}, [c.name, c.etf ? el("span", { cls: "etf-tag", text: "ETF" }) : ""]),
-          el("td", { text: (c.ticker || "no ticker") + (c.active ? "" : " (closed, last seen " + c.last_year + ")") })].concat(feeCells(c)));
-      });
-      var t = el("table", { cls: "etf-classes" }, [el("thead", {}, [el("tr", {}, [el("th", { text: "Share class" }),
-        el("th", { text: "Ticker" }), el("th", { cls: "num", text: "Total" }), el("th", { cls: "num", text: "Net" }),
-        el("th", { text: "Fee filing" })])]), el("tbody", {}, body)]);
-      var f = r.filing, fl = f ? el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }),
-        el("a", { text: f.form + " " + f.accession, href: f.url }),
-        " · filed " + f.date + " · source: " + (r.link_status === "fee" ? "the filing the fees were read from" : "v1 MF DB")]
-        .concat(r.filing_note ? [el("span", { cls: "filing-note", text: " · " + r.filing_note })] : [])
-        .concat(r.status === "active" && f.date && m.source_year && +f.date.slice(0, 4) < +m.source_year
-          ? [el("span", { cls: "filing-stale", text: " · Fees from filing dated " + f.date + ", newer filing not yet read" })] : []))
-        : el("p", { cls: "sub filing" }, [el("strong", { text: "Latest prospectus: " }), "not found in v1 data"]);
-      var card = el("article", { cls: "fund-card" }, [el("h2", {}, [r.fund_name + " ", el("span", { cls: "status-badge " + r.status,
-        text: r.status === "active" ? "Active" : "Closed (last seen " + r.last_seen + ")" })]), fl,
-        el("p", { cls: "sub" }, ["Source: " + (r.source ? "v1 MF DB" : "not recorded") + " · Fund series: ", el("a", { text: r.series_id,
-          href: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=" + r.series_id })]),
-        el("div", { cls: "fee-table-wrap" }, [t])]);
-      card.dataset.status = r.status;
-      card.dataset.q = (r.fund_name + " " + r.series_id + " " + (r.classes || []).map(function (c) {
-        return (c.ticker || "") + " " + c.name + " " + (c.class_id || "") + " " + (c.currency_note || "");
-      }).join(" ")).toLowerCase();
-      if ((r.classes || []).some(function (c) { return c.currency_note; })) card.setAttribute("data-has-currency-note", "1");
-      cards.push(card); list.appendChild(card);
+  function say(text, kind) { els.status.textContent = text; els.status.className = "notice " + (kind || "info"); els.status.hidden = !text; }
+
+  // One figure of one class: the number, linked to the filing at that row of the fee table.
+  function cell(g, c, label) {
+    if (!g) return el("td", { cls: "num" }, [el("span", { cls: "fee-note", text: "none printed" })]);
+    var said = label + ": form " + c.filing.form + ", filed " + day(c.filing.filing_date) + ", accession " + c.filing.accession +
+      ". Printed in the filing: " + g.printed + (g.row_label ? " (row: " + g.row_label + ")" : "");
+    return el("td", { cls: "num" }, [el("a", { text: figure(g.value) + "%", href: g.link, title: said })]);
+  }
+  function line(c) {
+    var who = [el("span", { cls: "fee-class", text: c.class_name || c.class_contract_id })];
+    if (c.etf) who.push(el("span", { cls: "etf-tag", text: "ETF" }));
+    var from = [el("span", { text: "Form " + c.filing.form + " filed " + day(c.filing.filing_date) }),
+      el("span", { cls: "fee-accession", text: "accession " + c.filing.accession })];
+    if (c.note) from.push(el("span", { cls: "fee-note", text: c.note }));
+    return el("tr", {}, [el("td", {}, who),
+      el("td", {}, [c.ticker ? el("span", { cls: "ticker small", text: c.ticker }) : el("span", { cls: "fee-note", text: "no ticker on file" })]),
+      cell(c.total, c, "Total"), cell(c.net, c, "After fee waiver"), el("td", { cls: "fee-src" }, from)]);
+  }
+  function draw(funds) {
+    funds.forEach(function (f) {
+      var head = el("tr", {}, [el("th", { text: "Share class" }), el("th", { text: "Ticker" }),
+        el("th", { text: "Total", cls: "num" }), el("th", { text: "After fee waiver", cls: "num" }),
+        el("th", { text: "Prospectus update" })]);
+      var sub = [f.trust, "series " + f.series_id].filter(Boolean).join(" \u00b7 ");
+      els.list.appendChild(el("article", { cls: "fund-card" }, [el("h2", { text: f.fund_name || f.series_id }),
+        el("p", { cls: "sub", text: sub }),
+        el("div", { cls: "fee-table-wrap" }, [el("table", { cls: "etf-classes" }, [el("thead", {}, [head]),
+          el("tbody", {}, f.classes.map(line))])])]));
     });
-    status.textContent = (d.rows || []).length + " fund series. Read the full filing. Check each item against the SEC filing.";
   }
-  var sf = document.getElementById("etf-status");
-  function apply() {
-    var v = q.value.trim().toLowerCase(), st = sf.value, n = 0;
-    cards.forEach(function (c) {
-      c.hidden = !!(v && c.dataset.q.indexOf(v) < 0) || (st !== "all" && c.dataset.status !== st);
-      if (!c.hidden) n++;
+
+  function address(q) {
+    var parts = [];
+    if (q) parts.push("q=" + encodeURIComponent(q));
+    var api = new URLSearchParams(window.location.search).get("api");
+    if (api) parts.push("api=" + encodeURIComponent(api));
+    window.history.replaceState(null, "", window.location.pathname + (parts.length ? "?" + parts.join("&") : ""));
+  }
+
+  function ask(fresh) {
+    var q = els.q.value.trim(), mine = ++asking;
+    if (fresh) shown = 0;
+    els.clear.hidden = !q;
+    address(q);
+    // On landing only the first few funds are shown; the rest come with a search or with "Show more".
+    LOADMAP.ask("etf_classes", LOADMAP.etfClassesQuestion({ q: q }, shown, !q && !shown ? FIRST : PAGE)).then(function (d) {
+      if (mine !== asking) return;
+      els.onFile.textContent = d.all_funds.toLocaleString() + " funds on file with " + d.all_classes.toLocaleString() +
+        " share classes, " + d.all_etf_classes.toLocaleString() + " of them ETF classes" +
+        (d.about.read_through ? ", from prospectus updates filed through " + day(d.about.read_through) : "") + ".";
+      els.note.textContent = d.about.note;
+      if (fresh) els.list.textContent = "";
+      draw(d.funds);
+      shown += d.funds.length;
+      els.more.hidden = shown >= d.total;
+      say(!d.all_funds ? "No funds are on file yet."
+        : !d.total ? "No fund fits. Try fewer words, or a ticker."
+        : "Showing " + shown.toLocaleString() + " of " + d.total.toLocaleString() + (q ? " funds that fit." : " funds.") +
+          " Check each against the SEC filing.");
+    }).catch(function (e) {
+      if (mine !== asking) return;
+      say(e.said || "Could not load the fund list. Please try again in a moment.", "warn");
     });
-    status.textContent = "Showing " + n + " of " + cards.length + " fund series. Read the full filing. Check each item against the SEC filing.";
   }
-  q.addEventListener("input", apply);
-  sf.addEventListener("change", apply);
-  // The data comes from the database through the API (data.js); the page keeps no data file.
-  window.MF_DATA.get("etf_lineage", "the fund list")
-    .then(function (d) { render(d); apply(); }).catch(function () { status.textContent = "Could not load the fund list."; status.className = "notice warn"; });
+
+  // The address can carry the words, so a search can be shared.
+  els.q.value = new URLSearchParams(window.location.search).get("q") || "";
+  els.q.addEventListener("input", function () {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { ask(true); }, 350);
+  });
+  els.clear.addEventListener("click", function () { els.q.value = ""; ask(true); });
+  els.more.addEventListener("click", function () { ask(false); });
+  ask(true);
 })();

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Supervised pilot: mutual funds that share one portfolio with an ETF share class, from public SEC EDGAR data. Not legal advice.">
-  <title>MF to ETF share classes (supervised pilot) — Loadmap</title>
+  <meta name="description" content="Mutual funds that share one portfolio with an ETF share class, with each class&#39;s expenses from the fund&#39;s own prospectus update. Public SEC EDGAR data. Not legal advice.">
+  <title>MF to ETF share classes — Loadmap</title>
 <!-- site-chrome:head -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css?v=20261230-tabs">
 <!-- /site-chrome:head -->
-  <link rel="stylesheet" href="etf.css?v=20261230-look">
+  <link rel="stylesheet" href="etf.css?v=20270101-contract">
 </head>
 <body>
   <a class="sr-only" href="#etf">Skip to fund list</a>
@@ -39,41 +39,33 @@
   <main class="wrap">
     <header class="hero">
       <div class="hero-card">
-        <p class="pilot-disclaimer">Supervised pilot</p>
+        <p class="pilot-disclaimer">Automated, not legal advice</p>
         <h1>Mutual fund to ETF share classes</h1>
         <p>
-          Funds where one portfolio has both mutual fund share classes and an ETF share class
-          (a class named "ETF Shares" or "ETF Class" in the SEC series and class list). Example:
-          Vanguard 500 Index Fund Admiral Shares and its ETF Shares (VOO). Only the same portfolio is
-          shown, never "similar" funds. Expense ratios for each active share class (ETF and sister
-          classes) show Total (before waiver) and Net (after waiver); the waiver amount is shown only
-          when it is above 0. A labeled net cap is shown instead of an exact Net when the filing states
-          a cap and has no restated fee table, and only when that class is tied by ticker or class ID.
-          A fee-update-pending note is shown when a later filing may change the fee but is not yet
-          tied to the share class by ID or ticker; the February 2026 figures stay on the card until then.
-          Don't read a cap as an exact Net. Eight Dimensional portfolios began offering ETF Class shares
-          on 28 Sep 2026 or 5 Oct 2026. Two active ETF classes that are
-          not yet effective, and four closed-series older classes, have no usable fee table (reason shown). Inactive classes are hidden. Each
-          published figure shows the exact filing line, and each filing link opens that class's fee table
-          except for a reviewed fee-currency batch whose rows link to the filing document and its EDGAR
-          index (exact-spot landing check pending) and show a dated review note. A fee source from an
-          earlier year is labeled as not the current year.
-          Read the full filing and check each item against the linked SEC document.
+          Funds that offer an ETF share class beside mutual fund share classes of the same portfolio (a class
+          the SEC's class list names "ETF", "ETF Class" or "ETF Shares"). Only the same portfolio is shown,
+          never "similar" funds. Each share class shows its total annual fund operating expenses, and the total
+          after fee waiver where the filing prints one, as the fund itself tagged them in its newest prospectus
+          update (form 485BPOS, the form a fund's yearly update is filed on), in percent of net assets. Each
+          figure opens its filing at that row of the fee table. Nothing is ranked or compared.
         </p>
-        <dl id="etf-meta" class="names-meta"></dl>
+        <p id="etfOnFile" class="sub"></p>
       </div>
     </header>
 <!-- site-chrome:accuracy -->
-<details class="accuracy-box" data-accuracy="supervised"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Supervised pilot<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="supervised">Accuracy: lineage: unreviewed; fees: 288 of 297 active share classes with Total and Net; 7 active Dimensional ETF classes with a labeled net cap (not an exact Net); 8 Dimensional classes keep their February 2026 figures with a fee-update-pending note (included in the 288), because a later filing is not yet tied to the share class by ID or ticker. Two active ETF classes that are not yet effective, and four closed-series older classes, have no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full filing; check each item against the linked SEC document.</p></details>
+<details class="accuracy-box" data-accuracy="automated"><summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: Automated, every link checked<span class="acc-more">How we check</span></summary><p class="accuracy-status" data-accuracy="automated">Accuracy: automated, no AI. Which class is the ETF class is the SEC&#x27;s own name for it. Every figure is the one the fund tagged in its own prospectus update, and every figure&#x27;s link was opened in a real browser and seen to highlight that row of the fee table. Not checked by a person. A fund whose figures could not be tied to its share classes from the filing itself, or whose links could not be confirmed, is left out, so the list is not complete. Check the linked SEC document.</p></details>
 <!-- /site-chrome:accuracy -->
 
-    <p id="status" class="notice info" role="status">Loading funds…</p>
-    <div class="etf-controls"><label>Filter by fund, ticker or Series ID <input id="etf-q" type="search" autocomplete="off"></label>
-      <label>Show <select id="etf-status"><option value="active" selected>Active</option><option value="closed">Closed</option><option value="all">All</option></select></label></div>
+    <div class="filters etf-controls">
+      <label class="grow">Fund, trust, share class or ticker <input id="etfQ" type="search" autocomplete="off" placeholder="for example: total bond, BND, Dimensional"></label>
+      <button type="button" id="etfClear" class="clear" hidden>Clear</button>
+    </div>
+    <p id="status" class="notice info" role="status">Loading…</p>
     <section id="etf" class="results" aria-live="polite" aria-label="Funds with an ETF share class"></section>
+    <div class="etf-more"><button type="button" id="etfMore" class="more" hidden>Show more</button></div>
 
     <footer class="footer">
-      <p>Source: <code>etf_lineage.json</code>, built from the public SEC series and class list and EDGAR filings only.</p>
+      <p id="etfNote"></p>
     </footer>
   </main>
 <!-- site-chrome:footer -->
@@ -86,11 +78,10 @@
   <p class="foot-fine">Loadmap. Free and automated. Not legal advice. Public SEC EDGAR data only; v1 covers 2020 onward.</p>
 </footer>
 <script src="site.js?v=20261230-tabs" defer></script>
-<script src="loadmap_api.js?v=20270101-fees" defer></script>
+<script src="loadmap_api.js?v=20270101-etf" defer></script>
 <script src="freshness.js?v=20261231d" defer></script>
 <script src="chat.js?v=20261230-tabs" defer></script>
 <!-- /site-chrome:footer -->
-  <script src="data.js?v=20261230-db" defer></script>
-  <script src="etf.js?v=20261230-db" defer></script>
+  <script src="etf.js?v=20270101-contract" defer></script>
 </body>
 </html>

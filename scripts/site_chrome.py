@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 SITE = "Loadmap"            # the one name of the site, on every page (CEO, 30 Dec 2026)
 HOME = "waivers.html#find"
 LOOK = "20261230-tabs"      # version stamp of theme.css: change it when the look changes
-ASK = "loadmap_api.js?v=20270101-fees"   # the one script that asks the API's contracts, on every page
+ASK = "loadmap_api.js?v=20270101-etf"   # the one script that asks the API's contracts, on every page
 FRESH = "20261231d"         # version stamp of freshness.js (the "Data through" line in the top bar)
 
 # (file, tab label, accuracy kind). Every page is its own tab, in this order, on every page (CEO, 30 Dec 2026).
@@ -73,13 +73,11 @@ FEES = (
 )
 
 ETF = (
-    "Accuracy: lineage: unreviewed; fees: 288 of 297 active share classes with Total and Net; "
-    "7 active Dimensional ETF classes with a labeled net cap (not an exact Net); "
-    "8 Dimensional classes keep their February 2026 figures with a fee-update-pending note "
-    "(included in the 288), because a later filing is not yet tied to the share class by ID or ticker. "
-    "Two active ETF classes that are not yet effective, and four closed-series older classes, have "
-    "no usable fee (reason shown). Inactive classes are hidden. Supervised pilot. Read the full "
-    "filing; check each item against the linked SEC document."
+    "Accuracy: automated, no AI. Which class is the ETF class is the SEC's own name for it. Every figure is the "
+    "one the fund tagged in its own prospectus update, and every figure's link was opened in a real browser and "
+    "seen to highlight that row of the fee table. Not checked by a person. A fund whose figures could not be "
+    "tied to its share classes from the filing itself, or whose links could not be confirmed, is left out, so "
+    "the list is not complete. Check the linked SEC document."
 )
 
 LIBRARY = (
@@ -189,7 +187,7 @@ def blocks_for(page: str, kind: str | None, names_text: str) -> dict:
     blocks = {"head": HEAD, "header": header}
     if kind is not None:
         text = {"names": names_text, "fees": FEES, "etf": ETF, "library": LIBRARY}.get(kind, UNREVIEWED)
-        status = {"names": "graded", "fees": "automated", "etf": "supervised", "library": "mixed"}.get(kind, "unreviewed")
+        status = {"names": "graded", "fees": "automated", "etf": "automated", "library": "mixed"}.get(kind, "unreviewed")
         blocks["accuracy"] = (
             f'<details class="accuracy-box" data-accuracy="{status}">'
             f'<summary><span class="acc-dot" aria-hidden="true"></span>Accuracy: {STATUS_LABEL[status]}'

@@ -1,5 +1,5 @@
 // The one way a Loadmap tab asks the API. The questions and their answers are the contracts (API repository,
-// contracts/): summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes. A tab shows what comes back. It does not filter, count,
+// contracts/): summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes, etf_classes. A tab shows what comes back. It does not filter, count,
 // name, order or date anything itself, so the website and the MCP server give the same answer.
 // Also loaded by the same-answer check (scripts/same_answer_check.py, through node) to build the very addresses
 // the tabs ask.
@@ -50,9 +50,16 @@
              series_id: choice.series_id, accession: choice.accession, offset: offset || 0, limit: limit || 50 };
   }
 
+  // What the MF to ETF tab asks for the words on screen (a fund, trust, class or ticker).
+  function etfClassesQuestion(choice, offset, limit) {
+    choice = choice || {};
+    return { q: (choice.q || "").trim(), ticker: choice.ticker, series_id: choice.series_id, cik: choice.cik,
+             offset: offset || 0, limit: limit || 25 };
+  }
+
   var api = { DEFAULT: DEFAULT, address: address, passagesQuestion: passagesQuestion, changesQuestion: changesQuestion,
               breakpointsQuestion: breakpointsQuestion, searchQuestion: searchQuestion, namesQuestion: namesQuestion,
-              feeChangesQuestion: feeChangesQuestion };
+              feeChangesQuestion: feeChangesQuestion, etfClassesQuestion: etfClassesQuestion };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 

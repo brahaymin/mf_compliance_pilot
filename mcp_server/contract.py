@@ -1,6 +1,6 @@
 """Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
 
-The contracts (summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes) are written down in the API repository, contracts/.
+The contracts (summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes, etf_classes) are written down in the API repository, contracts/.
 The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
 orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
 """
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names", "coverage", "fee_changes")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names", "coverage", "fee_changes", "etf_classes")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 
@@ -72,6 +72,15 @@ def fee_changes_question(q: str | None = None, field: str | None = None, directi
     """What the Fee changes tab asks for these choices (loadmap_api.js, feeChangesQuestion)."""
     return {"q": (q or "").strip(), "field": field, "direction": direction, "min_change": min_change,
             "series_id": series_id, "accession": accession, "offset": offset or 0, "limit": limit or 50}
+
+
+def etf_classes_question(q: str | None = None, ticker: str | list | tuple | None = None, series_id: str | None = None,
+                         cik: int | None = None, offset: int = 0, limit: int = 25) -> dict:
+    """What the MF to ETF tab asks for these choices (loadmap_api.js, etfClassesQuestion): several tickers go as
+    one list."""
+    tickers = ",".join(str(t) for t in ticker) if isinstance(ticker, (list, tuple)) else ticker
+    return {"q": (q or "").strip(), "ticker": tickers, "series_id": series_id, "cik": cik,
+            "offset": offset or 0, "limit": limit or 25}
 
 
 def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:

@@ -24,6 +24,10 @@ CHECKS = (
     # the Fee changes page's rows, from the API's "fee_changes" contract
     ("https://mf-api-ochre.vercel.app/api/v1/fee_changes?q=fund&offset=0&limit=50",
      ('"contract":"fee_changes"', '"rows":[{', '"accession":"', '"highlighted":"')),
+    ("etf.html", ("Mutual fund to ETF share classes", "Automated, every link checked", 'id="etfQ"')),
+    # the MF to ETF page's funds, from the API's "etf_classes" contract (what the page asks on landing)
+    ("https://mf-api-ochre.vercel.app/api/v1/etf_classes?offset=0&limit=10",
+     ('"contract":"etf_classes"', '"funds":[{', '"accession":"', '"highlighted":"')),
     ("https://mf-api-ochre.vercel.app/api/v1/coverage", ('"contract":"coverage"', '"shown":[{', '"by_year":[{')),
     # the Names page's rows, from the API's "names" contract
     ("https://mf-api-ochre.vercel.app/api/v1/names?offset=0&limit=100", ('"contract":"names"', '"rows":[{', '"accession":"')),

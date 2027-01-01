@@ -23,7 +23,7 @@ import server as S  # noqa: E402
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
          "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search",
          "find_names_rule_rows": "names", "find_names_policy": "names", "list_names_events": "names",
-         "library_coverage": "coverage", "find_fee_changes": "fee_changes"}
+         "library_coverage": "coverage", "find_fee_changes": "fee_changes", "find_etf_classes": "etf_classes"}
 # a tool that cannot be called with nothing
 NEEDS = {"search_library": {"query": "rights of accumulation"}, "find_names_policy": {"fund": "Federated Hermes"},
          "list_names_events": {"label": "liquidating"}}
@@ -77,7 +77,7 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == len(TOOLS) == 11 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 12 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
     assert tools.count("@mcp.tool()") == len(TOOLS), "every tool of the server is one of these"
 
 
@@ -109,6 +109,13 @@ SAME_QUESTIONS = [
      ("find_fee_changes", {"q": "  DGI Balanced caf\u00e9 & Co ", "field": "total", "direction": "up", "min_change": 0.25, "offset": 50})),
     ({"tab": "fee_changes", "choice": {"series_id": "S000071589", "accession": "0001580642-26-007191"}, "limit": 200},
      ("find_fee_changes", {"series_id": "S000071589", "accession": "0001580642-26-007191", "limit": 200})),
+    # The MF to ETF tab. Its page asks ten funds on landing and 25 at a time after that.
+    ({"tab": "etf_classes", "choice": {}, "limit": 10}, ("find_etf_classes", {"limit": 10})),
+    ({"tab": "etf_classes", "choice": {}, "offset": 10}, ("find_etf_classes", {"offset": 10})),
+    ({"tab": "etf_classes", "choice": {"q": "  Total Bond caf\u00e9 & Co "}}, ("find_etf_classes", {"q": "  Total Bond caf\u00e9 & Co "})),
+    ({"tab": "etf_classes", "choice": {"ticker": "BND", "series_id": "S000002564", "cik": 794105}, "limit": 100},
+     ("find_etf_classes", {"ticker": "BND", "series_id": "S000002564", "cik": 794105, "limit": 100})),
+    ({"tab": "etf_classes", "choice": {"ticker": "bnd,VBTLX"}}, ("find_etf_classes", {"ticker": ["bnd", "VBTLX"]})),
     # The Names rule tab. Its page asks 100 rows at a time; the tools are told the same.
     ({"tab": "names", "choice": {}}, ("find_names_rule_rows", {"limit": 100})),
     ({"tab": "names", "choice": {"q": "  Federated Hermes ", "ticker": "fhesx, BOAT", "label": ["merger", "liquidating"],
@@ -138,6 +145,13 @@ def test_the_mcp_asks_the_very_address_the_sites_tab_asks(api):
         api.clear()
         call(tool, **args)
         assert api == [address], (tool, args)
+
+
+def test_an_mf_to_etf_question_with_nothing_chosen_is_the_tabs_own():
+    """The MF to ETF tab asks 25 funds at a time from the start; several tickers go as one list."""
+    assert C.etf_classes_question() == {"q": "", "ticker": None, "series_id": None, "cik": None, "offset": 0, "limit": 25}
+    assert C.etf_classes_question(" bond ", ("BND", "VBTLX"), "S000002564", 794105, 25, 0) == {
+        "q": "bond", "ticker": "BND,VBTLX", "series_id": "S000002564", "cik": 794105, "offset": 25, "limit": 25}
 
 
 def test_a_question_the_api_refuses_reaches_the_model_as_the_apis_own_sentence(monkeypatch):
@@ -199,7 +213,15 @@ def stand_in(alter=None):
                 "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]},
                 "freshness": {"contract": "freshness", "library": {"newest_filing": None, "filings": None},
                               "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23",
-                                        "current_through": "2026-12-30" if href == "fees.html" else "2026-12-23"} for href in MENU]},
+                                        "current_through": "2026-12-30" if href in ("fees.html", "etf.html") else "2026-12-23"} for href in MENU]},
+                # Two funds with an ETF class each: five share classes, two of them ETF classes.
+                "etf_classes": {"contract": "etf_classes", "data_through": "2026-12-30", "all_funds": 2, "all_classes": 5,
+                                "all_etf_classes": 2, "total": 0 if "zzzz" in url else 2,
+                                "funds": [{"fund_name": "Example Bond Fund", "series_id": "S000000003", "cik": 3, "said_at": url,
+                                           "classes": [{"etf": True, "ticker": "EXBD"}, {"etf": False, "ticker": "EXBAX"},
+                                                       {"etf": False, "ticker": None}]},
+                                          {"fund_name": "Example Stock Fund", "series_id": "S000000004", "cik": 3,
+                                           "classes": [{"etf": True, "ticker": None}, {"etf": False, "ticker": "EXSAX"}]}]},
                 # Six fee changes: four on the total line and two on the net line, five up and one down.
                 "fee_changes": {"contract": "fee_changes", "data_through": "2026-12-30", "all_rows": 6,
                                 "total": (3 if "field=" in url and "direction=" in url else 4 if "field=total" in url
@@ -294,6 +316,48 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(short_total))
     assert K.main() == 1
     assert "fee changes: asking with no choice does not total every row" in capsys.readouterr().out
+
+    # An MF to ETF question answered differently on the two routes: the check must fail and name the question.
+    def etf_differs(url, nth, body):
+        return {**body, "funds": []} if "/etf_classes?" in url and "ticker=EXBD" in url and nth == 2 else body
+    monkeypatch.setattr(C, "fetch", stand_in(etf_differs))
+    assert K.main() == 1
+    assert [d["question"]["choice"] for d in json.loads(capsys.readouterr().out)["site_and_mcp_differ"]] == [{"ticker": "EXBD"}]
+
+    # No choice that does not total every fund: the check must fail.
+    def short_funds(url, nth, body):
+        return {**body, "total": 1} if url.endswith("/etf_classes?offset=0&limit=10") else body
+    monkeypatch.setattr(C, "fetch", stand_in(short_funds))
+    assert K.main() == 1
+    assert "mf to etf: asking with no choice does not total every fund" in capsys.readouterr().out
+
+    # A fund shown with no ETF class, or with nothing but ETF classes: the check must fail.
+    for only in (False, True):
+        def one_kind(url, nth, body, only=only):
+            if "/etf_classes?" not in url:
+                return body
+            return {**body, "funds": [{**f, "classes": [{**c, "etf": only} for c in f["classes"]]} for f in body["funds"]],
+                    "all_etf_classes": 5 if only else 0}
+        monkeypatch.setattr(C, "fetch", stand_in(one_kind))
+        assert K.main() == 1
+        assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == [
+            "mf to etf: a fund is shown without an ETF class and another class"]
+
+    # Classes that are not the counts the answer states: the check must fail.
+    for miscount in ({"all_classes": 6}, {"all_etf_classes": 3}):
+        def counts(url, nth, body, miscount=miscount):
+            return {**body, **miscount} if "/etf_classes?" in url else body
+        monkeypatch.setattr(C, "fetch", stand_in(counts))
+        assert K.main() == 1
+        assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == [
+            "mf to etf: the classes shown are not the counts the answer states"]
+
+    # The date in the tab's top bar is not the date the MF to ETF answer gives: the check must fail.
+    def etf_another_day(url, nth, body):
+        return {**body, "data_through": "2026-12-29"} if "/etf_classes?" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(etf_another_day))
+    assert K.main() == 1
+    assert "mf to etf: the tab's date is ['2026-12-30']; its own answer says 2026-12-29" in capsys.readouterr().out
 
     # A search answered differently on the two routes: the check must fail and name the question.
     def search_differs(url, nth, body):

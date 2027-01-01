@@ -1,0 +1,490 @@
+{
+ "about": {
+  "form": "485BPOS",
+  "newest_filing": "2026-11-27",
+  "note": "A fund is listed when the SEC's own class names give it an ETF class beside at least one other share class, and both print fee figures in a prospectus update (form 485BPOS, the form a fund's yearly update is filed on) on file. Each class shows the figures the fund itself tagged in its newest such filing; a change made by a supplement since then shows here when the next update is filed. A fund or class whose figures could not be tied to it from the filing itself is left out, so the list is not complete. Each link opens the filing with the fee table row highlighted and was checked in a real browser. Rows are read automatically and are not checked by a person. Public SEC EDGAR data. Not legal advice.",
+  "read_through": "2026-12-30"
+ },
+ "all_classes": 17,
+ "all_etf_classes": 5,
+ "all_funds": 5,
+ "contract": "etf_classes",
+ "data_through": "2026-12-30",
+ "funds": [
+  {
+   "cik": 355437,
+   "classes": [
+    {
+     "class_contract_id": "C000268962",
+     "class_name": "ETF Class",
+     "etf": true,
+     "filing": {
+      "accession": "0000355437-26-000120",
+      "filing_date": "2026-02-27",
+      "form": "485BPOS"
+     },
+     "net": {
+      "highlighted": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=0.04%25-,Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement,-0.18%25",
+      "printed": "0.18",
+      "row_label": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement",
+      "value": 0.18
+     },
+     "note": null,
+     "shown_as": "alone",
+     "ticker": null,
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.22%25",
+      "printed": "0.22",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.22
+     }
+    },
+    {
+     "class_contract_id": "C000002700",
+     "class_name": "DFA REAL ESTATE SECURITIES PORTFOLIO - INSTITUTIONAL CLASS",
+     "etf": false,
+     "filing": {
+      "accession": "0000355437-26-000120",
+      "filing_date": "2026-02-27",
+      "form": "485BPOS"
+     },
+     "net": {
+      "highlighted": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement 0.18%",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=0.03%25-,Total%20Annual%20Fund%20Operating%20Expenses%20After,0.18%25",
+      "printed": "0.18",
+      "row_label": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement",
+      "value": 0.18
+     },
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "DFREX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.21%25",
+      "printed": "0.21",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.21
+     }
+    }
+   ],
+   "etf_classes": 1,
+   "fund_name": "DFA REAL ESTATE SECURITIES PORTFOLIO",
+   "newest_filing": "2026-02-27",
+   "other_classes": 1,
+   "series_id": "S000000949",
+   "trust": "DFA INVESTMENT DIMENSIONS GROUP INC"
+  },
+  {
+   "cik": 355437,
+   "classes": [
+    {
+     "class_contract_id": "C000268965",
+     "class_name": "ETF Class",
+     "etf": true,
+     "filing": {
+      "accession": "0000355437-26-000120",
+      "filing_date": "2026-02-27",
+      "form": "485BPOS"
+     },
+     "net": {
+      "highlighted": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waiver%20and%2For%20Expense%20Reimbursement,-0.15%25",
+      "printed": "0.15",
+      "row_label": "Total Annual Fund Operating Expenses After Fee Waiver and/or Expense Reimbursement",
+      "value": 0.15
+     },
+     "note": null,
+     "shown_as": "alone",
+     "ticker": null,
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.17%25",
+      "printed": "0.17",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.17
+     }
+    },
+    {
+     "class_contract_id": "C000002730",
+     "class_name": "U.S. CORE EQUITY 1 PORTFOLIO - INSTITUTIONAL CLASS",
+     "etf": false,
+     "filing": {
+      "accession": "0000355437-26-000120",
+      "filing_date": "2026-02-27",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "DFEOX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/355437/000035543726000120/c485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.15%25",
+      "printed": "0.15",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.15
+     }
+    }
+   ],
+   "etf_classes": 1,
+   "fund_name": "U.S. CORE EQUITY 1 PORTFOLIO",
+   "newest_filing": "2026-02-27",
+   "other_classes": 1,
+   "series_id": "S000000979",
+   "trust": "DFA INVESTMENT DIMENSIONS GROUP INC"
+  },
+  {
+   "cik": 1041673,
+   "classes": [
+    {
+     "class_contract_id": "C000275829",
+     "class_name": "ETF Class",
+     "etf": true,
+     "filing": {
+      "accession": "0001193125-26-479110",
+      "filing_date": "2026-11-27",
+      "form": "485BPOS"
+     },
+     "net": {
+      "highlighted": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses%20After%20Fee%20Waivers%20and%2For%20Expense%20Reimbursements,-0.60",
+      "printed": "0.60",
+      "row_label": "Total Annual Fund Operating Expenses After Fee Waivers and/or Expense Reimbursements",
+      "value": 0.6
+     },
+     "note": null,
+     "shown_as": "column",
+     "ticker": "NUDG",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.73",
+      "printed": "0.73",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.73
+     }
+    },
+    {
+     "class_contract_id": "C000125378",
+     "class_name": "Class R6",
+     "etf": false,
+     "filing": {
+      "accession": "0001193125-26-479110",
+      "filing_date": "2026-11-27",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "column",
+     "ticker": "NSBFX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.90 % 1.65 % 0.61 % 0.65 %",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating,%25,-1%20The",
+      "printed": "0.61",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.61
+     }
+    },
+    {
+     "class_contract_id": "C000023379",
+     "class_name": "Nuveen Dividend Growth Fund - Class A",
+     "etf": false,
+     "filing": {
+      "accession": "0001193125-26-479110",
+      "filing_date": "2026-11-27",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "column",
+     "ticker": "NSBAX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.90 % 1.65 % 0.61 % 0.65 %",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating,%25,-1%20The",
+      "printed": "0.90",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.9
+     }
+    },
+    {
+     "class_contract_id": "C000023381",
+     "class_name": "Nuveen Dividend Growth Fund - Class C",
+     "etf": false,
+     "filing": {
+      "accession": "0001193125-26-479110",
+      "filing_date": "2026-11-27",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "column",
+     "ticker": "NSBCX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.90 % 1.65 % 0.61 % 0.65 %",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating,%25,-1%20The",
+      "printed": "1.65",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 1.65
+     }
+    },
+    {
+     "class_contract_id": "C000023382",
+     "class_name": "Nuveen Dividend Growth Fund - Class I",
+     "etf": false,
+     "filing": {
+      "accession": "0001193125-26-479110",
+      "filing_date": "2026-11-27",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "column",
+     "ticker": "NSBRX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.90 % 1.65 % 0.61 % 0.65 %",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1041673/000119312526479110/d107465d485bpos.htm#:~:text=Total%20Annual%20Fund%20Operating,%25,-1%20The",
+      "printed": "0.65",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.65
+     }
+    }
+   ],
+   "etf_classes": 1,
+   "fund_name": "Nuveen Dividend Growth Fund",
+   "newest_filing": "2026-11-27",
+   "other_classes": 4,
+   "series_id": "S000008519",
+   "trust": "NUVEEN INVESTMENT TRUST II"
+  },
+  {
+   "cik": 1064642,
+   "classes": [
+    {
+     "class_contract_id": "C000019036",
+     "class_name": "State Street(R) SPDR(R) Portfolio S&P 500(R) ETF",
+     "etf": true,
+     "filing": {
+      "accession": "0001193125-26-432200",
+      "filing_date": "2026-10-26",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "SPYM",
+     "total": {
+      "highlighted": "Total annual Fund operating expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526432200/d147434d485bpos.htm#:~:text=Total%20annual%20Fund%20operating%20expenses,-0.02%25",
+      "printed": "0.02",
+      "row_label": "Total annual Fund operating expenses",
+      "value": 0.02
+     }
+    },
+    {
+     "class_contract_id": "C000276840",
+     "class_name": "State Street(R) S&P(R) 500 Index Fund - Institutional Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0001193125-26-439365",
+      "filing_date": "2026-10-30",
+      "form": "485BPOS"
+     },
+     "net": {
+      "highlighted": "Net Annual Fund Operating Expenses2 0.01%",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526439365/d110085d485bpos.htm#:~:text=Net%20Annual%20Fund%20Operating,0.01%25",
+      "printed": "0.01",
+      "row_label": "Net Annual Fund Operating Expenses 2",
+      "value": 0.01
+     },
+     "note": null,
+     "shown_as": "alone",
+     "ticker": null,
+     "total": {
+      "highlighted": "Total annual Fund operating expenses 0.02%",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/1064642/000119312526439365/d110085d485bpos.htm#:~:text=Total%20annual%20Fund%20operating,0.02%25",
+      "printed": "0.02",
+      "row_label": "Total annual Fund operating expenses",
+      "value": 0.02
+     }
+    }
+   ],
+   "etf_classes": 1,
+   "fund_name": "State Street(R) SPDR(R) Portfolio S&P 500(R) ETF",
+   "newest_filing": "2026-10-30",
+   "other_classes": 1,
+   "series_id": "S000006983",
+   "trust": "SPDR SERIES TRUST"
+  },
+  {
+   "cik": 794105,
+   "classes": [
+    {
+     "class_contract_id": "C000046844",
+     "class_name": "ETF Shares",
+     "etf": true,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "BND",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.03",
+      "printed": "0.03",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.03
+     }
+    },
+    {
+     "class_contract_id": "C000007063",
+     "class_name": "Admiral Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "VBTLX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.04",
+      "printed": "0.04",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.04
+     }
+    },
+    {
+     "class_contract_id": "C000081425",
+     "class_name": "Institutional Plus Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "column",
+     "ticker": "VBMPX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.025 % 0.02%",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=0.00%25-,Total%20Annual%20Fund%20Operating,0.02%25",
+      "printed": "0.02",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.02
+     }
+    },
+    {
+     "class_contract_id": "C000170279",
+     "class_name": "Institutional Select Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "VTBSX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses",
+      "highlights": "label",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating%20Expenses,-0.01",
+      "printed": "0.01",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.01
+     }
+    },
+    {
+     "class_contract_id": "C000007064",
+     "class_name": "Institutional Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": "the filing tags this figure 100 times the figure it prints; the printed figure is used",
+     "shown_as": "column",
+     "ticker": "VBTIX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.025 % 0.02%",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=0.00%25-,Total%20Annual%20Fund%20Operating,0.02%25",
+      "printed": "0.025",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.025
+     }
+    },
+    {
+     "class_contract_id": "C000007062",
+     "class_name": "Investor Shares",
+     "etf": false,
+     "filing": {
+      "accession": "0000794105-26-000106",
+      "filing_date": "2026-04-28",
+      "form": "485BPOS"
+     },
+     "net": null,
+     "note": null,
+     "shown_as": "alone",
+     "ticker": "VBMFX",
+     "total": {
+      "highlighted": "Total Annual Fund Operating Expenses 0.15 %",
+      "highlights": "row",
+      "link": "https://www.sec.gov/Archives/edgar/data/794105/000079410526000106/f45031d1.htm#:~:text=Total%20Annual%20Fund%20Operating,%25",
+      "printed": "0.15",
+      "row_label": "Total Annual Fund Operating Expenses",
+      "value": 0.15
+     }
+    }
+   ],
+   "etf_classes": 1,
+   "fund_name": "Vanguard Total Bond Market Index Fund",
+   "newest_filing": "2026-04-28",
+   "other_classes": 5,
+   "series_id": "S000002564",
+   "trust": "VANGUARD BOND INDEX FUNDS"
+  }
+ ],
+ "limit": 25,
+ "offset": 0,
+ "question": {
+  "cik": null,
+  "q": "",
+  "series_id": null,
+  "ticker": []
+ },
+ "source": "database",
+ "total": 5,
+ "version": "1.0"
+}
