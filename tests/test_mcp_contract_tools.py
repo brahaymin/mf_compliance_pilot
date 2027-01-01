@@ -23,7 +23,7 @@ import server as S  # noqa: E402
 TOOLS = {"loadmap_summary": "summary", "find_waiver_passages": "passages", "list_wording_changes": "changes",
          "get_breakpoints": "breakpoints", "loadmap_freshness": "freshness", "search_library": "search",
          "find_names_rule_rows": "names", "find_names_policy": "names", "list_names_events": "names",
-         "library_coverage": "coverage"}
+         "library_coverage": "coverage", "find_fee_changes": "fee_changes"}
 # a tool that cannot be called with nothing
 NEEDS = {"search_library": {"query": "rights of accumulation"}, "find_names_policy": {"fund": "Federated Hermes"},
          "list_names_events": {"label": "liquidating"}}
@@ -77,7 +77,7 @@ def test_the_asking_code_never_looks_inside_an_answer():
     tools = (ROOT / "mcp_server" / "server.py").read_text(encoding="utf-8")
     block = tools[tools.index("# ---------------------------------------------------------------- Loadmap"):tools.index("def main()")]
     returns = re.findall(r"^    return (.+)$", block, flags=re.M)
-    assert len(returns) == len(TOOLS) == 10 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
+    assert len(returns) == len(TOOLS) == 11 and all(r.startswith('C.ask("') for r in returns), "each tool returns the API's answer as it is"
     assert tools.count("@mcp.tool()") == len(TOOLS), "every tool of the server is one of these"
 
 
@@ -102,6 +102,13 @@ SAME_QUESTIONS = [
      ("search_library", {"query": '"letter of intent" caf\u00e9 & 80%', "scope": "breakpoints", "offset": 20})),
     ({"tab": "search", "q": "DWS", "scope": "names", "limit": 5}, ("search_library", {"query": "DWS", "scope": "names", "limit": 5})),
     ({"tab": "coverage"}, ("library_coverage", {})),
+    # The Fee changes tab. Its page asks 50 rows at a time, and one row when nothing is chosen.
+    ({"tab": "fee_changes", "choice": {}, "limit": 1}, ("find_fee_changes", {"limit": 1})),
+    ({"tab": "fee_changes", "choice": {}}, ("find_fee_changes", {})),
+    ({"tab": "fee_changes", "choice": {"q": "  DGI Balanced caf\u00e9 & Co ", "field": "total", "direction": "up", "min_change": "0.25"}, "offset": 50},
+     ("find_fee_changes", {"q": "  DGI Balanced caf\u00e9 & Co ", "field": "total", "direction": "up", "min_change": 0.25, "offset": 50})),
+    ({"tab": "fee_changes", "choice": {"series_id": "S000071589", "accession": "0001580642-26-007191"}, "limit": 200},
+     ("find_fee_changes", {"series_id": "S000071589", "accession": "0001580642-26-007191", "limit": 200})),
     # The Names rule tab. Its page asks 100 rows at a time; the tools are told the same.
     ({"tab": "names", "choice": {}}, ("find_names_rule_rows", {"limit": 100})),
     ({"tab": "names", "choice": {"q": "  Federated Hermes ", "ticker": "fhesx, BOAT", "label": ["merger", "liquidating"],
@@ -190,8 +197,18 @@ def stand_in(alter=None):
         body = {"summary": summary, "passages": {"contract": "passages", "total": 7, "passages": [{"quote": url}]},
                 "changes": {"contract": "changes", "total": 2, "changes": []},
                 "breakpoints": {"contract": "breakpoints", "tables": [{"table_id": 17, "rows": []}]},
-                "freshness": {"contract": "freshness", "library": {"newest_filing": None, "filings": None}, "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23"}
-                                                                 for href in MENU]},
+                "freshness": {"contract": "freshness", "library": {"newest_filing": None, "filings": None},
+                              "tabs": [{"tab": "t", "page": href, "data_through": "2026-12-23",
+                                        "current_through": "2026-12-30" if href == "fees.html" else "2026-12-23"} for href in MENU]},
+                # Six fee changes: four on the total line and two on the net line, five up and one down.
+                "fee_changes": {"contract": "fee_changes", "data_through": "2026-12-30", "all_rows": 6,
+                                "total": (3 if "field=" in url and "direction=" in url else 4 if "field=total" in url
+                                          else 2 if "field=net" in url else 5 if "direction=up" in url
+                                          else 1 if "direction=down" in url else 6),
+                                "menus": {"fields": [{"id": "total"}, {"id": "net"}], "directions": [{"id": "up"}, {"id": "down"}]},
+                                "rows": [{"fund_name": "Example Fund", "series_id": "S000000002", "said_at": url,
+                                          "new_filing": {"accession": "0000000002-26-000002"},
+                                          "old_filing": {"accession": "0000000002-25-000001"}}]},
                 # One result of each kind; a search of one kind totals 1, of everything 3.
                 "search": {"contract": "search", "total": 3 if "scope=all" in url else 1,
                            "by_kind": {"names_policy": 1, "waiver": 1, "breakpoint": 1},
@@ -243,6 +260,40 @@ def test_the_same_answer_check_passes_when_both_routes_agree_and_fails_on_any_di
     monkeypatch.setattr(C, "fetch", stand_in(wrong_count))
     assert K.main() == 1
     assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == ["situation ira"]
+
+    # A fee change answered differently on the two routes: the check must fail and name the question.
+    def fee_differs(url, nth, body):
+        return {**body, "rows": []} if "/fee_changes?" in url and "min_change=0.25" in url and nth == 2 else body
+    monkeypatch.setattr(C, "fetch", stand_in(fee_differs))
+    assert K.main() == 1
+    assert [d["question"]["choice"] for d in json.loads(capsys.readouterr().out)["site_and_mcp_differ"]] == [{"min_change": "0.25"}]
+
+    # Fee lines that do not add up to every row, and directions that do not: the check must fail and say which.
+    def lines_miscount(url, nth, body):
+        return {**body, "total": 3} if "/fee_changes?" in url and "field=net" in url and "direction=" not in url and "q=" not in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(lines_miscount))
+    assert K.main() == 1
+    assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == ["fee changes: the fee lines do not add up to every row"]
+
+    def ways_miscount(url, nth, body):
+        return {**body, "total": 2} if "/fee_changes?" in url and "direction=down" in url and "field=" not in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(ways_miscount))
+    assert K.main() == 1
+    assert json.loads(capsys.readouterr().out)["summary_numbers_that_are_not_the_passage_totals"] == ["fee changes: up and down do not add up to every row"]
+
+    # The date in the tab's top bar is not the date the fee changes answer gives: the check must fail.
+    def another_day(url, nth, body):
+        return {**body, "data_through": "2026-12-29"} if "/fee_changes?" in url else body
+    monkeypatch.setattr(C, "fetch", stand_in(another_day))
+    assert K.main() == 1
+    assert "fee changes: the tab's date is ['2026-12-30']; its own answer says 2026-12-29" in capsys.readouterr().out
+
+    # No choice that does not total every row: the check must fail.
+    def short_total(url, nth, body):
+        return {**body, "total": 5} if url.endswith("/fee_changes?offset=0&limit=1") else body
+    monkeypatch.setattr(C, "fetch", stand_in(short_total))
+    assert K.main() == 1
+    assert "fee changes: asking with no choice does not total every row" in capsys.readouterr().out
 
     # A search answered differently on the two routes: the check must fail and name the question.
     def search_differs(url, nth, body):

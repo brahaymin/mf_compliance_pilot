@@ -1,6 +1,6 @@
 """Ask the API's contracts: the same questions Loadmap's tabs ask, the answer handed back unchanged.
 
-The contracts (summary, passages, changes, breakpoints, freshness, search, names) are written down in the API repository, contracts/.
+The contracts (summary, passages, changes, breakpoints, freshness, search, names, coverage, fee_changes) are written down in the API repository, contracts/.
 The website asks them through loadmap_api.js; the MCP server asks them here. Neither filters, counts, names,
 orders or dates anything itself, so both give the same answer. Nothing in this file looks inside an answer.
 """
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 API = (os.environ.get("MF_API") or "https://mf-api-ochre.vercel.app").rstrip("/")
-CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names", "coverage")
+CONTRACTS = ("summary", "passages", "changes", "breakpoints", "freshness", "search", "names", "coverage", "fee_changes")
 FUND_OWN = "none"            # firm="none" asks for the fund's own waivers (no firm named)
 
 
@@ -64,6 +64,14 @@ def names_question(q: str | None = None, ticker: str | list[str] | None = None, 
     return {"q": (q or "").strip(), "ticker": many(ticker).strip(), "label": many(label), "form": form, "role": role,
             "filed_from": filed_from, "filed_to": filed_to, "latest_only": "true" if latest_only else None,
             "series_id": series_id, "accession": accession, "offset": offset or 0, "limit": limit or 100}
+
+
+def fee_changes_question(q: str | None = None, field: str | None = None, direction: str | None = None,
+                         min_change: float | str | None = None, series_id: str | None = None,
+                         accession: str | None = None, offset: int = 0, limit: int = 50) -> dict:
+    """What the Fee changes tab asks for these choices (loadmap_api.js, feeChangesQuestion)."""
+    return {"q": (q or "").strip(), "field": field, "direction": direction, "min_change": min_change,
+            "series_id": series_id, "accession": accession, "offset": offset or 0, "limit": limit or 50}
 
 
 def fetch(url: str, timeout: int = 45) -> tuple[int, bytes]:

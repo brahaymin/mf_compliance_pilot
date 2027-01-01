@@ -2,7 +2,7 @@
  "about": {
   "form": "485BPOS",
   "newest_filing": "2026-10-28",
-  "note": "Each row compares one share class's fee line in two yearly prospectus updates (form 485BPOS), using the figures the fund itself tagged in each filing. A change made by a supplement in between shows here when the next yearly update is filed. Each link opens the filing with the fee table row highlighted and was checked in a real browser. Public SEC EDGAR data. Not legal advice.",
+  "note": "Each row compares one share class's fee line in two prospectus updates (form 485BPOS, the form a fund's yearly update is filed on): the newer one and the one before it, using the figures the fund itself tagged in each filing. A change made by a supplement in between shows here when the next update is filed. Each link opens the filing with the fee table row highlighted and was checked in a real browser. Rows are read automatically and are not checked by a person. Public SEC EDGAR data. Not legal advice.",
   "read_through": "2026-10-28"
  },
  "all_rows": 94,

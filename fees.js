@@ -108,7 +108,7 @@
       if (mine !== asking) return;
       menus(d.menus);
       els.onFile.textContent = d.all_rows.toLocaleString() + " fee changes on file" +
-        (d.about.read_through ? ", from yearly updates filed through " + day(d.about.read_through) : "") + ".";
+        (d.about.read_through ? ", from prospectus updates filed through " + day(d.about.read_through) : "") + ".";
       els.note.textContent = d.about.note;
       if (fresh) els.list.textContent = "";
       if (!any) {

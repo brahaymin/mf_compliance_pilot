@@ -7,8 +7,9 @@ For each question:
   the MCP's route    the MCP tool is called through the MCP layer, as Claude would call it.
 The two answers must be identical in every field. The questions are every choice the live summary offers (each
 fund family, situation, firm, charge), some combinations, every sales charge table with an amount, the
-wording changes, searches of every kind and every choice of the Names rule tab. The summary's numbers must also
-equal the totals the passages contract gives.
+wording changes, searches of every kind, every choice of the Names rule tab and every choice of the Fee changes
+tab. The summary's numbers must also equal the totals the passages contract gives, and the Fee changes tab's
+numbers and date must agree with each other and with the freshness answer.
 
 Exit 1 on any difference. Free: no AI, public data. Run hourly by .github/workflows/uptime.yml.
 
@@ -37,6 +38,7 @@ console.log(JSON.stringify(asks.map(function (a) {
   if (a.tab === "changes") return L.address(base, "changes", L.changesQuestion(a.offset, a.limit));
   if (a.tab === "search") return L.address(base, "search", L.searchQuestion(a.q, a.scope, a.offset, a.limit));
   if (a.tab === "names") return L.address(base, "names", L.namesQuestion(a.choice, a.offset, a.limit));
+  if (a.tab === "fee_changes") return L.address(base, "fee_changes", L.feeChangesQuestion(a.choice, a.offset, a.limit));
   return L.address(base, "breakpoints", a.table ? L.breakpointsQuestion(a.table, a.amount) : undefined);
 })));
 """
@@ -84,6 +86,8 @@ def mcp_answer(server, ask: dict) -> dict:
                                       "offset": ask.get("offset", 0), "limit": ask.get("limit", 20)}),
         "names": ("find_names_rule_rows", {**{k: c.get(k) for k in NAMES_CHOICES}, "latest_only": bool(c.get("latest_only")),
                                            "offset": ask.get("offset", 0), "limit": ask.get("limit", 100)}),
+        "fee_changes": ("find_fee_changes", {**{k: c.get(k) for k in FEE_CHOICES},
+                                             "offset": ask.get("offset", 0), "limit": ask.get("limit", 50)}),
     }[ask["tab"]]
     args = {k: v for k, v in args.items() if v is not None}
     try:
@@ -116,6 +120,33 @@ def names_questions(names: dict) -> list[dict]:
         {"tab": "names", "choice": {"label": [m["id"] for m in menus["labels"][:2]], "form": menus["forms"][-1],
                                     "filed_from": "2026-07-01", "filed_to": names["data_through"]}, "limit": 20},
         {"tab": "names", "choice": {"series_id": first.get("series_id")}, "limit": 20},
+    ]
+    return asks
+
+
+FEE_CHOICES = ("q", "field", "direction", "min_change", "series_id", "accession")
+
+
+def fee_questions(fees: dict) -> list[dict]:
+    """The Fee changes tab: no choice (the one row the tab asks for on landing), every fee line and direction the
+    answer's menus offer, a size, words, one fund, one filing from each side, a second page, some combinations,
+    words in no filing."""
+    menus, first = fees["menus"], (fees["rows"] or [{}])[0]
+    newer, earlier = first.get("new_filing") or {}, first.get("old_filing") or {}
+    asks = [{"tab": "fee_changes", "choice": {}, "limit": 1}]
+    asks += [{"tab": "fee_changes", "choice": {"field": m["id"]}, "limit": 5} for m in menus["fields"]]
+    asks += [{"tab": "fee_changes", "choice": {"direction": m["id"]}, "limit": 5} for m in menus["directions"]]
+    asks += [
+        {"tab": "fee_changes", "choice": {"min_change": "0.25"}},
+        {"tab": "fee_changes", "choice": {"q": " Fund "}, "offset": 50},
+        {"tab": "fee_changes", "choice": {"q": "S&P 500 caf\u00e9"}, "limit": 5},
+        {"tab": "fee_changes", "choice": {"q": "zzzz not in any filing"}},
+        {"tab": "fee_changes", "choice": {"q": (first.get("fund_name") or "fund")[:30], "field": menus["fields"][-1]["id"]}},
+        {"tab": "fee_changes", "choice": {"field": menus["fields"][0]["id"], "direction": menus["directions"][0]["id"],
+                                          "min_change": "0.05"}, "limit": 5},
+        {"tab": "fee_changes", "choice": {"series_id": first.get("series_id")}},
+        {"tab": "fee_changes", "choice": {"accession": newer.get("accession")}},
+        {"tab": "fee_changes", "choice": {"accession": earlier.get("accession")}, "limit": 5},
     ]
     return asks
 
@@ -160,15 +191,18 @@ def main() -> int:
     summary = C.ask("summary")
     tables = C.ask("breakpoints")["tables"]
     names = C.ask("names", C.names_question(limit=20))
-    asks = questions(summary, tables) + names_questions(names)
+    fees = C.ask("fee_changes", C.fee_changes_question(limit=20))
+    asks = questions(summary, tables) + names_questions(names) + fee_questions(fees)
     urls = site_addresses(asks)
-    differ, totals = [], {}
+    differ, totals, fee_totals = [], {}, {}
     for ask, url in zip(asks, urls):
         site, mcp = site_answer(url), mcp_answer(S, ask)
         if site["status"] != 200 or site != mcp:
             differ.append({"question": ask, "site_address": url, "site_status": site["status"], "mcp_status": mcp["status"]})
         elif ask["tab"] == "passages" and not ask.get("offset"):
             totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
+        elif ask["tab"] == "fee_changes":
+            fee_totals[json.dumps(ask.get("choice"), sort_keys=True)] = site["answer"]["total"]
 
     def total(**choice):
         return totals.get(json.dumps(choice, sort_keys=True))
@@ -227,6 +261,22 @@ def main() -> int:
         same = C.ask("names", C.names_question(series_id=r["series_id"], accession=r["accession"], limit=5))["rows"]
         if not same or (same[0]["quote"], same[0]["link"]) != (r["quote"], r["link"]):
             wrong.append(f"search result {r['accession']} {r['series_id']} is not a row of the names contract")
+    # The Fee changes tab: asking with no choice totals every row; a row is one fee line and went up or down, so
+    # the fee lines' totals and the two directions' totals each add up to every row; and the date in the tab's top
+    # bar (freshness) is the date the fee changes answer itself gives.
+    def fee_total(**choice):
+        return fee_totals.get(json.dumps(choice, sort_keys=True))
+    if fees["total"] != fees["all_rows"] or fee_total() != fees["all_rows"]:
+        wrong.append("fee changes: asking with no choice does not total every row")
+    by_line = [fee_total(field=m["id"]) for m in fees["menus"]["fields"]]
+    if None in by_line or sum(by_line) != fees["all_rows"]:
+        wrong.append("fee changes: the fee lines do not add up to every row")
+    by_way = [fee_total(direction=m["id"]) for m in fees["menus"]["directions"]]
+    if None in by_way or sum(by_way) != fees["all_rows"]:
+        wrong.append("fee changes: up and down do not add up to every row")
+    dated = [t.get("current_through") for t in fresh["tabs"] if t["page"] == "fees.html"]
+    if dated != [fees["data_through"]]:
+        wrong.append(f"fee changes: the tab's date is {dated}; its own answer says {fees['data_through']}")
     print(json.dumps({"api": C.API, "data_through": summary["data_through"], "questions": len(asks),
                       "site_and_mcp_differ": differ, "summary_numbers_that_are_not_the_passage_totals": wrong}, indent=1))
     return 1 if differ or wrong else 0

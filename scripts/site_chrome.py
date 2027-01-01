@@ -66,7 +66,7 @@ FOOTER = (
 )
 
 FEES = (
-    "Accuracy: automated, no AI. Every figure is the one the fund tagged in its own yearly update, and both "
+    "Accuracy: automated, no AI. Every figure is the one the fund tagged in its own prospectus update, and both "
     "links of every row were opened in a real browser and seen to highlight that row of the fee table. Not "
     "checked by a person. A change that could not be settled from the two filings themselves is held back, so "
     "the list is not complete. Check the linked SEC document."

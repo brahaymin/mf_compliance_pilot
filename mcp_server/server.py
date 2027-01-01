@@ -33,7 +33,8 @@ mcp = MCPServer(
         "Answers match the site's pages exactly. For sales charge waivers, firm-specific waivers, wording changes "
         "and breakpoint tables use loadmap_summary, find_waiver_passages, list_wording_changes and get_breakpoints; "
         "for a fund's 80% investment policy (Names Rule) use find_names_policy, list_names_events and "
-        "find_names_rule_rows; to search everything published by words use search_library. "
+        "find_names_rule_rows; for fee table lines that changed between a fund's prospectus updates use "
+        "find_fee_changes; to search everything published by words use search_library. "
         "They return the API's contract answers, the same ones the site's tabs show; do not recount, re-filter or "
         "reorder them, and report data_through as how far the data runs. Always cite each row's accession number, "
         "filing date and link (it opens the filing at the quoted words). Quote wording word for word; never "
@@ -219,6 +220,31 @@ def list_names_events(label: str | list[str], since: str | None = None, latest_o
     date (YYYY-MM-DD). E.g. label="liquidating"; label=["policy_change_pending", "merger"]. Returns the API's
     "names" contract unchanged (see find_names_rule_rows)."""
     return C.ask("names", C.names_question(label=label, filed_from=since, latest_only=latest_only, offset=offset, limit=limit))
+
+
+@mcp.tool()
+@_refusal
+def find_fee_changes(q: str | None = None, field: str | None = None, direction: str | None = None,
+                     min_change: float | None = None, series_id: str | None = None, accession: str | None = None,
+                     offset: int = 0, limit: int = 50) -> dict:
+    """Fee table lines that differ between a share class's prospectus update (form 485BPOS, the form a fund's
+    yearly update is filed on) and the one before it: the same answer as the site's Fee changes tab.
+
+    q: words the row must contain, as typed (fund name, trust, share class name or ticker).
+    field: one fee line: management, 12b1, other, acquired, total, waiver or net (the answer's menus list them).
+    direction: up or down. min_change: the smallest change to include, in percentage points (0.25 is a quarter
+    point). series_id: one fund (S000...). accession: the rows of one filing, as the newer or the earlier one.
+    offset, limit: paging (limit up to 200).
+
+    Returns the API's "fee_changes" contract unchanged: total (rows that fit), all_rows, rows (each with
+    fund_name, series_id, class_name, ticker, trust, cik, field_label, old, new, change in percentage points,
+    direction, a note where a filer's tagging mistake was put right from the filing itself, and old_filing and
+    new_filing, each with accession, form, filing_date, value, printed (the filing's own characters), row_label and
+    link, which opens the filing at that row of the fee table), menus and about. The figures are the ones the fund
+    tagged in each filing; the rows are read automatically and are not checked by a person, and a change made by a
+    supplement in between shows when the next update is filed. Report the figures as given, do not recompute them,
+    and cite both accession numbers and links."""
+    return C.ask("fee_changes", C.fee_changes_question(q, field, direction, min_change, series_id, accession, offset, limit))
 
 
 def main() -> None:
