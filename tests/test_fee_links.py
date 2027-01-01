@@ -48,6 +48,36 @@ def test_the_row_round_a_position_is_found_in_the_pages_visible_text():
     assert F.row_bounds(doc, at(doc, "Alpha Fund")) is None
 
 
+def test_a_row_whose_cells_open_with_a_block_of_their_own_is_found_too():
+    """Many filings print each cell as "<td> <div>...</div> </td>": the row's first words then start a block of
+    their own, and so does the text after the row."""
+    def cell(text: str) -> str:
+        return f'<td> <div style="text-align:left;"> <div><span>{text}</span></div> </div> </td>'
+    rows = [("Management fees", "0.02%"), ("Other expenses", "0.00%"), ("Total annual Fund operating expenses", "0.02%")]
+    doc = ("<html><body><p>Annual Fund Operating Expenses</p><table>"
+           + "".join(f"<tr>{cell(label)}{cell(value)}</tr>" for label, value in rows)
+           + "</table><p>Example. This Example is intended to help you compare costs.</p></body></html>")
+    pos = [at(doc, "0.00%"), at(doc, "0.02%", 2)]
+    hay, blocks, spans = F.rows_in_view(doc, pos)
+    assert hay == anchors.visible_document(doc)[0]
+    assert [hay[s:e] for s, e in (spans[p] for p in pos)] == ["Other expenses 0.00%",
+                                                             "Total annual Fund operating expenses 0.02%"]
+    jobs, stats = F.jobs_for(doc, ACC, URL, pos)
+    assert stats == {"link to the row": 2}
+    j = jobs[pos[1]]
+    s = hay.index(j["passage"])
+    assert j["passage"] == "Total annual Fund operating expenses 0.02%"
+    assert anchors.fragment_matches(hay, j["fragment"], blocks=None)[0] == (s, s + len(j["passage"]))
+
+
+def test_a_page_whose_text_changes_when_marked_places_nothing(monkeypatch):
+    doc = page(ALPHA, BETA)
+    real = anchors.visible_document
+    monkeypatch.setattr(F.anchors, "visible_document", lambda html: (real(html)[0].replace("Fund", "Fund ") if F.A in html
+                                                                     else real(html)[0], real(html)[1]))
+    assert F.rows_in_view(doc, [at(doc, "0.33%")])[2] == {}
+
+
 def test_a_row_printed_once_gets_a_link_to_the_whole_row_and_figures_in_one_row_share_it():
     doc = page(ALPHA, BETA)
     a, b = at(doc, "0.31%"), at(doc, "0.33%")
