@@ -71,12 +71,22 @@ def rows_in_view(doc: str, positions) -> tuple[str, list, dict[int, tuple[int, i
         last = at
     parts.append(doc[last:])
     marked, _ = anchors.visible_document("".join(parts))
-    if _MARK.sub("", marked) != hay:
+    # Take the marks out again. A mark that stands between two cells' own blocks (a cell that opens with another
+    # block, "<td> <div>") became a piece of its own, with a space on each side where the page has one: one of
+    # the two goes with the mark. Anything else that differs means the place is not certain.
+    where, out, size, last = {}, [], 0, 0
+    for m in list(_MARK.finditer(marked)) + [None]:
+        piece = marked[last:m.start() if m else len(marked)]
+        if piece.startswith(" ") and (size == 0 or out[-1].endswith(" ")):
+            piece = piece[1:]
+        if piece:
+            out.append(piece)
+            size += len(piece)
+        if m:
+            where[(int(m.group(1)), m.group(2))] = size
+            last = m.end()
+    if "".join(out) != hay:
         return hay, blocks, {}
-    where, shift = {}, 0
-    for m in _MARK.finditer(marked):
-        where[(int(m.group(1)), m.group(2))] = m.start() - shift
-        shift += m.end() - m.start()
     spans = {}
     for pos, (n, _) in marks.items():
         if (n, "s") not in where or (n, "e") not in where:
