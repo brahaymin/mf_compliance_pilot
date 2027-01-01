@@ -109,9 +109,9 @@ def joined_pattern(n: str) -> str:
 
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 # What a filing prints at a page break, with every run of digits written as N: the running foot and head
-# ("Prospectus February 1, 2024 38 Investing in the Funds", "Table of Contents", "II-12", "PROSTKR24-01") and a list
-# number standing alone. Nothing else may sit between two pieces of one quote.
-FURNITURE = re.compile(r"(?:prospectus|statement of additional information|(?:%s) n, n|investing in the funds?|"
+# ("Prospectus February 1, 2024 38 Investing in the Funds", "Table of Contents", "II-12", "PROSTKR24-01", the page
+# of pages "Prospectus 61/ 88") and a list number standing alone. Nothing else may sit between two pieces of one quote.
+FURNITURE = re.compile(r"(?:prospectus n/ ?n|prospectus|statement of additional information|(?:%s) n, n|investing in the funds?|"
                        r"table of contents|appendix [a-z]|pro[a-z]{2,8}n-n|a-n/a-n|[ivx]+-n|\(n\)|n|[%s\s])+" %
                        (MONTHS, re.escape(MARKS)))
 PAGE_GAP = 320
