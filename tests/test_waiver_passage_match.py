@@ -34,6 +34,28 @@ def test_quote_across_a_page_break():
     assert doc[s:e].startswith("the shares being purchased") and doc[s:e].endswith("with the distributor.")
 
 
+def test_quote_across_a_page_break_with_the_page_of_pages_at_its_foot():
+    # Alger prints "Prospectus 61/ 88" at the foot of a page; the stored quote is the sentence without it.
+    quote = ("provided that the redemption is requested within one year after the death or initial determination "
+             "of disability of the shareholder.")
+    for foot in ("Prospectus 61/ 88", "Prospectus 38/52", "43"):
+        doc = fold("The charge is waived, provided that the redemption is requested within one year after the "
+                   f"{foot} death or initial determination of disability of the shareholder. Next sentence.")
+        (s, e), = B.spans_of(doc, quote)
+        assert doc[s:e].startswith("provided that") and doc[s:e].endswith("of the shareholder.")
+    # a fraction or a ratio in the filing's own words is not a page's line
+    doc = fold("provided that the redemption is requested within one year after the 1/2 of 3/4 share death or "
+               "initial determination of disability of the shareholder.")
+    assert not B.spans_of(doc, quote)
+    doc = fold("provided that the redemption is requested within one year after the 1/2 death or "
+               "initial determination of disability of the shareholder.")
+    assert not B.spans_of(doc, quote)
+    assert not B.spans_of(fold("reaching age 70 1/2 as described in the prospectus."), "reaching age 70 as described in the prospectus.")
+    doc = fold("provided that the redemption is requested within one year after the Class 61/88 shares' death or "
+               "initial determination of disability of the shareholder.")
+    assert not B.spans_of(doc, quote)
+
+
 def test_heading_marks_in_a_stored_quote_are_not_words():
     doc = fold("Rights of Accumulation (\"ROA\") ■ The applicable sales charge on a purchase of Class A shares is determined by "
                "taking into account all share classes of the funds held by the shareholder.")
