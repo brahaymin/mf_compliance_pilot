@@ -19,6 +19,8 @@ No EDGAR fetches. Documents are read only from a local cache path.
 """
 from __future__ import annotations
 
+import bisect
+import functools
 import gzip
 import hashlib
 import html as htmllib
@@ -320,6 +322,7 @@ def build_fragment(
     return frag
 
 
+@functools.lru_cache(maxsize=None)
 def is_word_char(ch: str) -> bool:
     if not ch:
         return False
@@ -404,6 +407,39 @@ def word_bounded_finds(folded: str, needle: str) -> list[tuple[int, int]]:
             out.append((i, j))
         start = i + 1
     return out
+
+
+# One document's searches, kept while links are being made for it. Making one link asks fragment_matches about
+# the same document again and again with the same few terms (the start of a row, the figure it ends on); in a
+# filing of several megabytes one such term is printed tens of thousands of times, and looking each of them up
+# afresh for every place the start is printed took hours for a single filing (found 2 Jan 2027, a 20 MB filing
+# of 15 Apr 2026 in the fee links). What is kept is only where a term is printed on word boundaries, and for an
+# end term which of those places the suffix follows, so every answer is the one the plain search gives
+# (tests/test_matcher_keeps_its_searches.py asks both the same questions).
+_FINDS_KEPT_AT_MOST = 3_000_000       # places; past this the kept searches are dropped and built again as asked
+_finds: dict = {"text": None, "folded": "", "terms": {}, "ends": {}, "places": 0}
+
+
+def _document_finds(text: str) -> tuple[str, Callable[[str], tuple[list[int], int]]]:
+    """(the lowered text, finds(term)). finds(term) -> (where the term is printed on a word boundary at both
+    ends, in order: word_bounded_finds' starts; the term's length once its spaces are normalised)."""
+    if _finds["text"] is not text:
+        _finds.update(text=text, folded=text.lower(), terms={}, ends={}, places=0)
+    folded, terms = _finds["folded"], _finds["terms"]
+
+    def finds(term: str) -> tuple[list[int], int]:
+        needle = norm_space(term).lower()
+        got = terms.get(needle)
+        if got is None:
+            if _finds["places"] > _FINDS_KEPT_AT_MOST:
+                terms.clear()
+                _finds["ends"].clear()
+                _finds["places"] = 0
+            got = terms[needle] = ([i for i, _ in word_bounded_finds(folded, needle)], len(needle))
+            _finds["places"] += len(got[0])
+        return got
+
+    return folded, finds
 
 
 def _immediate_prefix_ok(folded: str, pos: int, prefix: str) -> bool:
@@ -493,9 +529,47 @@ def fragment_matches(
         prefix = parsed["prefix"] or prefix
         suffix = parsed["suffix"] or suffix
     hay = text
-    folded = hay.lower()
+    folded, finds = _document_finds(hay)
     hits = []
-    for s, e in word_bounded_finds(folded, start):
+    starts, start_len = finds(start)
+    # An end term is looked for from where the start stops. Searching only the text after the start gives the
+    # places the whole document's search gives from there on: the one place that could differ is an end term
+    # printed straight after the start with no word boundary between them, and then the start itself does not
+    # end on a word boundary and is no start. So the end term is searched for once, not once per start.
+    ends, end_len, ends_fit, fits = [], 0, None, {}
+    if end:
+        ends, end_len = finds(end)
+        suf = norm_space(suffix).lower() if suffix else ""
+        suf_ends_a_word = bool(suf) and is_word_char(suf[-1])
+        size = len(folded)
+
+        def end_fits(at: int) -> bool:
+            """The end term printed at `at` sits in one block and the suffix follows it (in one block too)."""
+            stop = at + end_len
+            if not term_in_one_block(blocks, at, stop):
+                return False
+            if not suffix:
+                return True
+            i = stop
+            while i < size and folded[i].isspace():
+                i += 1
+            if suf:                                   # the suffix is printed next, and ends on a word boundary
+                if not folded.startswith(suf, i):
+                    return False
+                if suf_ends_a_word and not at_word_boundary(folded, i + len(suf)):
+                    return False
+            return term_in_one_block(blocks, i, i + len(suf))
+
+        if not blocks:
+            # Without blocks, whether an end fits depends on the document, the end term and the suffix alone:
+            # kept with the document's searches. With blocks it is asked place by place as a start needs it.
+            key = (norm_space(end).lower(), suf)
+            ends_fit = _finds["ends"].get(key)
+            if ends_fit is None:
+                ends_fit = _finds["ends"][key] = [at for at in ends if end_fits(at)]
+                _finds["places"] += len(ends_fit)
+    for s in starts:
+        e = s + start_len
         if not term_in_one_block(blocks, s, e):
             continue
         if prefix:
@@ -527,15 +601,24 @@ def fragment_matches(
             # search goes on from the SAME start, however far; only a start with no such end at all is given up.
             # (Giving the start up at the first end without its suffix, as this did until 31 Dec 2026, made links
             # that open on an earlier look-alike sentence and run on to the passage's end.)
-            found_end = None
-            for es, ee in word_bounded_finds(folded[e:], end):
-                abs_s, abs_e = e + es, e + ee
-                if term_in_one_block(blocks, abs_s, abs_e) and suffix_follows(abs_e):
-                    found_end = abs_e
-                    break
-            if found_end is None:
-                continue
-            end_at = found_end
+            if ends_fit is not None:
+                k = bisect.bisect_left(ends_fit, e)
+                if k == len(ends_fit):
+                    continue
+                end_at = ends_fit[k] + end_len
+            else:
+                found_end = None
+                for k in range(bisect.bisect_left(ends, e), len(ends)):
+                    at = ends[k]
+                    fit = fits.get(at)
+                    if fit is None:
+                        fit = fits[at] = end_fits(at)
+                    if fit:
+                        found_end = at + end_len
+                        break
+                if found_end is None:
+                    continue
+                end_at = found_end
         elif not suffix_follows(end_at):
             continue
         hits.append((s, end_at))
