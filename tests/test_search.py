@@ -1,7 +1,7 @@
 """Search. Since 31 Dec 2026 the Search tab, the MCP tool search_library and the site's older address api/search.py
 all ask the API's "search" contract and show its answer unchanged (the answers themselves are locked in the API's
-own tests). The older engine (mcp_server/library_search.py) is still what the switched-off chat would search with;
-its tests stay until the chat is moved to the contract."""
+own tests). The older search engine and the 4 Dec 2026 sample it searched were removed on 2 Jan 2027 (CEO approved;
+open list L35, L43); nothing on the site or in the MCP used them."""
 import asyncio
 import json
 import os
@@ -13,43 +13,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "mcp_server"))
-import datasets as D  # noqa: E402
-import library_search as S  # noqa: E402
-
-SRC = D.Source(ROOT)
-LIB = json.loads((ROOT / "rules_library.json").read_text(encoding="utf-8"))
-
-
-def test_every_word_must_match_and_both_datasets_are_searched():
-    r = S.search(SRC, "rights of accumulation", limit=100)
-    assert r["total_matching"] > 0 and r["by_dataset"]["library"] > 0
-    for x in r["results"]:
-        k = x["key"]
-        row = next(y for y in LIB["rows"] if (y["accession"], y["kind"], y["quote"]) == (k["accession"], k["kind"], k["quote"]))
-        text = " ".join(str(v) for v in row.values()).lower()
-        assert all(w in text for w in ("rights", "accumulation"))
-    assert S.search(SRC, "80% equity", limit=5)["by_dataset"]["names"] > 0
-
-
-def test_phrase_ticker_ranking_and_citations():
-    assert S.terms('"letter of intent" 13 months') == ["letter of intent", "13", "months"]
-    r = S.search(SRC, "AGTHX", limit=50)
-    assert r["results"] and all("AGTHX" in x["tickers"] for x in r["results"])
-    for x in r["results"]:
-        assert x["sec_filing_url"].startswith("https://www.sec.gov/") and x["accession"] and x["status"]
-    best = S.search(SRC, "Growth Fund of America", limit=3)["results"][0]
-    assert "growth fund of america" in best["title"].lower()
-
-
-def test_dataset_filters_are_that_datasets_own():
-    r = S.search(SRC, "sales charge", dataset="library", filters={"kind": "breakpoints"}, limit=100)
-    assert r["total_matching"] > 0 and {x["kind"] for x in r["results"]} == {"Breakpoint"}
-    with pytest.raises(D.DatasetError):
-        S.search(SRC, "x", dataset="library", filters={"isin": "1"})
-    with pytest.raises(D.DatasetError):
-        S.search(SRC, "x", filters={"kind": "waivers"})          # filters need a dataset
-    with pytest.raises(D.DatasetError):
-        S.search(SRC, "   ")
 
 
 def load_api():
@@ -111,15 +74,6 @@ def test_the_search_page_only_asks_the_contract_and_shows_what_comes_back():
         sys.path.insert(0, str(ROOT / "mcp_server"))
         import contract as C
         assert json.loads(out) == C.search_question(" a b ")
-
-
-def test_library_rows_are_only_checked_rows_with_sec_links():
-    assert LIB["rows"] and LIB["meta"]["row_count"] == len(LIB["rows"])
-    for r in LIB["rows"]:
-        assert r["kind"] in ("waivers", "breakpoints", "privileges")
-        assert r["sec_filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/")
-        assert r["series_ids"] and r["accession"] and r["quote"] and r["labels"] == ["unchecked"]
-        assert ("#:~:text=" in r["sec_filing_url"]) == r["exact_spot"]
 
 
 def test_mcp_tool_and_the_older_address_give_the_one_answer(monkeypatch):

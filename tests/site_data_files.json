@@ -1,9 +1,5 @@
 {
   "names_policy80": "names_policy80.json",
-  "datasets_index": "datasets/index.json",
-  "datasets_names": "datasets/names.json",
-  "datasets_library": "datasets/library.json",
-  "rules_library": "rules_library.json",
   "fee_changes": "fee_changes.json",
   "etf_lineage": "etf_lineage.json",
   "family_contacts": "family_contacts.json",

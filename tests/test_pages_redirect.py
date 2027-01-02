@@ -44,11 +44,10 @@ def _forwarder_regex():
 def test_front_page_keeps_every_names_filter_link():
     """A Names link (any filter in the definition, e.g. the MCP's site_link) must stay on the Names page.
     Regression: ?q= used to forward to rules.html, so every Names search link opened the Rules page."""
-    import json
     pattern = _forwarder_regex()
-    definition = json.loads((ROOT / "datasets" / "names.json").read_text(encoding="utf-8"))
-    for f in definition["filters"]:
-        for address in (f"?{f['id']}=x", f"?latest_only=1&{f['id']}=x"):
+    # every choice a Names link can carry (the "names" contract's questions, and the older links people may have kept)
+    for f in ("q", "ticker", "label", "form", "role", "filed_from", "filed_to", "latest_only", "series_id"):
+        for address in (f"?{f}=x", f"?latest_only=1&{f}=x"):
             assert not pattern.search(address), f"{address} would leave the Names page"
 
 

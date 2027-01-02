@@ -20,7 +20,7 @@ a rerun changes nothing.
 
   python scripts/apply_names_daily.py --results DIR --docs DIR --mf-scripts ../mf_compliance/scripts [--dry-run]
 
-Then: build_datasets.py, bump the asset version, check_names_highlights.py --only-new, release checks.
+Then: bump the asset version, check_names_highlights.py --only-new, release checks.
 """
 from __future__ import annotations
 

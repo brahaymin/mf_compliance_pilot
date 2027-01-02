@@ -93,7 +93,7 @@
 .names-table .row-notice { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; color: var(--bad); }
 .names-table .status-note { margin-top: 0.3rem; font-size: 0.8rem; color: var(--muted); }
 
-/* Filter controls (drawn from datasets/names.json; the MCP server offers the same filters) */
+/* Filter controls (the choices come from the API's "names" contract; the MCP server offers the same) */
 .names-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; align-items: flex-end; }
 .names-filters .names-filter { display: inline-flex; flex-direction: column; gap: 4px; }
 .names-filters .filter-exclude_label { flex-direction: row; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; color: var(--ink); }

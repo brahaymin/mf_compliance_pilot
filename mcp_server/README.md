@@ -28,7 +28,7 @@ tab, the Names rule tab and the Coverage tab:
 - The older arrangement (one definition file per page, filtered by `query.js` on the page and its twin
   `mcp_server/datasets.py` in the server, with the general tools `list_datasets`, `describe_dataset`,
   `query_dataset`, `get_record` and `get_methodology`) was retired for the Names rule tab on 31 Dec 2026. Those
-  tools are gone; the files stay only until the daily jobs stop building the definitions.
+  tools are gone, and so are the files (removed 2 Jan 2027, with the 4 Dec sample they searched).
 
 ## Tools
 
@@ -80,7 +80,9 @@ Read-only: no model calls, no writes, public data only. Pilot data, not legal or
 
 ## Adding a page
 
-1. Add its definition to `scripts/build_datasets.py` (fields, filters, labels, citation fields) and run it.
-2. Make the page draw its controls from `datasets/<id>.json` and filter with `query.js`.
-3. Add its questions to `tests/test_dataset_parity.py` (random questions are generated automatically).
-4. The general tools serve it at once; add friendly tools only where they help.
+1. The API gets a contract for the page's question (API repository, `contracts/`), with locked answers.
+2. The page asks that contract through `loadmap_api.js` and shows the answer unchanged; it filters, counts and
+   sorts nothing itself.
+3. Add one MCP tool that asks the very same address (`mcp_server/contract.py`), and its questions to
+   `scripts/same_answer_check.py`.
+4. `tests/test_tabs_ask_the_contract.py` and `tests/test_mcp_contract_tools.py` cover the new page and tool.

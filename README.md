@@ -12,12 +12,12 @@ data file, and the live site deploys none (`.vercelignore`; `tests/test_pages_re
 | Page | Reads |
 | --- | --- |
 | Loadmap (`waivers.html`, the home page): Find a passage, Breakpoints, What changed, Firms | the API's contracts, `/api/v1/summary`, `/passages`, `/changes`, `/breakpoints`, via `loadmap_api.js` |
-| Search (`library.html`), the chat | the site's `api/search` and `api/chat`, which read `/api/site-data/…` |
+| Search (`library.html`) | the API's "search" contract (`/api/v1/search`), via `loadmap_api.js`; the chat is switched off |
 | Names rule (`index.html`), Fee changes, MF to ETF, Family contacts, Free guide | `/api/site-data/<name>` via `data.js` |
 | Coverage (`coverage.html`) | `/api/site-data/coverage`, counted from the database itself |
 
-The data files in this repository (`names_policy80.json`, `rules_library.json`, `fee_changes.json`,
-`etf_lineage.json`, `family_contacts.json`, `priorities_ideas.json`, `datasets/`) are what the database is loaded
+The data files in this repository (`names_policy80.json`, `fee_changes.json`,
+`etf_lineage.json`, `family_contacts.json`, `priorities_ideas.json`) are what the database is loaded
 from (mf_compliance: `pg_load.py site-data`, run by the "PC site data" job every 6 hours and by hand). After a
 change to one of them reaches `main`, that job puts it in the database and the page shows it.
 
