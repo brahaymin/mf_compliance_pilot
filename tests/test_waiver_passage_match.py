@@ -214,3 +214,52 @@ def test_closing_marks_may_differ_only_where_the_passage_ends():
     # nothing to set aside when the quote has no closing mark, and too few words to be safe
     assert B.spans_closing_marks_aside(hay, blocks, f, "Shares acquired through NAV reinstatement") == []
     assert B.spans_closing_marks_aside(hay, blocks, f, "NAV reinstatement.") == []
+
+
+def test_quote_across_a_page_break_with_a_revised_date_in_the_foot():
+    # DWS prints "Prospectus March 1, 2022, as revised May 16, 2022 87 Investing in the Funds" at a page break.
+    quote = ("Class C shares convert to Class A shares on the basis of the relative net asset values of the two classes "
+             "without the imposition of any sales charges.")
+    doc = fold("Class C shares convert to Class A shares on the Prospectus March 1, 2022, as revised May 16, 2022 87 "
+               "Investing in the Funds basis of the relative net asset values of the two classes without the imposition "
+               "of any sales charges. Next.")
+    (s, e), = B.spans_of(doc, quote)
+    assert doc[s:e].startswith("class c shares convert") and doc[s:e].endswith("sales charges.")
+    # the same words in the filing's own sentence are not a page's line
+    for own in ("as revised", "as revised from time to time", ", as revised May 16, 2022", "as revised in May",
+                "Prospectus, as revised May 16, 2022", "Prospectus March 1, 2022, as revised", "March 1, 2022 as revised"):
+        assert not B.spans_of(fold(f"Class C shares convert to Class A shares on the {own} basis of the relative net asset "
+                                   "values of the two classes without the imposition of any sales charges."), quote), own
+
+
+def test_two_wordings_of_one_paragraph_that_start_and_end_alike_each_get_their_own_link():
+    """A combined statement prints one paragraph for two groups of funds: same first and last sentences, one
+    sentence different in the middle. A link naming only the first and last words opens on the first of them."""
+    start = "Class A to Class S in the Same Fund Exchange Privilege. Investors who have invested in Class A shares through a fee-based program"
+    filler = " ".join(f"may, subject to condition number {i}, become eligible to invest in Class S shares;" for i in range(1, 9))
+    end = "Shareholders generally will not recognize a gain or loss upon the exchange of Class A shares for Class S shares of the same fund."
+    first = f"{start} {filler} Exchanges are processed only for accounts that are not subject to a CDSC and only through the firm. {filler} {end}"
+    second = f"{start} {filler} Exchanges are processed only as part of a pre-arranged transaction. {filler} {end}"
+    hay = f"Heading. {first} Between the two. {second} After."
+    for passage in (first, second):
+        s = hay.index(passage)
+        span = (s, s + len(passage))
+        frag = B.fragment_for(hay, None, span)
+        assert frag and anchors.fragment_matches(hay, frag)[0] == span
+
+
+def test_list_marks_in_the_quote_that_the_filing_draws_instead_of_printing():
+    # One filing prints "● Breakpoints ... ● Rights of accumulation ..."; another draws the marks, so its text has none.
+    quote = ("● Breakpoints as described in the fund's Prospectus. ● Rights of accumulation, which entitle shareholders "
+             "to breakpoint discounts, will be automatically calculated.")
+    plain = "Breakpoints as described in the fund's Prospectus. Rights of accumulation, which entitle shareholders to breakpoint discounts, will be automatically calculated."
+    for doc in (f"Discounts available at Janney: {plain} Next.",
+                f"Discounts available at Janney: {plain.replace('Rights', '■ Rights')} Next.",
+                f"Discounts available at Janney: ● {plain.replace('Rights', '● Rights')} Next."):
+        (s, e), = B.spans_of(fold(doc), quote)
+        assert fold(doc)[s:e].endswith("automatically calculated.") and "breakpoints as described" in fold(doc)[s:e][:30]
+    # a mark is not a word: a word of the filing left out of the quote is still refused
+    assert not B.spans_of(fold(f"Discounts: {plain.replace('Rights', 'Further rights')} Next."), quote)
+    # and a sign fixed to a word (a footnote's star) is the filing's own print, not a list mark
+    assert not B.spans_of(fold("Front-end sales charge discounts available at Janney."), "Front-end sales charge* discounts available at Janney.")
+    assert not B.spans_of(fold("as described in the note. Next sentence."), "as described in the note*")

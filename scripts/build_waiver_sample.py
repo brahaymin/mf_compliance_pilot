@@ -81,7 +81,8 @@ def joined_pattern(n: str) -> str:
     """A rule is the whole paragraph, so its quote can join list items that the filing prints with a list mark
     between them, and a fraction the filing prints as one sign (70½) can be spelled out (701⁄2). The words, their
     order and their punctuation still have to be the filing's own: only a list mark may sit where the quote has a
-    space, and only those fractions may be written either way."""
+    space, a list mark standing alone in the quote may be missing from the filing's text, and only those fractions
+    may be written either way."""
     gap = r"\s*(?:[" + re.escape(MARKS) + r"]\s*)?"
     out, i = [], 0
     while i < len(n):
@@ -96,6 +97,13 @@ def joined_pattern(n: str) -> str:
         elif n[i].isspace():
             out.append(gap)
             i += 1
+        elif n[i] in MARKS and not n[i - 1:i].strip() and not n[i + 1:i + 2].strip():
+            # A list mark standing alone in the quote ("● Breakpoints ... ● Rights of accumulation ..."): the filing
+            # may draw its list marks instead of printing them, so its text has none. A mark is not a word.
+            out.append(r"(?:[" + re.escape(MARKS) + r"]\s*)?")
+            i += 1
+            while i < len(n) and n[i].isspace():
+                i += 1
         elif n[i] == '"' or (n[i] == "-" and n[i - 1:i].isalnum() and n[i + 1:i + 2].isalnum()):
             # Spacing only: the filing may print a space inside its quotation marks (" reinstatement feature. ") or
             # after a hyphen where a line once broke (step- daughter).
@@ -110,10 +118,12 @@ def joined_pattern(n: str) -> str:
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 # What a filing prints at a page break, with every run of digits written as N: the running foot and head
 # ("Prospectus February 1, 2024 38 Investing in the Funds", "Table of Contents", "II-12", "PROSTKR24-01", the page
-# of pages "Prospectus 61/ 88") and a list number standing alone. Nothing else may sit between two pieces of one quote.
-FURNITURE = re.compile(r"(?:prospectus n/ ?n|prospectus|statement of additional information|(?:%s) n, n|investing in the funds?|"
+# of pages "Prospectus 61/ 88", a revised foot "Prospectus March 1, 2022, as revised May 16, 2022 87") and a list
+# number standing alone. Nothing else may sit between two pieces of one quote.
+FURNITURE = re.compile(r"(?:prospectus n/ ?n|prospectus|statement of additional information|"
+                       r"(?:%s) n, n(?:, as revised (?:%s) n, n)?|investing in the funds?|"
                        r"table of contents|appendix [a-z]|pro[a-z]{2,8}n-n|a-n/a-n|[ivx]+-n|\(n\)|n|[%s\s])+" %
-                       (MONTHS, re.escape(MARKS)))
+                       (MONTHS, MONTHS, re.escape(MARKS)))
 PAGE_GAP = 320
 
 
@@ -181,6 +191,13 @@ def words(text: str) -> list[str]:
     return text.split(" ")
 
 
+# How many words of the passage's start and of its end a link names, shortest first. The long steps are for a filing
+# that prints two wordings of one paragraph (a combined statement for several funds): they start and end alike
+# and differ in the middle, so only a long start or end singles out the one that is meant (found 1 Jan 2027: 29
+# whole paragraphs had no link for this reason). Every link is still opened in a real browser before it is kept.
+LADDER = (4, 5, 6, 8, 10, 14, 20, 30, 45, 70, 110, 170)
+
+
 def fragment_for(hay: str, blocks, span: tuple[int, int], others: list | None = None) -> str | None:
     """Shortest fragment whose first browser match is exactly `span` (start and end). With `others` (a list), fills
     it with every fragment that does, for a second try after the browser did not land on the first."""
@@ -219,7 +236,7 @@ def fragment_for(hay: str, blocks, span: tuple[int, int], others: list | None = 
     tries: list[tuple[str, str | None]] = []
     if bs == be and len(whole) <= 10:
         tries.append((" ".join(whole), None))
-    for k in (4, 5, 6, 8, 10, 14, 20, 30, 45):
+    for k in LADDER:
         if bs == be and len(whole) <= 2 * k:
             if (" ".join(whole), None) not in tries:
                 tries.append((" ".join(whole), None))
