@@ -122,7 +122,8 @@ def find_waiver_passages(situation: str | None = None, family: str | None = None
     when: "current" (default; wording filed in the past 12 months) or "all" (older wording too).
     offset, limit: paging (limit up to 100). total is how many passages fit.
 
-    Each passage has the quote (the filing's words, unchanged), its trust, share classes, whether it is
+    Each passage has the quote (the filing's words, unchanged), its trust, share classes, situations and
+    benefits (every situation and charge it is found under; a paragraph that covers two lists both), whether it is
     current, first_filed and last_filed, source (form, date, accession and a link checked to open the filing at
     the quote) and filings (every filing that prints the same wording). Cite source for every quote."""
     return C.ask("passages", C.passages_question(when, situation, family, firm, benefit, q, offset, limit))

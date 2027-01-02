@@ -37,6 +37,14 @@ def test_a_tab_reaches_the_database_only_through_the_contracts(name):
         assert banned not in js, f"{name} must ask through loadmap_api.js, not {banned}"
 
 
+def test_a_passage_card_shows_every_charge_the_api_lists_for_it():
+    """A paragraph that covers two things is one passage tagged with both (passages contract 1.1): the card shows
+    each label the API lists, and decides nothing about them itself."""
+    js = code("waivers.js")
+    assert "p.charge_labels" in js and "charges.map(" in js
+    assert js.count("p.charge_label ") == 1, "the single label is only the fallback for an answer without the list"
+
+
 @pytest.mark.parametrize("name", TABS)
 def test_a_tab_works_nothing_out_itself(name):
     js = code(name)

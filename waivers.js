@@ -35,12 +35,13 @@
   }
 
   function card(p) {
+    // Every charge the passage is found under, as the API lists them (a paragraph that covers two shows both).
+    var charges = p.charge_labels || (p.charge_label ? [p.charge_label] : []);
     var kids = [el("div", { class: "meta" }, [
       el("strong", { text: p.title }),
       el("span", { text: p.trust }),
-      p.share_classes ? el("span", { text: p.share_classes }) : null,
-      p.charge_label ? el("span", { class: "charge", text: p.charge_label }) : null
-    ])];
+      p.share_classes ? el("span", { text: p.share_classes }) : null
+    ].concat(charges.map(function (c) { return el("span", { class: "charge", text: c }); })))];
     // Facts only: when the wording was last filed, and any newer filing whose link has not passed its check.
     if (!p.current) kids.push(el("div", { class: "aged", text: "Last filed " + fmtDate(p.last_filed) + (p.ended ? "; not in later filings" : "") }));
     kids.push(el("blockquote", { class: "quote" }, [el("mark", { text: "\u201c" + p.quote + "\u201d" })]), cite(p.source));
